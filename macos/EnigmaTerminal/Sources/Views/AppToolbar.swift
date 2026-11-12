@@ -1,121 +1,90 @@
 import SwiftUI
 
-public struct AppToolbar: ToolbarContent {
-    @EnvironmentObject private var appState: AppState
+/// The window's toolbar: the block clock in the middle, the light, the
+/// language, the block sound and the tools rail on the right — the controls
+/// the web build keeps in its top strip.
+struct AppToolbar: ToolbarContent {
+    @EnvironmentObject private var app: AppState
 
-    public init() {}
-
-    private var theme: AppTheme { appState.theme }
-
-    public var body: some ToolbarContent {
+    var body: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            // Live Bitcoin block height & pulse pill
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(theme.green)
-                    .frame(width: 7, height: 7)
-                Text("#\(appState.blockHeight)")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
-                    .foregroundStyle(theme.textPrimary)
-                Text("·")
-                    .foregroundStyle(theme.textMuted)
-                Text(appState.blockTimeAgo)
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(theme.textSecondary)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .background(theme.cardInner, in: Capsule())
-            .overlay(Capsule().stroke(theme.border, lineWidth: 1))
-            .help("Bitcoin Block Clock & Tip Height")
+            BlockPulse(clock: app.clock)
         }
 
-        ToolbarItem(placement: .primaryAction) {
-            HStack(spacing: 10) {
-                // Daylight Selector (LIVE / DAY / NIGHT)
-                HStack(spacing: 2) {
-                    ForEach(DaylightMode.allCases) { mode in
-                        let isSelected = appState.daylightMode == mode
-                        Button {
-                            appState.daylightMode = mode
-                        } label: {
-                            Text(mode.rawValue)
-                                .font(.system(size: 9, weight: isSelected ? .bold : .regular))
-                                .foregroundStyle(isSelected ? theme.purple : theme.textMuted)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 4)
-                                .background(
-                                    isSelected ? theme.purpleSoft : Color.clear,
-                                    in: RoundedRectangle(cornerRadius: 4)
-                                )
-                        }
-                        .buttonStyle(.plain)
-                    }
+        ToolbarItemGroup(placement: .primaryAction) {
+            Picker(app.chrome("daylight"), selection: $app.daylight) {
+                ForEach(DaylightMode.allCases) { mode in
+                    Label(app.chrome(mode.rawValue), systemImage: mode.symbol)
+                        .labelStyle(.iconOnly)
+                        .help(app.chrome(mode.rawValue))
+                        .tag(mode)
                 }
-                .padding(2)
-                .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(theme.border, lineWidth: 1))
-
-                // Language Menu (EN / RU / ES / PT)
-                Menu {
-                    Button("English (EN)") {
-                        appState.selectedLanguage = "EN"
-                    }
-                    Button("Русский (RU)") {
-                        appState.selectedLanguage = "RU"
-                    }
-                    Button("Español (ES)") {
-                        appState.selectedLanguage = "ES"
-                    }
-                    Button("Português (PT)") {
-                        appState.selectedLanguage = "PT"
-                    }
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "globe")
-                            .font(.system(size: 10))
-                        Text(appState.selectedLanguage)
-                            .font(.system(size: 10, weight: .bold))
-                    }
-                    .foregroundStyle(theme.textSecondary)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 4)
-                    .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 4))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(theme.border, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-
-                // Sound Chime Button
-                Button {
-                    appState.soundEnabled.toggle()
-                } label: {
-                    Image(systemName: appState.soundEnabled ? "bell.fill" : "bell.slash")
-                        .font(.system(size: 11))
-                        .foregroundStyle(appState.soundEnabled ? theme.purple : theme.textMuted)
-                        .padding(5)
-                        .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 4))
-                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(theme.border, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .help(appState.t("blockChime"))
-
-                // Inspector Toggle Button
-                Button {
-                    appState.showInspector.toggle()
-                } label: {
-                    Image(systemName: "sidebar.trailing")
-                        .font(.system(size: 11))
-                        .foregroundStyle(appState.showInspector ? theme.purple : theme.textSecondary)
-                        .padding(5)
-                        .background(appState.showInspector ? theme.purpleSoft : theme.cardInner, in: RoundedRectangle(cornerRadius: 4))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 4)
-                                .stroke(appState.showInspector ? theme.borderGlow : theme.border, lineWidth: 1)
-                        )
-                }
-                .buttonStyle(.plain)
-                .help(appState.t("toggleInspector"))
             }
+            .pickerStyle(.segmented)
+            .help(app.chrome("daylight"))
+
+            Menu {
+                Picker(app.chrome("language"), selection: $app.lang) {
+                    ForEach(["en", "ru", "es", "pt"], id: \.self) { code in
+                        Text(app.meta?.endonyms[code] ?? code.uppercased()).tag(code)
+                    }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Label(app.lang.uppercased(), systemImage: "globe")
+                    .labelStyle(.titleAndIcon)
+            }
+            .help(app.chrome("language"))
+
+            Toggle(isOn: $app.soundOn) {
+                Label(app.chrome("sound"), systemImage: app.soundOn ? "bell.fill" : "bell.slash")
+            }
+            .toggleStyle(.button)
+            .help(app.chrome("sound"))
+
+            Button {
+                app.showRail.toggle()
+            } label: {
+                Label(app.chrome("tools"), systemImage: "sidebar.trailing")
+            }
+            .help(app.chrome("toggleTools"))
         }
     }
+}
+
+/// `#964 238 · 4:12` — the last block and how long the chain has been quiet.
+struct BlockPulse: View {
+    @ObservedObject var clock: ChainClock
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        Button {
+            app.open(.explorer)
+        } label: {
+            HStack(spacing: 7) {
+                Circle()
+                    .fill(clock.height == nil ? palette.muted : palette.ok)
+                    .frame(width: 7, height: 7)
+                    .scaleEffect(fresh ? 1.6 : 1)
+                    .animation(.easeOut(duration: 0.6), value: fresh)
+                if clock.height == nil {
+                    Text(app.chrome("waitingChain"))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("#\(clock.heightText)")
+                        .fontWeight(.semibold)
+                    Text(clock.ageText)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .font(.callout.monospacedDigit())
+            .padding(.horizontal, 10)
+            .padding(.vertical, 3)
+        }
+        .buttonStyle(.plain)
+        .help("\(app.chrome("lastBlock")) · \(app.desk.node) · \(app.desk.closed)/\(app.desk.total) · LOG \(app.desk.log)")
+    }
+
+    private var fresh: Bool { clock.now.timeIntervalSince(clock.landed) < 2 }
 }

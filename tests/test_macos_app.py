@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import plistlib
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,8 @@ MACOS_DIR = ROOT / "macos" / "EnigmaTerminal"
 @pytest.fixture(scope="module")
 def built_app():
     """Ensure the macOS .app bundle is built before testing."""
+    if sys.platform != "darwin":
+        pytest.skip("the macOS app builds only on macOS")
     if not (APP_DIR / "Contents" / "MacOS" / "EnigmaTerminal").exists():
         subprocess.run([str(BUILD_SCRIPT)], cwd=ROOT, check=True)
     return APP_DIR
@@ -74,6 +77,11 @@ def test_macos_app_bundled_resources(built_app):
     engine_js = resources_dir / "enigma_engine.js"
     assert engine_js.exists(), "enigma_engine.js missing from app bundle Resources"
     assert engine_js.stat().st_size > 10000, "enigma_engine.js is unexpectedly truncated"
+    assert (resources_dir / "enigma_forge_worker.js").exists(), "the Nameforge worker is missing"
+    # The one file the core fetches at runtime, at the path the web build asks for.
+    board = resources_dir / "web" / "docs" / "data" / "contracts.json"
+    assert board.exists(), "the contracts board is missing"
+    assert board.read_bytes() == (ROOT / "docs" / "data" / "contracts.json").read_bytes()
 
     # AppIcon.icns check
     icon = resources_dir / "AppIcon.icns"
@@ -89,3 +97,9 @@ def test_macos_app_entitlements():
         plist = plistlib.load(f)
 
     assert plist.get("com.apple.security.network.client") is True
+
+
+def test_macos_app_ships_without_review_tooling(built_app):
+    """The snapshot walker is compiled only with -D SNAPSHOTS."""
+    binary = built_app / "Contents" / "MacOS" / "EnigmaTerminal"
+    assert b"ENIGMA_SNAPSHOT_DIR" not in binary.read_bytes(), "the snapshot hook shipped"

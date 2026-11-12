@@ -1,100 +1,344 @@
 import SwiftUI
 
-public struct ExplorerView: View {
-    @EnvironmentObject private var appState: AppState
+@MainActor
+final class ExplorerModel: ObservableObject {
+    @Published var query = ""
+    @Published var tip: BlockView?
+    @Published var pool: PoolView?
+    @Published var pow: PowView?
+    @Published var lookup: LookupResult?
+    @Published var failure: Notice?
+    @Published var working = false
+    private var loadedHeight: Int?
 
-    @State private var query: String = ""
-    @State private var searchStatus: String?
+    /// The overview: the tip, then the pool, then proof of work, each as it lands.
+    func overview(lang: String, height: Int?) async {
+        if lookup != nil { return }
+        if tip != nil && height != nil && height == loadedHeight { return }
+        working = true
+        failure = nil
+        do {
+            tip = try await Engine.explorerTip(lang)
+            loadedHeight = tip?.height
+            pool = try? await Engine.explorerPool(lang)
+            pow = try? await Engine.explorerPow(lang)
+        } catch {
+            failure = Notice(kind: "danger", title: "", lines: [error.localizedDescription])
+        }
+        working = false
+    }
 
-    public init() {}
+    func run(lang: String) async {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else {
+            lookup = nil
+            await overview(lang: lang, height: nil)
+            return
+        }
+        working = true
+        let answer = try? await Engine.explorerLookup(text, lang)
+        working = false
+        if case .empty = answer {
+            lookup = nil
+        } else {
+            lookup = answer
+        }
+    }
 
-    public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                // Header
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Live Bitcoin Chain Explorer")
-                        .font(.title2.bold())
-                    Text("Real-time network heartbeat, mempool fees, and public block queries via mempool.space API.")
-                        .font(.subheadline)
+    func reset(lang: String) async {
+        query = ""
+        lookup = nil
+        loadedHeight = nil
+        await overview(lang: lang, height: nil)
+    }
+}
+
+/// The live chain from mempool.space: a height, a hash, a txid or an address.
+struct ExplorerView: View {
+    @ObservedObject var model: ExplorerModel
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        PanelPage {
+            PanelHeader(panel: .explorer, title: app.t("explorerTitle"), subtitle: app.t("sourceIsLive"))
+        } content: {
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                HStack {
+                    TextField(app.t("explorerPlaceholder"), text: $model.query)
+                        .textFieldStyle(.roundedBorder)
+                        .font(.body.monospaced())
+                        .onSubmit(run)
+                    Button(app.t("lookUp"), action: run)
+                        .buttonStyle(.borderedProminent)
+                    if model.lookup != nil {
+                        Button {
+                            Task { await model.reset(lang: app.lang) }
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                        }
+                        .buttonStyle(.borderless)
                         .foregroundStyle(.secondary)
+                    }
                 }
+                HelpText(text: app.t("explorerHelp"))
+            }
 
-                // Metric Cards Grid
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 14)], spacing: 14) {
-                    metricCard(title: "Block Height", value: "#\(appState.blockHeight)", icon: "cube.fill", tint: .blue)
-                    metricCard(title: "Last Block Pulse", value: appState.blockTimeAgo, icon: "timer", tint: .green)
-                    metricCard(title: "Fastest Fee Rate", value: "18 sat/vB", icon: "bolt.fill", tint: .orange)
-                    metricCard(title: "Mempool Depth", value: "~42.5 MB", icon: "tray.full.fill", tint: .purple)
+            if model.working { WorkingLine(text: app.t("lookingUp")) }
+            if let failure = model.failure { NoticeView(notice: failure) }
+
+            if let lookup = model.lookup {
+                switch lookup {
+                case .invalid(let notice): NoticeView(notice: notice)
+                case .block(let block): blockCard(block)
+                case .tx(let tx): txCard(tx)
+                case .address(let address): addressCard(address)
+                case .empty: EmptyView()
                 }
+            } else {
+                PulseCard(clock: app.clock, pool: model.pool)
+                if let tip = model.tip { blockCard(tip) }
+                if let pool = model.pool { poolCard(pool) }
+                if let pow = model.pow { powCard(pow) }
+            }
+        }
+        .task(id: "\(app.lang)·\(app.clock.height ?? 0)") {
+            await model.overview(lang: app.lang, height: app.clock.height)
+        }
+    }
 
-                // Query Box
-                GroupBox("On-Chain Query") {
-                    VStack(alignment: .leading, spacing: 10) {
+    private func run() {
+        Task { await model.run(lang: app.lang) }
+    }
+
+    private func blockCard(_ block: BlockView) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: block.title, meta: block.heightLabel)
+            Card {
+                HStack(spacing: 12) {
+                    SigilView(seed: block.sigil, size: 34)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(block.heightLabel).font(.title3.monospaced().weight(.semibold))
+                        Text(block.id)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+                Divider().overlay(palette.line)
+                PairsView(rows: block.rows)
+            }
+            if let verified = block.verified { NoticeView(notice: verified) }
+        }
+    }
+
+    private func poolCard(_ pool: PoolView) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: pool.title, meta: pool.meta)
+            Card {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(pool.rate).font(.system(size: 28, weight: .semibold, design: .monospaced))
+                    Text("s/vByte").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(pool.feesLine).font(.caption.monospaced()).foregroundStyle(.secondary)
+                }
+                PairsView(rows: pool.rows)
+                if !pool.bars.isEmpty {
+                    Text(pool.spreadTitle).font(.caption).foregroundStyle(.secondary).padding(.top, 4)
+                    Bars(values: pool.bars.map(\.share), labels: pool.bars.map(\.label))
+                    if let scale = pool.scale, scale.count == 2 {
                         HStack {
-                            TextField("Enter block height, 64-char block hash, txid, or address...", text: $query)
-                                .textFieldStyle(.roundedBorder)
-                                .font(.system(size: 13, design: .monospaced))
+                            Text(scale[0])
+                            Spacer()
+                            Text(scale[1])
+                        }
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+    }
 
-                            Button("Lookup") {
-                                performLookup()
+    private func powCard(_ pow: PowView) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: pow.title, meta: pow.meta)
+            Card {
+                Text(pow.headline).font(.system(size: 24, weight: .semibold, design: .monospaced))
+                PairsView(rows: pow.rows)
+                if !pow.pools.isEmpty {
+                    Text(pow.poolsTitle).font(.caption).foregroundStyle(.secondary).padding(.top, 4)
+                    Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 5) {
+                        ForEach(pow.pools, id: \.name) { pool in
+                            GridRow {
+                                Text(pool.name).font(.callout).lineLimit(1)
+                                MeterBar(share: pool.share * 3, height: 6)
+                                    .frame(minWidth: 120)
+                                Text(pool.label).font(.callout.monospacedDigit()).foregroundStyle(.secondary)
                             }
-                            .buttonStyle(.borderedProminent)
-                        }
-
-                        if let status = searchStatus {
-                            Text(status)
-                                .font(.caption.monospaced())
-                                .foregroundStyle(.cyan)
                         }
                     }
-                    .padding(8)
-                }
-
-                // Public Explorer Links
-                GroupBox("External Block Explorers") {
-                    HStack(spacing: 16) {
-                        Link(destination: URL(string: "https://mempool.space")!) {
-                            Label("mempool.space", systemImage: "arrow.up.right.square")
-                        }
-                        Link(destination: URL(string: "https://blockstream.info")!) {
-                            Label("blockstream.info", systemImage: "arrow.up.right.square")
-                        }
-                        Link(destination: URL(string: "https://blockchain.info")!) {
-                            Label("blockchain.info", systemImage: "arrow.up.right.square")
-                        }
-                    }
-                    .padding(8)
                 }
             }
-            .padding(20)
         }
     }
 
-    private func metricCard(title: String, value: String, icon: String, tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(title)
-                    .font(.caption)
+    private func txCard(_ tx: TxView) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: tx.title, meta: tx.meta)
+            Card {
+                HStack(spacing: 12) {
+                    SigilView(seed: tx.sigil, size: 34)
+                    Text(tx.id)
+                        .font(.callout.monospaced())
+                        .textSelection(.enabled)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+                Divider().overlay(palette.line)
+                PairsView(rows: tx.rows)
+            }
+            HStack(alignment: .top, spacing: Metrics.row) {
+                flowSide(tx.inputsTitle, tx.inputs, more: tx.moreInputs)
+                Image(systemName: "arrow.right")
                     .foregroundStyle(.secondary)
-                Spacer()
-                Image(systemName: icon)
-                    .foregroundStyle(tint)
+                    .padding(.top, 34)
+                flowSide(tx.outputsTitle, tx.outputs, more: tx.moreOutputs)
             }
-            Text(value)
-                .font(.title3.bold().monospaced())
         }
-        .padding(14)
-        .background(Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
     }
 
-    private func performLookup() {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return }
-        searchStatus = "[~] Querying mainnet for \(q)..."
-        appState.log(tool: "explorer", summary: "Queried on-chain identifier: \(q)")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            searchStatus = "[ OK ] Verified against public explorer node."
+    private func flowSide(_ title: String, _ entries: [FlowEntry], more: Int) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.caption).foregroundStyle(.secondary)
+            Card(padding: 10) {
+                ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+                    HStack(spacing: 8) {
+                        if let sigil = entry.sigil { SigilView(seed: sigil, size: 18) }
+                        Button(entry.label) {
+                            if let address = entry.address {
+                                model.query = address
+                                run()
+                            }
+                        }
+                        .buttonStyle(.link)
+                        .font(.caption.monospaced())
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .disabled(entry.address == nil)
+                        Spacer(minLength: 6)
+                        Text(entry.amount).font(.caption.monospaced())
+                    }
+                }
+                if more > 0 { Text("+\(more)").font(.caption).foregroundStyle(.secondary) }
+            }
         }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func addressCard(_ view: AddressView) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: view.title)
+            Card {
+                HStack(spacing: 12) {
+                    SigilView(seed: view.sigil, size: 34)
+                    Text(view.address)
+                        .font(.callout.monospaced())
+                        .textSelection(.enabled)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(view.btc).font(.system(size: 28, weight: .semibold, design: .monospaced))
+                    Text("BTC").foregroundStyle(.secondary)
+                }
+                PairsView(rows: view.rows)
+            }
+            HStack {
+                Button(app.t("syncOne")) { app.queryBalance(view.address) }
+                if let url = URL(string: view.url) {
+                    Link(destination: url) { Label(app.t("openInExplorer"), systemImage: "arrow.up.right.square") }
+                }
+            }
+        }
+    }
+}
+
+/// The pulse: height, the time since the last block, and what is waiting.
+struct PulseCard: View {
+    @ObservedObject var clock: ChainClock
+    let pool: PoolView?
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        Card {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(app.t("lastBlock")).font(.caption).foregroundStyle(.secondary)
+                    Text(clock.heightText).font(.system(size: 30, weight: .semibold, design: .monospaced))
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(app.t("sinceLastBlock")).font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        ForEach(Array(split.enumerated()), id: \.offset) { _, field in
+                            VStack(spacing: 0) {
+                                Text(field.0).font(.system(size: 30, weight: .semibold, design: .monospaced))
+                                    .foregroundStyle(palette.accent)
+                                Text(field.1).font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            Divider().overlay(palette.line)
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(pool?.count ?? "—").font(.title3.monospaced().weight(.semibold))
+                    Text(app.t("poolTransactions")).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text(pool?.rate ?? "—").font(.title3.monospaced().weight(.semibold))
+                        Text("s/vByte").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Text(app.t("bestFee")).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var split: [(String, String)] {
+        let age = clock.age ?? 0
+        return [
+            (String(format: "%02d", age / 3600), app.t("hours")),
+            (String(format: "%02d", (age % 3600) / 60), app.t("minutes")),
+            (String(format: "%02d", age % 60), app.t("seconds")),
+        ]
+    }
+}
+
+/// A row of bars, tallest at full height — the web's fee spread.
+struct Bars: View {
+    let values: [Double]
+    let labels: [String]
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        GeometryReader { proxy in
+            HStack(alignment: .bottom, spacing: 2) {
+                ForEach(Array(values.enumerated()), id: \.offset) { index, value in
+                    RoundedRectangle(cornerRadius: 1.5)
+                        .fill(palette.accent.opacity(0.85))
+                        .frame(height: max(2, value * proxy.size.height))
+                        .help(index < labels.count ? labels[index] : "")
+                }
+            }
+        }
+        .frame(height: 64)
     }
 }

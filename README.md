@@ -95,6 +95,15 @@ Or build and run the native macOS desktop application (macOS 26+):
 open "dist/Enigma Terminal.app"
 ```
 
+The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
+the twelve panels, each with its own icon, the block clock in the toolbar, the wordlist and
+missing-word recovery in the inspector — but everything it plays by is the web build's own
+code: `tools/build_engine_bundle.mjs` links `docs/js` into one script that runs in
+JavaScriptCore, with timers, `fetch`, storage and the Nameforge workers answered natively.
+Progress, the journal, the language and the daylight setting are kept under the browser's
+own keys. The sigils are the browser's too: minidenticons, ported so that an address looks
+the same in both.
+
 ## The interface
 
 The web build is one interface with twelve panels, reachable by clicking or by pressing
@@ -429,8 +438,10 @@ tools/js_vectors.mjs       runs the JS crypto under Node for the parity tests
 tools/js_commands.mjs      reports the web build's command and panel surface
 tools/smoke_web.mjs        opens the page in a browser and presses the buttons
 tools/build_macos_app.sh   compiles and packages the native macOS desktop application
-macos/                     native Swift/AppKit wrapper for macOS 26+
-tests/                     482 tests, including the Python ↔ JavaScript diff
+tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
+tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
+macos/                     the native SwiftUI app for macOS 26+, over the same game core
+tests/                     490 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -440,7 +451,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 482 tests
+python -m pytest tests -v          # 490 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

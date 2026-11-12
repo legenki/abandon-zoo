@@ -1,281 +1,295 @@
 import SwiftUI
 
-public struct CaseFilesView: View {
-    @EnvironmentObject private var appState: AppState
+/// The desk: the eight campaign cases and every contract taken off the board.
+struct CaseListView: View {
+    @EnvironmentObject private var app: AppState
+    @State private var list: CaseList?
 
-    @State private var selectedCaseID: Int = 1
-    @State private var phraseInput: String = ""
-    @State private var verifyError: String?
-    @State private var solvedAddresses: [DerivedAddress] = []
-
-    public init() {}
-
-    private var theme: AppTheme { appState.theme }
-
-    private var currentCases: [CampaignCase] {
-        if appState.campaignCases.isEmpty {
-            return appState.core.loadCampaignCases(lang: appState.selectedLanguage.lowercased())
-        }
-        return appState.campaignCases
-    }
-
-    private var activeCase: CampaignCase? {
-        currentCases.first(where: { $0.id == selectedCaseID }) ?? currentCases.first
-    }
-
-    public var body: some View {
-        HSplitView {
-            // Left Pane: Case Files Master List
-            VStack(spacing: 0) {
-                HStack {
-                    Text(appState.t("campaignActs"))
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(theme.textMuted)
-                    Spacer()
-                    Text("\(appState.solvedCaseIDs.count)/\(currentCases.count) \(appState.t("closed"))")
-                        .font(.system(size: 10, design: .monospaced))
-                        .foregroundStyle(theme.green)
+    var body: some View {
+        PanelPage {
+            PanelHeader(panel: .cases, subtitle: "\(app.desk.closed)/\(app.desk.total) \(app.t("closedCount"))")
+        } content: {
+            if let list {
+                VStack(alignment: .leading, spacing: Metrics.row) {
+                    SectionTitle(text: app.t("campaign"), meta: "\(list.campaignSolved)/\(list.campaign.count)")
+                    ForEach(list.campaign) { row in CaseRowView(row: row) }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(theme.sidebarBg)
-
-                Divider()
-                    .overlay(theme.border)
-
-                List(currentCases) { c in
-                    let isSelected = selectedCaseID == c.id
-                    let isSolved = appState.solvedCaseIDs.contains(c.id)
-
-                    Button {
-                        selectedCaseID = c.id
-                        phraseInput = ""
-                        verifyError = nil
-                        solvedAddresses = []
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Metrics.row) {
+                    SectionTitle(
+                        text: app.t("taken"),
+                        meta: list.taken.isEmpty ? nil : "\(list.takenSolved)/\(list.taken.count)"
+                    )
+                    if list.taken.isEmpty {
+                        Card {
+                            EmptyNote(symbol: Panel.board.symbol, text: app.t("takenNone"))
                             HStack {
-                                Text("WALLET #\(c.id)")
-                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(isSelected ? theme.cyan : theme.textMuted)
-
                                 Spacer()
-
-                                if isSolved {
-                                    Text(appState.t("closed").uppercased())
-                                        .font(.system(size: 8, weight: .bold, design: .monospaced))
-                                        .padding(.horizontal, 5)
-                                        .padding(.vertical, 1)
-                                        .background(theme.green.opacity(0.2), in: Capsule())
-                                        .foregroundStyle(theme.green)
-                                } else {
-                                    HStack(spacing: 2) {
-                                        ForEach(0..<c.difficulty, id: \.self) { _ in
-                                            Circle()
-                                                .fill(theme.amber)
-                                                .frame(width: 4, height: 4)
-                                        }
-                                    }
-                                }
-                            }
-
-                            Text(c.codename)
-                                .font(.system(size: 12, weight: isSelected ? .bold : .medium))
-                                .foregroundStyle(isSelected ? theme.textPrimary : theme.textSecondary)
-                                .lineLimit(1)
-                        }
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 6)
-                        .background(
-                            isSelected ? theme.purpleSoft : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 6)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6)
-                                .stroke(isSelected ? theme.borderGlow : Color.clear, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                }
-                .listStyle(.plain)
-            }
-            .frame(minWidth: 220, idealWidth: 240, maxWidth: 280)
-            .background(theme.sidebarBg)
-
-            // Right Pane: Active Case Dossier
-            if let active = activeCase {
-                let isSolved = appState.solvedCaseIDs.contains(active.id)
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        // Header
-                        HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack(spacing: 8) {
-                                    Text("DOSSIER #\(active.id)")
-                                        .font(.caption.monospaced().bold())
-                                        .foregroundStyle(theme.cyan)
-                                    Text("· \(appState.t("difficulty")) \(active.difficulty)/5")
-                                        .font(.caption2)
-                                        .foregroundStyle(theme.amber)
-                                }
-                                Text(active.codename)
-                                    .font(.title2.bold())
-                                    .foregroundStyle(theme.textPrimary)
-                            }
-
-                            Spacer()
-
-                            Label(isSolved ? appState.t("closed").uppercased() : appState.t("active"), systemImage: isSolved ? "lock.fill" : "lock.open")
-                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(isSolved ? theme.green.opacity(0.2) : theme.amber.opacity(0.2), in: Capsule())
-                                .foregroundStyle(isSolved ? theme.green : theme.amber)
-                        }
-
-                        Divider()
-                            .overlay(theme.border)
-
-                        // Briefing Card
-                        VStack(alignment: .leading, spacing: 8) {
-                            Label(appState.t("briefing"), systemImage: "text.alignleft")
-                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                .foregroundStyle(theme.purple)
-
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(active.brief, id: \.self) { line in
-                                    Text(line)
-                                        .font(.system(size: 13))
-                                        .foregroundStyle(theme.textPrimary)
-                                }
-                            }
-                            .padding(14)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 8))
-                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(theme.border, lineWidth: 1))
-                        }
-
-                        // Forensic Evidence Card
-                        VStack(alignment: .leading, spacing: 8) {
-                            Label(appState.t("evidence"), systemImage: "magnifyingglass")
-                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                .foregroundStyle(theme.amber)
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                ForEach(active.evidence, id: \.self) { fragment in
-                                    Text(fragment)
-                                        .font(.system(size: 12, design: .monospaced))
-                                        .foregroundStyle(theme.textPrimary)
-                                        .textSelection(.enabled)
-                                        .padding(.vertical, 2)
-                                }
-                            }
-                            .padding(14)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 8))
-                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(theme.border, lineWidth: 1))
-                        }
-
-                        // Solution / Decrypt Box
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Label("BIP-39 / BIP-32", systemImage: "key.fill")
-                                    .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(theme.green)
+                                Button(app.t("openBoard")) { app.open(.board) }
                                 Spacer()
-                                if active.id == 1 && !isSolved {
-                                    Button(appState.t("fillTestVector")) {
-                                        phraseInput = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
-                                    }
-                                    .buttonStyle(.plain)
-                                    .font(.caption2.monospaced())
-                                    .foregroundStyle(theme.cyan)
-                                }
                             }
-
-                            if isSolved {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    HStack {
-                                        Image(systemName: "checkmark.seal.fill")
-                                            .font(.title3)
-                                            .foregroundStyle(theme.green)
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(appState.t("walletDrained"))
-                                                .font(.headline)
-                                                .foregroundStyle(theme.green)
-                                            Text("Fingerprint: \(active.fingerprint)")
-                                                .font(.system(size: 10, design: .monospaced))
-                                                .foregroundStyle(theme.textMuted)
-                                                .lineLimit(1)
-                                        }
-                                    }
-
-                                    if !solvedAddresses.isEmpty {
-                                        Divider()
-                                            .overlay(theme.borderSubtle)
-                                        ForEach(solvedAddresses) { addr in
-                                            HStack {
-                                                Text(addr.label)
-                                                    .font(.caption.bold())
-                                                    .foregroundStyle(theme.textSecondary)
-                                                Spacer()
-                                                Text(addr.address)
-                                                    .font(.system(size: 11, design: .monospaced))
-                                                    .foregroundStyle(theme.textPrimary)
-                                                    .textSelection(.enabled)
-                                            }
-                                        }
-                                    }
+                        }
+                    } else {
+                        ForEach(list.taken) { row in
+                            CaseRowView(row: row) {
+                                Task {
+                                    await Engine.dropCase(row.id)
+                                    await reload()
                                 }
-                                .padding(14)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(theme.green.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
-                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(theme.green.opacity(0.3), lineWidth: 1))
-                            } else {
-                                VStack(spacing: 10) {
-                                    TextField(appState.selectedLanguage == "RU" ? "Введите 12 слов найденной мнемоники..." : "Enter 12-word seed phrase recovered from clues...", text: $phraseInput)
-                                        .textFieldStyle(.plain)
-                                        .font(.system(size: 13, design: .monospaced))
-                                        .padding(10)
-                                        .background(theme.inputBg, in: RoundedRectangle(cornerRadius: 6))
-                                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(theme.border, lineWidth: 1))
-
-                                    HStack {
-                                        if let err = verifyError {
-                                            Text(err)
-                                                .font(.caption.bold())
-                                                .foregroundStyle(theme.red)
-                                        }
-                                        Spacer()
-                                        Button(appState.t("verifyClose")) {
-                                            let ok = appState.solveCase(id: active.id, phrase: phraseInput)
-                                            if ok {
-                                                verifyError = nil
-                                                solvedAddresses = appState.core.derive(mnemonic: phraseInput)
-                                            } else {
-                                                verifyError = appState.selectedLanguage == "RU" ? "Неверная контрольная сумма или фингерпринт" : "Fingerprint check failed. Check wordlist & checksum."
-                                            }
-                                        }
-                                        .buttonStyle(.borderedProminent)
-                                    }
-                                }
-                                .padding(14)
-                                .background(theme.cardInner, in: RoundedRectangle(cornerRadius: 8))
-                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(theme.border, lineWidth: 1))
                             }
                         }
                     }
-                    .padding(20)
                 }
-                .background(theme.bgDeep)
+            } else {
+                WorkingLine(text: app.t("working"))
             }
         }
-        .onAppear {
-            if appState.campaignCases.isEmpty {
-                appState.reloadGameData()
+        .task(id: "\(app.lang)·\(app.revision)") { await reload() }
+    }
+
+    private func reload() async {
+        list = try? await Engine.caseList(app.lang)
+    }
+}
+
+/// One case file: the brief, the evidence, the decoding table, the hints, and
+/// the box the answer goes in. Reading a contract takes it, as in the web.
+struct CaseDetailView: View {
+    let caseID: Int
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @State private var detail: CaseDetail?
+    @State private var hints: Hints?
+    @State private var phrase = ""
+    @State private var result: SubmitResult?
+    @State private var working = false
+    @State private var failure: String?
+
+    var body: some View {
+        PanelPage {
+            if let detail {
+                PanelHeader(panel: detail.client == nil ? .cases : .board, title: detail.title, subtitle: detail.client) {
+                    HStack(spacing: 10) {
+                        Stars(count: detail.difficulty)
+                        StateBadge(state: state, text: app.t(state))
+                        SigilView(seed: detail.sigil, size: 34)
+                    }
+                }
+            } else {
+                PanelHeader(panel: .cases)
             }
+        } content: {
+            if let failure {
+                NoticeView(notice: Notice(kind: "danger", title: "ERROR", lines: [failure]))
+            } else if let detail {
+                if let missing = detail.locked {
+                    NoticeView(notice: Notice(
+                        kind: "warn",
+                        title: app.t("lockedMsg"),
+                        lines: [missing.map { String(format: "%02d", $0) }.joined(separator: ", ")]
+                    ))
+                } else {
+                    content(detail)
+                }
+            } else {
+                WorkingLine(text: app.t("working"))
+            }
+        }
+        .task(id: "\(caseID)·\(app.lang)") { await load() }
+    }
+
+    private var state: String { result?.state ?? detail?.state ?? "open" }
+
+    @ViewBuilder
+    private func content(_ detail: CaseDetail) -> some View {
+        Card {
+            ForEach(Array(detail.brief.enumerated()), id: \.offset) { _, line in
+                Text(line)
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+            }
+        }
+
+        if !detail.evidence.isEmpty {
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.t("evidence"))
+                monoBlock(detail.evidence)
+            }
+        }
+
+        if !detail.clues.isEmpty {
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.t("clues"))
+                monoBlock(detail.clues)
+            }
+        }
+
+        if let hints, hints.total > 0 {
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.t("hints"), meta: "\(hints.shown.count)/\(hints.total)")
+                NoticeStack(notices: hints.shown)
+                if hints.more {
+                    Button(app.t("spendHint")) {
+                        Task { self.hints = try? await Engine.useHint(caseID, app.lang) }
+                    }
+                } else {
+                    HelpText(text: app.t("noHints"))
+                }
+            }
+        }
+
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: app.t("submit"))
+            PhraseEditor(text: $phrase, placeholder: app.t("seedPlaceholder"))
+            HStack {
+                Button(app.t("derive")) { submit() }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.return, modifiers: .command)
+                    .disabled(working || phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if working { WorkingLine(text: app.t("deriving")) }
+            }
+            if let result {
+                NoticeStack(notices: result.notices)
+                if let wallet = result.wallet {
+                    WalletView(wallet: wallet).padding(.top, 8)
+                }
+            }
+        }
+    }
+
+    private func monoBlock(_ lines: [String]) -> some View {
+        Text(lines.joined(separator: "\n"))
+            .font(.callout.monospaced())
+            .textSelection(.enabled)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(Metrics.card)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(palette.sunken, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
+    }
+
+    private func load() async {
+        do {
+            let next = try await Engine.openCase(caseID, app.lang)
+            detail = next
+            hints = next.hints
+            failure = nil
+        } catch {
+            failure = error.localizedDescription
+        }
+    }
+
+    private func submit() {
+        working = true
+        let text = phrase
+        Task {
+            result = try? await Engine.submitCase(caseID, text, app.lang)
+            working = false
+        }
+    }
+}
+
+/// The roster: eight employers, thirty-two contracts each.
+struct BoardView: View {
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @State private var board: Board?
+
+    var body: some View {
+        PanelPage {
+            PanelHeader(panel: .board, title: app.t("board"), subtitle: "8 × 32 = 256 \(app.chrome("contracts"))")
+        } content: {
+            HelpText(text: app.t("clientsHelp"))
+            if let board, board.loaded {
+                VStack(spacing: Metrics.row) {
+                    ForEach(board.clients) { client in clientRow(client) }
+                }
+            } else {
+                WorkingLine(text: app.t("loadingBoard"))
+            }
+        }
+        .task(id: "\(app.lang)·\(app.revision)") {
+            board = try? await Engine.board(app.lang)
+            if board?.loaded == false {
+                await Engine.loadContracts()
+                board = try? await Engine.board(app.lang)
+            }
+        }
+    }
+
+    private func clientRow(_ client: ClientCard) -> some View {
+        Button {
+            app.path.append(.client(client.slug))
+        } label: {
+            VStack(spacing: 10) {
+                HStack(spacing: 12) {
+                    SigilView(seed: client.sigil, size: 32)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(client.name).font(.body.weight(.semibold))
+                        Text(client.kind).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Label(client.district, systemImage: "mappin")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    StateBadge(
+                        state: client.solved == client.total && client.total > 0 ? "solved" : "open",
+                        text: "\(client.solved)/\(client.total)"
+                    )
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                MeterBar(share: Double(client.percent) / 100, height: 3)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// One employer: their creed, their puzzle dialect, and four acts of eight.
+struct ClientBoardView: View {
+    let slug: String
+    @EnvironmentObject private var app: AppState
+    @State private var client: ClientBoard?
+
+    var body: some View {
+        PanelPage {
+            PanelHeader(panel: .board, title: client?.name, subtitle: client?.kind) {
+                if let client {
+                    HStack(spacing: 10) {
+                        Label(client.district, systemImage: "mappin")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                        SigilView(seed: client.sigil, size: 34)
+                    }
+                }
+            }
+        } content: {
+            if let client {
+                Card {
+                    ForEach(Array(client.creed.enumerated()), id: \.offset) { _, line in
+                        Text(line).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                NoticeView(notice: Notice(kind: "info", title: app.t("dialect"), lines: [client.dialect]))
+                ForEach(client.acts) { act in
+                    VStack(alignment: .leading, spacing: Metrics.row) {
+                        SectionTitle(text: act.title, meta: "\(act.solved)/\(act.total)")
+                        ForEach(act.cases) { row in CaseRowView(row: row, showArchetype: true) }
+                    }
+                }
+            } else {
+                WorkingLine(text: app.t("loadingBoard"))
+            }
+        }
+        .task(id: "\(slug)·\(app.lang)·\(app.revision)") {
+            client = try? await Engine.clientBoard(slug, app.lang)
         }
     }
 }

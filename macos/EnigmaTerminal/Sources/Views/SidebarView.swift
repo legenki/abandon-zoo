@@ -1,85 +1,74 @@
 import SwiftUI
 
-public struct SidebarView: View {
-    @EnvironmentObject private var appState: AppState
+/// The pages, in three groups, each with its icon — and under them the desk:
+/// how much of the caseload is closed, and who is signed in.
+struct SidebarView: View {
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
 
-    public init() {}
+    private var selection: Binding<Panel?> {
+        Binding(get: { app.panel }, set: { if let panel = $0 { app.open(panel) } })
+    }
 
-    private var theme: AppTheme { appState.theme }
-
-    public var body: some View {
-        List(selection: $appState.selectedPanel) {
-            Section(appState.t("projects")) {
-                sidebarRow(panel: .terminal, badge: nil)
-                sidebarRow(panel: .cases, badge: "\(appState.solvedCaseIDs.count)/8")
-                sidebarRow(panel: .contracts, badge: "\(appState.solvedContractIDs.count)/256")
-                sidebarRow(panel: .acta, badge: nil)
-            }
-
-            Section(appState.t("crypto")) {
-                sidebarRow(panel: .decrypt, badge: nil)
-                sidebarRow(panel: .ledger, badge: nil)
-                sidebarRow(panel: .explorer, badge: "#\(appState.blockHeight)")
-                sidebarRow(panel: .randomizer, badge: nil)
-                sidebarRow(panel: .nameforge, badge: nil)
-            }
-
-            Section(appState.t("investigation")) {
-                sidebarRow(panel: .journal, badge: "\(appState.journal.count)")
-                sidebarRow(panel: .about, badge: nil)
+    var body: some View {
+        List(selection: selection) {
+            ForEach(Panel.Section.allCases, id: \.self) { section in
+                Section(section.title(app.lang)) {
+                    ForEach(section.panels) { panel in
+                        row(panel)
+                    }
+                }
             }
         }
         .listStyle(.sidebar)
-        .navigationTitle("Enigma")
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom, spacing: 0) { footer }
     }
 
-    private func sidebarRow(panel: AppPanel, badge: String?) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: panel.systemImage)
-                .font(.system(size: 13))
-                .foregroundStyle(iconColor(for: panel))
-                .frame(width: 20, alignment: .center)
-
-            Text(appState.t(panel.rawValue))
-                .font(.system(size: 13))
-                .foregroundStyle(theme.textPrimary)
-
-            Spacer()
-
-            if let b = badge {
-                Text(b)
-                    .font(.caption2.monospaced())
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Color.secondary.opacity(0.12), in: Capsule())
-                    .foregroundStyle(theme.textSecondary)
-            }
-
-            if let shortcut = panel.shortcutNumber {
-                Text("⌘\(shortcut)")
-                    .font(.caption2.monospaced())
-                    .foregroundStyle(theme.textMuted)
-            }
+    private func row(_ panel: Panel) -> some View {
+        Label {
+            Text(panel.label(app.lang))
+        } icon: {
+            PanelIcon(panel: panel, size: 20)
         }
-        .padding(.vertical, 3)
+        .badge(badge(for: panel))
         .tag(panel)
+        .help("\(panel.label(app.lang)) — \(shortcut(panel))")
     }
 
-    private func iconColor(for panel: AppPanel) -> Color {
+    private func badge(for panel: Panel) -> Text? {
         switch panel {
-        case .terminal: return theme.purple
-        case .cases: return Color.blue
-        case .contracts: return Color.orange
-        case .acta: return Color.pink
-        case .decrypt: return theme.cyan
-        case .ledger: return theme.green
-        case .explorer: return Color.indigo
-        case .randomizer: return Color.teal
-        case .nameforge: return Color.yellow
-        case .archive: return theme.purple
-        case .journal: return Color.mint
-        case .about: return theme.textSecondary
+        case .cases: return Text(verbatim: "\(app.desk.campaignClosed)/\(app.desk.campaignTotal)")
+        case .journal: return app.desk.log > 0 ? Text(verbatim: "\(app.desk.log)") : nil
+        default: return nil
+        }
+    }
+
+    private func shortcut(_ panel: Panel) -> String {
+        (panel.modifiers.contains(.option) ? "⌥⌘" : "⌘") + String(panel.key).uppercased()
+    }
+
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(verbatim: "\(app.desk.closed)/\(app.desk.total) \(app.t("closedCount"))")
+                    .font(.caption.monospacedDigit())
+                Spacer()
+                Text(verbatim: "\(app.desk.percent)%")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+            MeterBar(share: Double(app.desk.percent) / 100)
+            Text("\(app.chrome("operator").uppercased()) \(app.desk.operator)")
+                .font(.caption2.monospaced())
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(Color(nsColor: .separatorColor))
+                .frame(height: 1)
+                .padding(.horizontal, 12)
         }
     }
 }

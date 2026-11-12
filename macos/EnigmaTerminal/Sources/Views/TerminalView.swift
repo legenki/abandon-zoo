@@ -1,110 +1,211 @@
 import SwiftUI
-import AppKit
 
-public struct TerminalView: View {
-    @EnvironmentObject private var appState: AppState
+struct TermLine: Identifiable {
+    let id: Int
+    let segments: [TermSegment]
+}
 
-    @State private var inputCommand: String = ""
-    @FocusState private var isInputFocused: Bool
+/// The terminal's scrollback and input, kept across page switches.
+@MainActor
+final class TerminalModel: ObservableObject {
+    static let prompt = "nullsec@enigma:~$ "
 
-    public init() {}
+    @Published private(set) var lines: [TermLine] = []
+    @Published var input = ""
+    @Published private(set) var busy = 0
+    private var history: [String] = []
+    private var historyIndex: Int?
+    private var nextID = 0
+    private var booted = false
 
-    private var theme: AppTheme { appState.theme }
+    func apply(_ event: TermEvent) {
+        switch event.op {
+        case "clear":
+            lines.removeAll()
+        case "line":
+            append(event.segments ?? [])
+        default:
+            break
+        }
+    }
 
-    public var body: some View {
+    private func append(_ segments: [TermSegment]) {
+        lines.append(TermLine(id: nextID, segments: segments))
+        nextID += 1
+        if lines.count > 2000 { lines.removeFirst(lines.count - 2000) }
+    }
+
+    func boot(lang: String) async {
+        guard !booted else { return }
+        booted = true
+        busy += 1
+        await Engine.termBoot(lang)
+        busy -= 1
+    }
+
+    func submit(lang: String) async {
+        let command = input
+        input = ""
+        historyIndex = nil
+        append([TermSegment(text: Self.prompt, style: "prompt"), TermSegment(text: command, style: "command")])
+        let trimmed = command.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        history.append(trimmed)
+        if history.count > 200 { history.removeFirst() }
+        await run(trimmed, lang: lang)
+    }
+
+    func run(_ command: String, lang: String) async {
+        busy += 1
+        await Engine.termRun(command, lang)
+        busy -= 1
+    }
+
+    func clear() { lines.removeAll() }
+
+    func historyUp() {
+        guard !history.isEmpty else { return }
+        let index = historyIndex.map { max(0, $0 - 1) } ?? history.count - 1
+        historyIndex = index
+        input = history[index]
+    }
+
+    func historyDown() {
+        guard let index = historyIndex else { return }
+        if index + 1 >= history.count {
+            historyIndex = nil
+            input = ""
+        } else {
+            historyIndex = index + 1
+            input = history[index + 1]
+        }
+    }
+}
+
+/// The command line — the web Engine, every command of it, drawn natively.
+struct TerminalView: View {
+    @ObservedObject var model: TerminalModel
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @FocusState private var focused: Bool
+
+    var body: some View {
         VStack(spacing: 0) {
-            // Console Toolbar
-            HStack(spacing: 8) {
-                Label("nullsec@enigma:~$", systemImage: "terminal.fill")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
-                    .foregroundStyle(theme.purple)
-
-                Spacer()
-
-                Button("Help") { appState.runCommand("HELP") }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-
-                Button("Status") { appState.runCommand("STATUS") }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-
-                Button("Roll") { appState.runCommand("ROLL") }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-
-                Button("Clear") { appState.clearTerminal() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+            PanelHeader(panel: .terminal, subtitle: app.desk.node) {
+                HStack(spacing: 6) {
+                    ForEach(["HELP", "CASES", "STATUS", "JOURNAL"], id: \.self) { command in
+                        Button(command) { quick(command) }
+                    }
+                    Button {
+                        model.clear()
+                    } label: {
+                        Label(app.chrome("clear"), systemImage: "trash")
+                    }
+                    .keyboardShortcut("l", modifiers: .command)
+                    .help("\(app.chrome("clear")) — ⌘L")
+                }
+                .controlSize(.small)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .background(theme.cardBg)
+            .padding(.horizontal, Metrics.page)
+            .padding(.vertical, 14)
+            .background(palette.bg)
 
             Divider()
-                .overlay(theme.border)
 
-            // Scrollable Terminal Logs Area
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 4) {
-                        ForEach(appState.terminalLines) { line in
-                            Text(line.text)
-                                .font(.system(size: 13, weight: .regular, design: .monospaced))
-                                .foregroundStyle(theme.isLight ? (line.style == .normal ? theme.textPrimary : line.style.color) : line.style.color)
+                    LazyVStack(alignment: .leading, spacing: 2) {
+                        ForEach(model.lines) { line in
+                            Text(attributed(line))
+                                .font(.system(size: 13, design: .monospaced))
                                 .textSelection(.enabled)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .id(line.id)
                         }
                     }
-                    .padding(16)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 14)
                 }
-                .background(theme.isLight ? Color(red: 0.96, green: 0.95, blue: 0.92) : Color(red: 0.04, green: 0.05, blue: 0.07))
-                .onChange(of: appState.terminalLines.count) { _, _ in
-                    if let last = appState.terminalLines.last {
-                        proxy.scrollTo(last.id, anchor: .bottom)
-                    }
+                .defaultScrollAnchor(.bottom)
+                .background(palette.sunken)
+                .onChange(of: model.lines.last?.id) { _, last in
+                    if let last { proxy.scrollTo(last, anchor: .bottom) }
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { focused = true }
             }
 
             Divider()
-                .overlay(theme.border)
 
-            // Console Prompt Input Row (Standard macOS Console Style)
             HStack(spacing: 8) {
-                Text("nullsec@enigma:~$")
-                    .font(.system(size: 13, weight: .bold, design: .monospaced))
-                    .foregroundStyle(theme.purple)
-
-                TextField(appState.t("cmdPlaceholder"), text: $inputCommand)
+                Text(TerminalModel.prompt)
+                    .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(palette.accent)
+                TextField("", text: $model.input, prompt: Text("HELP"))
                     .textFieldStyle(.plain)
                     .font(.system(size: 13, design: .monospaced))
-                    .foregroundStyle(theme.textPrimary)
-                    .focused($isInputFocused)
-                    .onSubmit {
-                        submitCommand()
+                    .autocorrectionDisabled()
+                    .focused($focused)
+                    .onSubmit { Task { await model.submit(lang: app.lang) } }
+                    .onKeyPress(.upArrow) {
+                        model.historyUp()
+                        return .handled
                     }
-
-                Button("Run") {
-                    submitCommand()
+                    .onKeyPress(.downArrow) {
+                        model.historyDown()
+                        return .handled
+                    }
+                if model.busy > 0 {
+                    ProgressView().controlSize(.small)
+                }
+                Button(app.chrome("run")) {
+                    Task { await model.submit(lang: app.lang) }
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
-                .disabled(inputCommand.trimmingCharacters(in: .whitespaces).isEmpty)
+                .disabled(model.input.trimmingCharacters(in: .whitespaces).isEmpty)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 18)
             .padding(.vertical, 10)
-            .background(theme.cardBg)
+            .background(palette.surface)
         }
-        .onAppear {
-            isInputFocused = true
+        .background(palette.bg)
+        .task {
+            focused = true
+            await model.boot(lang: app.lang)
         }
     }
 
-    private func submitCommand() {
-        let cmd = inputCommand.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cmd.isEmpty else { return }
-        inputCommand = ""
-        appState.runCommand(cmd)
+    private func quick(_ command: String) {
+        model.input = command
+        Task { await model.submit(lang: app.lang) }
+    }
+
+    /// The web terminal's styles, read off the daylight palette so the screen
+    /// follows the hour with everything else.
+    private func colour(_ style: String) -> Color {
+        switch style {
+        case "green": return palette.ok
+        case "cyan": return palette.info
+        case "amber": return palette.warn
+        case "red": return palette.danger
+        case "grey": return palette.soft
+        case "dim": return palette.muted
+        case "prompt", "dark", "magenta": return palette.accent
+        default: return palette.ink
+        }
+    }
+
+    private func attributed(_ line: TermLine) -> AttributedString {
+        var text = AttributedString()
+        for segment in line.segments {
+            var run = AttributedString(segment.text)
+            run.foregroundColor = colour(segment.style)
+            if segment.style == "command" || segment.style == "white" {
+                run.font = .system(size: 13, weight: .semibold, design: .monospaced)
+            }
+            text += run
+        }
+        return text.characters.isEmpty ? AttributedString(" ") : text
     }
 }

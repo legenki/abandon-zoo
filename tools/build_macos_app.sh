@@ -34,26 +34,26 @@ cp "${MACOS_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.
 # 3. Copy Info.plist
 cp "${MACOS_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
 
-# 4. Ensure bundled enigma_engine.js exists
-echo "==> Bundling JavaScriptCore crypto engine..."
+# 4. Bundle the web build's game core for JavaScriptCore. The app runs the
+#    same modules GitHub Pages serves; only the interface is native.
+echo "==> Bundling the game core (docs/js) for JavaScriptCore..."
 node "${ROOT_DIR}/tools/build_engine_bundle.mjs"
 cp "${MACOS_DIR}/Resources/enigma_engine.js" "${APP_DIR}/Contents/Resources/enigma_engine.js"
+cp "${MACOS_DIR}/Resources/enigma_forge_worker.js" "${APP_DIR}/Contents/Resources/enigma_forge_worker.js"
 
-# 4b. Copy real game data (cases, contracts, clients)
-echo "==> Bundling game datasets (cases, contracts, clients)..."
-mkdir -p "${APP_DIR}/Contents/Resources/data"
-cp "${ROOT_DIR}/data/cases.json" "${APP_DIR}/Contents/Resources/data/cases.json"
-cp "${ROOT_DIR}/data/contracts.json" "${APP_DIR}/Contents/Resources/data/contracts.json"
-cp "${ROOT_DIR}/data/clients.json" "${APP_DIR}/Contents/Resources/data/clients.json"
+# 4b. The one file the core fetches at runtime: the contracts board, at the
+#     path the web build asks for it by.
+echo "==> Bundling the contracts board..."
+mkdir -p "${APP_DIR}/Contents/Resources/web/docs/data"
+cp "${ROOT_DIR}/docs/data/contracts.json" "${APP_DIR}/Contents/Resources/web/docs/data/contracts.json"
+
 # 5. Compile Native SwiftUI sources
 echo "==> Compiling Native SwiftUI sources targeting ${TARGET_TRIPLE}..."
 swiftc \
     -target "${TARGET_TRIPLE}" \
     -O \
     -parse-as-library \
-    "${MACOS_DIR}/Sources/Core/"*.swift \
-    "${MACOS_DIR}/Sources/App/"*.swift \
-    "${MACOS_DIR}/Sources/Views/"*.swift \
+    $(find "${MACOS_DIR}/Sources" -name '*.swift' | sort) \
     -o "${APP_DIR}/Contents/MacOS/EnigmaTerminal"
 
 chmod +x "${APP_DIR}/Contents/MacOS/EnigmaTerminal"

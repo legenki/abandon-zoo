@@ -1,205 +1,554 @@
 import Foundation
 
-public enum PanelCategory: String, CaseIterable, Identifiable {
-    case workspace = "Workspace"
-    case crypto = "Cryptography & Chain"
-    case investigation = "Investigation"
+// The shapes Bridge/bridge.js hands back. Field names follow the JSON exactly;
+// each struct is one function's answer, so a view decodes what it draws and
+// nothing else.
 
-    public var id: String { rawValue }
+/// A callout: the `notice(kind, title, ...lines)` every web panel uses.
+struct Notice: Codable, Hashable, Identifiable {
+    let kind: String
+    let title: String
+    let lines: [String]
+    var id: String { kind + title + lines.joined(separator: "\n") }
 }
 
-public enum AppPanel: String, CaseIterable, Identifiable {
-    case terminal = "terminal"
-    case cases = "cases"
-    case contracts = "contracts"
-    case acta = "acta"
-    case decrypt = "decrypt"
-    case ledger = "ledger"
-    case explorer = "explorer"
-    case randomizer = "randomizer"
-    case nameforge = "nameforge"
-    case archive = "archive"
-    case journal = "journal"
-    case about = "about"
+/// `[label, value]` pairs, the web's `kv()` rows.
+typealias Pairs = [[String]]
 
-    public var id: String { rawValue }
+// MARK: - Chrome
 
-    public var title: String {
-        switch self {
-        case .terminal: return "Terminal"
-        case .cases: return "Case Files"
-        case .contracts: return "Contracts Board"
-        case .acta: return "Acta"
-        case .decrypt: return "Decrypt"
-        case .ledger: return "Ledger"
-        case .explorer: return "Explorer"
-        case .randomizer: return "Randomizer"
-        case .nameforge: return "Nameforge"
-        case .archive: return "Archive"
-        case .journal: return "Journal"
-        case .about: return "About"
+struct Lexicon: Codable {
+    let lang: String
+    let gui: [String: String]
+    let story: [String: String]
+    let tools: [String: ToolLabel]
+    let about: [String]
+
+    static let empty = Lexicon(lang: "en", gui: [:], story: [:], tools: [:], about: [])
+}
+
+struct ToolLabel: Codable, Hashable {
+    let glyph: String
+    let label: String
+}
+
+struct EngineMeta: Codable {
+    let version: String
+    let `operator`: String
+    let client: String
+    let seal: String
+    let langs: [String]
+    let endonyms: [String: String]
+    let names: [String: String]
+}
+
+struct Desk: Codable, Equatable {
+    let closed: Int
+    let total: Int
+    let percent: Int
+    let campaignClosed: Int
+    let campaignTotal: Int
+    let log: Int
+    let node: String
+    let `operator`: String
+    let contractsLoaded: Bool
+    let tip: Int?
+
+    static let empty = Desk(closed: 0, total: 8, percent: 0, campaignClosed: 0, campaignTotal: 8,
+                            log: 0, node: "—", operator: "—", contractsLoaded: false, tip: nil)
+}
+
+// MARK: - Cases and the board
+
+struct CaseRow: Codable, Hashable, Identifiable {
+    let id: Int
+    let number: String
+    let codename: String
+    let client: String?
+    let archetype: String?
+    let difficulty: Int
+    let state: String
+    let sigil: String
+    let droppable: Bool
+}
+
+struct CaseList: Codable {
+    let campaign: [CaseRow]
+    let campaignSolved: Int
+    let taken: [CaseRow]
+    let takenSolved: Int
+}
+
+struct ClientCard: Codable, Identifiable {
+    let slug: String
+    let name: String
+    let kind: String
+    let district: String
+    let solved: Int
+    let total: Int
+    let percent: Int
+    let sigil: String
+    var id: String { slug }
+}
+
+struct Board: Codable {
+    let loaded: Bool
+    let clients: [ClientCard]
+}
+
+struct ClientAct: Codable, Identifiable {
+    let act: Int
+    let title: String
+    let solved: Int
+    let total: Int
+    let cases: [CaseRow]
+    var id: Int { act }
+}
+
+struct ClientBoard: Codable {
+    let slug: String
+    let name: String
+    let kind: String
+    let district: String
+    let creed: [String]
+    let dialect: String
+    let sigil: String
+    let acts: [ClientAct]
+}
+
+struct Hints: Codable {
+    let shown: [Notice]
+    let total: Int
+    let more: Bool
+}
+
+struct CaseDetail: Codable {
+    let id: Int
+    let number: String
+    let codename: String
+    let client: String?
+    let difficulty: Int
+    let state: String
+    let sigil: String
+    let title: String
+    let locked: [Int]?
+    let brief: [String]
+    let evidence: [String]
+    let clues: [String]
+    let hints: Hints
+}
+
+// MARK: - Wallets
+
+struct WalletAddress: Codable, Hashable, Identifiable {
+    let path: String
+    let label: String
+    let address: String
+    let purpose: Int
+    let publicKey: String
+    let sigil: String
+    var id: String { path }
+}
+
+struct Wallet: Codable {
+    let mnemonic: String
+    let words: [String]
+    let sigil: String
+    let seed: String
+    let masterXprv: String
+    let primary: String
+    let wif: String
+    let addresses: [WalletAddress]
+}
+
+struct SubmitResult: Codable {
+    let notices: [Notice]
+    let wallet: Wallet?
+    let state: String
+}
+
+struct DecryptResult: Codable {
+    let notices: [Notice]
+    let entropy: String?
+    let wallet: Wallet?
+}
+
+struct RandomResult: Codable {
+    let mnemonic: String
+    let words: [String]
+    let bits: Int
+    let entropy: String
+    let wallet: Wallet
+}
+
+struct EntropyResult: Codable {
+    let mnemonic: String
+}
+
+// MARK: - Ledger
+
+struct ChainProvider: Codable, Identifiable {
+    let key: String
+    let name: String
+    let active: Bool
+    var id: String { key }
+}
+
+struct LedgerCard: Codable {
+    let address: String
+    let sigil: String
+    let btc: String
+    let fiat: String
+    let pending: String?
+    let rows: Pairs
+}
+
+struct LedgerPath: Codable, Identifiable {
+    let path: String
+    let address: String
+    let sigil: String
+    let balance: String
+    let txs: String
+    let used: Bool
+    var id: String { path }
+}
+
+struct LedgerResult: Codable {
+    let notices: [Notice]
+    let card: LedgerCard?
+    let paths: [LedgerPath]?
+}
+
+struct TxRow: Codable, Identifiable {
+    let txid: String
+    let short: String
+    let incoming: Bool
+    let amount: String
+    let height: String
+    let when: String
+    let fee: String
+    let flow: String
+    let url: String
+    var id: String { txid }
+}
+
+struct LedgerPage: Codable {
+    let txs: [TxRow]
+    let more: Bool
+    let label: String
+    let notice: Notice?
+}
+
+// MARK: - Explorer
+
+struct BlockView: Codable {
+    let title: String
+    let height: Int
+    let heightLabel: String
+    let id: String
+    let sigil: String
+    let rows: Pairs
+    let verified: Notice?
+    let timestamp: Int
+}
+
+struct PoolBar: Codable, Hashable {
+    let share: Double
+    let label: String
+}
+
+struct PoolView: Codable {
+    let title: String
+    let meta: String
+    let count: String
+    let rate: String
+    let feesLine: String
+    let rows: Pairs
+    let spreadTitle: String
+    let bars: [PoolBar]
+    let scale: [String]?
+}
+
+struct PoolShare: Codable, Hashable {
+    let name: String
+    let share: Double
+    let label: String
+}
+
+struct PowView: Codable {
+    let title: String
+    let meta: String
+    let headline: String
+    let rows: Pairs
+    let poolsTitle: String
+    let pools: [PoolShare]
+}
+
+struct FlowEntry: Codable, Hashable {
+    let address: String?
+    let label: String
+    let sigil: String?
+    let amount: String
+}
+
+struct TxView: Codable {
+    let title: String
+    let meta: String
+    let id: String
+    let sigil: String
+    let rows: Pairs
+    let inputsTitle: String
+    let outputsTitle: String
+    let inputs: [FlowEntry]
+    let outputs: [FlowEntry]
+    let moreInputs: Int
+    let moreOutputs: Int
+}
+
+struct AddressView: Codable {
+    let title: String
+    let address: String
+    let sigil: String
+    let btc: String
+    let rows: Pairs
+    let url: String
+}
+
+/// What the explorer's one search box found.
+enum LookupResult: Decodable {
+    case empty
+    case invalid(Notice)
+    case block(BlockView)
+    case tx(TxView)
+    case address(AddressView)
+
+    private enum Keys: String, CodingKey { case kind, notice }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: Keys.self)
+        switch try container.decode(String.self, forKey: .kind) {
+        case "block": self = .block(try BlockView(from: decoder))
+        case "tx": self = .tx(try TxView(from: decoder))
+        case "address": self = .address(try AddressView(from: decoder))
+        case "invalid": self = .invalid(try container.decode(Notice.self, forKey: .notice))
+        default: self = .empty
         }
     }
-
-    public var systemImage: String {
-        switch self {
-        case .terminal: return "terminal.fill"
-        case .cases: return "briefcase.fill"
-        case .contracts: return "checkerboard.rectangle"
-        case .acta: return "folder.fill"
-        case .decrypt: return "lock.open.fill"
-        case .ledger: return "list.bullet.rectangle.portrait.fill"
-        case .explorer: return "network"
-        case .randomizer: return "dice.fill"
-        case .nameforge: return "hammer.fill"
-        case .archive: return "archivebox.fill"
-        case .journal: return "book.closed.fill"
-        case .about: return "info.circle.fill"
-        }
-    }
-
-    public var category: PanelCategory {
-        switch self {
-        case .terminal, .cases, .contracts, .acta:
-            return .workspace
-        case .decrypt, .ledger, .explorer, .randomizer, .nameforge:
-            return .crypto
-        case .archive, .journal, .about:
-            return .investigation
-        }
-    }
-
-    public var shortcutNumber: String? {
-        switch self {
-        case .terminal: return "1"
-        case .cases: return "2"
-        case .contracts: return "3"
-        case .acta: return "A"
-        case .decrypt: return "4"
-        case .ledger: return "5"
-        case .explorer: return "6"
-        case .archive: return "7"
-        case .randomizer: return "8"
-        case .nameforge: return "F"
-        case .journal: return "9"
-        case .about: return "0"
-        }
-    }
 }
 
-public struct DerivedAddress: Identifiable, Hashable {
-    public let id = UUID()
-    public let label: String
-    public let derivationPath: String
-    public let address: String
-    public let scriptType: String
+// MARK: - Archive and the rail
 
-    public init(label: String, derivationPath: String, address: String, scriptType: String) {
-        self.label = label
-        self.derivationPath = derivationPath
-        self.address = address
-        self.scriptType = scriptType
-    }
+struct ArchiveHit: Codable, Identifiable {
+    let id: Int
+    let number: String
+    let codename: String
+    let state: String
+    let sigil: String
+    let count: Int
+    let hits: [String]
 }
 
-public struct ValidationResult {
-    public let isValid: Bool
-    public let isChecksumValid: Bool
-    public let words: [String]
-    public let errorMessage: String?
-
-    public init(isValid: Bool, isChecksumValid: Bool, words: [String], errorMessage: String? = nil) {
-        self.isValid = isValid
-        self.isChecksumValid = isChecksumValid
-        self.words = words
-        self.errorMessage = errorMessage
-    }
+struct ArchiveResults: Codable {
+    let results: [ArchiveHit]
 }
 
-public struct WordEntry: Identifiable, Hashable {
-    public var id: Int { index }
-    public let index: Int
-    public let word: String
-
-    public init(index: Int, word: String) {
-        self.index = index
-        self.word = word
-    }
+struct WordItem: Codable, Identifiable, Hashable {
+    let index: Int
+    let word: String
+    var id: Int { index }
 }
 
-public struct JournalItem: Identifiable, Hashable {
-    public let id: UUID
-    public let timestamp: Date
-    public let tool: String
-    public let summary: String
-    public var isPinned: Bool
-
-    public init(id: UUID = UUID(), timestamp: Date = Date(), tool: String, summary: String, isPinned: Bool = false) {
-        self.id = id
-        self.timestamp = timestamp
-        self.tool = tool
-        self.summary = summary
-        self.isPinned = isPinned
-    }
+struct WordsResult: Codable {
+    let items: [WordItem]
+    let label: String
 }
 
-public struct CampaignCase: Identifiable, Hashable {
-    public let id: Int
-    public let codename: String
-    public let difficulty: Int
-    public let fingerprint: String
-    public let brief: [String]
-    public let evidence: [String]
-    public var isSolved: Bool
-
-    public init(id: Int, codename: String, difficulty: Int, fingerprint: String, brief: [String], evidence: [String], isSolved: Bool = false) {
-        self.id = id
-        self.codename = codename
-        self.difficulty = difficulty
-        self.fingerprint = fingerprint
-        self.brief = brief
-        self.evidence = evidence
-        self.isSolved = isSolved
-    }
+struct Candidate: Codable, Identifiable, Hashable {
+    let word: String
+    let index: Int
+    let mnemonic: String
+    let caseId: Int?
+    var id: String { word }
 }
 
-public struct ContractCase: Identifiable, Hashable {
-    public let id: Int
-    public let client: String
-    public let act: Int // 1..4 (Phase I..IV)
-    public let archetype: String
-    public let difficulty: Int
-    public let fingerprint: String
-    public let codename: String
-    public let brief: [String]
-    public let evidence: [String]
-    public var isSolved: Bool
-
-    public init(id: Int, client: String, act: Int, archetype: String, difficulty: Int, fingerprint: String, codename: String, brief: [String], evidence: [String], isSolved: Bool = false) {
-        self.id = id
-        self.client = client
-        self.act = act
-        self.archetype = archetype
-        self.difficulty = difficulty
-        self.fingerprint = fingerprint
-        self.codename = codename
-        self.brief = brief
-        self.evidence = evidence
-        self.isSolved = isSolved
-    }
+struct CompleteResult: Codable {
+    let notices: [Notice]
+    let candidates: [Candidate]
 }
 
-public struct ClientInfo: Identifiable, Hashable {
-    public var id: String { slug }
-    public let slug: String
-    public let name: String
-    public let district: String
-    public let kind: String
+// MARK: - Nameforge
 
-    public init(slug: String, name: String, district: String, kind: String) {
-        self.slug = slug
-        self.name = name
-        self.district = district
-        self.kind = kind
-    }
+struct ForgeEstimate: Codable {
+    let stamp: String?
+    let hint: String?
+    let maxLength: Int?
+    let notice: Notice?
+    let rows: Pairs?
+    let tier: String?
+    let cheaper: String?
+}
+
+struct StampResult: Codable {
+    let notice: Notice
+    let caseNote: String?
+    let rows: Pairs
+    let address: String
+    let sigil: String
+    let wif: String
+    let mnemonic: String
+    let words: [String]
+}
+
+struct ForgeStatus: Codable {
+    let status: String
+    let workers: String
+    let share: Double
+    let line: String
+    let result: StampResult?
+}
+
+// MARK: - Journal
+
+struct JournalFilter: Codable, Identifiable, Hashable {
+    let tool: String
+    let glyph: String
+    let label: String
+    let count: Int
+    var id: String { tool }
+}
+
+struct RecallTarget: Codable, Hashable {
+    let panel: String
+    let caseId: Int?
+    let value: String?
+    let masked: Bool?
+}
+
+struct JournalEntry: Codable, Identifiable, Hashable {
+    let id: Int
+    let n: Int
+    let tool: String
+    let glyph: String
+    let title: String
+    let detail: String
+    let status: String
+    let meta: String
+    let at: Double
+    let pinned: Bool
+    let sigil: String
+    let recall: RecallTarget?
+}
+
+struct JournalModel: Codable {
+    let total: Int
+    let filters: [JournalFilter]
+    let entries: [JournalEntry]
+}
+
+// MARK: - The Acta
+
+struct ActaPaper: Codable, Identifiable {
+    let id: String
+    let title: String
+    let lines: [String]
+}
+
+struct ActaDraft: Codable, Hashable {
+    var employer: String
+    var form: String
+    var member: String
+    var year: String
+
+    static let blank = ActaDraft(employer: "", form: "", member: "", year: "")
+}
+
+struct ActaRow: Codable, Identifiable {
+    let id: Int
+    let label: String
+    let closed: Bool
+    let note: String?
+    let saved: ActaDraft
+}
+
+struct ActaOption: Codable, Identifiable, Hashable {
+    let id: String
+    let label: String
+}
+
+struct ActaClient: Codable, Identifiable, Hashable {
+    let slug: String
+    let name: String
+    var id: String { slug }
+}
+
+struct ActaHints: Codable {
+    let called: Notice?
+    let lines: [String]
+    let debt: String
+    let more: Bool
+}
+
+struct ActaPerson: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+}
+
+struct ActaPaperRef: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+}
+
+struct ActaWitnesses: Codable {
+    let open: Bool
+    let people: [ActaPerson]
+    let papers: [ActaPaperRef]
+}
+
+struct ActaErrand: Codable, Identifiable {
+    let id: String
+    let status: String
+    let canSend: Bool
+    let line: String
+}
+
+struct ActaErrands: Codable {
+    let open: Bool
+    let items: [ActaErrand]
+    let out: Bool
+    let notices: [Notice]
+}
+
+struct ActaModel: Codable {
+    let folder: [ActaPaper]
+    let rows: [ActaRow]
+    let forms: [ActaOption]
+    let clients: [ActaClient]
+    let hints: ActaHints
+    let witnesses: ActaWitnesses
+    let errands: ActaErrands
+    let notes: [String]
+}
+
+struct ActaFileResult: Codable {
+    let status: String
+    let notices: [Notice]
+    let canPay: Bool
+}
+
+// MARK: - Engine events
+
+struct TermSegment: Codable, Hashable {
+    let text: String
+    let style: String
+}
+
+struct TermEvent: Codable {
+    let op: String
+    let segments: [TermSegment]?
+}
+
+struct BlockEvent: Codable {
+    let height: Int
+    let timestamp: Int
+    let changed: Bool
 }

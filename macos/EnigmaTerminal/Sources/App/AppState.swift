@@ -1,226 +1,307 @@
-import Foundation
-import SwiftUI
 import Combine
+import SwiftUI
 
-public enum DaylightMode: String, CaseIterable, Identifiable {
-    case live = "LIVE"
-    case day = "DAY"
-    case night = "NIGHT"
-
-    public var id: String { rawValue }
+/// A page pushed on top of a panel: a case file, or one employer's contracts.
+enum Route: Hashable {
+    case caseFile(Int)
+    case client(String)
 }
 
-public struct TerminalLine: Identifiable, Hashable {
-    public let id = UUID()
-    public let text: String
-    public let style: TerminalLineStyle
-
-    public init(_ text: String, style: TerminalLineStyle = .normal) {
-        self.text = text
-        self.style = style
-    }
+/// Something another page asked a panel to do on arrival — RECALL from the
+/// journal, "Query balance" from a derivation table, a candidate from the rail.
+struct Handoff: Equatable {
+    let panel: Panel
+    let value: String
+    var masked = false
+    let stamp = UUID()
 }
 
-public enum TerminalLineStyle {
-    case normal
-    case prompt
-    case ok
-    case warn
-    case error
-    case cyan
-    case amber
-
-    public var color: Color {
-        switch self {
-        case .normal: return Color(red: 0.85, green: 0.87, blue: 0.90)
-        case .prompt: return Color(red: 0.40, green: 0.95, blue: 0.70)
-        case .ok: return Color(red: 0.35, green: 0.85, blue: 0.55)
-        case .warn: return Color(red: 0.95, green: 0.75, blue: 0.30)
-        case .error: return Color(red: 0.95, green: 0.35, blue: 0.35)
-        case .cyan: return Color(red: 0.35, green: 0.80, blue: 0.95)
-        case .amber: return Color(red: 0.95, green: 0.65, blue: 0.25)
-        }
-    }
-}
-
+/// The shell's state: where the player is, the language and light they chose,
+/// the chain's clock, and the per-panel models that keep a half-typed phrase
+/// alive across a trip to another page — as the web build caches its panels.
 @MainActor
-public final class AppState: ObservableObject {
-    @Published public var selectedPanel: AppPanel = .terminal
-    @Published public var showInspector: Bool = false
-    @Published public var daylightMode: DaylightMode = .live {
+final class AppState: ObservableObject {
+    // Same storage keys as the web build, so the two read one another's habits.
+    private static let langKey = "enigma-terminal/lang/v1"
+    private static let lightKey = "enigma-terminal/light/v1"
+    private static let soundKey = "enigma-terminal/sound/v1"
+    private static let railKey = "enigma-terminal/mac/rail"
+
+    @Published var panel: Panel = .terminal
+    @Published var path: [Route] = []
+    @Published var showRail: Bool {
+        didSet { UserDefaults.standard.set(showRail, forKey: Self.railKey) }
+    }
+    @Published var lang: String {
         didSet {
-            updateTheme()
+            guard lang != oldValue else { return }
+            UserDefaults.standard.set(lang, forKey: Self.langKey)
+            Task { await loadLexicon() }
         }
     }
-    @Published public var soundEnabled: Bool = true
-    @Published public var selectedLanguage: String = "EN" {
+    @Published var daylight: DaylightMode {
         didSet {
-            reloadGameData()
+            UserDefaults.standard.set(daylight.rawValue, forKey: Self.lightKey)
+            repaint(animated: true)
         }
     }
-    @Published public var theme: AppTheme = AppTheme.make(isLight: false)
+    @Published var soundOn: Bool {
+        didSet {
+            UserDefaults.standard.set(soundOn ? "on" : "off", forKey: Self.soundKey)
+            if soundOn { Chime.shared.play() }
+        }
+    }
+    @Published private(set) var palette: Palette
+    @Published private(set) var lexicon: Lexicon = .empty
+    @Published private(set) var meta: EngineMeta?
+    @Published private(set) var desk: Desk = .empty
+    /// Bumped whenever the core says progress or the journal changed.
+    @Published private(set) var revision = 0
+    @Published var handoff: Handoff?
+    @Published private(set) var engineFailure: String?
 
-    public var isLightMode: Bool {
-        switch daylightMode {
-        case .day: return true
-        case .night: return false
-        case .live:
-            let hour = Calendar.current.component(.hour, from: Date())
-            return hour >= 7 && hour < 19
+    let clock = ChainClock()
+    let terminal = TerminalModel()
+    let decrypt = DecryptModel()
+    let ledger = LedgerModel()
+    let explorer = ExplorerModel()
+    let archive = ArchiveModel()
+    let random = RandomModel()
+    let forge = ForgeModel()
+    let rail = RailModel()
+
+    private var ticker: AnyCancellable?
+    private var started = false
+
+    init() {
+        let defaults = UserDefaults.standard
+        let preferred = Locale.preferredLanguages
+            .map { String($0.prefix(2)).lowercased() }
+            .first { ["en", "ru", "es", "pt"].contains($0) } ?? "en"
+        let lang = defaults.string(forKey: Self.langKey) ?? preferred
+        self.lang = ["en", "ru", "es", "pt"].contains(lang) ? lang : "en"
+        let mode = DaylightMode(rawValue: defaults.string(forKey: Self.lightKey) ?? "live") ?? .live
+        self.daylight = mode
+        self.soundOn = defaults.string(forKey: Self.soundKey) != "off"
+        self.showRail = defaults.object(forKey: Self.railKey) as? Bool ?? true
+        self.palette = Palette.current(mode)
+    }
+
+    // MARK: - Start-up
+
+    func start() async {
+        guard !started else { return }
+        started = true
+        EngineHost.shared.setListener { [weak self] channel, data in
+            self?.receive(channel, data)
+        }
+        if let failure = EngineHost.shared.failure {
+            engineFailure = failure
+            return
+        }
+        meta = try? await Engine.meta()
+        await loadLexicon()
+        await refreshDesk()
+        await Engine.startClock()
+        await Engine.loadContracts()
+        await refreshDesk()
+        // LIVE walks the palette along the hour, as the web build does.
+        ticker = Timer.publish(every: 30, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] _ in self?.repaint(animated: true) }
+    }
+
+    private func loadLexicon() async {
+        do {
+            lexicon = try await Engine.lexicon(lang)
+            revision += 1
+        } catch {
+            engineFailure = error.localizedDescription
         }
     }
 
-    public func updateTheme() {
-        self.theme = AppTheme.make(isLight: isLightMode)
+    func refreshDesk() async {
+        if let next = try? await Engine.desk(), next != desk { desk = next }
     }
 
-    public func t(_ key: String) -> String {
-        I18N.t(key, lang: selectedLanguage)
-    }
-    @Published public var blockHeight: Int = 881240
-    @Published public var blockTimeAgo: String = "4m ago"
-    @Published public var journal: [JournalItem] = []
-    @Published public var terminalLines: [TerminalLine] = []
-    @Published public var solvedCaseIDs: Set<Int> = []
-    @Published public var solvedContractIDs: Set<Int> = []
-    @Published public var campaignCases: [CampaignCase] = []
-    @Published public var contracts: [ContractCase] = []
-    @Published public var clients: [ClientInfo] = []
-    public let core: EnigmaCore
-
-    public init(core: EnigmaCore = .shared) {
-        self.core = core
-        setupWelcome()
-    }
-
-    private func setupWelcome() {
-        terminalLines = [
-            TerminalLine("ENIGMA TERMINAL v3.1.0 [macOS Native HIG Edition]", style: .cyan),
-            TerminalLine("Connected to Bitcoin mainnet via public explorer client.", style: .normal),
-            TerminalLine("Type HELP for command list, or select tools in the sidebar.", style: .normal),
-            TerminalLine("---", style: .normal)
-        ]
-        log(tool: "system", summary: "Session initialized")
-        reloadGameData()
-    }
-
-    public func reloadGameData() {
-        let lang = selectedLanguage.lowercased()
-        self.clients = core.loadClients(lang: lang)
-        self.campaignCases = core.loadCampaignCases(lang: lang)
-        self.contracts = core.loadContracts(lang: lang)
-    }
-
-    public func solveCase(id: Int, phrase: String) -> Bool {
-        guard let c = campaignCases.first(where: { $0.id == id }) else { return false }
-        if core.verifySolution(phrase: phrase, expectedFingerprint: c.fingerprint) {
-            solvedCaseIDs.insert(id)
-            appendTerminal("[ OK ] WALLET #\(id) DECRYPTED AND CLOSED!", style: .ok)
-            appendTerminal("       Codename: \(c.codename)", style: .cyan)
-            log(tool: "cases", summary: "Closed campaign case #\(id): \(c.codename)")
-            return true
+    private func repaint(animated: Bool) {
+        let next = Palette.current(daylight)
+        guard next != palette else { return }
+        if animated {
+            withAnimation(.easeInOut(duration: 1.2)) { palette = next }
+        } else {
+            palette = next
         }
-        appendTerminal("[FAIL] Fingerprint mismatch for Wallet #\(id)", style: .error)
-        return false
     }
 
-    public func solveContract(id: Int, phrase: String) -> Bool {
-        guard let c = contracts.first(where: { $0.id == id }) else { return false }
-        if core.verifySolution(phrase: phrase, expectedFingerprint: c.fingerprint) {
-            solvedContractIDs.insert(id)
-            appendTerminal("[ OK ] CONTRACT #\(id) SOLVED!", style: .ok)
-            appendTerminal("       Codename: \(c.codename) · Client: \(c.client)", style: .cyan)
-            log(tool: "contracts", summary: "Solved contract #\(id): \(c.codename)")
-            return true
-        }
-        appendTerminal("[FAIL] Verification rejected for contract #\(id)", style: .error)
-        return false
-    }
+    // MARK: - Engine events
 
-    public func log(tool: String, summary: String) {
-        let item = JournalItem(tool: tool, summary: summary)
-        journal.insert(item, at: 0)
-    }
-
-    public func appendTerminal(_ line: String, style: TerminalLineStyle = .normal) {
-        terminalLines.append(TerminalLine(line, style: style))
-    }
-
-    public func clearTerminal() {
-        terminalLines.removeAll()
-    }
-
-    public func runCommand(_ input: String) {
-        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-
-        appendTerminal("nullsec@enigma:~$ \(trimmed)", style: .prompt)
-        log(tool: "terminal", summary: trimmed)
-
-        let parts = trimmed.components(separatedBy: .whitespaces).filter { !$0.isEmpty }
-        let cmd = parts[0].uppercased()
-        let args = Array(parts.dropFirst())
-
-        switch cmd {
-        case "HELP", "?":
-            appendTerminal("Available commands: HELP, CLEAR, CASES, DECRYPT, WORD, FIND, RANDOM, STATUS", style: .cyan)
-            appendTerminal("Sidebar provides full native GUI for all 12 modules.", style: .normal)
-
-        case "CLEAR":
-            clearTerminal()
-
-        case "STATUS":
-            appendTerminal("[ OK ] Height: \(blockHeight) · Pulse: \(blockTimeAgo) · Network: mainnet", style: .ok)
-            appendTerminal("[INFO] Daylight: \(daylightMode.rawValue) · Language: \(selectedLanguage)", style: .normal)
-
-        case "WORD":
-            if let first = args.first, let idx = Int(first) {
-                if let w = core.wordAt(index: idx) {
-                    appendTerminal("[ OK ] Word #\(idx): \(w)", style: .ok)
-                } else {
-                    appendTerminal("[FAIL] Index must be 1..2048", style: .error)
-                }
-            } else if let first = args.first {
-                let idx = core.indexOf(word: first)
-                if idx > 0 {
-                    appendTerminal("[ OK ] '\(first)' is at position #\(idx)", style: .ok)
-                } else {
-                    appendTerminal("[FAIL] Word not in BIP-39 wordlist", style: .error)
-                }
-            } else {
-                appendTerminal("Usage: WORD <index|word>", style: .warn)
+    private func receive(_ channel: String, _ data: Data) {
+        let decoder = JSONDecoder()
+        switch channel {
+        case "term":
+            if let event = try? decoder.decode(TermEvent.self, from: data) { terminal.apply(event) }
+        case "block":
+            guard let event = try? decoder.decode(BlockEvent.self, from: data) else { return }
+            clock.update(height: event.height, timestamp: event.timestamp)
+            if event.changed {
+                if soundOn { Chime.shared.play() }
+                revision += 1
             }
-
-        case "RANDOM", "ROLL":
-            let phrase = core.randomMnemonic(wordCount: 12)
-            appendTerminal("[ OK ] Generated fresh 12-word mnemonic:", style: .ok)
-            appendTerminal("       \(phrase)", style: .cyan)
-
-        case "DECRYPT":
-            let phrase = args.joined(separator: " ")
-            let val = core.validate(mnemonic: phrase)
-            if !val.isValid {
-                appendTerminal("[FAIL] \(val.errorMessage ?? "Invalid mnemonic")", style: .error)
-            } else {
-                appendTerminal("[ OK ] BIP-39 checksum valid (\(val.words.count) words)", style: .ok)
-                let addrs = core.derive(mnemonic: phrase)
-                for a in addrs {
-                    appendTerminal("[+] \(a.label): \(a.address)", style: .normal)
-                }
+            Task { await refreshDesk() }
+        case "changed":
+            if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let next = object["lang"] as? String, next != lang, ["en", "ru", "es", "pt"].contains(next) {
+                lang = next
             }
-
-        case "FIND", "COMPLETE":
-            let pattern = args.joined(separator: " ")
-            let (pos, candidates) = core.complete(pattern: pattern)
-            if pos >= 0 {
-                appendTerminal("[ OK ] Position #\(pos + 1) matches \(candidates.count) candidates:", style: .ok)
-                appendTerminal("       \(candidates.prefix(12).joined(separator: ", "))\(candidates.count > 12 ? "..." : "")", style: .cyan)
-            } else {
-                appendTerminal("[FAIL] Place '?' at the missing word position", style: .error)
-            }
-
+            revision += 1
+            Task { await refreshDesk() }
+        case "forge":
+            Task { await forge.poll(lang: lang) }
         default:
-            appendTerminal("[WARN] Command '\(cmd)' dispatched. Use sidebar to view dedicated panel.", style: .warn)
+            break
         }
+    }
+
+    // MARK: - Strings
+
+    /// GUI copy from the web dictionary, with the Mac's own wording where the
+    /// web's mentions a browser.
+    func t(_ key: String) -> String {
+        Chrome.override(key, lang) ?? lexicon.gui[key] ?? key
+    }
+
+    func tf(_ key: String, _ fields: [String: String]) -> String {
+        fields.reduce(t(key)) { text, field in text.replacingOccurrences(of: "{\(field.key)}", with: field.value) }
+    }
+
+    /// Story copy (the Acta's labels and replies).
+    func say(_ key: String, _ fields: [String: String] = [:]) -> String {
+        let base = lexicon.story[key] ?? key
+        return fields.reduce(base) { text, field in text.replacingOccurrences(of: "{\(field.key)}", with: field.value) }
+    }
+
+    func chrome(_ key: String) -> String { Chrome.text(key, lang) }
+
+    // MARK: - Navigation
+
+    func open(_ panel: Panel) {
+        path = []
+        self.panel = panel
+    }
+
+    /// Switch page and push onto it. The push waits a beat: a stack whose
+    /// root is being replaced in the same transaction drops the new path.
+    func show(_ panel: Panel, _ routes: [Route]) {
+        guard panel != self.panel else {
+            path = routes
+            return
+        }
+        open(panel)
+        guard !routes.isEmpty else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(40))
+            self.path = routes
+        }
+    }
+
+    /// A case file, pushed on the page that asked for it.
+    func openCase(_ id: Int) {
+        if [.cases, .board, .archive].contains(panel) {
+            path.append(.caseFile(id))
+        } else {
+            show(.cases, [.caseFile(id)])
+        }
+    }
+
+    /// Where RECALL lands — the routing app.js's `recall` does.
+    func recall(_ target: RecallTarget) {
+        switch target.panel {
+        case "cases":
+            show(.cases, target.caseId.map { [.caseFile($0)] } ?? [])
+        case "acta":
+            open(.acta)
+        case "decrypt":
+            open(.decrypt)
+            handoff = Handoff(panel: .decrypt, value: target.value ?? "", masked: target.masked == true)
+        case "ledger":
+            open(.ledger)
+            handoff = Handoff(panel: .ledger, value: target.value ?? "")
+        case "archive":
+            open(.archive)
+            handoff = Handoff(panel: .archive, value: target.value ?? "")
+        case "forge":
+            open(.forge)
+            handoff = Handoff(panel: .forge, value: target.value ?? "")
+        case "words", "complete":
+            showRail = true
+            rail.recall(tab: target.panel == "words" ? .words : .complete, value: target.value ?? "", lang: lang)
+        default:
+            break
+        }
+    }
+
+    /// "Query balance" beside a derived address.
+    func queryBalance(_ address: String) {
+        open(.ledger)
+        handoff = Handoff(panel: .ledger, value: address)
+    }
+
+    /// Answer a handoff meant for `panel`, once.
+    func take(_ panel: Panel) -> Handoff? {
+        guard let handoff, handoff.panel == panel else { return nil }
+        self.handoff = nil
+        return handoff
+    }
+}
+
+/// The chain's clock: the last block and how long the chain has been quiet.
+@MainActor
+final class ChainClock: ObservableObject {
+    @Published private(set) var height: Int?
+    @Published private(set) var timestamp: Int?
+    @Published private(set) var now = Date()
+    @Published private(set) var landed = Date.distantPast
+    private var ticker: AnyCancellable?
+
+    init() {
+        ticker = Timer.publish(every: 1, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] date in self?.now = date }
+    }
+
+    func update(height: Int, timestamp: Int) {
+        if self.height != nil && self.height != height { landed = Date() }
+        self.height = height
+        self.timestamp = timestamp
+    }
+
+    /// Seconds since the block was mined.
+    var age: Int? {
+        guard let timestamp else { return nil }
+        return max(0, Int(now.timeIntervalSince1970) - timestamp)
+    }
+
+    var ageText: String {
+        guard let age else { return "—" }
+        let hours = age / 3600
+        let minutes = (age % 3600) / 60
+        let seconds = age % 60
+        return hours > 0
+            ? String(format: "%d:%02d:%02d", hours, minutes, seconds)
+            : String(format: "%d:%02d", minutes, seconds)
+    }
+
+    var heightText: String {
+        guard let height else { return "—" }
+        return Self.group(height)
+    }
+
+    static func group(_ value: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.groupingSeparator = " "
+        formatter.usesGroupingSeparator = true
+        return formatter.string(from: NSNumber(value: value)) ?? String(value)
     }
 }

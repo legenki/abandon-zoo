@@ -1,50 +1,40 @@
 import SwiftUI
 
-public struct MenuCommands: Commands {
-    @ObservedObject var appState: AppState
+/// The menu bar: a Go menu with every page under the web's keys, and the
+/// light and language under View.
+struct MenuCommands: Commands {
+    @ObservedObject var app: AppState
 
-    public init(appState: AppState) {
-        self.appState = appState
-    }
+    var body: some Commands {
+        SidebarCommands()
+        InspectorCommands()
 
-    public var body: some Commands {
-        CommandMenu("Panels") {
-            Button("Terminal") { appState.selectedPanel = .terminal }
-                .keyboardShortcut("1", modifiers: .command)
+        CommandGroup(replacing: .newItem) {}
 
-            Button("Case Files") { appState.selectedPanel = .cases }
-                .keyboardShortcut("2", modifiers: .command)
-
-            Button("Contracts Board") { appState.selectedPanel = .contracts }
-                .keyboardShortcut("3", modifiers: .command)
-
-            Button("Decrypt") { appState.selectedPanel = .decrypt }
-                .keyboardShortcut("4", modifiers: .command)
-
-            Button("Explorer") { appState.selectedPanel = .explorer }
-                .keyboardShortcut("6", modifiers: .command)
-
-            Button("Randomizer") { appState.selectedPanel = .randomizer }
-                .keyboardShortcut("8", modifiers: .command)
-
-            Button("Journal") { appState.selectedPanel = .journal }
-                .keyboardShortcut("9", modifiers: .command)
-
-            Divider()
-
-            Button("Toggle Inspector") { appState.showInspector.toggle() }
-                .keyboardShortcut("i", modifiers: [.command, .option])
+        CommandMenu(app.chrome("go")) {
+            ForEach(Panel.Section.allCases, id: \.self) { section in
+                Section(section.title(app.lang)) {
+                    ForEach(section.panels) { panel in
+                        Button(panel.label(app.lang)) { app.open(panel) }
+                            .keyboardShortcut(KeyEquivalent(panel.key), modifiers: panel.modifiers)
+                    }
+                }
+            }
         }
 
-        CommandMenu("Daylight") {
-            Button("Live (Follows Time)") { appState.daylightMode = .live }
-                .keyboardShortcut("l", modifiers: [.command, .option])
-
-            Button("Day (Ivory)") { appState.daylightMode = .day }
-                .keyboardShortcut("d", modifiers: [.command, .option])
-
-            Button("Night (Dark)") { appState.daylightMode = .night }
-                .keyboardShortcut("n", modifiers: [.command, .option])
+        CommandGroup(after: .sidebar) {
+            Picker(app.chrome("daylight"), selection: $app.daylight) {
+                ForEach(DaylightMode.allCases) { mode in
+                    Text(app.chrome(mode.rawValue)).tag(mode)
+                }
+            }
+            Picker(app.chrome("language"), selection: $app.lang) {
+                ForEach(["en", "ru", "es", "pt"], id: \.self) { code in
+                    Text(app.meta?.endonyms[code] ?? code.uppercased()).tag(code)
+                }
+            }
+            Toggle(app.chrome("sound"), isOn: $app.soundOn)
+            Divider()
         }
     }
 }
