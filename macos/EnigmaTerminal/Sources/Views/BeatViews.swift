@@ -26,6 +26,13 @@ struct BeatBanner: View {
                                 }
                                 .buttonStyle(PillStyle(prominent: true))
                             }
+                            if beat.game == "open" {
+                                Button(app.chrome("gamePlay")) {
+                                    app.banner = nil
+                                    app.openGame("offer")
+                                }
+                                .buttonStyle(PillStyle(prominent: true))
+                            }
                             Button(app.chrome("openIt")) { app.answer(beat) }
                                 .buttonStyle(PillStyle())
                         }

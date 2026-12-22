@@ -6,6 +6,7 @@ import SwiftUI
 enum Route: Hashable {
     case caseFile(Int)
     case client(String)
+    case game(String)
 }
 
 /// Something another page asked a panel to do on arrival — RECALL from the
@@ -331,6 +332,14 @@ final class AppState: ObservableObject {
             path.append(.caseFile(id))
         } else {
             show(.cases, [.caseFile(id)])
+        }
+    }
+
+    /// A puzzle, by where it is kept; `new` deals another of that many words.
+    func openGame(_ slot: String, new count: Int? = nil) {
+        Task {
+            if let count { _ = try? await Engine.gameStart(slot, count: count, again: true, lang: lang) }
+            show(.games, [.game(slot)])
         }
     }
 

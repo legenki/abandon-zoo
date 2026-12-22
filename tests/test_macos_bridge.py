@@ -68,6 +68,17 @@ def test_the_model_only_chooses_from_what_the_player_found():
     assert "scenes check passed" in done.stdout
 
 
+@needs_node
+def test_every_puzzle_is_a_valid_phrase_that_can_be_found():
+    """The Mac app's five puzzles: tools/check_games.mjs."""
+    done = subprocess.run(
+        [NODE, "tools/check_games.mjs"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]
+    assert "games check passed" in done.stdout
+
+
 def test_the_model_never_hands_its_own_words_to_the_screen():
     """Only Wits.swift talks to the model, and it answers with choices."""
     sources = MACOS / "Sources"
@@ -117,15 +128,15 @@ def test_the_shell_keeps_the_web_storage_keys():
 
 
 def test_every_page_has_its_own_icon():
-    """Fourteen pages, fourteen glyphs: a silt layer, a front, one accent."""
+    """Fifteen pages, fifteen glyphs: a silt layer, a front, one accent."""
     glyphs = (MACOS / "Sources" / "Core" / "Glyphs.swift").read_text(encoding="utf-8")
     panels = (MACOS / "Sources" / "Core" / "Panels.swift").read_text(encoding="utf-8")
     cases = re.search(r"case (desk, .+)", panels).group(1).split(", ")
-    assert len(cases) == 14, cases
+    assert len(cases) == 15, cases
     glyphs = glyphs[: glyphs.index("static let folders")]
     drawn = re.findall(r"^        \.(\w+): \[(.+?)\],$", glyphs, re.MULTILINE | re.DOTALL)
     assert {name for name, _ in drawn} == set(cases)
-    assert len({shape for _, shape in drawn}) == 14, "two pages share an icon"
+    assert len({shape for _, shape in drawn}) == 15, "two pages share an icon"
     for name, shape in drawn:
         for layer in (".silt", ".glyph", ".accent"):
             assert layer in shape, f"{name} has no {layer} layer"

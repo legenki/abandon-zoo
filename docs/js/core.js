@@ -100,6 +100,7 @@ const readStory = (value) => {
     filings: entries(source.filings, isRecord),
     draft: entries(source.draft, isRecord),
     favours: count(source.favours),
+    repaid: count(source.repaid),
     actaHints,
     window: {
       key: typeof window.key === 'string' ? window.key : null,

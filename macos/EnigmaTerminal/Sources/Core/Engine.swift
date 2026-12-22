@@ -38,6 +38,17 @@ enum Engine {
     static func inWordlist(_ words: [String]) async -> [Bool] { (try? await get("inWordlist", words)) ?? [] }
     static func caseDraft(_ id: Int, _ words: [String]) async -> Int? { try? await get("caseDraft", id, words) }
 
+    // MARK: The puzzles
+
+    static func games(_ lang: String) async throws -> GameLobby { try await get("games", lang) }
+    static func gameStart(_ slot: String, count: Int = 12, again: Bool = false, lang: String) async throws -> GameView? {
+        try await get("gameStart", slot, count, again, lang)
+    }
+    static func gamePlay(_ slot: String, _ action: String, _ value: Any?, _ lang: String) async throws -> GameView? {
+        try await get("gamePlay", slot, action, value ?? NSNull(), lang)
+    }
+    static func favour(_ what: String, _ lang: String) async throws -> GameLobby { try await get("favour", what, lang) }
+
     // MARK: Cases
 
     static func caseList(_ lang: String) async throws -> CaseList { try await get("caseList", lang) }

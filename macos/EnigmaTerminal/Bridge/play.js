@@ -32,6 +32,7 @@ import {
   witnessIds,
 } from '../../../docs/js/story.js';
 import { WORDLIST } from '../../../docs/js/wordlist.js';
+import { Arcade, OFFERS } from './arcade.js';
 import {
   deliver,
   enqueue,
@@ -131,6 +132,7 @@ export class Play {
   constructor(progress) {
     this.progress = progress;
     this.state = readState();
+    this.arcade = new Arcade();
   }
 
   /**
@@ -266,6 +268,8 @@ export class Play {
     const { beats } = this.state;
     // Nobody rings from a flooded room.
     if (dead) beats.queue = beats.queue.filter((item) => item.who !== 'levene');
+    const puzzle = this.arcade.send(height, actaFiled(this.progress));
+    if (puzzle) enqueue(beats, puzzle);
     const outcome = onBlock(beats, height, {
       errand: () => collect(),
       city: (n) => {
@@ -284,6 +288,7 @@ export class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    if (kind === 'game') return [pick(OFFERS[beat.who], lang)];
     if (kind === 'letter') return pick(STORY.noise[id], lang) || [];
     if (kind === 'city') return CITY[id] ? [pick(CITY[id][1], lang)] : [];
     if (kind === 'errand') {
@@ -329,6 +334,12 @@ export class Play {
       .map((paper) => ({ id: paper.id, title: pick(paper.title, lang) }));
   }
 
+  /** Whether the puzzle a message brought can still be opened. */
+  beatGame(beat) {
+    const [kind, , seed] = beat.key.split(':');
+    return kind === 'game' ? this.arcade.offered(seed) : null;
+  }
+
   beatView(beat, lang) {
     return {
       id: beat.id,
@@ -340,6 +351,7 @@ export class Play {
       lines: this.beatLines(beat, lang),
       height: beat.height,
       read: Boolean(beat.read),
+      game: this.beatGame(beat),
     };
   }
 
@@ -864,6 +876,7 @@ export class Play {
           ? pick(STORY.word_labels[entry.word], lang)
           : null,
       height: entry.height ?? null,
+      game: null,
     }));
     const heard = this.state.beats.feed
       .filter((beat) => beat.who === who)
@@ -878,6 +891,7 @@ export class Play {
         papers: this.paperRefs(beat.papers, lang),
         word: null,
         height: beat.height,
+        game: this.beatGame(beat),
       }))
       .reverse();
     if (who === 'doorman') {
@@ -892,6 +906,7 @@ export class Play {
         papers: [],
         word: null,
         height: null,
+        game: null,
       });
     }
     // Two histories, each in order; the chain says how they interleave.
@@ -1193,6 +1208,7 @@ export class Play {
         what: pick(errand.label, lang),
         blocks: count('block', left, lang),
       }),
+      hurry: this.arcade.state.favours > 0,
     };
   }
 
@@ -1202,6 +1218,7 @@ export class Play {
       moves: this.moves(lang),
       courier: this.courier(lang),
       daily: this.daily(lang),
+      games: this.arcade.lobby(lang),
       feed: this.state.beats.feed
         .slice(0, 6)
         .map((beat) => this.beatView(beat, lang)),
