@@ -53,9 +53,136 @@ struct Desk: Codable, Equatable {
     let `operator`: String
     let contractsLoaded: Bool
     let tip: Int?
+    let unread: Int
+    let papers: Int
+    let water: Water
 
     static let empty = Desk(closed: 0, total: 8, percent: 0, campaignClosed: 0, campaignTotal: 8,
-                            log: 0, node: "—", operator: "—", contractsLoaded: false, tip: nil)
+                            log: 0, node: "—", operator: "—", contractsLoaded: false, tip: nil,
+                            unread: 0, papers: 0, water: Water(cm: 0, share: 0))
+}
+
+/// How far the water has come up in the basements.
+struct Water: Codable, Equatable {
+    let cm: Int
+    let share: Double
+}
+
+// MARK: - The desk and the line
+
+struct Hero: Codable, Equatable {
+    let kind: String
+    let kicker: String
+    let title: String
+    let detail: String
+    let caseId: Int?
+    let filled: Int
+    let slots: Int
+}
+
+struct Move: Codable, Hashable, Identifiable {
+    let kind: String
+    let who: String
+    let name: String
+    let title: String
+    let detail: String
+    let target: String
+    var id: String { kind + who + target }
+}
+
+struct Courier: Codable, Equatable {
+    let title: String
+    let detail: String
+}
+
+struct DailyCase: Codable, Equatable {
+    let caseId: Int
+    let codename: String
+    let client: String
+    let folder: FolderState
+    let taken: Bool
+}
+
+struct PaperRef: Codable, Hashable, Identifiable {
+    let id: String
+    let title: String
+}
+
+/// One thing a block brought.
+struct Beat: Codable, Hashable, Identifiable {
+    let id: Int
+    let kind: String
+    let who: String
+    let name: String
+    let lines: [String]
+    let letter: [String]
+    let papers: [PaperRef]
+    let height: Int?
+    let read: Bool
+}
+
+struct Today: Codable {
+    let hero: Hero
+    let moves: [Move]
+    let courier: Courier?
+    let daily: DailyCase?
+    let feed: [Beat]
+    let act: Int?
+}
+
+struct LinePerson: Codable, Hashable, Identifiable {
+    let id: String
+    let name: String
+    let client: String?
+    let place: String?
+    let preview: String
+    let askable: Bool
+    let silent: Bool
+    let unread: Int
+    let height: Int?
+}
+
+struct LineMessage: Codable, Hashable, Identifiable {
+    let id: String
+    let me: Bool
+    let ask: String?
+    let cite: String?
+    let lines: [String]
+    let papers: [PaperRef]
+    let word: String?
+    let height: Int?
+}
+
+struct LineWord: Codable, Hashable {
+    let word: String
+    let asked: Bool
+}
+
+struct LinePaper: Codable, Hashable, Identifiable {
+    let id: String
+    let title: String
+    let unread: Bool
+    let shown: Bool
+}
+
+struct LineModel: Codable {
+    let open: Bool
+    let people: [LinePerson]
+    let who: String?
+    let messages: [LineMessage]
+    let words: [LineWord]
+    let papers: [LinePaper]
+}
+
+struct PaperView: Codable, Identifiable {
+    let id: String
+    let title: String
+    let lines: [String]
+}
+
+struct BeatEvent: Codable {
+    let missed: Int
+    let ids: [Int]
 }
 
 // MARK: - Cases and the board
@@ -70,6 +197,9 @@ struct CaseRow: Codable, Hashable, Identifiable {
     let state: String
     let sigil: String
     let droppable: Bool
+    let folder: FolderState
+    let filled: Int
+    let slots: Int
 }
 
 struct CaseList: Codable {
@@ -88,6 +218,10 @@ struct ClientCard: Codable, Identifiable {
     let total: Int
     let percent: Int
     let sigil: String
+    let who: String
+    let person: String
+    let quote: String
+    let acts: [FolderState]
     var id: String { slug }
 }
 
@@ -101,6 +235,7 @@ struct ClientAct: Codable, Identifiable {
     let title: String
     let solved: Int
     let total: Int
+    let folder: FolderState
     let cases: [CaseRow]
     var id: Int { act }
 }
@@ -113,6 +248,10 @@ struct ClientBoard: Codable {
     let creed: [String]
     let dialect: String
     let sigil: String
+    let who: String
+    let person: String
+    let quote: String
+    let onLine: Bool
     let acts: [ClientAct]
 }
 
@@ -136,6 +275,8 @@ struct CaseDetail: Codable {
     let evidence: [String]
     let clues: [String]
     let hints: Hints
+    let folder: FolderState
+    let draft: [String]
 }
 
 // MARK: - Wallets
@@ -339,6 +480,7 @@ enum LookupResult: Decodable {
 // MARK: - Archive and the rail
 
 struct ArchiveHit: Codable, Identifiable {
+    let folder: FolderState
     let id: Int
     let number: String
     let codename: String
@@ -451,6 +593,7 @@ struct ActaPaper: Codable, Identifiable {
     let id: String
     let title: String
     let lines: [String]
+    let unread: Bool
 }
 
 struct ActaDraft: Codable, Hashable {

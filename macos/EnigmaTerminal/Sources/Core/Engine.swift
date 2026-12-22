@@ -26,6 +26,18 @@ enum Engine {
     static func loadContracts() async { await run("contracts") }
     static func startClock() async { await run("startClock") }
 
+    // MARK: The desk and the line
+
+    static func today(_ lang: String) async throws -> Today { try await get("today", lang) }
+    static func line(_ who: String?, _ lang: String) async throws -> LineModel {
+        try await get("line", who ?? "", lang)
+    }
+    static func paper(_ id: String, _ lang: String) async throws -> PaperView? { try await get("paper", id, lang) }
+    static func beats(_ ids: [Int], _ lang: String) async throws -> [Beat] { try await get("beats", ids, lang) }
+    static func readBeats() async { await run("readBeats") }
+    static func inWordlist(_ words: [String]) async -> [Bool] { (try? await get("inWordlist", words)) ?? [] }
+    static func caseDraft(_ id: Int, _ words: [String]) async -> Int? { try? await get("caseDraft", id, words) }
+
     // MARK: Cases
 
     static func caseList(_ lang: String) async throws -> CaseList { try await get("caseList", lang) }

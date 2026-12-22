@@ -30,12 +30,12 @@ struct ArchiveView: View {
         } content: {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 TextField(app.t("archivePlaceholder"), text: $model.query)
-                    .textFieldStyle(.roundedBorder)
+                    .modifier(FieldStyle())
                     .onChange(of: model.query) { _, _ in search() }
                 HelpText(text: app.t("archiveHelp"))
             }
             if !model.searched {
-                EmptyNote(symbol: Panel.archive.symbol, text: app.t("typeQuery"))
+                EmptyNote(panel: .archive, text: app.t("typeQuery"))
             } else if model.results.isEmpty {
                 EmptyNote(symbol: "doc.questionmark", text: app.t("nothingInArchive"))
             } else {
@@ -44,17 +44,9 @@ struct ArchiveView: View {
                 }
             }
         }
-        .onAppear {
-            if let handoff = app.take(.archive) {
-                model.query = handoff.value
-                search()
-            }
-        }
-        .onChange(of: app.handoff) { _, _ in
-            if let handoff = app.take(.archive) {
-                model.query = handoff.value
-                search()
-            }
+        .onHandoff(.archive) { handoff in
+            model.query = handoff.value
+            search()
         }
         .task(id: app.lang) { if model.searched { await model.run(lang: app.lang) } }
     }
@@ -63,13 +55,25 @@ struct ArchiveView: View {
         Task { await model.run(lang: app.lang) }
     }
 
+    /// The line as it was written, with what was looked for in terracotta.
+    private func marked(_ line: String) -> AttributedString {
+        var text = AttributedString(line)
+        let needle = model.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        var from = text.startIndex
+        while !needle.isEmpty, let found = text[from...].range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) {
+            text[found].foregroundColor = palette.accent
+            from = found.upperBound
+        }
+        return text
+    }
+
     private func result(_ hit: ArchiveHit) -> some View {
         Button {
             app.openCase(hit.id)
         } label: {
             Card {
                 HStack(spacing: 10) {
-                    SigilView(seed: hit.sigil, size: 24)
+                    FolderView(state: hit.folder, width: 38)
                     Text(hit.number).font(.callout.monospacedDigit()).foregroundStyle(.secondary)
                     Text(hit.codename).font(.body.weight(.medium))
                     Spacer()
@@ -77,13 +81,10 @@ struct ArchiveView: View {
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                 }
                 ForEach(Array(hit.hits.enumerated()), id: \.offset) { _, line in
-                    Text(line)
-                        .font(.callout.monospaced())
-                        .foregroundStyle(.secondary)
+                    Text(marked(line))
+                        .font(.system(.body, design: .serif))
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(8)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(palette.sunken, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 }
             }
             .contentShape(Rectangle())

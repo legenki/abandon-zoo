@@ -46,6 +46,17 @@ def test_the_bridge_plays_the_web_game():
     assert "engine bundle smoke test passed" in done.stdout
 
 
+@needs_node
+def test_one_block_brings_one_beat():
+    """The Mac app's pacing, drafts and conversations: tools/check_beats.mjs."""
+    done = subprocess.run(
+        [NODE, "tools/check_beats.mjs"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]
+    assert "beats and play check passed" in done.stdout
+
+
 def test_the_bundle_carries_no_browser_only_module():
     """The panels and the canvas need a DOM; JavaScriptCore has none."""
     text = ENGINE.read_text(encoding="utf-8")
@@ -71,11 +82,18 @@ def test_the_shell_keeps_the_web_storage_keys():
 
 
 def test_every_page_has_its_own_icon():
+    """Fourteen pages, fourteen glyphs: a silt layer, a front, one accent."""
+    glyphs = (MACOS / "Sources" / "Core" / "Glyphs.swift").read_text(encoding="utf-8")
     panels = (MACOS / "Sources" / "Core" / "Panels.swift").read_text(encoding="utf-8")
-    block = panels[panels.index("var symbol: String"):panels.index("var tile: Color")]
-    symbols = re.findall(r'case \.(\w+): return "([^"]+)"', block)
-    assert len(symbols) == 12, symbols
-    assert len({symbol for _, symbol in symbols}) == 12, "two pages share an icon"
+    cases = re.search(r"case (desk, .+)", panels).group(1).split(", ")
+    assert len(cases) == 14, cases
+    glyphs = glyphs[: glyphs.index("static let folders")]
+    drawn = re.findall(r"^        \.(\w+): \[(.+?)\],$", glyphs, re.MULTILINE | re.DOTALL)
+    assert {name for name, _ in drawn} == set(cases)
+    assert len({shape for _, shape in drawn}) == 14, "two pages share an icon"
+    for name, shape in drawn:
+        for layer in (".silt", ".glyph", ".accent"):
+            assert layer in shape, f"{name} has no {layer} layer"
 
 
 SEEDS = [

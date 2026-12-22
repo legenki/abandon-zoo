@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import SwiftUI
 
@@ -16,6 +17,26 @@ struct Handoff: Equatable {
     let stamp = UUID()
 }
 
+/// What piled up while the app was closed.
+struct Digest: Identifiable {
+    let id = UUID()
+    let missed: Int
+    let beats: [Beat]
+}
+
+/// Something to read whole, on paper, over whatever page is open.
+enum ReadingSheet: Identifiable {
+    case paper(PaperView)
+    case letter(Beat)
+
+    var id: String {
+        switch self {
+        case .paper(let view): return "paper-\(view.id)"
+        case .letter(let beat): return "letter-\(beat.id)"
+        }
+    }
+}
+
 /// The shell's state: where the player is, the language and light they chose,
 /// the chain's clock, and the per-panel models that keep a half-typed phrase
 /// alive across a trip to another page — as the web build caches its panels.
@@ -26,9 +47,24 @@ final class AppState: ObservableObject {
     private static let lightKey = "enigma-terminal/light/v1"
     private static let soundKey = "enigma-terminal/sound/v1"
     private static let railKey = "enigma-terminal/mac/rail"
+    private static let notifyKey = "enigma-terminal/mac/notify"
 
-    @Published var panel: Panel = .terminal
-    @Published var path: [Route] = []
+    @Published var panel: Panel = .desk
+    /// Each page's own navigation path. Kept apart so that a page's stack,
+    /// torn down on a switch, can only ever reset its own entry.
+    @Published var paths: [Panel: [Route]] = [:]
+
+    /// The path of the page on screen.
+    var path: [Route] {
+        get { paths[panel] ?? [] }
+        set { paths[panel] = newValue }
+    }
+
+    /// Back one level from a pushed case or client.
+    func back() {
+        guard !path.isEmpty else { return }
+        path.removeLast()
+    }
     @Published var showRail: Bool {
         didSet { UserDefaults.standard.set(showRail, forKey: Self.railKey) }
     }
@@ -58,6 +94,20 @@ final class AppState: ObservableObject {
     /// Bumped whenever the core says progress or the journal changed.
     @Published private(set) var revision = 0
     @Published var handoff: Handoff?
+    /// Who the line opens on.
+    @Published var lineWho: String?
+    /// The one message a block brought, until it is read or fades.
+    @Published var banner: Beat?
+    @Published var digest: Digest?
+    @Published var sheet: ReadingSheet?
+    @Published var notifyOn: Bool {
+        didSet {
+            guard notifyOn != oldValue else { return }
+            UserDefaults.standard.set(notifyOn, forKey: Self.notifyKey)
+            if notifyOn { Task { await askToNotify() } }
+        }
+    }
+    @Published private(set) var notifyDenied = false
     @Published private(set) var engineFailure: String?
 
     let clock = ChainClock()
@@ -83,7 +133,8 @@ final class AppState: ObservableObject {
         let mode = DaylightMode(rawValue: defaults.string(forKey: Self.lightKey) ?? "live") ?? .live
         self.daylight = mode
         self.soundOn = defaults.string(forKey: Self.soundKey) != "off"
-        self.showRail = defaults.object(forKey: Self.railKey) as? Bool ?? true
+        self.showRail = defaults.object(forKey: Self.railKey) as? Bool ?? false
+        self.notifyOn = defaults.bool(forKey: Self.notifyKey)
         self.palette = Palette.current(mode)
     }
 
@@ -149,6 +200,9 @@ final class AppState: ObservableObject {
                 revision += 1
             }
             Task { await refreshDesk() }
+        case "beat":
+            guard let event = try? decoder.decode(BeatEvent.self, from: data) else { return }
+            Task { await arrive(event) }
         case "changed":
             if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                let next = object["lang"] as? String, next != lang, ["en", "ru", "es", "pt"].contains(next) {
@@ -160,6 +214,66 @@ final class AppState: ObservableObject {
             Task { await forge.poll(lang: lang) }
         default:
             break
+        }
+    }
+
+    // MARK: - What a block brings
+
+    private func arrive(_ event: BeatEvent) async {
+        guard let beats = try? await Engine.beats(event.ids, lang), let first = beats.first else { return }
+        revision += 1
+        await refreshDesk()
+        if event.missed > 1 {
+            digest = Digest(missed: event.missed, beats: beats)
+            return
+        }
+        if !NSApp.isActive {
+            if notifyOn { await Notifier.shared.post(first) }
+        }
+        // News too long for a banner is put on the desk whole, unless the
+        // player is already reading something.
+        if !first.letter.isEmpty && sheet == nil {
+            sheet = .letter(first)
+        } else {
+            banner = first
+        }
+    }
+
+    private func askToNotify() async {
+        let granted = await Notifier.shared.ask()
+        notifyDenied = !granted
+        if !granted { notifyOn = false }
+    }
+
+    /// Open whoever a message is from.
+    func answer(_ beat: Beat) {
+        if banner?.id == beat.id { banner = nil }
+        if beat.who == "folder" { open(.acta) } else { openLine(beat.who) }
+    }
+
+    func openLine(_ who: String?) {
+        lineWho = who
+        open(.line)
+    }
+
+    func read(_ paper: String) {
+        Task {
+            if let view = try? await Engine.paper(paper, lang) { sheet = .paper(view) }
+        }
+    }
+
+    /// One of the desk's three moves.
+    func perform(_ move: Move) {
+        switch move.kind {
+        case "read": read(move.target)
+        case "ask": openLine(move.target)
+        case "send":
+            Task {
+                _ = try? await Engine.actaSend(move.target, lang)
+                openLine("lalo")
+            }
+        default:
+            if let id = Int(move.target) { openCase(id) }
         }
     }
 
@@ -182,27 +296,19 @@ final class AppState: ObservableObject {
     }
 
     func chrome(_ key: String) -> String { Chrome.text(key, lang) }
+    func chrome(_ key: String, _ fields: [String: String]) -> String { Chrome.fill(key, lang, fields) }
 
     // MARK: - Navigation
 
     func open(_ panel: Panel) {
-        path = []
+        paths[panel] = []
         self.panel = panel
     }
 
-    /// Switch page and push onto it. The push waits a beat: a stack whose
-    /// root is being replaced in the same transaction drops the new path.
+    /// Switch page and push onto it, in one step.
     func show(_ panel: Panel, _ routes: [Route]) {
-        guard panel != self.panel else {
-            path = routes
-            return
-        }
-        open(panel)
-        guard !routes.isEmpty else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(40))
-            self.path = routes
-        }
+        paths[panel] = routes
+        self.panel = panel
     }
 
     /// A case file, pushed on the page that asked for it.
@@ -297,11 +403,16 @@ final class ChainClock: ObservableObject {
         return Self.group(height)
     }
 
-    static func group(_ value: Int) -> String {
+    /// `964 238`, as the web sets a height. Built once: it is read every second.
+    private static let grouping: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         formatter.groupingSeparator = " "
         formatter.usesGroupingSeparator = true
-        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+        return formatter
+    }()
+
+    static func group(_ value: Int) -> String {
+        grouping.string(from: NSNumber(value: value)) ?? String(value)
     }
 }

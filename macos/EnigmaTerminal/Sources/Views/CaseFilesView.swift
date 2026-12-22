@@ -1,18 +1,23 @@
 import SwiftUI
 
-/// The desk: the eight campaign cases and every contract taken off the board.
+/// The archive drawer: eight campaign folders, each as open as its owner has
+/// made it, and every contract taken off the board.
 struct CaseListView: View {
     @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
     @State private var list: CaseList?
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .cases, subtitle: "\(app.desk.closed)/\(app.desk.total) \(app.t("closedCount"))")
+            PanelHeader(
+                panel: .cases,
+                title: app.t("campaign"),
+                subtitle: app.chrome("closedOf", ["a": "\(list?.campaignSolved ?? app.desk.campaignClosed)", "b": "\(app.desk.campaignTotal)"])
+            )
         } content: {
             if let list {
-                VStack(alignment: .leading, spacing: Metrics.row) {
-                    SectionTitle(text: app.t("campaign"), meta: "\(list.campaignSolved)/\(list.campaign.count)")
-                    ForEach(list.campaign) { row in CaseRowView(row: row) }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 12) {
+                    ForEach(list.campaign) { folder($0) }
                 }
                 VStack(alignment: .leading, spacing: Metrics.row) {
                     SectionTitle(
@@ -21,12 +26,10 @@ struct CaseListView: View {
                     )
                     if list.taken.isEmpty {
                         Card {
-                            EmptyNote(symbol: Panel.board.symbol, text: app.t("takenNone"))
-                            HStack {
-                                Spacer()
-                                Button(app.t("openBoard")) { app.open(.board) }
-                                Spacer()
-                            }
+                            EmptyNote(panel: .board, text: app.t("takenNone"))
+                            Button(app.t("openBoard")) { app.open(.board) }
+                                .buttonStyle(PillStyle())
+                                .frame(maxWidth: .infinity)
                         }
                     } else {
                         ForEach(list.taken) { row in
@@ -49,34 +52,93 @@ struct CaseListView: View {
     private func reload() async {
         list = try? await Engine.caseList(app.lang)
     }
+
+    private func folder(_ row: CaseRow) -> some View {
+        let active = row.folder == .started || row.folder == .almost
+        return Button {
+            app.openCase(row.id)
+        } label: {
+            VStack(spacing: 4) {
+                FolderView(state: row.folder, width: 82).padding(.bottom, 6)
+                Text(row.number).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                Text(row.codename).font(.body.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(CaseStatus.text(row, app))
+                    .font(.caption)
+                    .foregroundStyle(active ? palette.accent : palette.muted)
+            }
+            .padding(.vertical, 16)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity)
+            .background(active ? palette.surface : palette.sunken, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
+                    .strokeBorder(active ? palette.accent : palette.line, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(FolderPress())
+        .disabled(row.state == "locked")
+        .opacity(row.state == "locked" ? 0.7 : 1)
+    }
 }
 
-/// One case file: the brief, the evidence, the decoding table, the hints, and
-/// the box the answer goes in. Reading a contract takes it, as in the web.
+/// A folder lifts a little under the pointer.
+private struct FolderPress: ButtonStyle {
+    @State private var hovering = false
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .offset(y: hovering && !still ? -3 : 0)
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .animation(.easeOut(duration: 0.18), value: hovering)
+            .onHover { hovering = $0 }
+    }
+}
+
+@MainActor
+enum CaseStatus {
+    static func text(_ row: CaseRow, _ app: AppState) -> String {
+        switch row.folder {
+        case .locked: return app.t("locked")
+        case .closed: return app.t("solved")
+        case .new: return app.t("open")
+        case .started, .almost: return app.chrome("slotsOf", ["a": "\(row.filled)", "b": "\(row.slots)"])
+        }
+    }
+}
+
+/// One case file: the brief, the evidence, and twelve places for words.
+/// Reading a contract takes it, as in the web.
 struct CaseDetailView: View {
     let caseID: Int
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var palette
     @State private var detail: CaseDetail?
     @State private var hints: Hints?
-    @State private var phrase = ""
+    @State private var words = Array(repeating: "", count: 12)
+    @State private var known: [Bool] = []
+    @State private var shown = false
     @State private var result: SubmitResult?
     @State private var working = false
     @State private var failure: String?
+    @FocusState private var slot: Int?
+
+    private var filled: Int { zip(words, known).filter { !$0.0.isEmpty && $0.1 }.count }
+    private var phrase: String { words.joined(separator: " ").trimmingCharacters(in: .whitespaces) }
+
+    /// Closed before today: nothing left to type, only to reread.
+    private var finished: Bool { state == "solved" && result == nil && phrase.isEmpty }
+
+    private var folder: FolderState {
+        if state == "solved" { return .closed }
+        if state == "locked" { return .locked }
+        return filled == 0 ? .new : filled < 8 ? .started : .almost
+    }
 
     var body: some View {
         PanelPage {
-            if let detail {
-                PanelHeader(panel: detail.client == nil ? .cases : .board, title: detail.title, subtitle: detail.client) {
-                    HStack(spacing: 10) {
-                        Stars(count: detail.difficulty)
-                        StateBadge(state: state, text: app.t(state))
-                        SigilView(seed: detail.sigil, size: 34)
-                    }
-                }
-            } else {
-                PanelHeader(panel: .cases)
-            }
+            if let detail { header(detail) } else { PanelHeader(panel: .cases) }
         } content: {
             if let failure {
                 NoticeView(notice: Notice(kind: "danger", title: "ERROR", lines: [failure]))
@@ -95,20 +157,52 @@ struct CaseDetailView: View {
             }
         }
         .task(id: "\(caseID)·\(app.lang)") { await load() }
+        .task(id: words) { await keep() }
     }
 
     private var state: String { result?.state ?? detail?.state ?? "open" }
 
-    @ViewBuilder
-    private func content(_ detail: CaseDetail) -> some View {
-        Card {
-            ForEach(Array(detail.brief.enumerated()), id: \.offset) { _, line in
-                Text(line)
-                    .font(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
+    private func header(_ detail: CaseDetail) -> some View {
+        HStack(spacing: 16) {
+            FolderView(state: folder, width: 74)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text([detail.client, detail.number].compactMap { $0 }.joined(separator: " · "))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Stars(count: detail.difficulty)
+                }
+                Text(detail.codename).font(.title.weight(.bold)).lineLimit(1).minimumScaleFactor(0.7)
+                if detail.locked == nil && state != "solved" {
+                    SlotBar(filled: filled, total: words.count).frame(maxWidth: 300)
+                }
+            }
+            Spacer(minLength: 12)
+            if state == "solved" { StateBadge(state: state, text: app.t(state)) }
+            if detail.locked == nil && !finished {
+                Button(app.chrome(shown ? "hideWords" : "showWords")) { shown.toggle() }
+                    .buttonStyle(PillStyle())
+                Button(app.t("derive")) { submit() }
+                    .buttonStyle(PillStyle(prominent: true))
+                    .keyboardShortcut(.return, modifiers: .command)
+                    .disabled(working || phrase.isEmpty)
             }
         }
+    }
+
+    @ViewBuilder
+    private func content(_ detail: CaseDetail) -> some View {
+        let clues = numbered(detail.clues)
+
+        // The verdict comes first: it is what the button was pressed for.
+        if working { WorkingLine(text: app.t("deriving")) }
+        if let result { NoticeStack(notices: result.notices) }
+
+        VStack(alignment: .leading, spacing: 8) { StoryLines(lines: detail.brief) }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(palette.paper, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
 
         if !detail.evidence.isEmpty {
             VStack(alignment: .leading, spacing: Metrics.row) {
@@ -117,11 +211,36 @@ struct CaseDetailView: View {
             }
         }
 
-        if !detail.clues.isEmpty {
+        if clues == nil && !detail.clues.isEmpty {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 SectionTitle(text: app.t("clues"))
                 monoBlock(detail.clues)
             }
+        }
+
+        if !finished {
+        VStack(alignment: .leading, spacing: 10) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 4), spacing: 10) {
+                ForEach(words.indices, id: \.self) { index in
+                    slotCard(index, clue: clues?.clues[index])
+                }
+            }
+            ForEach(clues?.notes ?? [], id: \.self) { HelpText(text: $0) }
+            HelpText(text: app.chrome("slotsHelp"))
+        }
+
+        WaterStrip {
+            Image(systemName: "character.book.closed").foregroundStyle(.secondary)
+        } text: {
+            Text(app.t("wordlistTitle")).font(.callout.weight(.semibold))
+            Text(app.t("wordlistHelp")).font(.callout).foregroundStyle(.secondary)
+        } action: {
+            Button(app.chrome("openIt")) {
+                app.showRail = true
+                app.rail.recall(tab: .words, value: slot.map { words[$0] } ?? "", lang: app.lang)
+            }
+            .buttonStyle(PillStyle())
+        }
         }
 
         if let hints, hints.total > 0 {
@@ -132,29 +251,101 @@ struct CaseDetailView: View {
                     Button(app.t("spendHint")) {
                         Task { self.hints = try? await Engine.useHint(caseID, app.lang) }
                     }
+                    .buttonStyle(PillStyle())
                 } else {
                     HelpText(text: app.t("noHints"))
                 }
             }
         }
 
-        VStack(alignment: .leading, spacing: Metrics.row) {
-            SectionTitle(text: app.t("submit"))
-            PhraseEditor(text: $phrase, placeholder: app.t("seedPlaceholder"))
-            HStack {
-                Button(app.t("derive")) { submit() }
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.return, modifiers: .command)
-                    .disabled(working || phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                if working { WorkingLine(text: app.t("deriving")) }
-            }
-            if let result {
-                NoticeStack(notices: result.notices)
-                if let wallet = result.wallet {
-                    WalletView(wallet: wallet).padding(.top, 8)
-                }
+        if let wallet = result?.wallet { WalletView(wallet: wallet) }
+    }
+
+    /// A clue for one word: what it starts with, when the file says so, and
+    /// the riddle itself.
+    private struct Clue {
+        let shape: String
+        let text: String
+    }
+
+    /// Twelve numbered lines, one a word, become twelve cards; what stands
+    /// before or after them is kept as notes. Anything else stays a block:
+    /// splitting it wrongly would misplace a clue.
+    private func numbered(_ lines: [String]) -> (clues: [Clue], notes: [String])? {
+        var clues: [Clue] = []
+        var notes: [String] = []
+        for line in lines where !line.trimmingCharacters(in: .whitespaces).isEmpty {
+            if let match = line.firstMatch(of: #/^\s*(\d+)[.)]\s+(?:([a-z]_+)\s+)?(.+)$/#), Int(match.1) == clues.count + 1 {
+                clues.append(Clue(shape: match.2.map(String.init) ?? "", text: String(match.3)))
+            } else {
+                // A line between two clues may belong to either.
+                if !clues.isEmpty && clues.count < 12 { return nil }
+                notes.append(line.trimmingCharacters(in: .whitespaces))
             }
         }
+        return clues.count == 12 ? (clues, notes) : nil
+    }
+
+    private func slotCard(_ index: Int, clue: Clue?) -> some View {
+        let focused = slot == index
+        let word = words[index]
+        let hidden = !shown && !focused && !word.isEmpty
+        let unknown = !word.isEmpty && !focused && index < known.count && !known[index]
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 7) {
+                Text(verbatim: "\(index + 1)")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                TextField("", text: $words[index], prompt: Text(clue?.shape ?? ""))
+                    .textFieldStyle(.plain)
+                    .font(.body.monospaced())
+                    .foregroundStyle(hidden ? Color.clear : unknown ? palette.danger : palette.ink)
+                    .autocorrectionDisabled()
+                    .focused($slot, equals: index)
+                    .accessibilityLabel("\(index + 1)")
+                    .onChange(of: words[index]) { _, value in spread(value, from: index) }
+                    .onSubmit { slot = index + 1 < words.count ? index + 1 : nil }
+                    .overlay(alignment: .leading) {
+                        // Always six dots: the length of a word is a clue too.
+                        if hidden { Text("••••••").font(.body.monospaced()).allowsHitTesting(false) }
+                    }
+                if !word.isEmpty && !unknown && !focused {
+                    Image(systemName: "checkmark").font(.caption2).foregroundStyle(.secondary)
+                        .help(app.t("wordlistTitle"))
+                }
+            }
+            if let clue {
+                Text(clue.text)
+                    .font(.system(.callout, design: .serif))
+                    .foregroundStyle(palette.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+            }
+            if unknown {
+                Text(app.chrome("notInList")).font(.caption).foregroundStyle(palette.danger)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: clue == nil ? 0 : 96, alignment: .topLeading)
+        .background(word.isEmpty && !focused ? palette.sunken : palette.surface, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .strokeBorder(focused ? palette.accent : palette.line, lineWidth: 1)
+        )
+        .contentShape(Rectangle())
+        .onTapGesture { slot = index }
+    }
+
+    /// A pasted phrase takes as many places as it has words; a space moves on.
+    private func spread(_ value: String, from index: Int) {
+        guard value.contains(where: \.isWhitespace) else { return }
+        let parts = value.split(whereSeparator: \.isWhitespace).map { $0.lowercased() }
+        let start = parts.count >= words.count ? 0 : index
+        var next = words
+        next[index] = parts.first ?? ""
+        for (offset, part) in parts.enumerated() where start + offset < next.count { next[start + offset] = part }
+        words = next
+        if parts.count == 1 && value.last?.isWhitespace == true { slot = min(index + 1, words.count - 1) }
     }
 
     private func monoBlock(_ lines: [String]) -> some View {
@@ -171,6 +362,8 @@ struct CaseDetailView: View {
     private func load() async {
         do {
             let next = try await Engine.openCase(caseID, app.lang)
+            // A change of language reloads the text, not what was typed.
+            if detail == nil && next.draft.count == words.count { words = next.draft }
             detail = next
             hints = next.hints
             failure = nil
@@ -179,10 +372,20 @@ struct CaseDetailView: View {
         }
     }
 
+    /// Keep the draft a moment after the last key.
+    private func keep() async {
+        guard detail != nil, detail?.locked == nil else { return }
+        known = await Engine.inWordlist(words)
+        try? await Task.sleep(for: .milliseconds(300))
+        guard !Task.isCancelled, state != "solved" else { return }
+        _ = await Engine.caseDraft(caseID, words)
+    }
+
     private func submit() {
         working = true
-        let text = phrase
+        let text = words.filter { !$0.isEmpty }.joined(separator: " ")
         Task {
+            _ = await Engine.caseDraft(caseID, words)
             result = try? await Engine.submitCase(caseID, text, app.lang)
             working = false
         }
@@ -195,15 +398,22 @@ struct BoardView: View {
     @Environment(\.palette) private var palette
     @State private var board: Board?
 
+    private var solved: Int { board?.clients.reduce(0) { $0 + $1.solved } ?? 0 }
+    private var total: Int { board?.clients.reduce(0) { $0 + $1.total } ?? 0 }
+
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .board, title: app.t("board"), subtitle: "8 × 32 = 256 \(app.chrome("contracts"))")
+            PanelHeader(
+                panel: .board,
+                title: app.chrome("eightClients"),
+                subtitle: total > 0 ? app.chrome("closedOf", ["a": "\(solved)", "b": "\(total)"]) : nil
+            )
         } content: {
-            HelpText(text: app.t("clientsHelp"))
             if let board, board.loaded {
-                VStack(spacing: Metrics.row) {
-                    ForEach(board.clients) { client in clientRow(client) }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 4), spacing: 12) {
+                    ForEach(board.clients) { client in card(client) }
                 }
+                HelpText(text: app.t("clientsHelp"))
             } else {
                 WorkingLine(text: app.t("loadingBoard"))
             }
@@ -217,72 +427,77 @@ struct BoardView: View {
         }
     }
 
-    private func clientRow(_ client: ClientCard) -> some View {
+    private func card(_ client: ClientCard) -> some View {
         Button {
             app.path.append(.client(client.slug))
         } label: {
-            VStack(spacing: 10) {
-                HStack(spacing: 12) {
-                    SigilView(seed: client.sigil, size: 32)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(client.name).font(.body.weight(.semibold))
-                        Text(client.kind).font(.caption).foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 8)
-                    Label(client.district, systemImage: "mappin")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    StateBadge(
-                        state: client.solved == client.total && client.total > 0 ? "solved" : "open",
-                        text: "\(client.solved)/\(client.total)"
-                    )
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+            VStack(alignment: .leading, spacing: 4) {
+                PortraitBanner(who: client.who, name: client.person, height: 132).padding(.bottom, 4)
+                HStack {
+                    Text(client.name).lineLimit(1)
+                    Spacer(minLength: 4)
+                    Text(verbatim: "\(client.solved)/\(client.total)").monospacedDigit()
                 }
-                MeterBar(share: Double(client.percent) / 100, height: 3)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                Text(client.person).font(.body.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(client.quote)
+                    .font(.system(.callout, design: .serif))
+                    .foregroundStyle(palette.soft)
+                    .lineLimit(2, reservesSpace: true)
+                HStack(spacing: 8) {
+                    ForEach(Array(client.acts.enumerated()), id: \.offset) { _, state in
+                        FolderView(state: state, width: 26)
+                    }
+                }
+                .padding(.top, 4)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(palette.surface, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(FolderPress())
     }
 }
 
-/// One employer: their creed, their puzzle dialect, and four acts of eight.
+/// One employer: a face, a creed, four acts of eight, and how they hide words.
 struct ClientBoardView: View {
     let slug: String
     @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
     @State private var client: ClientBoard?
+    @State private var chosen: Int?
+
+    private func act(_ client: ClientBoard) -> ClientAct? {
+        client.acts.first { $0.act == chosen }
+            ?? client.acts.first { act in act.cases.contains { $0.state == "open" } }
+            ?? client.acts.first
+    }
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .board, title: client?.name, subtitle: client?.kind) {
-                if let client {
-                    HStack(spacing: 10) {
-                        Label(client.district, systemImage: "mappin")
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                        SigilView(seed: client.sigil, size: 34)
-                    }
-                }
-            }
+            if let client { hero(client) } else { PanelHeader(panel: .board) }
         } content: {
             if let client {
-                Card {
-                    ForEach(Array(client.creed.enumerated()), id: \.offset) { _, line in
-                        Text(line).fixedSize(horizontal: false, vertical: true)
+                let current = act(client)
+                HStack(spacing: 12) {
+                    ForEach(client.acts) { act in folder(act, active: act.act == current?.act) }
+                }
+                if let current {
+                    VStack(alignment: .leading, spacing: Metrics.row) {
+                        SectionTitle(text: current.title, meta: "\(current.solved)/\(current.total)")
+                        ForEach(current.cases) { row in CaseRowView(row: row, showArchetype: true) }
                     }
                 }
-                NoticeView(notice: Notice(kind: "info", title: app.t("dialect"), lines: [client.dialect]))
-                ForEach(client.acts) { act in
-                    VStack(alignment: .leading, spacing: Metrics.row) {
-                        SectionTitle(text: act.title, meta: "\(act.solved)/\(act.total)")
-                        ForEach(act.cases) { row in CaseRowView(row: row, showArchetype: true) }
-                    }
+                WaterStrip {
+                    Image(systemName: "text.magnifyingglass").foregroundStyle(.secondary)
+                } text: {
+                    Text(app.t("dialect")).font(.callout.weight(.semibold))
+                    Text(client.dialect).font(.callout).fixedSize(horizontal: false, vertical: true)
+                } action: {
+                    EmptyView()
                 }
             } else {
                 WorkingLine(text: app.t("loadingBoard"))
@@ -291,5 +506,45 @@ struct ClientBoardView: View {
         .task(id: "\(slug)·\(app.lang)·\(app.revision)") {
             client = try? await Engine.clientBoard(slug, app.lang)
         }
+    }
+
+    private func hero(_ client: ClientBoard) -> some View {
+        HStack(alignment: .top, spacing: 18) {
+            PortraitBanner(who: client.who, name: client.person, height: 170).frame(width: 220)
+            VStack(alignment: .leading, spacing: 7) {
+                Text("\(client.name) · \(client.district) · \(client.kind)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(client.person).font(.system(size: 26, weight: .medium, design: .serif))
+                StoryLines(lines: client.creed)
+                if client.onLine {
+                    Button(app.chrome("call")) { app.openLine(client.who) }
+                        .buttonStyle(PillStyle(prominent: true))
+                        .padding(.top, 4)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .background(palette.siltSoft, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private func folder(_ act: ClientAct, active: Bool) -> some View {
+        Button { chosen = act.act } label: {
+            VStack(spacing: 4) {
+                FolderView(state: act.folder, width: 50)
+                Text(act.title).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(verbatim: "\(act.solved)/\(act.total)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity)
+            .background(active ? palette.surface : palette.sunken, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
+                    .strokeBorder(active ? palette.accent : palette.line, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(FolderPress())
     }
 }

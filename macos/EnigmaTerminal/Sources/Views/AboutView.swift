@@ -1,4 +1,3 @@
-import AppKit
 import SwiftUI
 
 /// What the game is, in the player's language — the web's About text.
@@ -7,21 +6,26 @@ struct AboutView: View {
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .about, title: "ENIGMA TERMINAL", subtitle: app.meta.map { "v\($0.version)" })
+            EmptyView()
         } content: {
-            HStack(alignment: .top, spacing: Metrics.section) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable()
-                    .frame(width: 88, height: 88)
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(Array(app.lexicon.about.enumerated()), id: \.offset) { _, line in
-                        Text(line)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .textSelection(.enabled)
-                    }
+            HeroPanel(art: "folder", folder: .almost) {
+                Text(app.meta.map { "v\($0.version) · macOS" } ?? "").font(.caption).foregroundStyle(.secondary)
+                Text("Enigma Terminal").font(.system(size: 28, weight: .medium, design: .serif))
+                HelpText(text: app.chrome("native"))
+                HStack(spacing: 8) {
+                    Link(app.chrome("source"), destination: URL(string: "https://github.com/legenki/enigma-terminal")!)
+                    Link(app.chrome("web"), destination: URL(string: "https://legenki.github.io/enigma-terminal/")!)
                 }
+                .buttonStyle(PillStyle())
             }
-            HelpText(text: app.chrome("native"))
+            HStack(alignment: .top, spacing: 12) {
+                fact(.decrypt, "realCrypto")
+                fact(.explorer, "liveChain")
+                fact(.cases, "nothingToSteal")
+            }
+            Card { NotifyToggle() }
+            Card { StoryLines(lines: app.lexicon.about) }
+            WaterNote(symbol: "lock", text: app.chrome("neverReal"))
             if let meta = app.meta {
                 Card {
                     PairsView(rows: [
@@ -32,15 +36,14 @@ struct AboutView: View {
                     ])
                 }
             }
-            HStack {
-                Link(destination: URL(string: "https://github.com/legenki/enigma-terminal")!) {
-                    Label(app.chrome("source"), systemImage: "chevron.left.forwardslash.chevron.right")
-                }
-                Link(destination: URL(string: "https://legenki.github.io/enigma-terminal/")!) {
-                    Label(app.chrome("web"), systemImage: "globe")
-                }
-            }
-            .buttonStyle(.bordered)
+        }
+    }
+
+    private func fact(_ panel: Panel, _ key: String) -> some View {
+        Card {
+            PanelIcon(panel: panel, size: 22)
+            Text(app.chrome(key)).font(.callout.weight(.semibold))
+            HelpText(text: app.chrome("\(key)Help"))
         }
     }
 }

@@ -36,6 +36,7 @@ import {
 import { fromHex, toHex } from '../crypto/hash.js';
 import { readHeader } from '../crypto/header.js';
 import { deriveWallet } from '../crypto/wallet.js';
+import { ago, clock, fmtRate, group, stamp } from '../format.js';
 import { pad2, splitAge } from '../heartbeat.js';
 import { addressSigil, caseSigil, mnemonicSigil, sigil } from '../identicon.js';
 import { Journal, maskAddress, maskMnemonic, TOOLS } from '../journal.js';
@@ -208,13 +209,6 @@ export const PANELS = [
   },
 ];
 
-//: A fee rate as people quote it: whole numbers over ten, one decimal under.
-const fmtRate = (rate) => {
-  const value = Number(rate);
-  if (!Number.isFinite(value)) return '—';
-  return value >= 10 ? value.toFixed(0) : value.toFixed(1);
-};
-
 //: Whether each rail window is folded, one key apiece.
 const RAIL_FOLD_KEY = 'enigma-terminal/rail';
 
@@ -223,33 +217,7 @@ const RAIL_FOLD_KEY = 'enigma-terminal/rail';
 const stored = read;
 const store = write;
 
-//: UTC, to the second, the way a chain writes its times.
-const stamp = (seconds) =>
-  `${new Date(Number(seconds) * 1000).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
-
-//: 964 238 rather than 964,238 — the way a chain height is usually set.
-const group = (value) =>
-  Number(value).toLocaleString('en-US').replace(/,/g, ' ');
-
-const AGO = {
-  en: ['just now', 'm ago', 'h ago', 'd ago'],
-  ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
-  es: ['ahora', ' min', ' h', ' d'],
-  pt: ['agora', ' min', ' h', ' d'],
-};
-
-/** How long ago, in the coarsest unit that still says something. */
-const ago = (seconds, lang) => {
-  const words = AGO[lang] || AGO.en;
-  const delta = Math.max(0, Math.floor(Date.now() / 1000) - Number(seconds));
-  if (delta < 60) return words[0];
-  if (delta < 3600) return `${Math.floor(delta / 60)}${words[1]}`;
-  if (delta < 86400) return `${Math.floor(delta / 3600)}${words[2]}`;
-  return `${Math.floor(delta / 86400)}${words[3]}`;
-};
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const clock = (at) => new Date(at).toTimeString().slice(0, 8);
 
 export class GuiApp {
   constructor(

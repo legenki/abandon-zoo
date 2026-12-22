@@ -47,13 +47,24 @@ echo "==> Bundling the contracts board..."
 mkdir -p "${APP_DIR}/Contents/Resources/web/docs/data"
 cp "${ROOT_DIR}/docs/data/contracts.json" "${APP_DIR}/Contents/Resources/web/docs/data/contracts.json"
 
+# 4c. Portraits and hero renders, when the checkout has them. Without them the
+#     app draws initials and glyphs instead.
+if [ -d "${MACOS_DIR}/Resources/portraits" ]; then
+    cp -R "${MACOS_DIR}/Resources/portraits" "${APP_DIR}/Contents/Resources/portraits"
+fi
+
 # 5. Compile Native SwiftUI sources
 echo "==> Compiling Native SwiftUI sources targeting ${TARGET_TRIPLE}..."
+# Collected into an array, so a checkout path with spaces stays one argument.
+SOURCES=()
+while IFS= read -r -d '' source; do
+    SOURCES+=("${source}")
+done < <(find "${MACOS_DIR}/Sources" -name '*.swift' -print0 | sort -z)
 swiftc \
     -target "${TARGET_TRIPLE}" \
     -O \
     -parse-as-library \
-    $(find "${MACOS_DIR}/Sources" -name '*.swift' | sort) \
+    "${SOURCES[@]}" \
     -o "${APP_DIR}/Contents/MacOS/EnigmaTerminal"
 
 chmod +x "${APP_DIR}/Contents/MacOS/EnigmaTerminal"

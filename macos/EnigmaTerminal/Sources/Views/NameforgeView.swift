@@ -52,10 +52,12 @@ struct NameforgeView: View {
         PanelPage {
             PanelHeader(panel: .forge, subtitle: model.estimate?.tier)
         } content: {
-            Text(app.t("forgeIntro"))
-                .fixedSize(horizontal: false, vertical: true)
-
-            VStack(alignment: .leading, spacing: Metrics.row) {
+            HStack(alignment: .center, spacing: 22) {
+                seal
+                VStack(alignment: .leading, spacing: 12) {
+                Text(app.t("forgeIntro"))
+                    .font(.system(.body, design: .serif))
+                    .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 12) {
                     // The stamp always follows a legacy address's leading 1.
                     HStack(spacing: 1) {
@@ -79,7 +81,7 @@ struct NameforgeView: View {
                     .background(palette.sunken, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
                     Button(app.t("forgeStart"), action: start)
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(PillStyle(prominent: true))
                         .disabled(model.estimate?.stamp == nil || model.running)
                 }
                 OptionRow(label: app.t("forgeCase")) {
@@ -90,7 +92,12 @@ struct NameforgeView: View {
                     .help(model.anyCase ? app.t("forgeCaseAnyHelp") : app.t("forgeCaseExactHelp"))
                 }
                 .onChange(of: model.anyCase) { _, _ in reprice() }
+                }
             }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(palette.paper, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
 
             if let estimate = model.estimate { readout(estimate) }
 
@@ -104,8 +111,20 @@ struct NameforgeView: View {
             HelpText(text: app.t("forgeHelp"))
         }
         .task(id: app.lang) { await model.price(lang: app.lang) }
-        .onAppear(perform: takeHandoff)
-        .onChange(of: app.handoff) { _, _ in takeHandoff() }
+        .onHandoff(.forge, perform: receive)
+    }
+
+    /// The stamp as it will read.
+    private var seal: some View {
+        VStack(spacing: 6) {
+            PanelIcon(panel: .forge, size: 42)
+            Text(verbatim: "1\(model.name)").font(.title3.weight(.bold)).lineLimit(1).minimumScaleFactor(0.5)
+            Text(verbatim: "BASE58").font(.caption2).foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .frame(width: 150, height: 150)
+        .background(palette.siltSoft, in: Circle())
+        .overlay(Circle().strokeBorder(palette.silt, lineWidth: 2))
     }
 
     private func reprice() {
@@ -117,8 +136,7 @@ struct NameforgeView: View {
         Task { await model.start(lang: app.lang) }
     }
 
-    private func takeHandoff() {
-        guard let handoff = app.take(.forge) else { return }
+    private func receive(_ handoff: Handoff) {
         model.name = handoff.value
         reprice()
     }

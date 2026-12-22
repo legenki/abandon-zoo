@@ -10,16 +10,19 @@ final class ExplorerModel: ObservableObject {
     @Published var failure: Notice?
     @Published var working = false
     private var loadedHeight: Int?
+    private var loadedLang: String?
 
     /// The overview: the tip, then the pool, then proof of work, each as it lands.
     func overview(lang: String, height: Int?) async {
         if lookup != nil { return }
-        if tip != nil && height != nil && height == loadedHeight { return }
+        // The cards are localised by the core, so a new language is a reload too.
+        if tip != nil && height != nil && height == loadedHeight && lang == loadedLang { return }
         working = true
         failure = nil
         do {
             tip = try await Engine.explorerTip(lang)
             loadedHeight = tip?.height
+            loadedLang = lang
             pool = try? await Engine.explorerPool(lang)
             pow = try? await Engine.explorerPow(lang)
         } catch {
@@ -49,6 +52,7 @@ final class ExplorerModel: ObservableObject {
         query = ""
         lookup = nil
         loadedHeight = nil
+        loadedLang = nil
         await overview(lang: lang, height: nil)
     }
 }
@@ -66,11 +70,11 @@ struct ExplorerView: View {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 HStack {
                     TextField(app.t("explorerPlaceholder"), text: $model.query)
-                        .textFieldStyle(.roundedBorder)
+                        .modifier(FieldStyle())
                         .font(.body.monospaced())
                         .onSubmit(run)
                     Button(app.t("lookUp"), action: run)
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(PillStyle(prominent: true))
                     if model.lookup != nil {
                         Button {
                             Task { await model.reset(lang: app.lang) }
@@ -97,6 +101,10 @@ struct ExplorerView: View {
                 }
             } else {
                 PulseCard(clock: app.clock, pool: model.pool)
+                BlockStrip(clock: app.clock) { height in
+                    model.query = "\(height)"
+                    run()
+                }
                 if let tip = model.tip { blockCard(tip) }
                 if let pool = model.pool { poolCard(pool) }
                 if let pow = model.pow { powCard(pow) }
@@ -274,41 +282,21 @@ struct PulseCard: View {
     @Environment(\.palette) private var palette
 
     var body: some View {
-        Card {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(app.t("lastBlock")).font(.caption).foregroundStyle(.secondary)
-                    Text(clock.heightText).font(.system(size: 30, weight: .semibold, design: .monospaced))
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(app.t("sinceLastBlock")).font(.caption).foregroundStyle(.secondary)
-                    HStack(spacing: 12) {
-                        ForEach(Array(split.enumerated()), id: \.offset) { _, field in
-                            VStack(spacing: 0) {
-                                Text(field.0).font(.system(size: 30, weight: .semibold, design: .monospaced))
-                                    .foregroundStyle(palette.accent)
-                                Text(field.1).font(.caption2).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                }
-            }
-            Divider().overlay(palette.line)
-            HStack {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(pool?.count ?? "—").font(.title3.monospaced().weight(.semibold))
-                    Text(app.t("poolTransactions")).font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 1) {
+        HeroPanel(art: "chain") {
+            Text(app.t("lastBlock")).font(.caption).foregroundStyle(.secondary)
+            Text(clock.heightText).font(.system(size: 32, weight: .semibold)).monospacedDigit()
+            HStack(spacing: 14) {
+                ForEach(Array(split.enumerated()), id: \.offset) { _, field in
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(pool?.rate ?? "—").font(.title3.monospaced().weight(.semibold))
-                        Text("s/vByte").font(.caption).foregroundStyle(.secondary)
+                        Text(field.0).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(palette.accent)
+                        Text(field.1).font(.caption).foregroundStyle(.secondary)
                     }
-                    Text(app.t("bestFee")).font(.caption).foregroundStyle(.secondary)
                 }
             }
+            .help(app.t("sinceLastBlock"))
+            Text("\(app.t("poolTransactions")): \(pool?.count ?? "—") · \(app.t("bestFee")): \(pool?.rate ?? "—") s/vByte")
+                .font(.system(.callout, design: .serif))
+                .foregroundStyle(palette.soft)
         }
     }
 
@@ -340,5 +328,42 @@ struct Bars: View {
             }
         }
         .frame(height: 64)
+    }
+}
+
+/// The last five blocks, and who wrote on each.
+private struct BlockStrip: View {
+    @ObservedObject var clock: ChainClock
+    let open: (Int) -> Void
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @State private var names: [Int: String] = [:]
+
+    var body: some View {
+        if let tip = clock.height {
+            HStack(spacing: 10) {
+                ForEach((tip - 4)...tip, id: \.self) { height in
+                    Button { open(height) } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(ChainClock.group(height)).font(.callout.weight(.semibold)).monospacedDigit()
+                            Text(names[height] ?? "—").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        .padding(11)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(height == tip ? palette.surface : palette.sunken, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                .strokeBorder(height == tip ? palette.accent : palette.line, lineWidth: 1)
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .task(id: "\(app.lang)·\(app.revision)·\(tip)") {
+                guard let feed = try? await Engine.today(app.lang).feed else { return }
+                names = Dictionary(feed.compactMap { beat in beat.height.map { ($0, beat.name) } }, uniquingKeysWith: { first, _ in first })
+            }
+        }
     }
 }

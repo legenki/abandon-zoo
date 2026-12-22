@@ -21,27 +21,36 @@ final class DecryptModel: ObservableObject {
 struct DecryptView: View {
     @ObservedObject var model: DecryptModel
     @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
     @State private var askingEntropy = false
     @State private var entropy = ""
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .decrypt, subtitle: "BIP-39 · BIP-32 · BIP-44/49/84")
+            EmptyView()
         } content: {
-            VStack(alignment: .leading, spacing: Metrics.row) {
-                SectionTitle(text: app.t("seedLabel"))
+            HeroPanel(art: "key") {
+                Text("BIP-39 · BIP-32 · BIP-44/49/84").font(.caption).foregroundStyle(.secondary)
+                Text(app.chrome("oneKey")).font(.system(size: 26, weight: .medium, design: .serif))
                 PhraseEditor(text: $model.phrase, placeholder: app.t("seedPlaceholder"))
                 HStack {
                     Button(app.t("derive")) { Task { await model.run(lang: app.lang) } }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(PillStyle(prominent: true))
                         .keyboardShortcut(.return, modifiers: .command)
                         .disabled(model.working || model.phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     Button(app.t("fromEntropy")) { askingEntropy = true }
                         .popover(isPresented: $askingEntropy, arrowEdge: .bottom) { entropyPrompt }
                     if model.working { WorkingLine(text: app.t("deriving")) }
                 }
-                HelpText(text: app.t("decryptHelp"))
             }
+            HStack(spacing: 10) {
+                step("pipeWords", "BIP-39")
+                step("pipeSum", "SHA-256")
+                step("pipeSeed", "PBKDF2 × 2048")
+                step("pipeKey", "secp256k1")
+                step("pipeAddress", "BIP-44/49/84")
+            }
+            HelpText(text: app.t("decryptHelp"))
 
             if let warning = model.warning { NoticeView(notice: warning) }
 
@@ -52,16 +61,29 @@ struct DecryptView: View {
                 }
                 if let wallet = result.wallet { WalletView(wallet: wallet) }
             }
+            WaterNote(symbol: "lock", text: app.chrome("neverReal"))
         }
-        .onAppear(perform: takeHandoff)
-        .onChange(of: app.handoff) { _, _ in takeHandoff() }
+        .onHandoff(.decrypt, perform: receive)
+    }
+
+    /// The road from words to an address; it lights once a phrase has walked it.
+    private func step(_ key: String, _ detail: String) -> some View {
+        let done = model.result?.wallet != nil
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(app.chrome(key)).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(done ? palette.accent : palette.line, lineWidth: 1))
     }
 
     private var entropyPrompt: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(app.t("entropyPrompt")).font(.callout)
             TextField("00000000000000000000000000000000", text: $entropy)
-                .textFieldStyle(.roundedBorder)
+                .modifier(FieldStyle())
                 .font(.body.monospaced())
                 .frame(width: 320)
                 .onSubmit(useEntropy)
@@ -69,7 +91,7 @@ struct DecryptView: View {
                 Spacer()
                 Button(app.chrome("cancel")) { askingEntropy = false }
                 Button(app.t("derive"), action: useEntropy)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillStyle(prominent: true))
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -91,8 +113,7 @@ struct DecryptView: View {
         }
     }
 
-    private func takeHandoff() {
-        guard let handoff = app.take(.decrypt) else { return }
+    private func receive(_ handoff: Handoff) {
         if handoff.masked {
             model.result = nil
             model.warning = Notice(kind: "warn", title: app.t("maskedNote"), lines: [])

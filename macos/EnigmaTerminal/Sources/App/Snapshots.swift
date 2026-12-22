@@ -19,17 +19,56 @@ enum Snapshots {
             if scenario {
                 await runScenario(app, dir)
             } else {
-                for mode in [DaylightMode.light, .dark] {
+                if app.digest != nil {
+                    if let sheet = NSApp.windows.compactMap(\.attachedSheet).first { capture("\(dir)/digest.png", window: sheet) }
+                    app.digest = nil
+                }
+                let light = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_MODE"]
+                for mode in [DaylightMode.light, .dark] where light == nil || light == mode.rawValue {
                     app.daylight = mode
                     for panel in Panel.allCases where only == nil || only == panel.rawValue {
                         app.open(panel)
-                        try? await Task.sleep(for: .seconds(panel == .explorer || panel == .terminal ? 7 : 2.5))
+                        try? await Task.sleep(for: .seconds(panel == .explorer || panel == .terminal ? 5 : 1.6))
                         capture("\(dir)/\(mode.rawValue)-\(panel.rawValue).png")
                     }
+                    if only == nil || only == "detail" { await captureDetails(app, "\(dir)/\(mode.rawValue)") }
                     await capturePanes(app, "\(dir)/\(mode.rawValue)-panes.png")
                 }
             }
-            NSApp.terminate(nil)
+            // An open sheet would hold a polite quit back.
+            exit(0)
+        }
+    }
+
+    /// The pages behind the pages: a case, an employer, a banner, a sheet.
+    private static func captureDetails(_ app: AppState, _ prefix: String) async {
+        app.show(.cases, [.caseFile(5)])
+        try? await Task.sleep(for: .seconds(2.5))
+        capture("\(prefix)-case.png")
+        app.show(.board, [.client("martillero")])
+        try? await Task.sleep(for: .seconds(2.5))
+        capture("\(prefix)-client.png")
+        app.open(.random)
+        await app.random.generate(lang: app.lang)
+        try? await Task.sleep(for: .seconds(1))
+        capture("\(prefix)-random-result.png")
+        app.open(.archive)
+        app.archive.query = "слов"
+        await app.archive.run(lang: app.lang)
+        try? await Task.sleep(for: .seconds(1))
+        capture("\(prefix)-archive-result.png")
+        app.open(.desk)
+        try? await Task.sleep(for: .seconds(1.5))
+        app.banner = (try? await Engine.today(app.lang))?.feed.first
+        try? await Task.sleep(for: .seconds(1.5))
+        capture("\(prefix)-banner.png")
+        app.banner = nil
+        if let view = try? await Engine.paper("statute", app.lang) {
+            app.sheet = .paper(view)
+            try? await Task.sleep(for: .seconds(2))
+            if let sheet = NSApp.windows.compactMap(\.attachedSheet).first { capture("\(prefix)-paper.png", window: sheet) }
+            app.sheet = nil
+            try? await Task.sleep(for: .seconds(1))
         }
     }
 
@@ -78,8 +117,8 @@ enum Snapshots {
         capture("\(dir)/s7-journal.png")
     }
 
-    private static func capture(_ path: String) {
-        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil }),
+    private static func capture(_ path: String, window: NSWindow? = nil) {
+        guard let window = window ?? NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil }),
               let frame = window.contentView?.superview ?? window.contentView,
               let rep = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) else { return }
         frame.cacheDisplay(in: frame.bounds, to: rep)

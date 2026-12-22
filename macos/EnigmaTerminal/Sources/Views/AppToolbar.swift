@@ -1,26 +1,44 @@
 import SwiftUI
 
-/// The window's toolbar: the block clock in the middle, the light, the
-/// language, the block sound and the tools rail on the right — the controls
-/// the web build keeps in its top strip.
+/// The window's toolbar: the block clock in the middle; the light, the
+/// language, unread messages and the tools rail on the right.
 struct AppToolbar: ToolbarContent {
     @EnvironmentObject private var app: AppState
 
     var body: some ToolbarContent {
+        ToolbarItem(placement: .navigation) {
+            if !app.path.isEmpty {
+                Button(action: app.back) {
+                    Label(app.chrome("back"), systemImage: "chevron.left")
+                }
+                .keyboardShortcut("[", modifiers: .command)
+                .help("\(app.chrome("back")) — ⌘[")
+            }
+        }
+
+        if app.path.isEmpty {
+            ToolbarItem(placement: .navigation) {
+                Text(app.panel.label(app.lang)).font(.headline).padding(.horizontal, 6)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        }
+
         ToolbarItem(placement: .principal) {
             BlockPulse(clock: app.clock)
         }
 
         ToolbarItemGroup(placement: .primaryAction) {
-            Picker(app.chrome("daylight"), selection: $app.daylight) {
-                ForEach(DaylightMode.allCases) { mode in
-                    Label(app.chrome(mode.rawValue), systemImage: mode.symbol)
-                        .labelStyle(.iconOnly)
-                        .help(app.chrome(mode.rawValue))
-                        .tag(mode)
+            Menu {
+                Picker(app.chrome("daylight"), selection: $app.daylight) {
+                    ForEach(DaylightMode.allCases) { mode in
+                        Label(app.chrome(mode.rawValue), systemImage: mode.symbol).tag(mode)
+                    }
                 }
+                .pickerStyle(.inline)
+            } label: {
+                Label(app.chrome(app.daylight.rawValue), systemImage: app.daylight.symbol)
+                    .labelStyle(.titleAndIcon)
             }
-            .pickerStyle(.segmented)
             .help(app.chrome("daylight"))
 
             Menu {
@@ -36,11 +54,16 @@ struct AppToolbar: ToolbarContent {
             }
             .help(app.chrome("language"))
 
-            Toggle(isOn: $app.soundOn) {
-                Label(app.chrome("sound"), systemImage: app.soundOn ? "bell.fill" : "bell.slash")
+            Button {
+                app.openLine(nil)
+            } label: {
+                if app.desk.unread > 0 {
+                    Label("\(app.desk.unread)", systemImage: "bell.badge").labelStyle(.titleAndIcon)
+                } else {
+                    Label(Panel.line.label(app.lang), systemImage: "bell")
+                }
             }
-            .toggleStyle(.button)
-            .help(app.chrome("sound"))
+            .help(Panel.line.label(app.lang))
 
             Button {
                 app.showRail.toggle()

@@ -41,10 +41,13 @@ struct JournalView: View {
             filters
             if let model {
                 if model.entries.isEmpty {
-                    EmptyNote(symbol: Panel.journal.symbol, text: app.t("emptyJournal"))
+                    EmptyNote(panel: .journal, text: app.t("emptyJournal"))
                 } else {
-                    LazyVStack(spacing: 6) {
-                        ForEach(model.entries) { entry in row(entry) }
+                    LazyVStack(alignment: .leading, spacing: 6) {
+                        ForEach(days(model.entries), id: \.0) { day, entries in
+                            SectionTitle(text: title(day), meta: "\(entries.count)").padding(.top, 8)
+                            ForEach(entries) { entry in row(entry) }
+                        }
                     }
                 }
             } else {
@@ -64,6 +67,19 @@ struct JournalView: View {
 
     private func reload() async {
         model = try? await Engine.journal(filter, app.lang)
+    }
+
+    /// Entries come newest first (pinned ones may lead); a day keeps that order.
+    private func days(_ entries: [JournalEntry]) -> [(Date, [JournalEntry])] {
+        Dictionary(grouping: entries) { Calendar.current.startOfDay(for: Date(timeIntervalSince1970: $0.at / 1000)) }
+            .sorted { $0.key > $1.key }
+            .map { ($0.key, $0.value) }
+    }
+
+    private func title(_ day: Date) -> String {
+        if Calendar.current.isDateInToday(day) { return app.chrome("today") }
+        if Calendar.current.isDateInYesterday(day) { return app.chrome("yesterday") }
+        return day.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: app.lang)))
     }
 
     private var filters: some View {

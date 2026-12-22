@@ -92,7 +92,7 @@ private struct RailContent: View {
     private var wordlist: some View {
         VStack(alignment: .leading, spacing: 8) {
             TextField(app.t("wordPlaceholder"), text: $model.wordsQuery)
-                .textFieldStyle(.roundedBorder)
+                .modifier(FieldStyle())
                 .font(.body.monospaced())
                 .onChange(of: model.wordsQuery) { _, _ in
                     Task { await model.lookUp(lang: app.lang) }
@@ -129,7 +129,7 @@ private struct RailContent: View {
             )
             HStack {
                 Button(app.t("findCandidates")) { Task { await model.complete(lang: app.lang) } }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillStyle(prominent: true))
                     .disabled(model.searching)
                 if model.searching { ProgressView().controlSize(.small) }
             }

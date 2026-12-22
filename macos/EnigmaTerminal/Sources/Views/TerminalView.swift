@@ -55,6 +55,12 @@ final class TerminalModel: ObservableObject {
         await run(trimmed, lang: lang)
     }
 
+    /// A command from a button: echoed and run, leaving the prompt as typed.
+    func quick(_ command: String, lang: String) async {
+        append([TermSegment(text: Self.prompt, style: "prompt"), TermSegment(text: command, style: "command")])
+        await run(command, lang: lang)
+    }
+
     func run(_ command: String, lang: String) async {
         busy += 1
         await Engine.termRun(command, lang)
@@ -83,35 +89,18 @@ final class TerminalModel: ObservableObject {
 }
 
 /// The command line — the web Engine, every command of it, drawn natively.
+///
+/// The screen itself is always night, whatever the hour: it is a terminal.
 struct TerminalView: View {
     @ObservedObject var model: TerminalModel
     @EnvironmentObject private var app: AppState
-    @Environment(\.palette) private var palette
+    @Environment(\.palette) private var page
+    private let palette = Palette.night
     @FocusState private var focused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            PanelHeader(panel: .terminal, subtitle: app.desk.node) {
-                HStack(spacing: 6) {
-                    ForEach(["HELP", "CASES", "STATUS", "JOURNAL"], id: \.self) { command in
-                        Button(command) { quick(command) }
-                    }
-                    Button {
-                        model.clear()
-                    } label: {
-                        Label(app.chrome("clear"), systemImage: "trash")
-                    }
-                    .keyboardShortcut("l", modifiers: .command)
-                    .help("\(app.chrome("clear")) — ⌘L")
-                }
-                .controlSize(.small)
-            }
-            .padding(.horizontal, Metrics.page)
-            .padding(.vertical, 14)
-            .background(palette.bg)
-
-            Divider()
-
+            VStack(spacing: 0) {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 2) {
@@ -161,24 +150,52 @@ struct TerminalView: View {
                 Button(app.chrome("run")) {
                     Task { await model.submit(lang: app.lang) }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(PillStyle(prominent: true))
                 .controlSize(.small)
                 .disabled(model.input.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 10)
             .background(palette.surface)
+            }
+            .environment(\.colorScheme, .dark)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(page.line, lineWidth: 1))
+
+            HStack(spacing: 8) {
+                Text(app.chrome("fitting")).font(.caption).foregroundStyle(.secondary)
+                ForEach(fitting, id: \.self) { command in
+                    Button(command) { quick(command) }
+                        .buttonStyle(PillStyle())
+                        .font(.caption.monospaced())
+                }
+                Spacer(minLength: 0)
+                Button {
+                    model.clear()
+                } label: {
+                    Label(app.chrome("clear"), systemImage: "trash")
+                }
+                .buttonStyle(PillStyle())
+                .keyboardShortcut("l", modifiers: .command)
+                .help("\(app.chrome("clear")) — ⌘L")
+            }
+            .padding(.top, 12)
         }
-        .background(palette.bg)
+        .padding(16)
+        .background(page.bg)
         .task {
             focused = true
             await model.boot(lang: app.lang)
         }
     }
 
+    /// Commands worth pressing now, from what the desk already knows.
+    private var fitting: [String] {
+        (app.desk.papers > 0 ? ["PAPERS"] : []) + ["CASES", "STATUS", "JOURNAL", "ACTA", "HELP"]
+    }
+
     private func quick(_ command: String) {
-        model.input = command
-        Task { await model.submit(lang: app.lang) }
+        Task { await model.quick(command, lang: app.lang) }
     }
 
     /// The web terminal's styles, read off the daylight palette so the screen

@@ -9,15 +9,21 @@ struct ContentView: View {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 210, ideal: 232, max: 300)
         } detail: {
-            NavigationStack(path: $app.path) {
-                PanelHost(panel: app.panel)
-                    .navigationDestination(for: Route.self) { route in
-                        switch route {
-                        case .caseFile(let id): CaseDetailView(caseID: id)
-                        case .client(let slug): ClientBoardView(slug: slug)
-                        }
+            // The page, or the last thing pushed onto it — drawn from state,
+            // the way the web build swaps a panel for its drill-down. A
+            // NavigationStack in the split view's detail ignored a path set
+            // together with a page switch, so the stack is the app's own.
+            Group {
+                if let route = app.path.last {
+                    switch route {
+                    case .caseFile(let id): CaseDetailView(caseID: id)
+                    case .client(let slug): ClientBoardView(slug: slug)
                     }
+                } else {
+                    PanelHost(panel: app.panel)
+                }
             }
+            .id(app.path.last.map { "\(app.panel)·\($0)" } ?? app.panel.rawValue)
             .frame(minWidth: 560, minHeight: 480)
         }
         .inspector(isPresented: $app.showRail) {
@@ -25,6 +31,7 @@ struct ContentView: View {
                 .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
         }
         .toolbar { AppToolbar() }
+        .overlay(alignment: .bottomTrailing) { BeatBanner() }
         .toolbar(removing: .title)
         .navigationTitle(app.panel.label(app.lang))
         .environment(\.palette, app.palette)
@@ -36,6 +43,8 @@ struct ContentView: View {
                     .background(.background)
             }
         }
+        .sheet(item: $app.sheet) { ReadingView(sheet: $0) }
+        .sheet(item: $app.digest) { DigestView(digest: $0) }
         .task {
             await app.start()
             #if SNAPSHOTS
@@ -53,6 +62,8 @@ struct PanelHost: View {
     var body: some View {
         Group {
             switch panel {
+            case .desk: TodayView()
+            case .line: LineView()
             case .terminal: TerminalView(model: app.terminal)
             case .cases: CaseListView()
             case .board: BoardView()

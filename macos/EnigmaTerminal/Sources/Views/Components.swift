@@ -3,7 +3,7 @@ import SwiftUI
 
 // One vocabulary for every page. Spacing runs on a 4-point grid (8 between
 // rows, 14 inside a card, 20 between sections, 24 around a page); cards are
-// 10-point continuous rounded rectangles on the palette's surface with a
+// 14-point continuous rounded rectangles on the palette's surface with a
 // hairline; text uses the system styles, and anything a person may want to
 // copy — phrases, keys, addresses, hashes — is monospaced and selectable.
 
@@ -12,35 +12,13 @@ enum Metrics {
     static let section: CGFloat = 20
     static let card: CGFloat = 14
     static let row: CGFloat = 8
-    static let radius: CGFloat = 10
-    static let readable: CGFloat = 860
+    static let radius: CGFloat = 14
+    static let readable: CGFloat = 980
 }
 
 // MARK: - Page furniture
 
-/// A page's icon: its SF Symbol, white on its own colour, in a squircle.
-struct PanelIcon: View {
-    let panel: Panel
-    var size: CGFloat = 20
-
-    var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-            .fill(panel.tile.gradient)
-            .frame(width: size, height: size)
-            .overlay(
-                Image(systemName: panel.symbol)
-                    .font(.system(size: size * 0.52, weight: .semibold))
-                    .foregroundStyle(.white)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-                    .strokeBorder(.black.opacity(0.08), lineWidth: 0.5)
-            )
-            .accessibilityHidden(true)
-    }
-}
-
-/// The top of every page: icon, title, a line of state, and its actions.
+/// The top of every page: title, a line of state, and its actions.
 struct PanelHeader<Trailing: View>: View {
     let panel: Panel
     var title: String? = nil
@@ -50,10 +28,9 @@ struct PanelHeader<Trailing: View>: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            PanelIcon(panel: panel, size: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title ?? panel.label(app.lang))
-                    .font(.title2.weight(.semibold))
+                    .font(.title.weight(.bold))
                     .lineLimit(1)
                 if let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
@@ -91,6 +68,7 @@ struct PanelPage<Header: View, Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .center)
         }
         .scrollContentBackground(.hidden)
+        .buttonStyle(PillStyle())
         .background(palette.bg)
     }
 }
@@ -149,14 +127,19 @@ struct HelpText: View {
 
 /// Nothing to show yet.
 struct EmptyNote: View {
-    let symbol: String
+    var symbol: String? = nil
+    var panel: Panel? = nil
     let text: String
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol)
-                .font(.system(size: 28, weight: .light))
-                .foregroundStyle(.tertiary)
+            if let panel {
+                PanelIcon(panel: panel, size: 36).opacity(0.7)
+            } else if let symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: 28, weight: .light))
+                    .foregroundStyle(.tertiary)
+            }
             Text(text)
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -271,6 +254,7 @@ struct PairsView: View {
 /// Numbered words, the web's `.word-grid`.
 struct WordGrid: View {
     let words: [String]
+    var hidden = false
     var startAt = 1
     var onTap: ((Int) -> Void)? = nil
     @Environment(\.palette) private var palette
@@ -283,7 +267,7 @@ struct WordGrid: View {
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .frame(minWidth: 22, alignment: .trailing)
-                    Text(word)
+                    Text(hidden ? "••••••" : word)
                         .font(.body.monospaced())
                         .textSelection(.enabled)
                     Spacer(minLength: 0)
@@ -435,7 +419,7 @@ struct PhraseEditor: View {
 
 // MARK: - Case rows
 
-/// One case on a list: sigil, number, name, employer, difficulty, state.
+/// One case on a list: folder, number, name, employer, difficulty, state.
 struct CaseRowView: View {
     let row: CaseRow
     var showArchetype = false
@@ -449,7 +433,7 @@ struct CaseRowView: View {
                 if row.state != "locked" { app.openCase(row.id) }
             } label: {
                 HStack(spacing: 10) {
-                    SigilView(seed: row.sigil, size: 26)
+                    FolderView(state: row.folder, width: 34)
                     Text(row.number)
                         .font(.callout.monospacedDigit())
                         .foregroundStyle(.secondary)
@@ -468,7 +452,11 @@ struct CaseRowView: View {
                             .foregroundStyle(.secondary)
                     }
                     Stars(count: row.difficulty)
-                    StateBadge(state: row.state, text: app.t(row.state))
+                    if row.folder == .started || row.folder == .almost {
+                        Text(CaseStatus.text(row, app)).font(.callout).foregroundStyle(palette.accent)
+                    } else {
+                        StateBadge(state: row.state, text: app.t(row.state))
+                    }
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tertiary)
@@ -511,5 +499,28 @@ struct OptionRow<Control: View>: View {
                 .pickerStyle(.segmented)
                 .fixedSize()
         }
+    }
+}
+
+/// Answers a handoff meant for this page — on arrival, or while it is open.
+private struct HandoffReceiver: ViewModifier {
+    let panel: Panel
+    let perform: (Handoff) -> Void
+    @EnvironmentObject private var app: AppState
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear(perform: receive)
+            .onChange(of: app.handoff) { _, _ in receive() }
+    }
+
+    private func receive() {
+        if let handoff = app.take(panel) { perform(handoff) }
+    }
+}
+
+extension View {
+    func onHandoff(_ panel: Panel, perform: @escaping (Handoff) -> Void) -> some View {
+        modifier(HandoffReceiver(panel: panel, perform: perform))
     }
 }

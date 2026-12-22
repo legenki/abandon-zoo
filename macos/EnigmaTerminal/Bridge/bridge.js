@@ -47,6 +47,7 @@ import { fromHex, toHex } from '../../../docs/js/crypto/hash.js';
 import { readHeader } from '../../../docs/js/crypto/header.js';
 import { deriveWallet } from '../../../docs/js/crypto/wallet.js';
 import { Engine } from '../../../docs/js/engine.js';
+import { ago, clock, fmtRate, group, stamp } from '../../../docs/js/format.js';
 import { ABOUT, T, t, tf } from '../../../docs/js/gui/text.js';
 import { Heartbeat } from '../../../docs/js/heartbeat.js';
 import {
@@ -92,6 +93,7 @@ import {
   filedLine,
   filingLine,
   floodLeft,
+  isUnread,
   moreActaHints,
   notes,
   paperById,
@@ -107,6 +109,8 @@ import {
   useActaHint,
   witnessIds,
 } from '../../../docs/js/story.js';
+import { unread } from './beats.js';
+import { face, Play, SLOTS } from './play.js';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -123,36 +127,6 @@ const note = (kind, title = '', ...lines) => ({
     .filter((line) => line !== null && line !== undefined && line !== '')
     .map(String),
 });
-
-const group = (value) =>
-  Number(value).toLocaleString('en-US').replace(/,/g, ' ');
-
-const fmtRate = (rate) => {
-  const value = Number(rate);
-  if (!Number.isFinite(value)) return '—';
-  return value >= 10 ? value.toFixed(0) : value.toFixed(1);
-};
-
-const stamp = (seconds) =>
-  `${new Date(Number(seconds) * 1000).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
-
-const AGO = {
-  en: ['just now', 'm ago', 'h ago', 'd ago'],
-  ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
-  es: ['ahora', ' min', ' h', ' d'],
-  pt: ['agora', ' min', ' h', ' d'],
-};
-
-const ago = (seconds, lang) => {
-  const words = AGO[lang] || AGO.en;
-  const delta = Math.max(0, Math.floor(Date.now() / 1000) - Number(seconds));
-  if (delta < 60) return words[0];
-  if (delta < 3600) return `${Math.floor(delta / 60)}${words[1]}`;
-  if (delta < 86400) return `${Math.floor(delta / 3600)}${words[2]}`;
-  return `${Math.floor(delta / 86400)}${words[3]}`;
-};
-
-const clock = (at) => new Date(at).toTimeString().slice(0, 8);
 
 //: The seeds app.js hands to minidenticon, so a sigil drawn natively is the
 //: same picture the browser draws for the same thing.
@@ -172,6 +146,7 @@ const errorText = (error) => String(error?.message || error || 'ERROR');
 
 const progress = new ProgressStore();
 const journal = new Journal();
+const play = new Play(progress);
 const chain = new ChainClient();
 //: The GUI's explorer client; its rate limit is its own, as in the browser.
 const chainExplorer = new ExplorerClient();
@@ -263,6 +238,9 @@ function desk() {
     operator: META.operator,
     contractsLoaded: contractsLoaded(),
     tip: chainTip(),
+    unread: unread(play.state.beats),
+    papers: play.unreadPapers().length,
+    water: play.water(),
   };
 }
 
@@ -312,6 +290,8 @@ function closeAndReport(caseFile, wallet, lang, { blind = false } = {}) {
     blind,
   });
   if (closed.first) {
+    play.closed(caseFile);
+    if (closed.leveneCalls) play.leveneRings();
     log(
       'case',
       `${t('caseWord', lang)} ${caseFile.id} — ${pick(caseFile.codename, lang)}`,
@@ -369,6 +349,9 @@ function caseRow(caseFile, lang, { droppable = false } = {}) {
     state,
     sigil: sigils.forCase(caseFile),
     droppable: droppable && state !== 'solved',
+    folder: play.folder(caseFile),
+    filled: play.filled(caseFile.id),
+    slots: SLOTS,
   };
 }
 
@@ -415,6 +398,10 @@ function board(lang) {
         total: cases.length,
         percent: cases.length ? Math.round((solved / cases.length) * 100) : 0,
         sigil: sigils.forClient(client.slug),
+        ...face(client.slug, lang),
+        acts: [1, 2, 3, 4].map((act) =>
+          play.actFolder(cases.filter((entry) => entry.act === act)),
+        ),
       };
     }),
   };
@@ -433,6 +420,8 @@ function clientBoard(slug, lang) {
     creed: pick(client.creed, lang) || [],
     dialect: pick(client.dialect, lang) || '',
     sigil: sigils.forClient(slug),
+    ...face(slug, lang),
+    onLine: play.reachable(slug),
     acts: [1, 2, 3, 4].map((act) => {
       const inAct = cases.filter((entry) => entry.act === act);
       return {
@@ -440,6 +429,7 @@ function clientBoard(slug, lang) {
         title: `${act}. ${client.acts[lang]?.[act - 1] ?? client.acts.en[act - 1]}`,
         solved: inAct.filter((entry) => progress.isSolved(entry.id)).length,
         total: inAct.length,
+        folder: play.actFolder(inAct),
         cases: inAct.map((entry) => caseRow(entry, lang)),
       };
     }),
@@ -471,6 +461,7 @@ function openCase(id, lang) {
     });
     emit('changed', { progress: true });
   }
+  if (state === 'open') play.touch(caseFile.id);
   const view = {
     ...caseRow(caseFile, lang),
     title: `${String(caseFile.id).padStart(2, '0')} · ${pick(caseFile.codename, lang)}`,
@@ -479,6 +470,7 @@ function openCase(id, lang) {
     evidence: [],
     clues: [],
     hints: { shown: [], total: 0, more: false },
+    draft: play.draft(caseFile.id),
   };
   if (state === 'locked') return view;
   return {
@@ -1517,6 +1509,7 @@ function errandsView(lang, notice = null) {
 
 function reportReturn(outcome, lang) {
   if (!outcome?.id) return [];
+  play.returned(outcome);
   log('send', outcome.id, { status: 'ok', payload: { id: outcome.id } });
   return [
     note(
@@ -1549,6 +1542,7 @@ function acta(lang) {
       id: paper.id,
       title: pick(paper.title, lang),
       lines: paperLines(progress, paper, lang),
+      unread: isUnread(progress, paper),
     })),
     rows: act.wallets.map((id) => ({
       id,
@@ -1629,6 +1623,7 @@ function actaFile(rows, payFavour, lang) {
     payFavour: Boolean(payFavour),
     lang,
   });
+  for (const item of outcome.reactions || []) play.letter(item.employer);
   if (outcome.status === 'accepted' || outcome.status === 'rejected') {
     log('acta', outcome.status, {
       status: outcome.status === 'accepted' ? 'ok' : 'danger',
@@ -1690,6 +1685,12 @@ function actaHint(lang) {
 
 function actaAsk(who, word, lang) {
   const outcome = ask(progress, who, word, { lang });
+  play.exchange(
+    who,
+    { word: String(word || '').trim().toLowerCase() },
+    outcome,
+    lang,
+  );
   log('ask', `${who} — ${word}`, {
     status: outcome.status === 'answer' ? 'ok' : 'info',
     payload: { who, word },
@@ -1700,6 +1701,7 @@ function actaAsk(who, word, lang) {
 
 function actaCite(who, paper, lang) {
   const outcome = cite(progress, who, paper, { lang });
+  play.exchange(who, { paper }, outcome, lang);
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
 }
@@ -1819,9 +1821,66 @@ async function termRun(line, lang) {
 // The block clock
 // ---------------------------------------------------------------------------
 
+/**
+ * What this block brings the player. The errand is collected here only when
+ * its turn has come, so a death or a summons is never crowded by a bicycle.
+ */
+function beat(height) {
+  sync();
+  let fetched = null;
+  const outcome = play.block(height, () => {
+    const back = collectErrand(progress, { height, lang: 'en' });
+    if (!back?.id) return null;
+    fetched = back;
+    log('send', back.id, { status: 'ok', payload: { id: back.id } });
+    return play.returned(back, { read: false });
+  });
+  if (fetched) emit('changed', { progress: true });
+  if (!outcome.beats.length) return null;
+  return { missed: outcome.missed, ids: outcome.beats.map((item) => item.id) };
+}
+
+/** Beats by id, in the language being read now. */
+function beats(ids, lang) {
+  return play.state.beats.feed
+    .filter((item) => ids.includes(item.id))
+    .map((item) => play.beatView(item, lang));
+}
+
+function today(lang) {
+  sync();
+  return play.today(lang);
+}
+
+function line(who, lang) {
+  sync();
+  return play.line(who, lang);
+}
+
+function paper(id, lang) {
+  sync();
+  const view = play.paper(id, lang);
+  if (view?.fresh) emit('changed', { progress: true });
+  return view;
+}
+
+function caseDraft(id, words) {
+  return play.setDraft(Number(id), words);
+}
+
+/** Which of these are dictionary words. Says nothing about the right ones. */
+function inWordlist(list) {
+  return (list || []).map((word) => play.known(word));
+}
+
+function readBeats() {
+  return play.readAll();
+}
+
 const heartbeat = new Heartbeat(clockExplorer, {
   onBlock: (block, { first, changed }) => {
     setChainTip(block.height);
+    const news = beat(block.height);
     emit('block', {
       height: block.height,
       timestamp: block.timestamp,
@@ -1829,6 +1888,7 @@ const heartbeat = new Heartbeat(clockExplorer, {
       first,
       changed,
     });
+    if (news) emit('beat', news);
   },
 });
 
@@ -1857,6 +1917,13 @@ const API = {
   desk,
   status,
   startClock,
+  today,
+  line,
+  paper,
+  beats,
+  readBeats,
+  caseDraft,
+  inWordlist,
   contracts,
   caseList,
   dropCase,

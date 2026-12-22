@@ -19046,6 +19046,59 @@ class Engine {
   });
 });
 
+// ---- docs/js/format.js ----
+__define("docs/js/format.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// How the interface writes chain figures — heights, fee rates, times and ages.
+//
+// Shared by the web GUI and the macOS app's bridge, which cannot import
+// gui/app.js (it builds DOM) but must print the same numbers the same way.
+
+//: A fee rate as people quote it: whole numbers over ten, one decimal under.
+const fmtRate = (rate) => {
+  const value = Number(rate);
+  if (!Number.isFinite(value)) return '—';
+  return value >= 10 ? value.toFixed(0) : value.toFixed(1);
+};
+
+//: UTC, to the second, the way a chain writes its times.
+const stamp = (seconds) =>
+  `${new Date(Number(seconds) * 1000).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
+
+//: 964 238 rather than 964,238 — the way a chain height is usually set.
+const group = (value) =>
+  Number(value).toLocaleString('en-US').replace(/,/g, ' ');
+
+const AGO = {
+  en: ['just now', 'm ago', 'h ago', 'd ago'],
+  ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
+  es: ['ahora', ' min', ' h', ' d'],
+  pt: ['agora', ' min', ' h', ' d'],
+};
+
+/** How long ago, in the coarsest unit that still says something. */
+const ago = (seconds, lang) => {
+  const words = AGO[lang] || AGO.en;
+  const delta = Math.max(0, Math.floor(Date.now() / 1000) - Number(seconds));
+  if (delta < 60) return words[0];
+  if (delta < 3600) return `${Math.floor(delta / 60)}${words[1]}`;
+  if (delta < 86400) return `${Math.floor(delta / 3600)}${words[2]}`;
+  return `${Math.floor(delta / 86400)}${words[3]}`;
+};
+
+//: A wall-clock time, HH:MM:SS, for the journal.
+const clock = (at) => new Date(at).toTimeString().slice(0, 8);
+
+  Object.defineProperties(__exports, {
+    fmtRate: { get: () => fmtRate, enumerable: true },
+    stamp: { get: () => stamp, enumerable: true },
+    group: { get: () => group, enumerable: true },
+    AGO: { get: () => AGO, enumerable: true },
+    ago: { get: () => ago, enumerable: true },
+    clock: { get: () => clock, enumerable: true },
+  });
+});
+
 // ---- docs/js/gui/text.js ----
 __define("docs/js/gui/text.js", function (__exports, __require, __resolveUrl) {
 'use strict';
@@ -20506,6 +20559,1404 @@ function formatSpan(seconds) {
   });
 });
 
+// ---- macos/EnigmaTerminal/Bridge/beats.js ----
+__define("macos/EnigmaTerminal/Bridge/beats.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// One block, one beat.
+//
+// The Mac app paces the city by the chain: each new block lets exactly one
+// thing reach the player. What is waiting is kept in a queue and the most
+// important goes first — the story, then an errand coming home, then a client,
+// then the noise of the city. After an absence the blocks have piled up, so the
+// first poll hands over a short digest instead: three beats at the most.
+//
+// Beats are stored by reference (who, which line), never as text, so a player
+// who changes language reads yesterday's messages in the new one.
+
+const PRIORITY = ['story', 'errand', 'client', 'city'];
+const DIGEST_LIMIT = 3;
+const FEED_LIMIT = 40;
+
+const rank = (kind) => {
+  const at = PRIORITY.indexOf(kind);
+  return at < 0 ? PRIORITY.length : at;
+};
+
+const emptyBeats = () => ({
+  height: null,
+  serial: 0,
+  queue: [],
+  feed: [],
+  city: 0,
+});
+
+/** A hand-edited save is a fresh one, as everywhere else in the game. */
+function readBeats(value) {
+  const base = emptyBeats();
+  if (!value || typeof value !== 'object') return base;
+  const list = (items) =>
+    Array.isArray(items)
+      ? items.filter((item) => item && typeof item.key === 'string')
+      : [];
+  return {
+    height: Number.isInteger(value.height) ? value.height : null,
+    serial: Number.isInteger(value.serial) ? value.serial : 0,
+    queue: list(value.queue),
+    feed: list(value.feed),
+    city: Number.isInteger(value.city) ? value.city : 0,
+  };
+}
+
+/** Put a beat in line. The same beat never waits twice. */
+function enqueue(state, beat) {
+  if (state.queue.some((item) => item.key === beat.key)) return false;
+  state.queue.push(beat);
+  return true;
+}
+
+/** Show a beat now: at the top of the feed, numbered, unread unless told. */
+function deliver(state, beat, { height = null, read = false } = {}) {
+  state.serial += 1;
+  const shown = { ...beat, id: state.serial, height, read };
+  state.feed.unshift(shown);
+  state.feed.length = Math.min(state.feed.length, FEED_LIMIT);
+  return shown;
+}
+
+/** Take the most important beat; the oldest of equals. */
+function next(state) {
+  let best = -1;
+  state.queue.forEach((item, i) => {
+    if (best < 0 || rank(item.kind) < rank(state.queue[best].kind)) best = i;
+  });
+  return best < 0 ? null : state.queue.splice(best, 1)[0];
+}
+
+/**
+ * The chain stands at `height`. Answers what reaches the player.
+ *
+ * `errand()` brings the courier home if his blocks are up and answers the beat
+ * he already delivered, or null. `city(n)` answers the n-th line of city noise.
+ * The very first height only sets the clock: nothing happened "while you were
+ * away" to somebody who has just arrived.
+ */
+function onBlock(state, height, { errand, city }) {
+  if (state.height === null) {
+    state.height = height;
+    return { beats: [], missed: 0 };
+  }
+  const missed = height - state.height;
+  if (missed <= 0) return { beats: [], missed: 0 };
+  state.height = height;
+  const beats = [];
+  const room = Math.min(missed, DIGEST_LIMIT);
+  let quiet = false;
+  while (beats.length < room && !quiet) {
+    const story = state.queue.some((item) => item.kind === 'story');
+    const home = story ? null : errand();
+    if (home) {
+      beats.push(home);
+      continue;
+    }
+    const waiting = next(state);
+    if (waiting) {
+      beats.push(deliver(state, waiting, { height }));
+      continue;
+    }
+    // Noise fills a silence once. Three rumours in a row are not a digest.
+    const noise = city(state.city);
+    if (noise) {
+      state.city += 1;
+      beats.push(deliver(state, noise, { height }));
+    }
+    quiet = true;
+  }
+  return { beats, missed };
+}
+
+const unread = (state, who = null) =>
+  state.feed.filter((item) => !item.read && (!who || item.who === who)).length;
+
+function markRead(state, who = null) {
+  let changed = false;
+  for (const item of state.feed) {
+    if (!item.read && (!who || item.who === who)) {
+      item.read = true;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+  Object.defineProperties(__exports, {
+    PRIORITY: { get: () => PRIORITY, enumerable: true },
+    DIGEST_LIMIT: { get: () => DIGEST_LIMIT, enumerable: true },
+    emptyBeats: { get: () => emptyBeats, enumerable: true },
+    readBeats: { get: () => readBeats, enumerable: true },
+    enqueue: { get: () => enqueue, enumerable: true },
+    deliver: { get: () => deliver, enumerable: true },
+    onBlock: { get: () => onBlock, enumerable: true },
+    unread: { get: () => unread, enumerable: true },
+    markRead: { get: () => markRead, enumerable: true },
+  });
+});
+
+// ---- macos/EnigmaTerminal/Bridge/voices.js ----
+__define("macos/EnigmaTerminal/Bridge/voices.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// What the Mac app's own surfaces say, in all four languages.
+//
+// The desk's three moves, the clients' one-line messages and the names people
+// sign them with. Story facts stay in data/story.json: nothing here is a clue,
+// a date or a verdict, and no line may be mistaken for one.
+
+/** Who speaks for each employer. ALEPH and MESA have no face, on purpose. */
+const FACES = {
+  escribania: 'ines',
+  martillero: 'levene',
+  bajofondo: 'omar',
+  'cruz-del-sur': 'federico',
+  sanatorio: 'mabel',
+  'mesa-entradas': 'mesa',
+  salar: 'soledad',
+  aleph: 'aleph',
+};
+
+const L = (en, ru, es, pt) => ({ en, ru, es, pt });
+
+const PEOPLE = {
+  ines: {
+    name: L('Inés Rocamora', 'Инес Рокамора', 'Inés Rocamora', 'Inés Rocamora'),
+    quote: L(
+      'I certify. I do not explain.',
+      'Я заверяю. Я не объясняю.',
+      'Certifico. No explico.',
+      'Eu certifico. Não explico.',
+    ),
+  },
+  levene: {
+    name: L(
+      'Agustín Levene',
+      'Агустин Левене',
+      'Agustín Levene',
+      'Agustín Levene',
+    ),
+    quote: L(
+      'You are attributed to the amateurs.',
+      'Вас приписывают к любителям.',
+      'A usted lo atribuyen a los aficionados.',
+      'O senhor é atribuído aos amadores.',
+    ),
+  },
+  omar: {
+    name: L('Omar Brizuela', 'Омар Брисуэла', 'Omar Brizuela', 'Omar Brizuela'),
+    quote: L(
+      'Shallow. Come back with depth.',
+      'Мелко. Приходи с глубиной.',
+      'Poco fondo. Volvé con profundidad.',
+      'Raso. Volte com profundidade.',
+    ),
+  },
+  federico: {
+    name: L('Federico Val', 'Федерико Валь', 'Federico Val', 'Federico Val'),
+    quote: L(
+      '…yes. That was to your last question.',
+      '…да. Это на прошлый вопрос.',
+      '…sí. Eso era a la pregunta anterior.',
+      '…sim. Isso era para a pergunta anterior.',
+    ),
+  },
+  mabel: {
+    name: L('Sister Mabel', 'Сестра Мабель', 'Hermana Mabel', 'Irmã Mabel'),
+    quote: L(
+      'We have already put you down.',
+      'Мы вас уже записали.',
+      'Ya lo anotamos.',
+      'Já marcamos o senhor.',
+    ),
+  },
+  mesa: {
+    name: L('Window 3', 'Окошко 3', 'Ventanilla 3', 'Guichê 3'),
+    quote: L(
+      'Next. Not you.',
+      'Следующий. Не вы.',
+      'El siguiente. Usted no.',
+      'Próximo. O senhor não.',
+    ),
+  },
+  soledad: {
+    name: L(
+      'Soledad Arancibia',
+      'Соледад Арансибия',
+      'Soledad Arancibia',
+      'Soledad Arancibia',
+    ),
+    quote: L(
+      'Only sediment hurries.',
+      'Торопятся осадочные породы.',
+      'Solo el sedimento se apura.',
+      'Só o sedimento tem pressa.',
+    ),
+  },
+  aleph: {
+    name: L('unsigned', 'без подписи', 'sin firma', 'sem assinatura'),
+    quote: L(
+      'someone else’s name was returned.',
+      'чужое имя вернули.',
+      'devolvieron un nombre ajeno.',
+      'devolveram um nome alheio.',
+    ),
+  },
+  abel: {
+    name: L('Abel Funes', 'Абель Фунес', 'Abel Funes', 'Abel Funes'),
+    quote: L('Eh? Louder.', 'А? Громче.', '¿Eh? Más fuerte.', 'Hã? Mais alto.'),
+  },
+  lalo: {
+    name: L('Lalo Funes', 'Лало Фунес', 'Lalo Funes', 'Lalo Funes'),
+    quote: L(
+      'I am under an awning. The awning leaks.',
+      'Я под навесом. Навес протекает.',
+      'Estoy bajo un toldo. El toldo gotea.',
+      'Estou debaixo de um toldo. O toldo pinga.',
+    ),
+  },
+};
+
+/** A client on the block after their contract closed. */
+const CLOSED = {
+  escribania: L(
+    'Fee paid to the minute. The minute is stated.',
+    'Гонорар пришёл минута в минуту. Минута указана.',
+    'Honorarios pagados al minuto. El minuto consta.',
+    'Honorário pago no minuto exato. O minuto consta.',
+  ),
+  martillero: L(
+    'The lot is yours. The money is yours. The taste is under review.',
+    'Лот ваш. Деньги ваши. Вкус пока под вопросом.',
+    'El lote es suyo. La plata es suya. El gusto está en estudio.',
+    'O lote é seu. O dinheiro é seu. O gosto está em análise.',
+  ),
+  bajofondo: L(
+    'Clean. Paid.',
+    'Чисто. Оплачено.',
+    'Limpio. Pagado.',
+    'Limpo. Pago.',
+  ),
+  'cruz-del-sur': L(
+    '…received. If you were asking about yesterday, also yes.',
+    '…принято. Если вы спрашивали про вчера, то тоже да.',
+    '…recibido. Si preguntaba por ayer, también sí.',
+    '…recebido. Se perguntava sobre ontem, também sim.',
+  ),
+  sanatorio: L(
+    'We are so proud of you. We have moved your appointment to now.',
+    'Мы так вами гордимся. Мы перенесли ваш приём на сейчас.',
+    'Estamos muy orgullosos de usted. Pasamos su turno para ahora.',
+    'Estamos muito orgulhosos do senhor. Passamos sua consulta para agora.',
+  ),
+  'mesa-entradas': L(
+    'Request accepted. The answer was sent before the question.',
+    'Обращение принято. Ответ был отправлен до вопроса.',
+    'Solicitud aceptada. La respuesta se envió antes de la pregunta.',
+    'Pedido aceito. A resposta foi enviada antes da pergunta.',
+  ),
+  salar: L(
+    'Good work. In geology that would be called sudden.',
+    'Хорошая работа. В геологии это назвали бы внезапным.',
+    'Buen trabajo. En geología lo llamarían repentino.',
+    'Bom trabalho. Em geologia, chamariam de súbito.',
+  ),
+  // Unsigned means unsigned: no line may give away who holds the pencil.
+  aleph: L(
+    'read it. it adds up. i counted twice.',
+    'прочитано. сходится. посчитано дважды.',
+    'lo leí. cierra. conté dos veces.',
+    'li. fecha. contei duas vezes.',
+  ),
+};
+
+/** Noise of the city: a rumour, a nuisance, a hello. Never a clue. */
+const CITY = [
+  [
+    'sanatorio',
+    L(
+      'You have not had lunch today. That is not a question.',
+      'Вы сегодня не обедали. Это не вопрос.',
+      'Hoy no almorzó. No es una pregunta.',
+      'O senhor não almoçou hoje. Não é uma pergunta.',
+    ),
+  ],
+  [
+    'mesa-entradas',
+    L(
+      'Your request has been received. Numbered. Waiting.',
+      'Ваше обращение получено. Пронумеровано. Ждёт.',
+      'Su solicitud fue recibida. Numerada. En espera.',
+      'Seu pedido foi recebido. Numerado. Em espera.',
+    ),
+  ],
+  [
+    'bajofondo',
+    L('Ebb. Keep it short.', 'Отлив. Говори коротко.', 'Bajante. Hablá corto.', 'Vazante. Fale curto.'),
+  ],
+  [
+    'salar',
+    L(
+      'The seam can wait. It has had practice.',
+      'Жила подождёт. У неё есть опыт.',
+      'La veta puede esperar. Tiene práctica.',
+      'O veio pode esperar. Tem prática.',
+    ),
+  ],
+  [
+    'cruz-del-sur',
+    L('…hello?', '…алло?', '…¿hola?', '…alô?'),
+  ],
+  [
+    'escribania',
+    L(
+      'My office is open until six. At six it is closed.',
+      'Контора открыта до шести. В шесть она закрыта.',
+      'La escribanía abre hasta las seis. A las seis está cerrada.',
+      'O cartório abre até as seis. Às seis está fechado.',
+    ),
+  ],
+  [
+    'martillero',
+    L(
+      'A gentleman bid on the chair I was sitting in. I let it go to a second round.',
+      'Господин сделал ставку на кресло, в котором я сидел. Я дал ему второй круг.',
+      'Un señor ofertó por la silla en la que yo estaba sentado. Le di una segunda vuelta.',
+      'Um senhor deu lance na cadeira em que eu estava sentado. Dei a ele uma segunda rodada.',
+    ),
+  ],
+  [
+    'mesa-entradas',
+    L(
+      'The window is closed for the duration of its opening hours.',
+      'Окошко закрыто на время часов работы.',
+      'La ventanilla permanece cerrada durante su horario de atención.',
+      'O guichê fica fechado durante o horário de atendimento.',
+    ),
+  ],
+  [
+    'sanatorio',
+    L(
+      'We noticed your light was on. We turned it down for you.',
+      'Мы заметили, что у вас горит свет. Мы его для вас убавили.',
+      'Vimos que tenía la luz prendida. Se la bajamos.',
+      'Vimos que sua luz estava acesa. Baixamos para o senhor.',
+    ),
+  ],
+  [
+    'bajofondo',
+    L('Water rose. You did not. Good.', 'Вода поднялась. Ты нет. Хорошо.', 'Subió el agua. Vos no. Bien.', 'A água subiu. Você não. Bom.'),
+  ],
+  [
+    'cruz-del-sur',
+    L(
+      '…no, thank you. Sorry, that was for the person before you.',
+      '…нет, спасибо. Простите, это тому, кто был до вас.',
+      '…no, gracias. Perdón, eso era para el anterior.',
+      '…não, obrigado. Desculpe, isso era para quem veio antes.',
+    ),
+  ],
+  [
+    'salar',
+    L(
+      'It rained here. The last time, nobody had invented the word.',
+      'Здесь был дождь. В прошлый раз для него ещё не было слова.',
+      'Acá llovió. La última vez no existía la palabra.',
+      'Choveu aqui. Da última vez, ainda não existia a palavra.',
+    ),
+  ],
+];
+
+const slavic = (n, one, few, many) => {
+  const tens = n % 100;
+  const ones = n % 10;
+  if (tens > 10 && tens < 20) return many;
+  if (ones === 1) return one;
+  return ones > 1 && ones < 5 ? few : many;
+};
+
+/** `8 слов`, `1 word`: a counted noun in the reader's grammar. */
+function count(noun, n, lang) {
+  const forms = {
+    word: {
+      en: n === 1 ? 'word' : 'words',
+      ru: slavic(n, 'слово', 'слова', 'слов'),
+      es: n === 1 ? 'palabra' : 'palabras',
+      pt: n === 1 ? 'palavra' : 'palavras',
+    },
+    block: {
+      en: n === 1 ? 'block' : 'blocks',
+      ru: slavic(n, 'блок', 'блока', 'блоков'),
+      es: n === 1 ? 'bloque' : 'bloques',
+      pt: n === 1 ? 'bloco' : 'blocos',
+    },
+    sheet: {
+      en: n === 1 ? 'new sheet' : 'new sheets',
+      ru: slavic(n, 'новый лист', 'новых листа', 'новых листов'),
+      es: n === 1 ? 'hoja nueva' : 'hojas nuevas',
+      pt: n === 1 ? 'folha nova' : 'folhas novas',
+    },
+  }[noun];
+  return `${n} ${forms[lang] ?? forms.en}`;
+}
+
+const TEXT = {
+  act: L('Act {n}', 'Акт {n}', 'Acto {n}', 'Ato {n}'),
+  heroNew: L(
+    '“{name}” is waiting on the desk',
+    '«{name}» ждёт на столе',
+    '«{name}» espera en el escritorio',
+    '“{name}” espera na mesa',
+  ),
+  heroNewDetail: L(
+    'Nobody has opened this folder yet.',
+    'Эту папку ещё никто не открывал.',
+    'Nadie abrió esta carpeta todavía.',
+    'Ninguém abriu esta pasta ainda.',
+  ),
+  heroStarted: L(
+    '“{name}” is open by {words}',
+    '«{name}» приоткрыт на {words}',
+    '«{name}» está abierto por {words}',
+    '“{name}” está aberto por {words}',
+  ),
+  heroStartedDetail: L(
+    '{left} to go. The last one checks itself: it carries the checksum of the whole phrase.',
+    'Осталось: {left}. Последнее проверит само себя: в нём контрольная сумма всей фразы.',
+    'Faltan {left}. La última se comprueba sola: lleva la suma de control de toda la frase.',
+    'Faltam {left}. A última confere a si mesma: traz o checksum da frase inteira.',
+  ),
+  heroFull: L(
+    '“{name}”: all the words are in',
+    '«{name}»: все слова на месте',
+    '«{name}»: están todas las palabras',
+    '“{name}”: todas as palavras estão aqui',
+  ),
+  heroFullDetail: L(
+    'Submit the phrase and the checksum will judge it.',
+    'Подай фразу, и контрольная сумма её рассудит.',
+    'Presenta la frase y la suma de control la juzgará.',
+    'Envie a frase e o checksum vai julgá-la.',
+  ),
+  heroActa: L(
+    'The Acta is waiting',
+    'Акт ждёт',
+    'El Acta espera',
+    'A Ata espera',
+  ),
+  heroActaDetail: L(
+    'The wallets are closed. Now write down who ordered what.',
+    'Кошельки закрыты. Теперь запиши, кто что заказал.',
+    'Las billeteras están cerradas. Ahora anota quién encargó qué.',
+    'As carteiras estão fechadas. Agora anote quem encomendou o quê.',
+  ),
+  heroDone: L(
+    'The desk is clear',
+    'На столе чисто',
+    'El escritorio está despejado',
+    'A mesa está limpa',
+  ),
+  heroDoneDetail: L(
+    'A good place to stop. Or take a contract off the board.',
+    'Хорошее место, чтобы остановиться. Или возьми контракт с доски.',
+    'Buen momento para parar. O toma un contrato del tablero.',
+    'Bom momento para parar. Ou pegue um contrato do quadro.',
+  ),
+  askTitle: L(
+    '{name} is on the line',
+    '{name} на линии',
+    '{name} está en línea',
+    '{name} está na linha',
+  ),
+  askWord: L(
+    'A word off a sheet: “{word}”',
+    'Слово с листа: «{word}»',
+    'Una palabra de una hoja: «{word}»',
+    'Uma palavra de uma folha: “{word}”',
+  ),
+  askShow: L(
+    'Show a sheet: “{title}”',
+    'Предъяви лист: «{title}»',
+    'Muestra una hoja: «{title}»',
+    'Mostre uma folha: “{title}”',
+  ),
+  sendTitle: L(
+    'Lalo is free and getting wet',
+    'Лало свободен и мокнет',
+    'Lalo está libre y se moja',
+    'Lalo está livre e se molhando',
+  ),
+  sendDetail: L(
+    '{what} · back in {blocks}',
+    '{what} · в пути {blocks}',
+    '{what} · vuelve en {blocks}',
+    '{what} · volta em {blocks}',
+  ),
+  outTitle: L(
+    'Lalo is on the road',
+    'Лало в пути',
+    'Lalo está en camino',
+    'Lalo está a caminho',
+  ),
+  outDetail: L(
+    '{what} · {blocks} left',
+    '{what} · осталось {blocks}',
+    '{what} · faltan {blocks}',
+    '{what} · faltam {blocks}',
+  ),
+  readTitle: L(
+    '{sheets} in the folder',
+    'В папке {sheets}',
+    '{sheets} en la carpeta',
+    '{sheets} na pasta',
+  ),
+  caseTitle: L(
+    'Case “{name}”',
+    'Дело «{name}»',
+    'Caso «{name}»',
+    'Caso “{name}”',
+  ),
+  contractTitle: L(
+    'Contract “{name}”',
+    'Контракт «{name}»',
+    'Contrato «{name}»',
+    'Contrato “{name}”',
+  ),
+  levene: L(
+    'Do you have a minute? Bring a word off a sheet.',
+    'У вас есть минута? Приносите слово с листа.',
+    '¿Tiene un minuto? Traiga una palabra de una hoja.',
+    'O senhor tem um minuto? Traga uma palavra de uma folha.',
+  ),
+};
+
+const fill = (text, fields = {}) =>
+  Object.entries(fields).reduce(
+    (out, [key, value]) => out.replaceAll(`{${key}}`, value),
+    text,
+  );
+
+  Object.defineProperties(__exports, {
+    FACES: { get: () => FACES, enumerable: true },
+    PEOPLE: { get: () => PEOPLE, enumerable: true },
+    CLOSED: { get: () => CLOSED, enumerable: true },
+    CITY: { get: () => CITY, enumerable: true },
+    count: { get: () => count, enumerable: true },
+    TEXT: { get: () => TEXT, enumerable: true },
+    fill: { get: () => fill, enumerable: true },
+  });
+});
+
+// ---- macos/EnigmaTerminal/Bridge/play.js ----
+__define("macos/EnigmaTerminal/Bridge/play.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// What the Mac app adds around the game: the desk, the line, the drafts.
+//
+// The rules stay in docs/js. This file decides nothing about them; it remembers
+// what the native surfaces need between launches — which words were typed into
+// a case, who said what on the line, which beats arrived — and answers the
+// questions those surfaces ask: what can I do right now, and who is waiting.
+
+const { CAMPAIGN_CASES, CLIENTS, caseById, caseload, caseState, casesForClient, contractsLoaded, META, pick } = __require("docs/js/core.js");
+const { actaFiled, chainTip, currentAct, errandOut, errandStatus, floodLeft, isUnread, markRead: markPaperRead, paperById, paperLines, papers, STORY, witnessIds } = __require("docs/js/story.js");
+const { WORDLIST } = __require("docs/js/wordlist.js");
+const { deliver, enqueue, markRead, onBlock, readBeats, unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
+const { CITY, CLOSED, count, FACES, fill, PEOPLE, TEXT } = __require("macos/EnigmaTerminal/Bridge/voices.js");
+
+const KEY = 'enigma-terminal/mac/play/v1';
+//: Every phrase in the game is twelve words.
+const SLOTS = 12;
+const THREAD_LIMIT = 60;
+const KNOWN = new Set(WORDLIST);
+
+const object = (value) =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+
+function readState() {
+  let saved = {};
+  try {
+    saved = object(JSON.parse(localStorage.getItem(KEY) || '{}'));
+  } catch {
+    // A save that is not JSON is no save.
+  }
+  const drafts = {};
+  for (const [id, words] of Object.entries(object(saved.drafts))) {
+    if (Array.isArray(words)) {
+      drafts[id] = Array.from({ length: SLOTS }, (_, i) =>
+        typeof words[i] === 'string' ? words[i] : '',
+      );
+    }
+  }
+  const threads = {};
+  for (const [who, lines] of Object.entries(object(saved.threads))) {
+    if (Array.isArray(lines)) {
+      threads[who] = lines.filter((line) => line && typeof line === 'object');
+    }
+  }
+  return {
+    beats: readBeats(saved.beats),
+    drafts,
+    threads,
+    words: Array.isArray(saved.words)
+      ? saved.words.filter((word) => STORY.word_labels[word])
+      : [],
+    last: Number.isInteger(saved.last) ? saved.last : null,
+  };
+}
+
+/** Whether two words are one word in different clothes; story.js's own rule. */
+const sameWord = (a, b) => {
+  let common = 0;
+  while (common < a.length && a[common] === b[common]) common += 1;
+  return common >= Math.max(4, Math.min(a.length, b.length) - 2);
+};
+
+class Play {
+  constructor(progress) {
+    this.progress = progress;
+    this.state = readState();
+  }
+
+  /**
+   * Keep it. A draft goes to disk without its twelfth word: a whole phrase the
+   * game has not recognised is never written down, here as in the journal.
+   */
+  save() {
+    const drafts = {};
+    for (const [id, words] of Object.entries(this.state.drafts)) {
+      const full = words.every(Boolean);
+      drafts[id] = full ? [...words.slice(0, SLOTS - 1), ''] : words;
+    }
+    localStorage.setItem(KEY, JSON.stringify({ ...this.state, drafts }));
+  }
+
+  // ---- drafts ---------------------------------------------------------------
+
+  draft(id) {
+    return this.state.drafts[id] || Array(SLOTS).fill('');
+  }
+
+  setDraft(id, words) {
+    const clean = Array.from({ length: SLOTS }, (_, i) =>
+      String(words?.[i] ?? '')
+        .trim()
+        .toLowerCase(),
+    );
+    if (clean.some(Boolean)) this.state.drafts[id] = clean;
+    else delete this.state.drafts[id];
+    this.state.last = Number(id);
+    this.save();
+    return this.filled(id);
+  }
+
+  dropDraft(id) {
+    delete this.state.drafts[id];
+    this.save();
+  }
+
+  touch(id) {
+    if (this.state.last === Number(id)) return;
+    this.state.last = Number(id);
+    this.save();
+  }
+
+  /**
+   * How far a folder is open: slots holding a word of the BIP-39 list. It says
+   * nothing about whether the word is the right one, and must not.
+   */
+  filled(id) {
+    return this.draft(id).filter((word) => KNOWN.has(word)).length;
+  }
+
+  folder(caseFile) {
+    const state = caseState(caseFile, this.progress);
+    if (state === 'locked') return 'locked';
+    if (state === 'solved') return 'closed';
+    const filled = this.filled(caseFile.id);
+    if (filled === 0) return 'new';
+    return filled < 8 ? 'started' : 'almost';
+  }
+
+  /** An act of eight contracts, as one folder. */
+  actFolder(cases) {
+    const states = cases.map((entry) => caseState(entry, this.progress));
+    const solved = states.filter((state) => state === 'solved').length;
+    if (cases.length && solved === cases.length) return 'closed';
+    if (solved >= 6) return 'almost';
+    if (solved > 0 || cases.some((entry) => this.filled(entry.id) > 0))
+      return 'started';
+    return states.includes('open') ? 'new' : 'locked';
+  }
+
+  // ---- beats ----------------------------------------------------------------
+
+  /** A contract closed: its client answers on the next block. */
+  closed(caseFile) {
+    this.dropDraft(caseFile.id);
+    if (caseFile.client) {
+      enqueue(this.state.beats, {
+        kind: 'client',
+        who: FACES[caseFile.client],
+        key: `closed:${caseFile.client}`,
+      });
+    }
+    this.save();
+  }
+
+  leveneRings() {
+    enqueue(this.state.beats, {
+      kind: 'story',
+      who: 'levene',
+      key: 'levene',
+    });
+    this.save();
+  }
+
+  /** Lalo is back, whoever noticed it first: the block, the desk or a favour. */
+  returned(outcome, { read = true } = {}) {
+    const errand = STORY.errands.find((entry) => entry.id === outcome.id);
+    const later =
+      errand?.lalo_back_after_found &&
+      pick(errand.lalo_back_after_found, 'en').length > 0 &&
+      this.progress.story.leveneFound;
+    const beat = deliver(
+      this.state.beats,
+      {
+        kind: 'errand',
+        who: 'lalo',
+        key: `errand:${outcome.id}:${later ? 'later' : 'back'}`,
+        papers: outcome.newPapers || [],
+        reveal: Boolean(outcome.reveal),
+        found: outcome.event?.variant ?? null,
+      },
+      { height: chainTip(), read },
+    );
+    this.save();
+    return beat;
+  }
+
+  /** The letter an employer sends when the Acta names them. */
+  letter(slug) {
+    deliver(
+      this.state.beats,
+      { kind: 'client', who: FACES[slug], key: `letter:${slug}` },
+      { height: chainTip(), read: true },
+    );
+    this.save();
+  }
+
+  block(height, collect) {
+    const dead = this.progress.story.leveneFound;
+    const { beats } = this.state;
+    // Nobody rings from a flooded room.
+    if (dead) beats.queue = beats.queue.filter((item) => item.who !== 'levene');
+    const outcome = onBlock(beats, height, {
+      errand: () => collect(),
+      city: (n) => {
+        const lines = CITY.map(([slug], i) => ({ slug, i })).filter(
+          ({ slug }) => !dead || slug !== 'martillero',
+        );
+        const { slug, i } = lines[n % lines.length];
+        return { kind: 'city', who: FACES[slug], key: `city:${i}` };
+      },
+    });
+    this.save();
+    return outcome;
+  }
+
+  beatLines(beat, lang) {
+    const [kind, id, variant] = beat.key.split(':');
+    if (kind === 'levene') return [pick(TEXT.levene, lang)];
+    if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    if (kind === 'letter') return pick(STORY.noise[id], lang) || [];
+    if (kind === 'city') return CITY[id] ? [pick(CITY[id][1], lang)] : [];
+    if (kind === 'errand') {
+      const errand = STORY.errands.find((entry) => entry.id === id);
+      if (!errand) return [];
+      return pick(
+        variant === 'later' ? errand.lalo_back_after_found : errand.lalo_back,
+        lang,
+      );
+    }
+    return [];
+  }
+
+  /**
+   * What came in with the courier and is too long for a banner: the statute's
+   * turn, or the news about the auctioneer. Shown whole, on paper, at once.
+   */
+  letterLines(beat, lang) {
+    const out = [];
+    if (beat.reveal) out.push(...pick(STORY.tontine_reveal, lang));
+    if (beat.found && STORY.levene_found[beat.found]) {
+      const first = Object.values(this.progress.story.filings).sort(
+        (a, b) => a.number - b.number,
+      )[0] || { number: 1, height: null };
+      if (out.length) out.push('');
+      for (const text of pick(STORY.levene_found[beat.found], lang)) {
+        out.push(
+          fill(text, {
+            n: String(first.number).padStart(4, '0'),
+            height: String(first.height ?? '—'),
+            operator: META.operator,
+          }),
+        );
+      }
+    }
+    return out;
+  }
+
+  paperRefs(ids, lang) {
+    return (ids || [])
+      .map((id) => paperById(id))
+      .filter(Boolean)
+      .map((paper) => ({ id: paper.id, title: pick(paper.title, lang) }));
+  }
+
+  beatView(beat, lang) {
+    return {
+      id: beat.id,
+      papers: this.paperRefs(beat.papers, lang),
+      letter: this.letterLines(beat, lang),
+      kind: beat.kind,
+      who: beat.who,
+      name: pick(PEOPLE[beat.who]?.name, lang) || '',
+      lines: this.beatLines(beat, lang),
+      height: beat.height,
+      read: Boolean(beat.read),
+    };
+  }
+
+  // ---- papers ---------------------------------------------------------------
+
+  unreadPapers() {
+    return papers(this.progress).filter((paper) =>
+      isUnread(this.progress, paper),
+    );
+  }
+
+  paper(id, lang) {
+    const paper = papers(this.progress).find((entry) => entry.id === id);
+    if (!paper) return null;
+    const fresh = isUnread(this.progress, paper);
+    markPaperRead(this.progress, paper);
+    return {
+      id,
+      title: pick(paper.title, lang),
+      lines: paperLines(this.progress, paper, lang),
+      fresh,
+    };
+  }
+
+  // ---- the line -------------------------------------------------------------
+
+  learn(word) {
+    if (word && !this.state.words.includes(word)) {
+      this.state.words.push(word);
+      this.save();
+    }
+  }
+
+  /**
+   * Words the player can say because they have seen them: on a sheet they
+   * opened, or given to them by a witness. The list is the same for everybody
+   * on the line — whom to ask is still the player's to work out.
+   */
+  words(lang) {
+    if (!actaFiled(this.progress)) return [];
+    const seen = new Set();
+    for (const paper of papers(this.progress)) {
+      if (isUnread(this.progress, paper)) continue;
+      const text = [
+        pick(paper.title, lang),
+        ...paperLines(this.progress, paper, lang),
+      ].join(' ');
+      for (const token of text.toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+        if (token.length > 2) seen.add(token);
+      }
+    }
+    const out = this.state.words.map((word) =>
+      String(pick(STORY.word_labels[word], lang)).toLowerCase(),
+    );
+    const inScript = (key) => /\p{Script=Cyrillic}/u.test(key) === (lang === 'ru');
+    for (const id of witnessIds()) {
+      for (const topic of STORY.witnesses[id].topics) {
+        const found = topic.keys.filter((key) => seen.has(key.toLowerCase()));
+        const native = found.find(inScript) || found[0];
+        if (!native) continue;
+        // Russian bends its nouns: `карандашом` on the sheet, `карандаш` here.
+        const plain =
+          lang === 'ru' && inScript(native)
+            ? topic.keys.find(
+                (key) => inScript(key) && sameWord(key, native),
+              ) || native
+            : native;
+        out.push(plain.toLowerCase());
+      }
+    }
+    const kept = [];
+    for (const word of out) {
+      if (!kept.some((other) => other === word || sameWord(other, word)))
+        kept.push(word);
+    }
+    return kept;
+  }
+
+  /** Which story line an answer was, so that it can be read in any language. */
+  locate(who, lines, lang) {
+    const same = (entry) =>
+      entry && pick(entry, lang)?.join('\n') === lines.join('\n');
+    const witness = STORY.witnesses[who];
+    if (!witness) return null;
+    if (same(witness.intro)) return 'intro';
+    if (same(witness.cite_nudge)) return 'nudge';
+    for (const list of ['fallback', 'after_death']) {
+      const i = (witness[list] || []).findIndex(same);
+      if (i >= 0) return `${list}.${i}`;
+    }
+    for (const [i, topic] of witness.topics.entries()) {
+      if (same(topic.text)) return `topic.${i}`;
+      if (same(topic.after_found)) return `later.${i}`;
+    }
+    const cited = STORY.cites.findIndex(
+      (entry) => entry.witness === who && same(entry.text),
+    );
+    return cited >= 0 ? `cite.${cited}` : null;
+  }
+
+  spoken(who, ref, lang) {
+    const witness = STORY.witnesses[who];
+    const [kind, i] = String(ref).split('.');
+    const entry = {
+      intro: () => witness?.intro,
+      nudge: () => witness?.cite_nudge,
+      fallback: () => witness?.fallback?.[i],
+      after_death: () => witness?.after_death?.[i],
+      topic: () => witness?.topics[i]?.text,
+      later: () => witness?.topics[i]?.after_found,
+      cite: () => STORY.cites[i]?.text,
+    }[kind]?.();
+    return entry ? pick(entry, lang) : [];
+  }
+
+  /** Remember an exchange: what the player put to them, and what came back. */
+  exchange(who, { word = null, paper = null }, outcome, lang) {
+    if (!Array.isArray(outcome.lines)) return;
+    this.state.threads[who] ||= [];
+    const thread = this.state.threads[who];
+    const height = chainTip();
+    if (word || paper) thread.push({ me: true, word, paper, height });
+    const ref = this.locate(who, outcome.lines, lang);
+    thread.push({
+      ref,
+      lines: ref ? null : outcome.lines,
+      papers: outcome.newPapers || [],
+      word: outcome.word || null,
+      height,
+    });
+    if (thread.length > THREAD_LIMIT)
+      thread.splice(0, thread.length - THREAD_LIMIT);
+    this.learn(outcome.word);
+    this.save();
+  }
+
+  known(word) {
+    return KNOWN.has(String(word).trim().toLowerCase());
+  }
+
+  /** Whether an employer can be rung: a witness, once the line is open. */
+  reachable(slug) {
+    return actaFiled(this.progress) && witnessIds().includes(FACES[slug]);
+  }
+
+  /** Everybody the player has heard from, and the four who take questions. */
+  people(lang) {
+    const open = actaFiled(this.progress);
+    const heard = new Set(this.state.beats.feed.map((beat) => beat.who));
+    const witnesses = witnessIds();
+    const ids = open
+      ? [...witnesses, ...[...heard].filter((id) => !witnesses.includes(id))]
+      : [...heard];
+    return ids
+      .filter((id) => PEOPLE[id])
+      .map((id) => {
+        const slug = Object.keys(FACES).find((key) => FACES[key] === id);
+        const client = CLIENTS.find((entry) => entry.slug === slug);
+        const messages = this.thread(id, lang);
+        const last = messages[messages.length - 1];
+        const waiting = this.state.beats.feed.find((beat) => beat.who === id);
+        return {
+          id,
+          name: pick(PEOPLE[id].name, lang),
+          client: client ? pick(client.name, lang) : null,
+          place: client ? pick(client.district, lang) : null,
+          preview:
+            last?.lines?.[last.lines.length - 1] ||
+            pick(PEOPLE[id].quote, lang),
+          askable: open && witnesses.includes(id),
+          silent: id === 'levene' && Boolean(this.progress.story.leveneFound),
+          unread: unread(this.state.beats, id),
+          height: last?.height ?? waiting?.height ?? null,
+        };
+      });
+  }
+
+  thread(who, lang) {
+    const said = (this.state.threads[who] || []).map((entry, i) => ({
+      id: `t${i}`,
+      me: Boolean(entry.me),
+      ask: entry.word && entry.me ? entry.word : null,
+      cite: entry.paper ? pick(paperById(entry.paper)?.title, lang) : null,
+      lines: entry.me
+        ? []
+        : entry.ref
+          ? this.spoken(who, entry.ref, lang)
+          : entry.lines || [],
+      papers: this.paperRefs(entry.papers, lang),
+      word:
+        entry.word && !entry.me ? pick(STORY.word_labels[entry.word], lang) : null,
+      height: entry.height ?? null,
+    }));
+    const heard = this.state.beats.feed
+      .filter((beat) => beat.who === who)
+      .map((beat) => ({
+        id: `b${beat.id}`,
+        me: false,
+        ask: null,
+        cite: null,
+        lines: [
+          ...this.beatLines(beat, lang),
+          ...this.letterLines(beat, lang),
+        ],
+        papers: this.paperRefs(beat.papers, lang),
+        word: null,
+        height: beat.height,
+      }))
+      .reverse();
+    // Two histories, each in order; the chain says how they interleave.
+    const out = [];
+    while (said.length || heard.length) {
+      const beatFirst =
+        !said.length ||
+        (heard.length && (heard[0].height ?? 0) <= (said[0].height ?? 0));
+      out.push(beatFirst ? heard.shift() : said.shift());
+    }
+    return out;
+  }
+
+  /** What has already been put to this person, so the screen can dim it. */
+  asked(who) {
+    const thread = this.state.threads[who] || [];
+    return {
+      words: thread.filter((entry) => entry.me && entry.word).map((e) => e.word),
+      papers: thread
+        .filter((entry) => entry.me && entry.paper)
+        .map((e) => e.paper),
+    };
+  }
+
+  line(who, lang) {
+    const people = this.people(lang);
+    const person = people.find((entry) => entry.id === who) || people[0] || null;
+    if (person && markRead(this.state.beats, person.id)) this.save();
+    const asked = person ? this.asked(person.id) : { words: [], papers: [] };
+    return {
+      open: actaFiled(this.progress),
+      people: people.map((entry) =>
+        entry.id === person?.id ? { ...entry, unread: 0 } : entry,
+      ),
+      who: person?.id ?? null,
+      messages: person ? this.thread(person.id, lang) : [],
+      words: this.words(lang).map((word) => ({
+        word,
+        asked: asked.words.includes(word),
+      })),
+      papers: actaFiled(this.progress)
+        ? papers(this.progress).map((paper) => ({
+            id: paper.id,
+            title: pick(paper.title, lang),
+            unread: isUnread(this.progress, paper),
+            shown: asked.papers.includes(paper.id),
+          }))
+        : [],
+    };
+  }
+
+  // ---- the desk -------------------------------------------------------------
+
+  /**
+   * The water in the basements: a centimetre a block from the start of the
+   * second act, and more for every sluice opened to hurry the boat. The last
+   * centimetre is the one that takes the street the errands list warns about.
+   */
+  water() {
+    const errand = STORY.errands.find((entry) => entry.closes_after !== null);
+    if (!errand || !actaFiled(this.progress)) return { cm: 0, share: 0 };
+    const left = floodLeft(this.progress, errand, { height: chainTip() });
+    const risen = Math.max(0, errand.closes_after - left);
+    return {
+      cm: risen,
+      share: Math.min(1, risen / errand.closes_after),
+    };
+  }
+
+  heroCase() {
+    const open = (entry) =>
+      entry && caseState(entry, this.progress) === 'open' ? entry : null;
+    const last = this.state.last === null ? null : caseById(this.state.last);
+    return (
+      open(last) ||
+      CAMPAIGN_CASES.find((entry) => open(entry)) ||
+      caseload(this.progress).find((entry) => open(entry)) ||
+      null
+    );
+  }
+
+  hero(lang) {
+    const text = (key, fields) => fill(pick(TEXT[key], lang), fields);
+    const act = currentAct(this.progress);
+    const kicker = act ? text('act', { n: act.id }) : '';
+    if (act?.wallets.every((id) => this.progress.isSolved(id))) {
+      return {
+        kind: 'acta',
+        kicker,
+        title: text('heroActa'),
+        detail: text('heroActaDetail'),
+        caseId: null,
+        filled: 0,
+        slots: SLOTS,
+      };
+    }
+    const entry = this.heroCase();
+    if (!entry) {
+      return {
+        kind: 'done',
+        kicker,
+        title: text('heroDone'),
+        detail: text('heroDoneDetail'),
+        caseId: null,
+        filled: 0,
+        slots: SLOTS,
+      };
+    }
+    const name = pick(entry.codename, lang);
+    const filled = this.filled(entry.id);
+    const key =
+      filled === 0 ? 'heroNew' : filled < SLOTS ? 'heroStarted' : 'heroFull';
+    return {
+      kind: 'case',
+      kicker: entry.client
+        ? pick(CLIENTS.find((c) => c.slug === entry.client).name, lang)
+        : kicker,
+      title: text(key, { name, words: count('word', filled, lang) }),
+      detail: text(`${key}Detail`, {
+        left: count('word', SLOTS - filled, lang),
+      }),
+      caseId: entry.id,
+      filled,
+      slots: SLOTS,
+    };
+  }
+
+  /** Open contracts the player could take now, in the board's order. */
+  takeable() {
+    if (!contractsLoaded()) return [];
+    return CLIENTS.flatMap((client) =>
+      casesForClient(client.slug).filter(
+        (entry) =>
+          caseState(entry, this.progress) === 'open' &&
+          !this.progress.isTaken(entry.id),
+      ),
+    );
+  }
+
+  /** The day's pick: one of those contracts, the same one until midnight. */
+  daily(lang, now = new Date()) {
+    const open = CLIENTS.map((client) =>
+      casesForClient(client.slug).find(
+        (entry) => caseState(entry, this.progress) === 'open',
+      ),
+    ).filter(Boolean);
+    if (!open.length) return null;
+    const day = Math.floor(
+      (now.getTime() - now.getTimezoneOffset() * 60000) / 86400000,
+    );
+    const entry = open[day % open.length];
+    const client = CLIENTS.find((c) => c.slug === entry.client);
+    return {
+      caseId: entry.id,
+      codename: pick(entry.codename, lang),
+      client: pick(client.name, lang),
+      folder: this.folder(entry),
+      taken: this.progress.isTaken(entry.id),
+    };
+  }
+
+  /** Things to do without waiting for anybody. Three, whenever there are. */
+  moves(lang) {
+    const text = (key, fields) => fill(pick(TEXT[key], lang), fields);
+    const out = [];
+    const move = (kind, who, title, detail, target) =>
+      out.push({
+        kind,
+        who,
+        name: pick(PEOPLE[who]?.name, lang) || '',
+        title,
+        detail,
+        target: String(target ?? ''),
+      });
+
+    const fresh = this.unreadPapers();
+    if (fresh.length) {
+      move(
+        'read',
+        'folder',
+        text('readTitle', { sheets: count('sheet', fresh.length, lang) }),
+        pick(fresh[0].title, lang),
+        fresh[0].id,
+      );
+    }
+    if (actaFiled(this.progress)) {
+      this.askMove(lang, text, move);
+      this.sendMove(lang, text, move);
+    }
+    const act = currentAct(this.progress);
+    const hero = this.hero(lang);
+    // Then cases: the campaign before the board, never the one in the hero.
+    const spare = [
+      ...CAMPAIGN_CASES.filter(
+        (entry) => caseState(entry, this.progress) === 'open',
+      ),
+      ...caseload(this.progress).filter(
+        (entry) => entry.client && caseState(entry, this.progress) === 'open',
+      ),
+      ...this.takeable().slice(0, 3),
+    ].filter((entry) => entry.id !== hero.caseId);
+    for (const entry of spare) {
+      if (out.length >= 3) break;
+      const client = CLIENTS.find((c) => c.slug === entry.client);
+      move(
+        entry.client ? 'contract' : 'case',
+        entry.client ? FACES[entry.client] : 'folder',
+        text(entry.client ? 'contractTitle' : 'caseTitle', {
+          name: pick(entry.codename, lang),
+        }),
+        client ? pick(client.name, lang) : text('act', { n: act?.id ?? 1 }),
+        entry.id,
+      );
+    }
+    return out.slice(0, 3);
+  }
+
+  /** Somebody who has not yet heard a word, or seen a sheet, the player has. */
+  askMove(lang, text, move) {
+    const words = this.words(lang);
+    const folder = papers(this.progress).filter(
+      (paper) => !isUnread(this.progress, paper),
+    );
+    const alive = witnessIds().filter(
+      (id) => id !== 'levene' || !this.progress.story.leveneFound,
+    );
+    // Whoever has been asked least is the one worth ringing.
+    const order = [...alive].sort(
+      (a, b) =>
+        (this.state.threads[a]?.length || 0) -
+        (this.state.threads[b]?.length || 0),
+    );
+    for (const id of order) {
+      const asked = this.asked(id);
+      const word = words.find((entry) => !asked.words.includes(entry));
+      const paper = folder.find((entry) => !asked.papers.includes(entry.id));
+      if (!word && !paper) continue;
+      move(
+        'ask',
+        id,
+        text('askTitle', { name: pick(PEOPLE[id].name, lang) }),
+        word
+          ? text('askWord', { word })
+          : text('askShow', { title: pick(paper.title, lang) }),
+        id,
+      );
+      return;
+    }
+  }
+
+  sendMove(lang, text, move) {
+    const height = chainTip();
+    if (errandOut(this.progress)) return;
+    const errand = STORY.errands.find(
+      (entry) => errandStatus(this.progress, entry, { height }) === 'open',
+    );
+    if (!errand) return;
+    move(
+      'send',
+      'lalo',
+      text('sendTitle'),
+      text('sendDetail', {
+        what: `${pick(errand.district, lang)}: ${pick(errand.label, lang)}`,
+        blocks: count('block', errand.blocks, lang),
+      }),
+      errand.id,
+    );
+  }
+
+  /** The errand under way, and how long the boat still needs. */
+  courier(lang) {
+    const errand = errandOut(this.progress);
+    if (!errand) return null;
+    const height = chainTip();
+    const due = this.progress.story.errand.height;
+    const left =
+      height !== null && due !== null
+        ? Math.max(0, due - height)
+        : errand.blocks;
+    return {
+      title: pick(TEXT.outTitle, lang),
+      detail: fill(pick(TEXT.outDetail, lang), {
+        what: pick(errand.label, lang),
+        blocks: count('block', left, lang),
+      }),
+    };
+  }
+
+  today(lang) {
+    return {
+      hero: this.hero(lang),
+      moves: this.moves(lang),
+      courier: this.courier(lang),
+      daily: this.daily(lang),
+      feed: this.state.beats.feed
+        .slice(0, 6)
+        .map((beat) => this.beatView(beat, lang)),
+      act: currentAct(this.progress)?.id ?? null,
+    };
+  }
+
+  readAll() {
+    if (markRead(this.state.beats)) this.save();
+    return true;
+  }
+}
+
+/** The person, and the line, an employer is known by. */
+const face = (slug, lang) => ({
+  who: FACES[slug],
+  person: pick(PEOPLE[FACES[slug]].name, lang),
+  quote: pick(PEOPLE[FACES[slug]].quote, lang),
+});
+
+  Object.defineProperties(__exports, {
+    SLOTS: { get: () => SLOTS, enumerable: true },
+    Play: { get: () => Play, enumerable: true },
+    face: { get: () => face, enumerable: true },
+  });
+});
+
 // ---- macos/EnigmaTerminal/Bridge/bridge.js ----
 __define("macos/EnigmaTerminal/Bridge/bridge.js", function (__exports, __require, __resolveUrl) {
 'use strict';
@@ -20529,13 +21980,16 @@ const { fromHex, toHex } = __require("docs/js/crypto/hash.js");
 const { readHeader } = __require("docs/js/crypto/header.js");
 const { deriveWallet } = __require("docs/js/crypto/wallet.js");
 const { Engine } = __require("docs/js/engine.js");
+const { ago, clock, fmtRate, group, stamp } = __require("docs/js/format.js");
 const { ABOUT, T, t, tf } = __require("docs/js/gui/text.js");
 const { Heartbeat } = __require("docs/js/heartbeat.js");
 const { Journal, maskAddress, maskMnemonic, TOOLS } = __require("docs/js/journal.js");
 const { btc, classify, ExplorerClient } = __require("docs/js/mempool.js");
 const { estimate: nfEstimate, humanise: nfHumanise, MAX_LENGTH: nfMaxLength, preview: nfPreview, validate: nfValidate, workerCount: nfWorkerCount } = __require("docs/js/nameforge.js");
 const { blockReward, formatHashrate, formatSpan, hashrate, untilHalving, untilRetarget } = __require("docs/js/pow.js");
-const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, moreActaHints, notes, paperById, paperLines, papers, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, isUnread, moreActaHints, notes, paperById, paperLines, papers, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
+const { face, Play, SLOTS } = __require("macos/EnigmaTerminal/Bridge/play.js");
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -20552,36 +22006,6 @@ const note = (kind, title = '', ...lines) => ({
     .filter((line) => line !== null && line !== undefined && line !== '')
     .map(String),
 });
-
-const group = (value) =>
-  Number(value).toLocaleString('en-US').replace(/,/g, ' ');
-
-const fmtRate = (rate) => {
-  const value = Number(rate);
-  if (!Number.isFinite(value)) return '—';
-  return value >= 10 ? value.toFixed(0) : value.toFixed(1);
-};
-
-const stamp = (seconds) =>
-  `${new Date(Number(seconds) * 1000).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
-
-const AGO = {
-  en: ['just now', 'm ago', 'h ago', 'd ago'],
-  ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
-  es: ['ahora', ' min', ' h', ' d'],
-  pt: ['agora', ' min', ' h', ' d'],
-};
-
-const ago = (seconds, lang) => {
-  const words = AGO[lang] || AGO.en;
-  const delta = Math.max(0, Math.floor(Date.now() / 1000) - Number(seconds));
-  if (delta < 60) return words[0];
-  if (delta < 3600) return `${Math.floor(delta / 60)}${words[1]}`;
-  if (delta < 86400) return `${Math.floor(delta / 3600)}${words[2]}`;
-  return `${Math.floor(delta / 86400)}${words[3]}`;
-};
-
-const clock = (at) => new Date(at).toTimeString().slice(0, 8);
 
 //: The seeds app.js hands to minidenticon, so a sigil drawn natively is the
 //: same picture the browser draws for the same thing.
@@ -20601,6 +22025,7 @@ const errorText = (error) => String(error?.message || error || 'ERROR');
 
 const progress = new ProgressStore();
 const journal = new Journal();
+const play = new Play(progress);
 const chain = new ChainClient();
 //: The GUI's explorer client; its rate limit is its own, as in the browser.
 const chainExplorer = new ExplorerClient();
@@ -20692,6 +22117,9 @@ function desk() {
     operator: META.operator,
     contractsLoaded: contractsLoaded(),
     tip: chainTip(),
+    unread: unread(play.state.beats),
+    papers: play.unreadPapers().length,
+    water: play.water(),
   };
 }
 
@@ -20741,6 +22169,8 @@ function closeAndReport(caseFile, wallet, lang, { blind = false } = {}) {
     blind,
   });
   if (closed.first) {
+    play.closed(caseFile);
+    if (closed.leveneCalls) play.leveneRings();
     log(
       'case',
       `${t('caseWord', lang)} ${caseFile.id} — ${pick(caseFile.codename, lang)}`,
@@ -20798,6 +22228,9 @@ function caseRow(caseFile, lang, { droppable = false } = {}) {
     state,
     sigil: sigils.forCase(caseFile),
     droppable: droppable && state !== 'solved',
+    folder: play.folder(caseFile),
+    filled: play.filled(caseFile.id),
+    slots: SLOTS,
   };
 }
 
@@ -20844,6 +22277,10 @@ function board(lang) {
         total: cases.length,
         percent: cases.length ? Math.round((solved / cases.length) * 100) : 0,
         sigil: sigils.forClient(client.slug),
+        ...face(client.slug, lang),
+        acts: [1, 2, 3, 4].map((act) =>
+          play.actFolder(cases.filter((entry) => entry.act === act)),
+        ),
       };
     }),
   };
@@ -20862,6 +22299,8 @@ function clientBoard(slug, lang) {
     creed: pick(client.creed, lang) || [],
     dialect: pick(client.dialect, lang) || '',
     sigil: sigils.forClient(slug),
+    ...face(slug, lang),
+    onLine: play.reachable(slug),
     acts: [1, 2, 3, 4].map((act) => {
       const inAct = cases.filter((entry) => entry.act === act);
       return {
@@ -20869,6 +22308,7 @@ function clientBoard(slug, lang) {
         title: `${act}. ${client.acts[lang]?.[act - 1] ?? client.acts.en[act - 1]}`,
         solved: inAct.filter((entry) => progress.isSolved(entry.id)).length,
         total: inAct.length,
+        folder: play.actFolder(inAct),
         cases: inAct.map((entry) => caseRow(entry, lang)),
       };
     }),
@@ -20900,6 +22340,7 @@ function openCase(id, lang) {
     });
     emit('changed', { progress: true });
   }
+  if (state === 'open') play.touch(caseFile.id);
   const view = {
     ...caseRow(caseFile, lang),
     title: `${String(caseFile.id).padStart(2, '0')} · ${pick(caseFile.codename, lang)}`,
@@ -20908,6 +22349,7 @@ function openCase(id, lang) {
     evidence: [],
     clues: [],
     hints: { shown: [], total: 0, more: false },
+    draft: play.draft(caseFile.id),
   };
   if (state === 'locked') return view;
   return {
@@ -21946,6 +23388,7 @@ function errandsView(lang, notice = null) {
 
 function reportReturn(outcome, lang) {
   if (!outcome?.id) return [];
+  play.returned(outcome);
   log('send', outcome.id, { status: 'ok', payload: { id: outcome.id } });
   return [
     note(
@@ -21978,6 +23421,7 @@ function acta(lang) {
       id: paper.id,
       title: pick(paper.title, lang),
       lines: paperLines(progress, paper, lang),
+      unread: isUnread(progress, paper),
     })),
     rows: act.wallets.map((id) => ({
       id,
@@ -22058,6 +23502,7 @@ function actaFile(rows, payFavour, lang) {
     payFavour: Boolean(payFavour),
     lang,
   });
+  for (const item of outcome.reactions || []) play.letter(item.employer);
   if (outcome.status === 'accepted' || outcome.status === 'rejected') {
     log('acta', outcome.status, {
       status: outcome.status === 'accepted' ? 'ok' : 'danger',
@@ -22119,6 +23564,12 @@ function actaHint(lang) {
 
 function actaAsk(who, word, lang) {
   const outcome = ask(progress, who, word, { lang });
+  play.exchange(
+    who,
+    { word: String(word || '').trim().toLowerCase() },
+    outcome,
+    lang,
+  );
   log('ask', `${who} — ${word}`, {
     status: outcome.status === 'answer' ? 'ok' : 'info',
     payload: { who, word },
@@ -22129,6 +23580,7 @@ function actaAsk(who, word, lang) {
 
 function actaCite(who, paper, lang) {
   const outcome = cite(progress, who, paper, { lang });
+  play.exchange(who, { paper }, outcome, lang);
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
 }
@@ -22248,9 +23700,66 @@ async function termRun(line, lang) {
 // The block clock
 // ---------------------------------------------------------------------------
 
+/**
+ * What this block brings the player. The errand is collected here only when
+ * its turn has come, so a death or a summons is never crowded by a bicycle.
+ */
+function beat(height) {
+  sync();
+  let fetched = null;
+  const outcome = play.block(height, () => {
+    const back = collectErrand(progress, { height, lang: 'en' });
+    if (!back?.id) return null;
+    fetched = back;
+    log('send', back.id, { status: 'ok', payload: { id: back.id } });
+    return play.returned(back, { read: false });
+  });
+  if (fetched) emit('changed', { progress: true });
+  if (!outcome.beats.length) return null;
+  return { missed: outcome.missed, ids: outcome.beats.map((item) => item.id) };
+}
+
+/** Beats by id, in the language being read now. */
+function beats(ids, lang) {
+  return play.state.beats.feed
+    .filter((item) => ids.includes(item.id))
+    .map((item) => play.beatView(item, lang));
+}
+
+function today(lang) {
+  sync();
+  return play.today(lang);
+}
+
+function line(who, lang) {
+  sync();
+  return play.line(who, lang);
+}
+
+function paper(id, lang) {
+  sync();
+  const view = play.paper(id, lang);
+  if (view?.fresh) emit('changed', { progress: true });
+  return view;
+}
+
+function caseDraft(id, words) {
+  return play.setDraft(Number(id), words);
+}
+
+/** Which of these are dictionary words. Says nothing about the right ones. */
+function inWordlist(list) {
+  return (list || []).map((word) => play.known(word));
+}
+
+function readBeats() {
+  return play.readAll();
+}
+
 const heartbeat = new Heartbeat(clockExplorer, {
   onBlock: (block, { first, changed }) => {
     setChainTip(block.height);
+    const news = beat(block.height);
     emit('block', {
       height: block.height,
       timestamp: block.timestamp,
@@ -22258,6 +23767,7 @@ const heartbeat = new Heartbeat(clockExplorer, {
       first,
       changed,
     });
+    if (news) emit('beat', news);
   },
 });
 
@@ -22286,6 +23796,13 @@ const API = {
   desk,
   status,
   startClock,
+  today,
+  line,
+  paper,
+  beats,
+  readBeats,
+  caseDraft,
+  inWordlist,
   contracts,
   caseList,
   dropCase,

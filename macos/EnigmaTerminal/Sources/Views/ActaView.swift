@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The folder, the book, the sheet, the witnesses, the errands and the notes —
+/// The folder, the book, the sheet, the errands and the notes —
 /// the web's Acta panel, one sheet.
 struct ActaView: View {
     @EnvironmentObject private var app: AppState
@@ -12,10 +12,6 @@ struct ActaView: View {
     @State private var bookAnswer: Notice?
     @State private var filed: ActaFileResult?
     @State private var hints: ActaHints?
-    @State private var witness = ""
-    @State private var word = ""
-    @State private var paper = ""
-    @State private var answer: [Notice] = []
     @State private var errands: ActaErrands?
     @State private var noteText = ""
     @State private var notes: [String] = []
@@ -25,10 +21,10 @@ struct ActaView: View {
             PanelHeader(panel: .acta)
         } content: {
             if let model {
+                sheet(model)
                 folder(model)
                 book
-                sheet(model)
-                witnesses(model)
+                lineStrip(model)
                 errandsSection
                 notesSection
             } else {
@@ -45,10 +41,6 @@ struct ActaView: View {
         errands = next.errands
         notes = next.notes
         for row in next.rows where drafts[row.id] == nil { drafts[row.id] = row.saved }
-        if witness.isEmpty { witness = next.witnesses.people.first?.id ?? "" }
-        if paper.isEmpty || !next.witnesses.papers.contains(where: { $0.id == paper }) {
-            paper = next.witnesses.papers.first?.id ?? ""
-        }
     }
 
     // MARK: Folder
@@ -59,28 +51,35 @@ struct ActaView: View {
             if model.folder.isEmpty {
                 HelpText(text: app.say("papersEmpty"))
             } else {
-                Card(padding: 4) {
-                    ForEach(Array(model.folder.enumerated()), id: \.element.id) { index, item in
-                        if index > 0 { Divider().overlay(palette.line) }
-                        DisclosureGroup {
-                            VStack(alignment: .leading, spacing: 6) {
-                                ForEach(Array(item.lines.enumerated()), id: \.offset) { _, line in
-                                    Text(line)
-                                        .textSelection(.enabled)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                            }
-                            .padding(.vertical, 6)
-                        } label: {
-                            Label(item.title, systemImage: "doc.text")
-                                .font(.body.weight(.medium))
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                    }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 10)], spacing: 10) {
+                    ForEach(model.folder) { item in paper(item) }
                 }
             }
         }
+    }
+
+    private func paper(_ item: ActaPaper) -> some View {
+        Button { app.read(item.id) } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "doc.text").foregroundStyle(palette.siltDeep)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(item.title).font(.callout.weight(.medium)).multilineTextAlignment(.leading)
+                    if item.unread {
+                        Text(app.chrome("unreadSheet")).font(.caption).foregroundStyle(palette.accent)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+            .background(palette.paper, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .strokeBorder(item.unread ? palette.accent : palette.line, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Book
@@ -90,7 +89,7 @@ struct ActaView: View {
             SectionTitle(text: app.say("bookLookupLabel"))
             HStack {
                 TextField(app.say("bookPlaceholder"), text: $bookQuery)
-                    .textFieldStyle(.roundedBorder)
+                    .modifier(FieldStyle())
                     .font(.body.monospaced())
                     .onSubmit(lookUp)
                 Button(app.say("bookLookupButton"), action: lookUp)
@@ -113,7 +112,8 @@ struct ActaView: View {
             HelpText(text: app.say("actaLimit"))
             ForEach(model.rows) { row in
                 Card {
-                    HStack(alignment: .firstTextBaseline) {
+                    HStack(spacing: 10) {
+                        FolderView(state: row.closed ? .closed : .new, width: 34)
                         Text(row.label).font(.body.weight(.semibold))
                         Spacer()
                         if let note = row.note {
@@ -128,7 +128,7 @@ struct ActaView: View {
             }
             HStack {
                 Button(app.say("actaFile")) { file(payFavour: false) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillStyle(prominent: true))
                 if filed?.canPay == true {
                     Button(app.say("actaPay")) { file(payFavour: true) }
                 }
@@ -162,10 +162,10 @@ struct ActaView: View {
             }
             .labelsHidden()
             TextField(app.say("actaMember"), text: binding(row.id, \.member))
-                .textFieldStyle(.roundedBorder)
+                .modifier(FieldStyle())
                 .frame(width: 110)
             TextField(app.say("actaYear"), text: binding(row.id, \.year))
-                .textFieldStyle(.roundedBorder)
+                .modifier(FieldStyle())
                 .frame(width: 90)
         }
     }
@@ -192,60 +192,21 @@ struct ActaView: View {
         .padding(.top, 4)
     }
 
-    // MARK: Witnesses
+    // MARK: The line
 
-    private func witnesses(_ model: ActaModel) -> some View {
-        VStack(alignment: .leading, spacing: Metrics.row) {
-            SectionTitle(text: app.say("panelWitness"))
-            if !model.witnesses.open {
-                HelpText(text: app.say("askClosed"))
-            } else {
-                Card {
-                    HStack {
-                        Picker(app.say("panelWitness"), selection: $witness) {
-                            ForEach(model.witnesses.people) { person in Text(person.name).tag(person.id) }
-                        }
-                        .labelsHidden()
-                        .frame(maxWidth: 220)
-                        TextField(app.say("panelWord"), text: $word)
-                            .textFieldStyle(.roundedBorder)
-                            .onSubmit(askNow)
-                        Button(app.say("panelAsk"), action: askNow)
-                    }
-                    HStack {
-                        Picker(app.say("panelCite"), selection: $paper) {
-                            ForEach(model.witnesses.papers) { item in Text(item.title).tag(item.id) }
-                        }
-                        .labelsHidden()
-                        Button(app.say("panelCite")) {
-                            let who = witness
-                            let reference = paper
-                            Task {
-                                answer = (try? await Engine.actaCite(who, reference, app.lang)) ?? []
-                                await refreshAfterWitness()
-                            }
-                        }
-                    }
-                    NoticeStack(notices: answer)
-                }
+    /// Questions are asked where the answers are kept.
+    private func lineStrip(_ model: ActaModel) -> some View {
+        WaterStrip {
+            PanelIcon(panel: .line, size: 22)
+        } text: {
+            Text(model.witnesses.open ? app.chrome("askOnLine") : app.say("askClosed"))
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+        } action: {
+            if model.witnesses.open {
+                Button(app.chrome("call")) { app.openLine(nil) }.buttonStyle(PillStyle())
             }
         }
-    }
-
-    private func askNow() {
-        let who = witness
-        let text = word
-        Task {
-            answer = (try? await Engine.actaAsk(who, text, app.lang)) ?? []
-            await refreshAfterWitness()
-        }
-    }
-
-    /// A witness can hand over a paper or what an errand was for.
-    private func refreshAfterWitness() async {
-        guard let next = try? await Engine.acta(app.lang) else { return }
-        model = next
-        errands = next.errands
     }
 
     // MARK: Errands
@@ -301,7 +262,7 @@ struct ActaView: View {
             SectionTitle(text: app.say("panelNotes"), meta: notes.isEmpty ? nil : "\(notes.count)")
             HStack {
                 TextField(app.say("panelNote"), text: $noteText)
-                    .textFieldStyle(.roundedBorder)
+                    .modifier(FieldStyle())
                     .onSubmit(keepNote)
                 Button(app.say("panelSave"), action: keepNote)
             }

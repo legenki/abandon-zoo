@@ -57,11 +57,11 @@ struct LedgerView: View {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 HStack {
                     TextField("1… / 3… / bc1…", text: $model.address)
-                        .textFieldStyle(.roundedBorder)
+                        .modifier(FieldStyle())
                         .font(.body.monospaced())
                         .onSubmit(read)
                     Button(app.t("read"), action: read)
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(PillStyle(prominent: true))
                         .disabled(model.working)
                 }
                 if !model.providers.isEmpty {
@@ -87,22 +87,20 @@ struct LedgerView: View {
             }
         }
         .task { await model.load() }
-        .onAppear(perform: takeHandoff)
-        .onChange(of: app.handoff) { _, _ in takeHandoff() }
+        .onHandoff(.ledger, perform: receive)
     }
 
     private func read() {
         Task { await model.read(lang: app.lang) }
     }
 
-    private func takeHandoff() {
-        guard let handoff = app.take(.ledger) else { return }
+    private func receive(_ handoff: Handoff) {
         if !handoff.value.isEmpty { model.address = handoff.value }
         read()
     }
 
     private func balance(_ card: LedgerCard) -> some View {
-        Card {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 SigilView(seed: card.sigil, size: 34)
                 Text(card.address)
@@ -113,21 +111,15 @@ struct LedgerView: View {
                 Spacer()
                 CopyButton(value: card.address).labelStyle(.iconOnly).controlSize(.small)
             }
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(card.btc)
-                    .font(.system(size: 30, weight: .semibold, design: .monospaced))
-                    .textSelection(.enabled)
-                Text("BTC").font(.title3).foregroundStyle(.secondary)
-                Spacer()
-                if !card.fiat.isEmpty {
-                    Text(card.fiat).font(.callout).foregroundStyle(.secondary)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
+                Tile(value: "\(card.btc) BTC", label: card.fiat, paper: true)
+                ForEach(Array(card.rows.enumerated()), id: \.offset) { _, row in
+                    Tile(value: row.count > 1 ? row[1] : "—", label: row.first ?? "")
                 }
             }
             if let pending = card.pending {
                 NoticeView(notice: Notice(kind: "info", title: app.t("pending"), lines: [pending]))
             }
-            Divider().overlay(palette.line)
-            PairsView(rows: card.rows)
         }
     }
 

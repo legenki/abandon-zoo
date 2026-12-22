@@ -142,6 +142,28 @@ check(
   'nameforge prices a stamp',
 );
 
+const typed = await call('caseDraft', 5, ['ocean', 'drum', 'xyzzy']);
+const five = (await call('caseList', 'en')).campaign[4];
+check(
+  typed === 2 && five.folder === 'started' && five.filled === 2,
+  'a draft opens the folder as far as its real words go',
+);
+const table = await call('today', 'en');
+check(
+  table.hero.caseId === 5 && table.moves.length === 3,
+  'the desk shows the case in hand and three moves',
+);
+const phone = await call('line', null, 'en');
+check(
+  phone.open === false && phone.words.length === 0,
+  'the line waits for the first Acta',
+);
+const face = (await call('board', 'en')).clients[0];
+check(
+  face.person === 'Inés Rocamora' && face.acts.length === 4,
+  'an employer has a face and four folders',
+);
+
 const actaSheet = await call('acta', 'en');
 check(
   Array.isArray(actaSheet.rows) && actaSheet.rows.length > 0,

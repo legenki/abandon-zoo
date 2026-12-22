@@ -48,6 +48,7 @@ struct SettingsView: View {
             Text(app.chrome("soundHelp"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
+            NotifyToggle()
         }
         .formStyle(.grouped)
         .frame(width: 420)
