@@ -95,8 +95,9 @@ for (const kind of games.KINDS) {
   }
   check(true, `${kind}: every length is a valid phrase and can be solved`);
 }
-const twice = () => games.makeGame('crossword', 12, 'same').words.join(' ');
-check(twice() === twice(), 'a seed is always the same puzzle');
+const once = games.makeGame('crossword', 12, 'same').words.join(' ');
+const again = games.makeGame('crossword', 12, 'same').words.join(' ');
+check(once === again, 'a seed is always the same puzzle');
 
 // ---- playing ----------------------------------------------------------------
 
@@ -130,7 +131,10 @@ for (const kind of games.KINDS) {
   const slot = `free:${kind}`;
   const first = arcade.start(slot, 15, 'en');
   check(!first.done && first.count === 15, `${kind} opens`);
-  check(first.words.some((word) => word === null), `${kind} hides the phrase`);
+  check(
+    first.words.some((word) => word === null),
+    `${kind} hides the phrase`,
+  );
   const hinted = arcade.play(
     slot,
     'hint',
