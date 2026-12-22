@@ -40,6 +40,7 @@ import {
   readBeats,
   unread,
 } from './beats.js';
+import { CHAT, TOPICS } from './chat.js';
 import {
   ASIDES,
   CALLED,
@@ -619,6 +620,63 @@ export class Play {
     this.save();
   }
 
+  // ---- writing back to a client ---------------------------------------------
+
+  /** Something said to a client, taken for `topic`; the answer comes at once. */
+  chat(who, topic, said) {
+    if (!CHAT[who]) return;
+    this.state.threads[who] ||= [];
+    const thread = this.state.threads[who];
+    const height = chainTip();
+    const kept = said ? String(said).trim().slice(0, 280) : null;
+    if (looksLikeSeed(kept || '', (word) => KNOWN.has(word))) {
+      this.aside(who, said, 'seed');
+      return;
+    }
+    const about = TOPICS[topic] ? topic : 'other';
+    thread.push({
+      me: true,
+      word: null,
+      said: kept,
+      chip: kept ? null : about,
+      height,
+    });
+    let turn = '';
+    if (about === 'work') turn = this.offer(who)?.id ?? '';
+    if (about === 'other') {
+      const before = thread.filter((e) => e.ref?.startsWith('chat.other'));
+      turn = before.length % CHAT[who].other.length;
+    }
+    thread.push({
+      ref: `chat.${about}.${turn}`,
+      lines: null,
+      papers: [],
+      height,
+    });
+    this.trimThread(thread);
+    this.save();
+  }
+
+  /** The contract a client would name if asked for work. */
+  offer(who) {
+    if (!contractsLoaded()) return null;
+    const slug = Object.keys(FACES).find((key) => FACES[key] === who);
+    return casesForClient(slug).find(
+      (entry) => caseState(entry, this.progress) === 'open',
+    );
+  }
+
+  chatLines(who, ref, lang) {
+    const [topic, turn] = ref.split('.');
+    const lines = CHAT[who];
+    if (topic === 'other') return [pick(lines.other[turn], lang)];
+    if (topic !== 'work') return [pick(lines[topic], lang)];
+    const entry = turn && caseById(Number(turn));
+    return entry
+      ? [fill(pick(lines.work, lang), { name: pick(entry.codename, lang) })]
+      : [pick(lines.idle, lang)];
+  }
+
   // ---- previously, and the radio --------------------------------------------
 
   previously(entries, lang) {
@@ -676,6 +734,7 @@ export class Play {
   spoken(who, ref, lang) {
     if (ref.startsWith('door.'))
       return doorLines(ref.slice(5), lang, { cm: String(this.water().cm) });
+    if (ref.startsWith('chat.')) return this.chatLines(who, ref.slice(5), lang);
     if (ref === 'aside.seed') return pick(ASIDES.seed, lang);
     if (ref === 'aside.solution')
       return pick(ASIDES.solution[who] || ASIDES.solution.lalo, lang);
@@ -749,6 +808,7 @@ export class Play {
             pick(PEOPLE[id].quote, lang),
           askable: open && witnesses.includes(id),
           door: false,
+          chat: !(open && witnesses.includes(id)) && Boolean(CHAT[id]),
           silent: id === 'levene' && Boolean(this.progress.story.leveneFound),
           unread: unread(this.state.beats, id),
           height: last?.height ?? waiting?.height ?? null,
@@ -771,6 +831,7 @@ export class Play {
           : pick(DOOR.quote, lang),
       askable: false,
       door: true,
+      chat: false,
       silent: false,
       unread: 0,
       height: last?.height ?? null,
@@ -784,7 +845,9 @@ export class Play {
       ask: entry.me
         ? entry.said ||
           entry.word ||
-          (entry.chip ? pick(DOOR.tactics[entry.chip]?.said, lang) : null)
+          (entry.chip
+            ? pick((DOOR.tactics[entry.chip] ?? TOPICS[entry.chip])?.said, lang)
+            : null)
         : null,
       // The word a sentence was taken for, shown so it can be put another way.
       heard: entry.me && entry.said && entry.word ? entry.word : null,
@@ -867,8 +930,13 @@ export class Play {
         entry.id === person?.id ? { ...entry, unread: 0 } : entry,
       ),
       who: person?.id ?? null,
-      tactics:
-        person?.door && !this.state.door.open
+      tactics: person?.chat
+        ? Object.entries(TOPICS).map(([id, topic]) => ({
+            id,
+            about: topic.about,
+            label: pick(topic.said, lang),
+          }))
+        : person?.door && !this.state.door.open
           ? Object.entries(DOOR.tactics).map(([id, tactic]) => ({
               id,
               about: tactic.about,

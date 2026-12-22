@@ -128,6 +128,8 @@ enum Engine {
     }
     static func lineAside(_ who: String, _ said: String, _ kind: String) async { await run("lineAside", who, said, kind) }
     /// The approach, when the words alone give it away.
+    static func chatHear(_ said: String) async -> String? { try? await get("chatHear", said) }
+    static func chatSay(_ who: String, _ topic: String, _ said: String) async { await run("chatSay", who, topic, said) }
     static func doorHear(_ said: String) async -> String? { try? await get("doorHear", said) }
     static func doorSay(_ tactic: String, _ said: String) async { await run("doorSay", tactic, said) }
     static func actaRead(_ text: String, _ lang: String) async throws -> Finding { try await get("actaRead", text, lang) }

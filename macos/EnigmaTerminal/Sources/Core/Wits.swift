@@ -25,7 +25,7 @@ enum Wits {
     }
 
     enum Job: Sendable {
-        case topic, employer, form, tactic, idea, note, highlights
+        case topic, chat, employer, form, tactic, idea, note, highlights
 
         var brief: String {
             switch self {
@@ -35,6 +35,12 @@ enum Wits {
                 First say in a few English words what the question is about. Then choose the topic it belongs to, \
                 even when the question describes the thing without naming it. \
                 Choose "none" only for small talk that has nothing to do with any topic.
+                """
+            case .chat:
+                return """
+                A player writes to a client in a detective game, in English, Spanish or Italian. \
+                First say in a few English words what the message is about. Then choose the topic it belongs to. \
+                Choose "none" when no topic fits.
                 """
             case .employer:
                 return """
@@ -113,7 +119,7 @@ enum Wits {
         /// go nowhere: they are not shown, kept or returned.
         fileprivate var lead: String? {
             switch self {
-            case .topic, .idea: return "about"
+            case .topic, .chat, .idea: return "about"
             case .employer: return "who"
             case .form: return "what"
             case .tactic: return "doing"
@@ -129,13 +135,13 @@ enum Wits {
             case .form: return "document"
             case .tactic: return "approach"
             case .idea: return "subject"
-            case .topic, .note, .highlights: return "choice"
+            case .topic, .chat, .note, .highlights: return "choice"
             }
         }
 
         var mayDecline: Bool {
             switch self {
-            case .topic: return true
+            case .topic, .chat: return true
             default: return false
             }
         }

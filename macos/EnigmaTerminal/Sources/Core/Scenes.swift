@@ -31,6 +31,14 @@ enum Scenes {
         await Engine.doorSay(tactic ?? "none", text)
     }
 
+    /// Write to a client. What is not understood still gets an answer.
+    static func chat(_ who: String, _ text: String, _ topics: [LineTactic], _ lang: String) async {
+        let choices = topics.map { Wits.Choice($0.id, $0.about) }
+        var topic = await Engine.chatHear(text)
+        if topic == nil { topic = await Wits.pick(.chat, text, from: choices, lang: lang) }
+        await Engine.chatSay(who, topic ?? "other", text)
+    }
+
     /// Draft rows out of prose. A field that is not understood stays empty.
     static func finding(_ text: String, _ lang: String) async -> [FindingRow] {
         guard let finding = try? await Engine.actaRead(text, lang) else { return [] }

@@ -138,6 +138,25 @@ enum Snapshots {
             app.open(.desk)
             try? await Task.sleep(for: .seconds(1.5))
             capture("\(dir)/\(lang)-desk.png")
+            if let writer = (try? await Engine.line(nil, lang))?.people.first(where: \.chat) {
+                app.openLine(writer.id)
+                try? await Task.sleep(for: .seconds(1))
+                if let model = try? await Engine.line(writer.id, lang) {
+                    await Scenes.chat(writer.id, ["en": "Hi! Any work for me?", "es": "¡Hola! ¿Hay trabajo?", "it": "Salve! C'è lavoro?"][lang] ?? "", model.tactics, lang)
+                    await Engine.chatSay(writer.id, "you", "")
+                }
+                app.openLine("ines")
+                try? await Task.sleep(for: .seconds(1))
+                app.openLine(writer.id)
+                try? await Task.sleep(for: .seconds(2))
+                capture("\(dir)/\(lang)-chat.png")
+                // The rhythm of an answer: said, being answered, answered.
+                NotificationCenter.default.post(name: .init("snapshot.say"), object: "Tell me about the moon")
+                for step in 1...9 {
+                    try? await Task.sleep(for: .seconds(1))
+                    capture("\(dir)/\(lang)-pace\(step).png")
+                }
+            }
             app.openLine("ines")
             await Scenes.ask("ines", lines.ask, lang)
             app.openLine("ines")

@@ -109,6 +109,7 @@ import {
   witnessIds,
 } from '../../../docs/js/story.js';
 import { unread } from './beats.js';
+import { topicOf } from './chat.js';
 import { face, Play, SLOTS } from './play.js';
 import { AWAY_MS, EMPLOYERS, FORMS, tacticOf } from './scenes.js';
 
@@ -1698,6 +1699,12 @@ function lineAside(who, said, kind) {
   return true;
 }
 
+/** A client, written to; `topic` is what it was taken for. */
+function chatSay(who, topic, said) {
+  play.chat(who, topic, said);
+  return true;
+}
+
 /** The doorman, told something; `tactic` is what it was taken for. */
 function doorSay(tactic, said) {
   play.doorman(tactic, said);
@@ -2038,6 +2045,8 @@ const API = {
   actaHint,
   hear,
   lineAside,
+  chatHear: topicOf,
+  chatSay,
   doorHear: tacticOf,
   doorSay,
   actaRead,
