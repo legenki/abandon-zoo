@@ -92,12 +92,14 @@ import {
   filedLine,
   filingLine,
   floodLeft,
+  hurryErrand,
   isUnread,
   moreActaHints,
   notes,
   paperById,
   paperLines,
   papers,
+  repay,
   STORY,
   say,
   sendErrand,
@@ -108,6 +110,7 @@ import {
   useActaHint,
   witnessIds,
 } from '../../../docs/js/story.js';
+import { HURRY_BLOCKS } from './arcade.js';
 import { unread } from './beats.js';
 import { topicOf } from './chat.js';
 import { face, Play, SLOTS } from './play.js';
@@ -1935,6 +1938,42 @@ function today(lang) {
   return play.today(lang);
 }
 
+// ---- the puzzles ------------------------------------------------------------
+
+function games(lang) {
+  sync();
+  return {
+    ...play.arcade.lobby(lang),
+    owed: debt(progress),
+    courier: Boolean(errandOut(progress)),
+    sooner: HURRY_BLOCKS,
+  };
+}
+
+const gameStart = (slot, count, again, lang) =>
+  play.arcade.start(slot, count, lang, { again });
+
+function gamePlay(slot, action, value, lang) {
+  const before = play.arcade.state.games[slot]?.done;
+  const view = play.arcade.play(slot, action, value, lang);
+  if (view?.done && !before) emit('changed', { progress: true });
+  return view;
+}
+
+/** Spend a favour. Nothing is taken when there is nothing to spend it on. */
+function favour(what, lang) {
+  sync();
+  const { arcade } = play;
+  if (arcade.state.favours) {
+    const used =
+      what === 'debt' ? repay(progress) : hurryErrand(progress, HURRY_BLOCKS);
+    if (used) arcade.spend();
+    if (used && what !== 'debt') errandsView(lang);
+    if (used) emit('changed', { progress: true });
+  }
+  return games(lang);
+}
+
 function line(who, lang) {
   sync();
   return play.line(who, lang);
@@ -2005,6 +2044,10 @@ const API = {
   paper,
   beats,
   readBeats,
+  games,
+  gameStart,
+  gamePlay,
+  favour,
   caseDraft,
   inWordlist,
   contracts,

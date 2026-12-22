@@ -18,6 +18,7 @@ struct ContentView: View {
                     switch route {
                     case .caseFile(let id): CaseDetailView(caseID: id)
                     case .client(let slug): ClientBoardView(slug: slug)
+                    case .game(let slot): GamePage(slot: slot)
                     }
                 } else {
                     PanelHost(panel: app.panel)
@@ -64,6 +65,7 @@ struct PanelHost: View {
             switch panel {
             case .desk: TodayView()
             case .line: LineView()
+            case .games: GamesView()
             case .terminal: TerminalView(model: app.terminal)
             case .cases: CaseListView()
             case .board: BoardView()

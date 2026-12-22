@@ -313,11 +313,24 @@ export function closeCase(
 /**
  * What the player owes the informant: her hints on these wallets, her hints on
  * the Acta, and any line they paid her to jump. Other cases' hints are not hers.
+ * Favours earned elsewhere and spent on this are taken off.
  */
 export const debt = (progress) =>
-  ACTA_WALLETS.reduce((sum, id) => sum + progress.hintsUsed(id), 0) +
-  Object.values(progress.story.actaHints).reduce((sum, n) => sum + n, 0) +
-  progress.story.favours;
+  Math.max(
+    0,
+    ACTA_WALLETS.reduce((sum, id) => sum + progress.hintsUsed(id), 0) +
+      Object.values(progress.story.actaHints).reduce((sum, n) => sum + n, 0) +
+      progress.story.favours -
+      progress.story.repaid,
+  );
+
+/** Strike one off, if anything is owed. */
+export function repay(progress) {
+  if (!debt(progress)) return false;
+  progress.story.repaid += 1;
+  progress.save();
+  return true;
+}
 
 const hintsShownIn = (progress, act) => progress.story.actaHints[act.id] || 0;
 
@@ -737,6 +750,16 @@ export function collectErrand(
       ? height >= errand.height
       : now >= errand.at;
   return due ? bringBack(progress, lang) : null;
+}
+
+/** Bring him home `blocks` sooner. No sluice is opened, so no water rises. */
+export function hurryErrand(progress, blocks) {
+  const { errand } = progress.story;
+  if (!errand) return false;
+  if (errand.height !== null) errand.height -= blocks;
+  errand.at -= blocks * BLOCK_MS;
+  progress.save();
+  return true;
 }
 
 /** Bring him back now, for a favour. */

@@ -43,6 +43,35 @@ struct TodayView: View {
         }
     }
 
+    /// A client's puzzle while it waits, otherwise the day's.
+    private func puzzle(_ games: GameLobby) -> some View {
+        let offered = games.offer.flatMap { $0.done ? nil : $0 }
+        let card = offered ?? games.daily
+        return Card {
+            HStack(spacing: 12) {
+                if let offered, let who = offered.who {
+                    Portrait(who: who, name: offered.person, size: 44)
+                } else {
+                    GameMark(kind: card.kind, size: 44)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 5) {
+                        PanelIcon(panel: .games, size: 14)
+                        Text(offered?.person ?? app.chrome("gameDaily")).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Text("\(card.name) · \(app.chrome("gameWords", ["n": "\(card.count)"]))").font(.body.weight(.semibold))
+                    Text(card.done ? app.chrome("gameDoneToday") : card.line ?? app.chrome("gameEarns"))
+                        .font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                }
+                Spacer(minLength: 8)
+                Button(app.chrome(card.done ? "gameAll" : card.started ? "continueCase" : "gamePlay")) {
+                    if card.done { app.open(.games) } else { app.openGame(card.slot) }
+                }
+                .buttonStyle(PillStyle())
+            }
+        }
+    }
+
     private func moves(_ today: Today) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle(text: app.chrome("canDo"), meta: app.chrome("noWaiting"))
@@ -55,9 +84,16 @@ struct TodayView: View {
                             Text(courier.title).font(.body.weight(.semibold))
                             Text(courier.detail).font(.callout).foregroundStyle(.secondary)
                         }
+                        Spacer(minLength: 8)
+                        if courier.hurry {
+                            Button(app.chrome("kindSooner")) { Task { _ = try? await Engine.favour("lalo", app.lang) } }
+                                .buttonStyle(PillStyle())
+                                .help(app.chrome("favours"))
+                        }
                     }
                 }
             }
+            puzzle(today.games)
             if let daily = today.daily {
                 WaterStrip {
                     FolderView(state: daily.folder, width: 40)

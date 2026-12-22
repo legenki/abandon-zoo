@@ -16,7 +16,9 @@ enum Snapshots {
         let scenario = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] != nil
         Task {
             try? await Task.sleep(for: .seconds(5))
-            if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
+            if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "games" {
+                await runGames(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
                 await runScenes(app, dir)
             } else if scenario {
                 await runScenario(app, dir)
@@ -39,6 +41,104 @@ enum Snapshots {
             }
             // An open sheet would hold a polite quit back.
             exit(0)
+        }
+    }
+
+    /// The puzzles: the page, each board part way, and one brought to its end.
+    private static func runGames(_ app: AppState, _ dir: String) async {
+        let only = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_ONLY"]
+        app.digest = nil
+        try? await Task.sleep(for: .seconds(1))
+        await playByHand(app, dir)
+        if only == "hand" { return }
+        for (mode, lang) in [(DaylightMode.light, "en"), (.dark, "es"), (.light, "it")] {
+            app.daylight = mode
+            app.lang = lang
+            for panel in [Panel.desk, .games] {
+                app.open(panel)
+                try? await Task.sleep(for: .seconds(1.5))
+                capture("\(dir)/\(lang)-\(panel.rawValue).png")
+            }
+            app.openLine((try? await Engine.games(lang))?.offer?.who ?? "ines")
+            try? await Task.sleep(for: .seconds(1.5))
+            capture("\(dir)/\(lang)-line.png")
+            for (kind, count) in [("crossword", 24), ("search", 24), ("anagram", 12), ("cipher", 18), ("boat", 24)] {
+                let slot = "free:\(kind)"
+                guard let game = try? await Engine.gameStart(slot, count: count, again: true, lang: lang) else { continue }
+                if let board = game.crossword {
+                    for cell in board.entries[0].cells + board.entries[1].cells { _ = try? await Engine.gamePlay(slot, "hint", ["cell": cell], lang) }
+                } else if let board = game.cipher {
+                    for code in board.codes.filter({ !$0.fixed }).prefix(5) { _ = try? await Engine.gamePlay(slot, "hint", ["code": code.code], lang) }
+                } else if game.anagram != nil {
+                    for _ in 0..<2 { _ = try? await Engine.gamePlay(slot, "hint", nil, lang) }
+                } else if game.boat != nil {
+                    for _ in 0..<6 { await sail(slot, lang) }
+                } else if let board = game.search {
+                    // Any straight run of the right start and length, tried as a hand would.
+                    for clue in 0..<min(4, board.clues.count) { await find(slot, board, clue, lang) }
+                }
+                app.openGame(slot)
+                try? await Task.sleep(for: .seconds(1.6))
+                capture("\(dir)/\(lang)-\(kind).png")
+            }
+            for _ in 0..<60 { await sail("free:boat", lang) }
+            app.open(.games)
+            app.openGame("free:boat")
+            try? await Task.sleep(for: .seconds(1.6))
+            capture("\(dir)/\(lang)-solved.png")
+        }
+    }
+
+    /// Real key events through the window, then what the core heard.
+    private static func playByHand(_ app: AppState, _ dir: String) async {
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.attachedSheet == nil }) else { return }
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+        try? await Task.sleep(for: .seconds(1))
+        func key(_ text: String, _ code: UInt16) async {
+            for type in [NSEvent.EventType.keyDown, .keyUp] {
+                if let event = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                                windowNumber: window.windowNumber, context: nil, characters: text,
+                                                charactersIgnoringModifiers: text, isARepeat: false, keyCode: code) { window.sendEvent(event) }
+            }
+            try? await Task.sleep(for: .seconds(0.25))
+        }
+        let right = String(UnicodeScalar(NSRightArrowFunctionKey)!), down = String(UnicodeScalar(NSDownArrowFunctionKey)!)
+        for kind in ["crossword", "cipher", "anagram", "boat"] {
+            _ = try? await Engine.gameStart("free:\(kind)", again: true, lang: "en")
+            app.open(.games)
+            app.openGame("free:\(kind)")
+            try? await Task.sleep(for: .seconds(1.5))
+            if kind == "boat" {
+                await key(right, 124)
+                await key(down, 125)
+            } else {
+                for (letter, code) in [("a", UInt16(0)), ("i", 34), ("e", 14), ("o", 31)] { await key(letter, code) }
+            }
+            capture("\(dir)/hand-\(kind).png")
+            guard let after = try? await Engine.gameStart("free:\(kind)", lang: "en") else { continue }
+            print("hand", kind, after.crossword.map { $0.cells.compactMap(\.letter).joined() } ?? "",
+                  after.cipher.map { $0.codes.filter { !$0.fixed }.compactMap(\.letter).joined() } ?? "",
+                  after.anagram.map { "\($0.placed)" } ?? "", after.boat.map { "\($0.moves) moves" } ?? "")
+        }
+    }
+
+    private static func sail(_ slot: String, _ lang: String) async {
+        guard let hint = try? await Engine.gamePlay(slot, "hint", nil, lang), let heading = hint.boat?.heading else { return }
+        _ = try? await Engine.gamePlay(slot, "go", heading, lang)
+    }
+
+    private static func find(_ slot: String, _ board: SearchBoard, _ clue: Int, _ lang: String) async {
+        let length = board.clues[clue].length
+        for at in board.letters.indices where board.letters[at] == board.clues[clue].first {
+            for dr in -1...1 {
+                for dc in -1...1 where (dr, dc) != (0, 0) {
+                    let (r, c) = (at / board.side + dr * (length - 1), at % board.side + dc * (length - 1))
+                    guard (0..<board.side).contains(r), (0..<board.side).contains(c) else { continue }
+                    let said = try? await Engine.gamePlay(slot, "pick", ["from": at, "to": r * board.side + c], lang)
+                    if said?.words[clue] != nil { return }
+                }
+            }
         }
     }
 

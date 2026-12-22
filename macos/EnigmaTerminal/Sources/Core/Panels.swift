@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// The pages: the web build's twelve under its ids, and the Mac's own two —
-/// the desk a session starts from, and the line people are asked on.
+/// The pages: the web build's twelve under its ids, and the Mac's own three —
+/// the desk a session starts from, the line people are asked on, the puzzles.
 ///
 /// Each has one glyph (Glyphs.swift), used everywhere the page is named, so a
 /// page always looks like itself.
 enum Panel: String, CaseIterable, Identifiable, Hashable {
-    case desk, line, cases, board, acta, terminal, decrypt, ledger, explorer, random, forge, archive, journal, about
+    case desk, line, games, cases, board, acta, terminal, decrypt, ledger, explorer, random, forge, archive, journal, about
 
     var id: String { rawValue }
 
@@ -20,7 +20,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
 
     var section: Section {
         switch self {
-        case .desk, .line: return .now
+        case .desk, .line, .games: return .now
         case .cases, .board, .acta: return .investigation
         case .terminal, .decrypt, .ledger, .explorer, .random, .forge: return .chain
         case .archive, .journal, .about: return .records
@@ -33,6 +33,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .desk: return "d"
         case .line: return "l"
+        case .games: return "g"
         case .terminal: return "1"
         case .cases: return "2"
         case .board: return "3"
@@ -54,6 +55,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
         let labels: [Panel: [String: String]] = [
             .desk: ["en": "Desk", "ru": "Стол", "es": "Escritorio", "pt": "Mesa", "it": "Scrivania"],
             .line: ["en": "The line", "ru": "Линия", "es": "La línea", "pt": "A linha", "it": "La linea"],
+            .games: ["en": "Puzzles", "es": "Acertijos", "it": "Rompicapi"],
             .terminal: ["en": "Terminal", "ru": "Терминал", "es": "Terminal", "pt": "Terminal", "it": "Terminale"],
             .cases: ["en": "Case files", "ru": "Дела", "es": "Casos", "pt": "Casos", "it": "Casi"],
             .board: ["en": "Contracts", "ru": "Контракты", "es": "Contratos", "pt": "Contratos", "it": "Contratti"],
@@ -112,6 +114,45 @@ enum Chrome {
         "proseClosed": ["en": "That case is not closed yet, so its row stays blank.", "es": "Ese caso todavía no está cerrado, así que su fila queda en blanco.", "it": "Quel caso non è ancora chiuso, quindi la sua riga resta vuota."],
         "proseNothing": ["en": "Nothing in that for the sheet. A client, a form, a member or a year would do.", "es": "Ahí no hay nada para la planilla. Sirve un cliente, una forma, un socio o un año.", "it": "Qui non c'è niente per il foglio. Basta un cliente, una forma, un socio o un anno."],
         "traineeGive": ["en": "Give Nico a note", "es": "Darle una nota a Nico", "it": "Dai un appunto a Nico"],
+        "gamesLead": ["en": "Five small puzzles, each hiding a real phrase", "es": "Cinco acertijos cortos, cada uno con una frase real escondida", "it": "Cinque rompicapi brevi, ognuno nasconde una frase vera"],
+        "gameDaily": ["en": "Puzzle of the day", "es": "Acertijo del día", "it": "Rompicapo del giorno"],
+        "gamesOwn": ["en": "For its own sake", "es": "Por gusto", "it": "Per il gusto di farlo"],
+        "gameLength": ["en": "Words in the phrase", "es": "Palabras de la frase", "it": "Parole della frase"],
+        "gameWords": ["en": "{n} words", "es": "{n} palabras", "it": "{n} parole"],
+        "gameEarns": ["en": "Solve it and somebody owes you a favour.", "es": "Resolvelo y alguien te debe un favor.", "it": "Risolvilo e qualcuno ti deve un favore."],
+        "gameDoneToday": ["en": "Solved. There will be another tomorrow.", "es": "Resuelto. Mañana habrá otro.", "it": "Risolto. Domani ce ne sarà un altro."],
+        "gamePlay": ["en": "Play", "es": "Jugar", "it": "Gioca"],
+        "gameLook": ["en": "Look at it", "es": "Verlo", "it": "Guardalo"],
+        "gameNew": ["en": "New", "es": "Nuevo", "it": "Nuovo"],
+        "gameList": ["en": "Word list", "es": "Lista de palabras", "it": "Elenco di parole"],
+        "gameCheck": ["en": "Check", "es": "Revisar", "it": "Controlla"],
+        "gameHint": ["en": "Hint", "es": "Pista", "it": "Indizio"],
+        "gameUndo": ["en": "Undo", "es": "Deshacer", "it": "Annulla"],
+        "gameReset": ["en": "Start over", "es": "Empezar de nuevo", "it": "Ricomincia"],
+        "gamePhrase": ["en": "The phrase", "es": "La frase", "it": "La frase"],
+        "gameSolved": ["en": "Solved", "es": "Resuelto", "it": "Risolto"],
+        "gameChecksum": ["en": "These {n} words, in this order, are a valid BIP-39 phrase: the checksum in the last one agrees.", "es": "Estas {n} palabras, en este orden, son una frase BIP-39 válida: la suma de comprobación de la última coincide.", "it": "Queste {n} parole, in quest'ordine, sono una frase BIP-39 valida: il checksum nell'ultima torna."],
+        "gameEarned": ["en": "You are owed a favour.", "es": "Te deben un favor.", "it": "Ti devono un favore."],
+        "gameWarn": ["en": "These phrases are made for the puzzle and can be worked out by others. Never put money on one.", "es": "Estas frases se hacen para el acertijo y otros pueden deducirlas. Nunca pongas dinero en una.", "it": "Queste frasi nascono per il rompicapo e altri possono ricavarle. Non metterci mai del denaro."],
+        "gameAgain": ["en": "Another one", "es": "Otro", "it": "Un altro"],
+        "gameAll": ["en": "All puzzles", "es": "Todos los acertijos", "it": "Tutti i rompicapi"],
+        "gameAcross": ["en": "Across", "es": "Horizontales", "it": "Orizzontali"],
+        "gameDown": ["en": "Down", "es": "Verticales", "it": "Verticali"],
+        "gameFits": ["en": "Of the 2048 words on the list, only {n} would pass the check here.", "es": "De las 2048 palabras de la lista, solo {n} pasarían la verificación acá.", "it": "Delle 2048 parole dell'elenco, solo {n} qui supererebbero la verifica."],
+        "gameNotYet": ["en": "Every letter is used, but that is not the word.", "es": "Usaste todas las letras, pero esa no es la palabra.", "it": "Le lettere ci sono tutte, ma la parola non è questa."],
+        "gameMoves": ["en": "moves", "es": "movimientos", "it": "mosse"],
+        "gamePar": ["en": "shortest way", "es": "camino más corto", "it": "via più breve"],
+        "gameSteer_up": ["en": "Up", "es": "Arriba", "it": "Su"],
+        "gameSteer_down": ["en": "Down", "es": "Abajo", "it": "Giù"],
+        "gameSteer_left": ["en": "Left", "es": "Izquierda", "it": "Sinistra"],
+        "gameSteer_right": ["en": "Right", "es": "Derecha", "it": "Destra"],
+        "favours": ["en": "Favours owed to you", "es": "Favores que te deben", "it": "Favori che ti devono"],
+        "favoursHelp": ["en": "From the puzzle of the day and from clients. One strikes off a favour you owe for a hint, or brings Lalo home {n} blocks sooner without raising the water.", "es": "Del acertijo del día y de los clientes. Uno cancela un favor que debés por una pista, o trae a Lalo {n} bloques antes sin que suba el agua.", "it": "Dal rompicapo del giorno e dai clienti. Uno cancella un favore che devi per un indizio, o riporta Lalo {n} blocchi prima senza far salire l'acqua."],
+        "favourDebt": ["en": "Strike one off · you owe {n}", "es": "Cancelar uno · debés {n}", "it": "Cancellane uno · ne devi {n}"],
+        "favourLalo": ["en": "Lalo, {n} blocks sooner", "es": "Lalo, {n} bloques antes", "it": "Lalo, {n} blocchi prima"],
+        "kindSooner": ["en": "3 blocks sooner", "es": "3 bloques antes", "it": "3 blocchi prima"],
+        "gameOpen": ["en": "Open the puzzle", "es": "Abrir el acertijo", "it": "Apri il rompicapo"],
+        "gameGone": ["en": "That puzzle has gone to somebody else.", "es": "Ese acertijo ya se lo dieron a otro.", "it": "Quel rompicapo è andato a qualcun altro."],
         "previously": ["en": "Previously", "es": "Anteriormente", "it": "Nelle puntate precedenti"],
         "gotIt": ["en": "Go on", "es": "Seguir", "it": "Avanti"],
         "radio": ["en": "Night radio", "es": "Radio de noche", "it": "Radio notturna"],

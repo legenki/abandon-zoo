@@ -6752,6 +6752,7 @@ const readStory = (value) => {
     filings: entries(source.filings, isRecord),
     draft: entries(source.draft, isRecord),
     favours: count(source.favours),
+    repaid: count(source.repaid),
     actaHints,
     window: {
       key: typeof window.key === 'string' ? window.key : null,
@@ -16808,11 +16809,24 @@ function closeCase(
 /**
  * What the player owes the informant: her hints on these wallets, her hints on
  * the Acta, and any line they paid her to jump. Other cases' hints are not hers.
+ * Favours earned elsewhere and spent on this are taken off.
  */
 const debt = (progress) =>
-  ACTA_WALLETS.reduce((sum, id) => sum + progress.hintsUsed(id), 0) +
-  Object.values(progress.story.actaHints).reduce((sum, n) => sum + n, 0) +
-  progress.story.favours;
+  Math.max(
+    0,
+    ACTA_WALLETS.reduce((sum, id) => sum + progress.hintsUsed(id), 0) +
+      Object.values(progress.story.actaHints).reduce((sum, n) => sum + n, 0) +
+      progress.story.favours -
+      progress.story.repaid,
+  );
+
+/** Strike one off, if anything is owed. */
+function repay(progress) {
+  if (!debt(progress)) return false;
+  progress.story.repaid += 1;
+  progress.save();
+  return true;
+}
 
 const hintsShownIn = (progress, act) => progress.story.actaHints[act.id] || 0;
 
@@ -17234,6 +17248,16 @@ function collectErrand(
   return due ? bringBack(progress, lang) : null;
 }
 
+/** Bring him home `blocks` sooner. No sluice is opened, so no water rises. */
+function hurryErrand(progress, blocks) {
+  const { errand } = progress.story;
+  if (!errand) return false;
+  if (errand.height !== null) errand.height -= blocks;
+  errand.at -= blocks * BLOCK_MS;
+  progress.save();
+  return true;
+}
+
 /** Bring him back now, for a favour. */
 function collectNow(progress, { lang = 'en' } = {}) {
   if (!progress.story.errand) return { status: 'idle' };
@@ -17276,6 +17300,7 @@ function addNote(progress, text) {
     filedLine: { get: () => filedLine, enumerable: true },
     closeCase: { get: () => closeCase, enumerable: true },
     debt: { get: () => debt, enumerable: true },
+    repay: { get: () => repay, enumerable: true },
     shownActaHints: { get: () => shownActaHints, enumerable: true },
     debtCall: { get: () => debtCall, enumerable: true },
     moreActaHints: { get: () => moreActaHints, enumerable: true },
@@ -17294,6 +17319,7 @@ function addNote(progress, text) {
     errandOut: { get: () => errandOut, enumerable: true },
     sendErrand: { get: () => sendErrand, enumerable: true },
     collectErrand: { get: () => collectErrand, enumerable: true },
+    hurryErrand: { get: () => hurryErrand, enumerable: true },
     collectNow: { get: () => collectNow, enumerable: true },
     notes: { get: () => notes, enumerable: true },
     addNote: { get: () => addNote, enumerable: true },
@@ -23643,145 +23669,836 @@ function formatSpan(seconds) {
   });
 });
 
-// ---- macos/EnigmaTerminal/Bridge/beats.js ----
-__define("macos/EnigmaTerminal/Bridge/beats.js", function (__exports, __require, __resolveUrl) {
+// ---- macos/EnigmaTerminal/Bridge/games.js ----
+__define("macos/EnigmaTerminal/Bridge/games.js", function (__exports, __require, __resolveUrl) {
 'use strict';
-// One block, one beat.
+// Five small puzzles, each made out of a freshly generated BIP-39 phrase.
 //
-// The Mac app paces the city by the chain: each new block lets exactly one
-// thing reach the player. What is waiting is kept in a queue and the most
-// important goes first — the story, then an errand coming home, then a client,
-// then the noise of the city. After an absence the blocks have piled up, so the
-// first poll hands over a short digest instead: three beats at the most.
+// A puzzle is a function of its kind, its length and a short public seed, so a
+// save keeps the seed and never the phrase. For the same reason no such phrase
+// may ever hold money: whoever knows the seed can work it out.
 //
-// Beats are stored by reference (who, which line), never as text, so a player
-// who changes language reads yesterday's messages in the new one.
+// Nothing here knows about clients, rewards or storage; that is arcade.js.
 
-const PRIORITY = ['story', 'errand', 'client', 'city'];
-const DIGEST_LIMIT = 3;
-const FEED_LIMIT = 40;
+const { entropyToMnemonic, WORD_INDEX } = __require("docs/js/crypto/bip39.js");
+const { sha256, utf8 } = __require("docs/js/crypto/hash.js");
+const { WORDLIST } = __require("docs/js/wordlist.js");
 
-const rank = (kind) => {
-  const at = PRIORITY.indexOf(kind);
-  return at < 0 ? PRIORITY.length : at;
-};
+const KINDS = ['crossword', 'search', 'anagram', 'cipher', 'boat'];
+const COUNTS = [12, 15, 18, 21, 24];
 
-const emptyBeats = () => ({
-  height: null,
-  serial: 0,
-  queue: [],
-  feed: [],
-  city: 0,
-});
-
-/** A hand-edited save is a fresh one, as everywhere else in the game. */
-function readBeats(value) {
-  const base = emptyBeats();
-  if (!value || typeof value !== 'object') return base;
-  const list = (items) =>
-    Array.isArray(items)
-      ? items.filter((item) => item && typeof item.key === 'string')
-      : [];
+/** A small generator with a known seed (sfc32): the same text, the same run. */
+function dice(text) {
+  const seed = sha256(utf8(text));
+  const read = (at) =>
+    (seed[at] | (seed[at + 1] << 8) | (seed[at + 2] << 16) | (seed[at + 3] << 24)) | 0;
+  let [a, b, c, d] = [read(0), read(4), read(8), read(12)];
+  const next = () => {
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = (c << 21) | (c >>> 11);
+    c = (c + t) | 0;
+    return (t >>> 0) / 4294967296;
+  };
+  for (let i = 0; i < 12; i++) next();
+  const below = (n) => Math.floor(next() * n);
   return {
-    height: Number.isInteger(value.height) ? value.height : null,
-    serial: Number.isInteger(value.serial) ? value.serial : 0,
-    queue: list(value.queue),
-    feed: list(value.feed),
-    city: Number.isInteger(value.city) ? value.city : 0,
+    below,
+    chance: (share) => next() < share,
+    shuffle(list) {
+      const out = [...list];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = below(i + 1);
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    },
   };
 }
 
-/** Put a beat in line. The same beat never waits twice. */
-function enqueue(state, beat) {
-  if (state.queue.some((item) => item.key === beat.key)) return false;
-  state.queue.push(beat);
-  return true;
+/** The phrase of a puzzle: real entropy lengths, a real checksum. */
+function phraseFor(name, count) {
+  const bytes = (count / 3) * 4;
+  return entropyToMnemonic(sha256(utf8(name)).slice(0, bytes)).split(' ');
 }
 
-/** Show a beat now: at the top of the feed, numbered, unread unless told. */
-function deliver(state, beat, { height = null, read = false } = {}) {
-  state.serial += 1;
-  const shown = { ...beat, id: state.serial, height, read };
-  state.feed.unshift(shown);
-  state.feed.length = Math.min(state.feed.length, FEED_LIMIT);
-  return shown;
+const distinct = (words) => new Set(words).size === words.length;
+
+// ---- crossword --------------------------------------------------------------
+
+/** Lay every word so that each crosses the rest; null when one cannot. */
+function layOut(words, rng) {
+  const grid = new Map();
+  const key = (r, c) => r * 1000 + c;
+  const at = (r, c) => grid.get(key(r, c));
+  const placed = [];
+  let box = null;
+  const put = (n, r, c, down) => {
+    const word = words[n];
+    for (let i = 0; i < word.length; i++)
+      grid.set(key(r + (down ? i : 0), c + (down ? 0 : i)), word[i]);
+    const r2 = r + (down ? word.length - 1 : 0);
+    const c2 = c + (down ? 0 : word.length - 1);
+    box = box
+      ? [Math.min(box[0], r), Math.min(box[1], c), Math.max(box[2], r2), Math.max(box[3], c2)]
+      : [r, c, r2, c2];
+    placed.push({ n, r, c, down });
+  };
+  /** How many letters it would share; 0 when it does not fit. */
+  const crossings = (word, r, c, down) => {
+    const dr = down ? 1 : 0;
+    const dc = down ? 0 : 1;
+    if (at(r - dr, c - dc) || at(r + dr * word.length, c + dc * word.length)) return 0;
+    let shared = 0;
+    for (let i = 0; i < word.length; i++) {
+      const y = r + dr * i;
+      const x = c + dc * i;
+      const here = at(y, x);
+      if (here) {
+        if (here !== word[i]) return 0;
+        shared += 1;
+      } else if (at(y + dc, x + dr) || at(y - dc, x - dr)) {
+        return 0;
+      }
+    }
+    return shared === word.length ? 0 : shared;
+  };
+  const left = rng
+    .shuffle(words.map((_, n) => n))
+    .sort((a, b) => words[b].length - words[a].length);
+  put(left.shift(), 500, 500, false);
+  while (left.length) {
+    let best = null;
+    for (const n of left) {
+      const word = words[n];
+      for (const [cell, letter] of grid) {
+        for (let i = 0; i < word.length; i++) {
+          if (word[i] !== letter) continue;
+          for (const down of [false, true]) {
+            const r = Math.floor(cell / 1000) - (down ? i : 0);
+            const c = (cell % 1000) - (down ? 0 : i);
+            const shared = crossings(word, r, c, down);
+            if (!shared) continue;
+            const high = Math.max(box[2], r + (down ? word.length - 1 : 0)) - Math.min(box[0], r) + 1;
+            const wide = Math.max(box[3], c + (down ? 0 : word.length - 1)) - Math.min(box[1], c) + 1;
+            const score = shared * 12 - Math.max(high, wide) * 3 - (high * wide) / 20 + rng.below(4);
+            if (!best || score > best.score) best = { score, n, r, c, down };
+          }
+        }
+      }
+    }
+    if (!best) return null;
+    put(best.n, best.r, best.c, best.down);
+    left.splice(left.indexOf(best.n), 1);
+  }
+  const [top, start, bottom, end] = box;
+  const width = end - start + 1;
+  return {
+    width,
+    height: bottom - top + 1,
+    entries: placed
+      .sort((a, b) => a.n - b.n)
+      .map(({ n, r, c, down }) => ({
+        n,
+        down,
+        cells: [...words[n]].map(
+          (_, i) => (r - top + (down ? i : 0)) * width + (c - start + (down ? 0 : i)),
+        ),
+      })),
+  };
 }
 
-/** Take the most important beat; the oldest of equals. */
-function next(state) {
-  let best = -1;
-  state.queue.forEach((item, i) => {
-    if (best < 0 || rank(item.kind) < rank(state.queue[best].kind)) best = i;
-  });
-  return best < 0 ? null : state.queue.splice(best, 1)[0];
+/** Every word a clue allows. */
+function candidates(clue) {
+  if (clue.type === 'after') return [WORDLIST[WORD_INDEX.get(clue.word) + 1]];
+  if (clue.type === 'index') return [WORDLIST[clue.a + clue.b - 1]];
+  return WORDLIST.filter(
+    (word) => word.length === clue.length && word.startsWith(clue.letters),
+  );
 }
 
 /**
- * The chain stands at `height`. Answers what reaches the player.
- *
- * `errand()` brings the courier home if his blocks are up and answers the beat
- * he already delivered, or null. `city(n)` answers the n-th line of city noise.
- * The very first height only sets the clock: nothing happened "while you were
- * away" to somebody who has just arrived.
+ * Clues in the clients' own ways. A clue by first letters is kept only if the
+ * letters already pinned down by other words leave one answer, so the grid
+ * never has two solutions.
  */
-function onBlock(state, height, { errand, city }) {
-  if (state.height === null) {
-    state.height = height;
-    return { beats: [], missed: 0 };
+function writeClues(words, entries, rng) {
+  const exact = (word) => {
+    const index = WORD_INDEX.get(word) + 1;
+    if (index > 1 && rng.chance(0.5)) return { type: 'after', word: WORDLIST[index - 2] };
+    const b = 1 + rng.below(Math.min(99, index));
+    return { type: 'index', a: index - b, b };
+  };
+  const known = new Map();
+  const pin = (entry) =>
+    entry.cells.forEach((cell, i) => known.set(cell, words[entry.n][i]));
+  const vague = new Set(rng.shuffle(entries).slice(0, Math.floor(words.length * 0.45)));
+  const clues = [];
+  for (const entry of entries) {
+    if (vague.has(entry)) continue;
+    clues[entry.n] = exact(words[entry.n]);
+    pin(entry);
   }
-  const missed = height - state.height;
-  if (missed <= 0) return { beats: [], missed: 0 };
-  state.height = height;
-  const beats = [];
-  const room = Math.min(missed, DIGEST_LIMIT);
-  let quiet = false;
-  while (beats.length < room && !quiet) {
-    const story = state.queue.some((item) => item.kind === 'story');
-    const home = story ? null : errand();
-    if (home) {
-      beats.push(home);
-      continue;
-    }
-    const waiting = next(state);
-    if (waiting) {
-      beats.push(deliver(state, waiting, { height }));
-      continue;
-    }
-    // Noise fills a silence once. Three rumours in a row are not a digest.
-    const noise = city(state.city);
-    if (noise) {
-      state.city += 1;
-      beats.push(deliver(state, noise, { height }));
-    }
-    quiet = true;
+  for (const entry of vague) {
+    const word = words[entry.n];
+    const clue = { type: 'start', letters: word.slice(0, 2), length: word.length };
+    const fits = candidates(clue).filter((other) =>
+      entry.cells.every((cell, i) => !known.has(cell) || known.get(cell) === other[i]),
+    );
+    clues[entry.n] = fits.length === 1 ? clue : exact(word);
+    pin(entry);
   }
-  return { beats, missed };
+  return clues;
 }
 
-const unread = (state, who = null) =>
-  state.feed.filter((item) => !item.read && (!who || item.who === who)).length;
+function crossword(words, rng) {
+  let best = null;
+  for (let i = 0; i < 10; i++) {
+    const next = layOut(words, rng);
+    const side = next && Math.max(next.width, next.height);
+    if (next && (!best || side < Math.max(best.width, best.height))) best = next;
+  }
+  if (!best || Math.max(best.width, best.height) > 21) return null;
+  const letters = {};
+  for (const entry of best.entries)
+    entry.cells.forEach((cell, i) => (letters[cell] = words[entry.n][i]));
+  return { ...best, letters, clues: writeClues(words, best.entries, rng) };
+}
 
-function markRead(state, who = null) {
-  let changed = false;
-  for (const item of state.feed) {
-    if (!item.read && (!who || item.who === who)) {
-      item.read = true;
-      changed = true;
+// ---- the flooded grid -------------------------------------------------------
+
+const SIDE = { 12: 11, 15: 12, 18: 13, 21: 14, 24: 15 };
+const WAYS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+
+function search(words, rng) {
+  const side = SIDE[words.length];
+  const grid = Array(side * side).fill(null);
+  const spots = [];
+  const order = words.map((_, n) => n).sort((a, b) => words[b].length - words[a].length);
+  for (const n of order) {
+    const word = words[n];
+    let spot = null;
+    for (let tries = 0; tries < 400 && !spot; tries++) {
+      const [dr, dc] = WAYS[rng.below(4)];
+      const r = rng.below(side);
+      const c = rng.below(side);
+      const r2 = r + dr * (word.length - 1);
+      const c2 = c + dc * (word.length - 1);
+      if (r2 >= side || c2 >= side || c2 < 0) continue;
+      const cells = [...word].map((_, i) => (r + dr * i) * side + c + dc * i);
+      if (cells.every((cell, i) => !grid[cell] || grid[cell] === word[i])) spot = cells;
+    }
+    if (!spot) return null;
+    spot.forEach((cell, i) => (grid[cell] = word[i]));
+    spots[n] = spot;
+  }
+  // The water is made of the same letters, so none of them gives a word away.
+  const pool = words.join('');
+  return {
+    side,
+    spots,
+    letters: grid.map((letter) => letter || pool[rng.below(pool.length)]),
+  };
+}
+
+/** The cells between two, if they make a straight line. */
+function lineOf(side, from, to) {
+  const inside = (cell) => Number.isInteger(cell) && cell >= 0 && cell < side * side;
+  if (!inside(from) || !inside(to)) return [];
+  const [r, c] = [Math.floor(from / side), from % side];
+  const dr = Math.floor(to / side) - r;
+  const dc = (to % side) - c;
+  const steps = Math.max(Math.abs(dr), Math.abs(dc));
+  if (dr && dc && Math.abs(dr) !== Math.abs(dc)) return [];
+  return Array.from(
+    { length: steps + 1 },
+    (_, i) => (r + Math.sign(dr) * i) * side + c + Math.sign(dc) * i,
+  );
+}
+
+// ---- the last word ----------------------------------------------------------
+
+const sorted = (word) => [...word].sort().join('');
+
+function anagram(words, rng) {
+  const word = words[words.length - 1];
+  const twins = WORDLIST.filter((other) => sorted(other) === sorted(word));
+  if (word.length < 5 || twins.length > 1) return null;
+  let bank = rng.shuffle([...word]);
+  while (bank.join('') === word) bank = rng.shuffle(bank);
+  // A last word carries the checksum: this many of the 2048 would pass it.
+  return { word, bank, fits: 2 ** (11 - words.length / 3) };
+}
+
+// ---- the intercepted note ---------------------------------------------------
+
+/** Letters only: accents go, words stay words. */
+const plain = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+
+function cipher(words, rng, note) {
+  const said = plain(note);
+  const alphabet = [...'abcdefghijklmnopqrstuvwxyz'];
+  const numbers = rng.shuffle(alphabet.map((_, i) => i + 1));
+  const code = Object.fromEntries(alphabet.map((letter, i) => [letter, numbers[i]]));
+  const tally = {};
+  for (const letter of said.join('')) tally[letter] = (tally[letter] || 0) + 1;
+  const used = [...new Set(said.join('') + words.join(''))];
+  // Letters the note never uses cannot be worked out from it, so they are given.
+  const given = used.filter((letter) => !tally[letter]);
+  given.push(
+    ...Object.keys(tally)
+      .sort((a, b) => tally[b] - tally[a] || (a < b ? -1 : 1))
+      .slice(0, 4),
+  );
+  const write = (list) => list.map((word) => [...word].map((letter) => code[letter]));
+  return {
+    note: write(said),
+    phrase: write(words),
+    letters: Object.fromEntries(used.map((letter) => [code[letter], letter])),
+    given: given.map((letter) => code[letter]),
+  };
+}
+
+// ---- the boat ---------------------------------------------------------------
+
+const BOAT_SIDE = 9;
+const HEADINGS = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
+
+/** A boat in the flooded streets keeps going until a wall stops it. */
+function slide(roofs, from, heading) {
+  const [dr, dc] = HEADINGS[heading];
+  let r = Math.floor(from / BOAT_SIDE);
+  let c = from % BOAT_SIDE;
+  for (;;) {
+    const y = r + dr;
+    const x = c + dc;
+    if (y < 0 || x < 0 || y >= BOAT_SIDE || x >= BOAT_SIDE) break;
+    if (roofs.has(y * BOAT_SIDE + x)) break;
+    r = y;
+    c = x;
+  }
+  return r * BOAT_SIDE + c;
+}
+
+const reach = (from, next) => {
+  const seen = new Set([from]);
+  for (const cell of seen) for (const to of next(cell)) seen.add(to);
+  return seen;
+};
+
+/** The shortest way to stop at everything left, as headings. */
+function route(board, from, left) {
+  const all = Object.keys(HEADINGS);
+  const goal = (1 << board.stops.length) - 1;
+  const bit = (cell) => {
+    const at = board.stops.indexOf(cell);
+    return at < 0 ? 0 : 1 << at;
+  };
+  let mask = goal;
+  for (const cell of left) mask &= ~bit(cell);
+  const start = from * 256 + mask;
+  const came = new Map([[start, null]]);
+  const queue = [start];
+  for (const state of queue) {
+    if (state % 256 === goal) {
+      const out = [];
+      for (let at = state; came.get(at); at = came.get(at)[0]) out.unshift(came.get(at)[1]);
+      return out;
+    }
+    const cell = Math.floor(state / 256);
+    for (const heading of all) {
+      const to = slide(board.roofs, cell, heading);
+      const next = to * 256 + ((state % 256) | bit(to));
+      if (came.has(next)) continue;
+      came.set(next, [state, heading]);
+      queue.push(next);
     }
   }
-  return changed;
+  return null;
+}
+
+function boat(words, rng) {
+  const wanted = words.length / 3;
+  const cells = Array.from({ length: BOAT_SIDE * BOAT_SIDE }, (_, i) => i);
+  for (let tries = 0; tries < 200; tries++) {
+    const mixed = rng.shuffle(cells);
+    const start = mixed[0];
+    const roofs = new Set(mixed.slice(1, 14 + rng.below(4)));
+    const next = (cell) => Object.keys(HEADINGS).map((h) => slide(roofs, cell, h));
+    const calls = [...reach(start, next)];
+    if (calls.length < wanted + 5) continue;
+    // From wherever it can stop it can come back: the boat is never stranded.
+    if (!calls.every((cell) => reach(cell, next).has(start))) continue;
+    const others = calls.filter((cell) => cell !== start);
+    const board = { start, roofs, stops: rng.shuffle(others).slice(0, wanted) };
+    const way = route(board, start, board.stops);
+    if (way && way.length >= wanted + 3) return { ...board, par: way.length };
+  }
+  return null;
+}
+
+// ---- any of them ------------------------------------------------------------
+
+const MAKERS = { crossword, search, anagram, cipher, boat };
+
+/** The puzzle `kind` of `count` words named by `seed`; the first that works. */
+function makeGame(kind, count, seed, note = '') {
+  for (let turn = 0; turn < 500; turn++) {
+    const name = `enigma-game:1:${kind}:${count}:${seed}:${turn}`;
+    const words = phraseFor(name, count);
+    if (!distinct(words)) continue;
+    const board = MAKERS[kind](words, dice(`${name}:board`), note);
+    if (board) return { kind, count, words, ...board };
+  }
+  throw new Error(`no ${kind} for ${seed}`);
 }
 
   Object.defineProperties(__exports, {
-    PRIORITY: { get: () => PRIORITY, enumerable: true },
-    DIGEST_LIMIT: { get: () => DIGEST_LIMIT, enumerable: true },
-    emptyBeats: { get: () => emptyBeats, enumerable: true },
-    readBeats: { get: () => readBeats, enumerable: true },
-    enqueue: { get: () => enqueue, enumerable: true },
-    deliver: { get: () => deliver, enumerable: true },
-    onBlock: { get: () => onBlock, enumerable: true },
-    unread: { get: () => unread, enumerable: true },
-    markRead: { get: () => markRead, enumerable: true },
+    KINDS: { get: () => KINDS, enumerable: true },
+    COUNTS: { get: () => COUNTS, enumerable: true },
+    dice: { get: () => dice, enumerable: true },
+    phraseFor: { get: () => phraseFor, enumerable: true },
+    candidates: { get: () => candidates, enumerable: true },
+    lineOf: { get: () => lineOf, enumerable: true },
+    plain: { get: () => plain, enumerable: true },
+    BOAT_SIDE: { get: () => BOAT_SIDE, enumerable: true },
+    HEADINGS: { get: () => HEADINGS, enumerable: true },
+    slide: { get: () => slide, enumerable: true },
+    route: { get: () => route, enumerable: true },
+    makeGame: { get: () => makeGame, enumerable: true },
+  });
+});
+
+// ---- macos/EnigmaTerminal/Bridge/smalltalk.js ----
+__define("macos/EnigmaTerminal/Bridge/smalltalk.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// More noise of the city, so that nobody says the same thing twice in a chat.
+//
+// Eight lines each, in English, Russian, Spanish, Portuguese and Italian. Small
+// daily events only: never a clue, a date or a verdict. The order inside a list
+// is part of the save (a beat keeps an index), so add at the end.
+
+const L = (en, ru, es, pt, it) => ({ en, ru, es, pt, it });
+
+const SMALLTALK = {
+  sanatorio: [
+    L(
+      'We knitted you a scarf. It is long. We did not know when to stop.',
+      'Мы связали вам шарф. Он длинный. Мы не знали, когда остановиться.',
+      'Le tejimos una bufanda. Es larga. No sabíamos cuándo parar.',
+      'Tricotamos um cachecol para o senhor. É comprido. Não sabíamos quando parar.',
+      'Le abbiamo fatto una sciarpa. È lunga. Non sapevamo quando fermarci.',
+    ),
+    L(
+      'There is soup. There was also soup yesterday. We are building towards something.',
+      'Есть суп. Вчера тоже был суп. Мы к чему-то идём.',
+      'Hay sopa. Ayer también hubo sopa. Vamos hacia algo.',
+      'Tem sopa. Ontem também teve sopa. Estamos chegando a algum lugar.',
+      "C'è la zuppa. Anche ieri c'era la zuppa. Stiamo andando da qualche parte.",
+    ),
+    L(
+      'A patient asked for silence. We gave him a small one to start with.',
+      'Пациент попросил тишины. Для начала мы дали ему маленькую.',
+      'Un paciente pidió silencio. Para empezar le dimos uno chico.',
+      'Um paciente pediu silêncio. Para começar, demos um pequeno.',
+      'Un paziente ha chiesto silenzio. Per cominciare gliene abbiamo dato uno piccolo.',
+    ),
+    L(
+      'You sounded tired. You had not said anything, but we could tell.',
+      'У вас был усталый голос. Вы ничего не говорили, но мы поняли.',
+      'Se lo oía cansado. No había dicho nada, pero se notaba.',
+      'O senhor parecia cansado. Não tinha dito nada, mas dava para notar.',
+      'Aveva la voce stanca. Non aveva detto niente, ma si capiva.',
+    ),
+    L(
+      'We watered your plant. If you do not have a plant, please tell us whose it is.',
+      'Мы полили ваш цветок. Если у вас нет цветка, скажите, чей это.',
+      'Regamos su planta. Si no tiene planta, díganos de quién es.',
+      'Regamos sua planta. Se o senhor não tem planta, diga de quem é.',
+      'Abbiamo annaffiato la sua pianta. Se non ha piante, ci dica di chi è.',
+    ),
+    L(
+      'The new nurse is very gentle. Nobody has noticed her yet.',
+      'Новая сестра очень деликатна. Её пока никто не заметил.',
+      'La enfermera nueva es muy delicada. Todavía nadie la notó.',
+      'A enfermeira nova é muito delicada. Ninguém a notou ainda.',
+      "L'infermiera nuova è molto delicata. Nessuno l'ha ancora notata.",
+    ),
+    L(
+      'Take a coat. We have looked at the sky and we do not like its tone.',
+      'Возьмите пальто. Мы посмотрели на небо, нам не нравится его тон.',
+      'Lleve abrigo. Miramos el cielo y no nos gusta su tono.',
+      'Leve um casaco. Olhamos o céu e não gostamos do tom dele.',
+      'Prenda il cappotto. Abbiamo guardato il cielo e non ci piace il suo tono.',
+    ),
+    L(
+      'It is somebody’s birthday on the second floor. We are finding out whose.',
+      'На втором этаже у кого-то день рождения. Выясняем, у кого.',
+      'En el segundo piso alguien cumple años. Estamos averiguando quién.',
+      'No segundo andar alguém faz aniversário. Estamos descobrindo quem.',
+      'Al secondo piano è il compleanno di qualcuno. Stiamo scoprendo di chi.',
+    ),
+  ],
+  'mesa-entradas': [
+    L(
+      'The queue has been moved. The people in it have not been informed.',
+      'Очередь перенесена. Стоящие в ней не уведомлены.',
+      'La fila fue trasladada. Quienes la integran no fueron notificados.',
+      'A fila foi transferida. Os que nela estão não foram avisados.',
+      'La fila è stata spostata. Chi ne fa parte non è stato avvisato.',
+    ),
+    L(
+      'Form 9 is out of stock. To request it, use form 9.',
+      'Бланк 9 закончился. Чтобы его запросить, заполните бланк 9.',
+      'El formulario 9 está agotado. Para solicitarlo, use el formulario 9.',
+      'O formulário 9 está esgotado. Para solicitá-lo, use o formulário 9.',
+      'Il modulo 9 è esaurito. Per richiederlo, usare il modulo 9.',
+    ),
+    L(
+      'A pen has been provided. It is attached to the previous window.',
+      'Ручка предоставлена. Она прикреплена к предыдущему окошку.',
+      'Se dispuso una lapicera. Está atada a la ventanilla anterior.',
+      'Foi fornecida uma caneta. Está presa ao guichê anterior.',
+      'È stata fornita una penna. È legata allo sportello precedente.',
+    ),
+    L(
+      'Your complaint about the wait has been placed in the wait.',
+      'Ваша жалоба на ожидание поставлена в ожидание.',
+      'Su queja por la espera fue puesta en espera.',
+      'Sua reclamação sobre a espera foi colocada em espera.',
+      "Il suo reclamo per l'attesa è stato messo in attesa.",
+    ),
+    L(
+      'Number 41 is being served. Number 42 has been cancelled as a precaution.',
+      'Обслуживается номер 41. Номер 42 отменён из предосторожности.',
+      'Se atiende el número 41. El 42 fue anulado por precaución.',
+      'Atende-se o número 41. O 42 foi cancelado por precaução.',
+      'Si serve il numero 41. Il 42 è stato annullato per precauzione.',
+    ),
+    L(
+      'The clock in the hall is correct. The hall is under review.',
+      'Часы в зале идут верно. Зал на проверке.',
+      'El reloj de la sala es correcto. La sala está en revisión.',
+      'O relógio da sala está certo. A sala está em revisão.',
+      "L'orologio della sala è giusto. La sala è in fase di revisione.",
+    ),
+    L(
+      'Thank you for not leaning on the counter. It has been noted that you did.',
+      'Спасибо, что не облокачиваетесь на стойку. Отмечено, что вы облокотились.',
+      'Gracias por no apoyarse en el mostrador. Consta que se apoyó.',
+      'Obrigado por não se apoiar no balcão. Consta que se apoiou.',
+      'Grazie di non appoggiarsi al banco. Risulta che si è appoggiato.',
+    ),
+    L(
+      'A signature is required here, here, and in a room that is locked.',
+      'Подпись нужна здесь, здесь и в комнате, которая заперта.',
+      'Se requiere una firma acá, acá y en una sala que está cerrada.',
+      'É necessária uma assinatura aqui, aqui e numa sala que está trancada.',
+      'Serve una firma qui, qui e in una stanza chiusa a chiave.',
+    ),
+  ],
+  bajofondo: [
+    L(
+      'Pump four is singing. Bad song.',
+      'Четвёртый насос поёт. Плохая песня.',
+      'La bomba cuatro canta. Mal tema.',
+      'A bomba quatro está cantando. Música ruim.',
+      'La pompa quattro canta. Brutta canzone.',
+    ),
+    L(
+      'Found a boot. Left. If you have the right one, call.',
+      'Нашёл сапог. Левый. Если у тебя правый, звони.',
+      'Encontré una bota. Izquierda. Si tenés la derecha, llamá.',
+      'Achei uma bota. Esquerda. Se tiver a direita, ligue.',
+      'Trovato uno stivale. Sinistro. Se hai il destro, chiama.',
+    ),
+    L(
+      'A fish looked at me today. I looked first.',
+      'На меня сегодня посмотрела рыба. Я посмотрел раньше.',
+      'Hoy me miró un pez. Yo lo miré primero.',
+      'Hoje um peixe me olhou. Eu olhei primeiro.',
+      "Oggi un pesce mi ha guardato. L'ho guardato prima io.",
+    ),
+    L(
+      'Stairs are wet. The ones below are wetter.',
+      'Лестница мокрая. Ниже мокрее.',
+      'La escalera está mojada. Más abajo, peor.',
+      'A escada está molhada. Mais embaixo, pior.',
+      'Le scale sono bagnate. Più giù, peggio.',
+    ),
+    L(
+      'Somebody oiled the hatch. Not me. I respect it.',
+      'Кто-то смазал люк. Не я. Уважаю.',
+      'Alguien aceitó la escotilla. Yo no fui. Lo respeto.',
+      'Alguém lubrificou a escotilha. Não fui eu. Respeito.',
+      'Qualcuno ha oliato il portello. Non io. Lo rispetto.',
+    ),
+    L(
+      'Coffee fell in. The water improved.',
+      'Уронил кофе в воду. Воде лучше.',
+      'Se me cayó el café al agua. Mejoró el agua.',
+      'O café caiu na água. A água melhorou.',
+      "Il caffè è finito in acqua. L'acqua è migliorata.",
+    ),
+    L(
+      'New lamp. Now I can see what I was stepping on.',
+      'Новая лампа. Теперь видно, на что я наступал.',
+      'Lámpara nueva. Ahora veo lo que venía pisando.',
+      'Lâmpada nova. Agora vejo no que eu pisava.',
+      'Lampada nuova. Adesso vedo cosa calpestavo.',
+    ),
+    L(
+      'Quiet shift. I do not trust it.',
+      'Тихая смена. Не доверяю.',
+      'Turno tranquilo. No le creo.',
+      'Turno calmo. Não confio.',
+      'Turno tranquillo. Non mi fido.',
+    ),
+  ],
+  salar: [
+    L(
+      'I named a stone this morning. It has not changed its behaviour.',
+      'Утром я дала имя камню. Он ведёт себя как прежде.',
+      'Esta mañana le puse nombre a una piedra. No cambió de conducta.',
+      'Hoje de manhã dei nome a uma pedra. Ela não mudou de comportamento.',
+      'Stamattina ho dato un nome a una pietra. Non ha cambiato comportamento.',
+    ),
+    L(
+      'The wind took my hat. It is going to the right place, only early.',
+      'Ветер унёс мою шляпу. Она летит куда надо, просто рано.',
+      'El viento se llevó mi sombrero. Va al lugar correcto, solo que temprano.',
+      'O vento levou meu chapéu. Vai para o lugar certo, só que cedo.',
+      'Il vento mi ha preso il cappello. Va nel posto giusto, solo in anticipo.',
+    ),
+    L(
+      'A visitor asked when the lake would be back. I said to bring a chair.',
+      'Приезжий спросил, когда вернётся озеро. Я посоветовала взять стул.',
+      'Un visitante preguntó cuándo vuelve el lago. Le dije que trajera una silla.',
+      'Um visitante perguntou quando o lago volta. Eu disse que trouxesse uma cadeira.',
+      'Un visitatore ha chiesto quando torna il lago. Gli ho detto di portare una sedia.',
+    ),
+    L(
+      'My watch stopped. I noticed after a week. Nothing had been missed.',
+      'У меня встали часы. Заметила через неделю. Ничего не пропустила.',
+      'Se me paró el reloj. Lo noté a la semana. No me había perdido nada.',
+      'Meu relógio parou. Notei uma semana depois. Não tinha perdido nada.',
+      "Mi si è fermato l'orologio. Me ne sono accorta dopo una settimana. Non avevo perso niente.",
+    ),
+    L(
+      'It is so flat here that I saw tomorrow’s truck.',
+      'Здесь так ровно, что я увидела завтрашний грузовик.',
+      'Acá es tan llano que vi el camión de mañana.',
+      'Aqui é tão plano que vi o caminhão de amanhã.',
+      'Qui è così piatto che ho visto il camion di domani.',
+    ),
+    L(
+      'Salt on the table, salt in the bed, salt in the tea. The soup is bland.',
+      'Соль на столе, соль в постели, соль в чае. Суп несолёный.',
+      'Sal en la mesa, sal en la cama, sal en el té. La sopa, sosa.',
+      'Sal na mesa, sal na cama, sal no chá. A sopa, sem gosto.',
+      'Sale sul tavolo, sale nel letto, sale nel tè. La zuppa è sciapa.',
+    ),
+    L(
+      'I was told to be brief. For a mountain, I am.',
+      'Меня просили покороче. Для горы это коротко.',
+      'Me pidieron que fuera breve. Para una montaña, lo soy.',
+      'Pediram que eu fosse breve. Para uma montanha, sou.',
+      'Mi hanno chiesto di essere breve. Per una montagna, lo sono.',
+    ),
+    L(
+      'A flamingo stood beside me for an hour. We agreed on most things.',
+      'Час рядом со мной простоял фламинго. Мы почти во всём сошлись.',
+      'Un flamenco estuvo una hora a mi lado. Coincidimos en casi todo.',
+      'Um flamingo ficou uma hora ao meu lado. Concordamos em quase tudo.',
+      "Un fenicottero è rimasto accanto a me per un'ora. Eravamo d'accordo su quasi tutto.",
+    ),
+  ],
+  'cruz-del-sur': [
+    L(
+      '…is this thing on? Good. I will call back when I have something to say.',
+      '…оно работает? Хорошо. Перезвоню, когда будет что сказать.',
+      '…¿esto anda? Bien. Llamo cuando tenga algo que decir.',
+      '…isto está ligado? Bom. Ligo quando tiver algo a dizer.',
+      '…funziona? Bene. Richiamo quando avrò qualcosa da dire.',
+    ),
+    L(
+      '…happy new year. It left here on time.',
+      '…с Новым годом. Отсюда вышло вовремя.',
+      '…feliz año nuevo. De acá salió a tiempo.',
+      '…feliz ano novo. Daqui saiu na hora.',
+      '…buon anno. Da qui è partito in orario.',
+    ),
+    L(
+      '…I can hear somebody chewing on the line. Take your time.',
+      '…на линии кто-то жуёт. Не торопитесь.',
+      '…oigo a alguien masticar en la línea. Tómese su tiempo.',
+      '…ouço alguém mastigando na linha. Fique à vontade.',
+      '…sento qualcuno che mastica in linea. Faccia con calma.',
+    ),
+    L(
+      '…yes, with milk. Oh. That was for the kitchen.',
+      '…да, с молоком. Ой. Это было на кухню.',
+      '…sí, con leche. Ah. Eso era para la cocina.',
+      '…sim, com leite. Ah. Isso era para a cozinha.',
+      '…sì, con il latte. Ah. Era per la cucina.',
+    ),
+    L(
+      '…it is snowing here, or the screen is broken. Either way I am wearing a hat.',
+      '…здесь снег или экран сломан. В любом случае я в шапке.',
+      '…acá nieva o se rompió la pantalla. Por las dudas tengo gorro.',
+      '…aqui está nevando ou a tela quebrou. Na dúvida, estou de gorro.',
+      '…qui nevica o si è rotto lo schermo. Nel dubbio porto il cappello.',
+    ),
+    L(
+      '…you were breaking up. I filled in the gaps myself. It went well for you.',
+      '…вас было плохо слышно. Пропуски я додумал сам. У вас всё сложилось удачно.',
+      '…se cortaba. Completé los huecos yo. A usted le fue bien.',
+      '…estava cortando. Preenchi as lacunas eu mesmo. Deu tudo certo para o senhor.',
+      '…si sentiva a tratti. I vuoti li ho riempiti io. A lei è andata bene.',
+    ),
+    L(
+      '…my own voice has just come back. It sounds younger.',
+      '…ко мне только что вернулся мой голос. Он звучит моложе.',
+      '…recién me volvió mi propia voz. Suena más joven.',
+      '…minha própria voz acabou de voltar. Parece mais jovem.',
+      '…mi è appena tornata la mia voce. Sembra più giovane.',
+    ),
+    L(
+      '…sorry for the delay. There was no news, and it took a while to arrive.',
+      '…простите за задержку. Новостей не было, и они долго шли.',
+      '…perdón por la demora. No había novedades, y tardaron en llegar.',
+      '…desculpe a demora. Não havia novidades, e elas custaram a chegar.',
+      "…scusi l'attesa. Non c'erano novità, e ci hanno messo un po' ad arrivare.",
+    ),
+  ],
+  escribania: [
+    L(
+      'A gentleman signed with a flourish. I have asked him to sign without it.',
+      'Господин расписался с завитком. Я попросила его расписаться без завитка.',
+      'Un señor firmó con una rúbrica. Le pedí que firmara sin ella.',
+      'Um senhor assinou com um floreio. Pedi que assinasse sem ele.',
+      'Un signore ha firmato con uno svolazzo. Gli ho chiesto di firmare senza.',
+    ),
+    L(
+      'My stamp is dry. Until it is inked, nothing has happened today.',
+      'Печать высохла. Пока её не заправят, сегодня ничего не произошло.',
+      'El sello está seco. Hasta que lo entinten, hoy no pasó nada.',
+      'O carimbo está seco. Até ser entintado, hoje nada aconteceu.',
+      'Il timbro è asciutto. Finché non lo inchiostrano, oggi non è successo niente.',
+    ),
+    L(
+      'I was wished a good morning. I have asked for it in writing.',
+      'Мне пожелали доброго утра. Я попросила в письменном виде.',
+      'Me desearon buenos días. Los pedí por escrito.',
+      'Desejaram-me bom dia. Pedi por escrito.',
+      "Mi hanno augurato il buongiorno. L'ho chiesto per iscritto.",
+    ),
+    L(
+      'The copy is identical to the original. I prefer the copy. It arrived on time.',
+      'Копия неотличима от оригинала. Мне больше нравится копия. Она пришла вовремя.',
+      'La copia es idéntica al original. Prefiero la copia. Llegó a horario.',
+      'A cópia é idêntica ao original. Prefiro a cópia. Chegou na hora.',
+      "La copia è identica all'originale. Preferisco la copia. È arrivata in orario.",
+    ),
+    L(
+      'Two brothers came to agree. I witnessed it. It lasted four minutes.',
+      'Два брата пришли договориться. Я засвидетельствовала. Продержались четыре минуты.',
+      'Dos hermanos vinieron a ponerse de acuerdo. Di fe. Duró cuatro minutos.',
+      'Dois irmãos vieram fazer um acordo. Testemunhei. Durou quatro minutos.',
+      "Due fratelli sono venuti a mettersi d'accordo. Ho fatto da testimone. È durato quattro minuti.",
+    ),
+    L(
+      'I have been told I am strict. The remark is undated and therefore void.',
+      'Мне сказали, что я строга. Замечание без даты и потому недействительно.',
+      'Me dijeron que soy estricta. El comentario no tiene fecha y por lo tanto es nulo.',
+      'Disseram que sou rigorosa. O comentário não tem data e, portanto, é nulo.',
+      "Mi hanno detto che sono severa. L'osservazione non è datata e quindi è nulla.",
+    ),
+    L(
+      'The margin is three centimetres. It is not a suggestion, it is a margin.',
+      'Поле три сантиметра. Это не пожелание, это поле.',
+      'El margen es de tres centímetros. No es una sugerencia, es un margen.',
+      'A margem é de três centímetros. Não é uma sugestão, é uma margem.',
+      'Il margine è di tre centimetri. Non è un consiglio, è un margine.',
+    ),
+    L(
+      'I took a holiday once. The certificate is on the wall.',
+      'Однажды я была в отпуске. Справка висит на стене.',
+      'Una vez me tomé vacaciones. El certificado está en la pared.',
+      'Uma vez tirei férias. O atestado está na parede.',
+      'Una volta sono andata in vacanza. Il certificato è appeso al muro.',
+    ),
+  ],
+  martillero: [
+    L(
+      'I coughed at the wrong moment and now own a harp.',
+      'Я кашлянул не вовремя и теперь владею арфой.',
+      'Tosí en mal momento y ahora soy dueño de un arpa.',
+      'Tossi na hora errada e agora sou dono de uma harpa.',
+      "Ho tossito al momento sbagliato e adesso possiedo un'arpa.",
+    ),
+    L(
+      'The vase is a pair. We have the other half of the pair in mind.',
+      'Ваза парная. Вторую мы держим в уме.',
+      'El jarrón es un par. La otra mitad la tenemos en mente.',
+      'O vaso é um par. A outra metade temos em mente.',
+      "Il vaso è una coppia. L'altra metà l'abbiamo in mente.",
+    ),
+    L(
+      'A lady asked whether the clock works. I told her it is retired.',
+      'Дама спросила, ходят ли часы. Я ответил, что они на пенсии.',
+      'Una señora preguntó si el reloj funciona. Le dije que está jubilado.',
+      'Uma senhora perguntou se o relógio funciona. Eu disse que está aposentado.',
+      "Una signora ha chiesto se l'orologio funziona. Le ho detto che è in pensione.",
+    ),
+    L(
+      'The room was empty tonight. I sold with restraint.',
+      'Сегодня зал был пуст. Я продавал сдержанно.',
+      'Hoy la sala estuvo vacía. Vendí con mesura.',
+      'Hoje a sala estava vazia. Vendi com moderação.',
+      'Stasera la sala era vuota. Ho venduto con misura.',
+    ),
+    L(
+      'Somebody applauded a wardrobe. I bowed on its behalf.',
+      'Кто-то аплодировал шкафу. Я поклонился за него.',
+      'Alguien aplaudió un ropero. Saludé en su nombre.',
+      'Alguém aplaudiu um guarda-roupa. Agradeci em nome dele.',
+      'Qualcuno ha applaudito un armadio. Mi sono inchinato io per lui.',
+    ),
+    L(
+      'The painting is of the school of somebody. We are choosing the somebody.',
+      'Картина школы кого-то. Мы выбираем кого.',
+      'El cuadro es de la escuela de alguien. Estamos eligiendo a ese alguien.',
+      'O quadro é da escola de alguém. Estamos escolhendo o alguém.',
+      'Il quadro è della scuola di qualcuno. Stiamo scegliendo il qualcuno.',
+    ),
+    L(
+      'I have a new gavel. The old one had begun to agree with people.',
+      'У меня новый молоток. Старый начал соглашаться с людьми.',
+      'Tengo martillo nuevo. El viejo había empezado a darle la razón a la gente.',
+      'Tenho um martelo novo. O velho tinha começado a concordar com as pessoas.',
+      'Ho un martelletto nuovo. Quello vecchio cominciava a dare ragione alla gente.',
+    ),
+    L(
+      'One gentleman bid against himself and lost. He took it well.',
+      'Один господин торговался сам с собой и проиграл. Держался достойно.',
+      'Un señor pujó contra sí mismo y perdió. Lo tomó bien.',
+      'Um senhor deu lances contra si mesmo e perdeu. Levou na esportiva.',
+      "Un signore ha rilanciato contro sé stesso e ha perso. L'ha presa bene.",
+    ),
+  ],
+};
+
+  Object.defineProperties(__exports, {
+    SMALLTALK: { get: () => SMALLTALK, enumerable: true },
   });
 });
 
@@ -23793,6 +24510,8 @@ __define("macos/EnigmaTerminal/Bridge/voices.js", function (__exports, __require
 // The desk's three moves, the clients' one-line messages and the names people
 // sign them with. Story facts stay in data/story.json: nothing here is a clue,
 // a date or a verdict, and no line may be mistaken for one.
+
+const { SMALLTALK } = __require("macos/EnigmaTerminal/Bridge/smalltalk.js");
 
 /** Who speaks for each employer. ALEPH and MESA have no face, on purpose. */
 const FACES = {
@@ -23859,11 +24578,11 @@ const PEOPLE = {
   },
   federico: {
     name: L(
-      'Federico Val',
-      'Федерико Валь',
-      'Federico Val',
-      'Federico Val',
-      'Federico Val',
+      'Federico Valdunar',
+      'Федерико Вальдунар',
+      'Federico Valdunar',
+      'Federico Valdunar',
+      'Federico Valdunar',
     ),
     quote: L(
       '…yes. That was to your last question.',
@@ -23901,11 +24620,11 @@ const PEOPLE = {
   },
   soledad: {
     name: L(
-      'Soledad Arancibia',
-      'Соледад Арансибия',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
+      'Soledad Quisuar',
+      'Соледад Кисуар',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
     ),
     quote: L(
       'Only sediment hurries.',
@@ -24139,6 +24858,10 @@ const CITY = [
       "Qui ha piovuto. L'ultima volta la parola non esisteva ancora.",
     ),
   ],
+  // One from each in turn, so that a run of them is never one voice.
+  ...SMALLTALK.martillero.flatMap((_, i) =>
+    Object.entries(SMALLTALK).map(([slug, lines]) => [slug, lines[i]]),
+  ),
 ];
 
 const slavic = (n, one, few, many) => {
@@ -24349,6 +25072,999 @@ const fill = (text, fields = {}) =>
     count: { get: () => count, enumerable: true },
     TEXT: { get: () => TEXT, enumerable: true },
     fill: { get: () => fill, enumerable: true },
+  });
+});
+
+// ---- macos/EnigmaTerminal/Bridge/arcade.js ----
+__define("macos/EnigmaTerminal/Bridge/arcade.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// The puzzles as part of the game: who sends them, what is kept, what they earn.
+//
+// A client's puzzle and the puzzle of the day earn a favour. A favour is spent
+// on something the game already counts: one owed for a hint is struck off, or
+// the courier is home some blocks sooner. No clue to the story is ever here,
+// nothing is on a timer and no day in a row is counted.
+
+const { WORD_INDEX } = __require("docs/js/crypto/bip39.js");
+const { pick } = __require("docs/js/core.js");
+const { BOAT_SIDE, COUNTS, candidates, HEADINGS, KINDS, lineOf, makeGame, route, slide } = __require("macos/EnigmaTerminal/Bridge/games.js");
+const { fill, PEOPLE } = __require("macos/EnigmaTerminal/Bridge/voices.js");
+
+const KEY = 'enigma-terminal/mac/games/v1';
+const POCKET = 3;
+const HURRY_BLOCKS = 3;
+//: Blocks between two puzzles from clients, and how long one stays on offer.
+const EVERY = 6;
+const STALE = 40;
+
+const L = (en, es, it) => ({ en, es, it });
+
+const GAMES = {
+  crossword: {
+    name: L('Crossword', 'Crucigrama', 'Cruciverba'),
+    about: L(
+      'Every word is a word of the phrase, and its number is its place there.',
+      'Cada palabra es una palabra de la frase, y su número es su lugar en ella.',
+      'Ogni parola è una parola della frase, e il suo numero è il suo posto.',
+    ),
+    how: L(
+      'Click a square and type. Click it again to turn from across to down. The word list on the right answers clues by number and by neighbour.',
+      'Hacé clic en una casilla y escribí. Otro clic cambia entre horizontal y vertical. La lista de palabras de la derecha sirve para las pistas por número y por vecina.',
+      "Clicca una casella e scrivi. Un altro clic passa da orizzontale a verticale. L'elenco di parole a destra serve per gli indizi con il numero e con la parola vicina.",
+    ),
+  },
+  search: {
+    name: L('Flooded grid', 'Sopa de letras', 'Griglia allagata'),
+    about: L(
+      'The whole phrase lies under the letters. You know each word only by its first letter and its length.',
+      'Toda la frase está bajo las letras. De cada palabra solo sabés la primera letra y el largo.',
+      "Tutta la frase è sotto le lettere. Di ogni parola conosci solo l'iniziale e la lunghezza.",
+    ),
+    how: L(
+      'Drag across a word, or click its first and last letters. Words run across, down and along the diagonals.',
+      'Arrastrá sobre una palabra, o hacé clic en la primera y la última letra. Van en horizontal, en vertical y en diagonal.',
+      'Trascina su una parola, o clicca la prima e l’ultima lettera. Vanno in orizzontale, in verticale e in diagonale.',
+    ),
+  },
+  anagram: {
+    name: L('The last word', 'La última palabra', "L'ultima parola"),
+    about: L(
+      'The phrase is whole but for its last word, and the last word is what checks the rest.',
+      'A la frase solo le falta la última palabra, y la última es la que verifica a las demás.',
+      "Alla frase manca solo l'ultima parola, ed è l'ultima che verifica le altre.",
+    ),
+    how: L(
+      'Type, or click the letters in order. Click a placed letter to take it back.',
+      'Escribí, o hacé clic en las letras en orden. Un clic en una letra puesta la devuelve.',
+      'Scrivi, o clicca le lettere in ordine. Un clic su una lettera già messa la riprende.',
+    ),
+  },
+  cipher: {
+    name: L('Intercepted note', 'Nota interceptada', 'Biglietto intercettato'),
+    about: L(
+      'One number stands for one letter, in the note and in the phrase under it.',
+      'Cada número es una letra, en la nota y en la frase de abajo.',
+      'Ogni numero è una lettera, nel biglietto e nella frase sotto.',
+    ),
+    how: L(
+      'Click a number and type its letter. The note is an ordinary sentence without accents; the phrase is English words off the list.',
+      'Hacé clic en un número y escribí su letra. La nota es una oración común sin tildes; la frase son palabras en inglés de la lista.',
+      "Clicca un numero e scrivi la sua lettera. Il biglietto è una frase comune senza accenti; sotto ci sono parole inglesi dell'elenco.",
+    ),
+  },
+  boat: {
+    name: L('The boat', 'La lancha', 'La barca'),
+    about: L(
+      'Three words of the phrase wait at every landing. The boat has no brakes.',
+      'En cada muelle esperan tres palabras de la frase. La lancha no tiene frenos.',
+      'A ogni molo aspettano tre parole della frase. La barca non ha freni.',
+    ),
+    how: L(
+      'Steer with the arrow keys. The boat slides until a roof or the edge stops it, and picks up words only where it stops.',
+      'Manejá con las flechas. La lancha sigue hasta que la frena un techo o el borde, y solo junta palabras donde se detiene.',
+      'Guida con le frecce. La barca scivola finché un tetto o il bordo la ferma, e raccoglie parole solo dove si ferma.',
+    ),
+  },
+};
+
+/** What comes with a puzzle on the line. Lalo sends his own once he is met. */
+const OFFERS = {
+  ines: [
+    L(
+      'A form with numbered squares. Complete it in print. I certify the result, not the enjoyment.',
+      'Un formulario con casillas numeradas. Complételo en imprenta. Certifico el resultado, no el disfrute.',
+      'Un modulo a caselle numerate. Lo compili in stampatello. Certifico il risultato, non il divertimento.',
+    ),
+    L(
+      'Another form. The squares are numbered, as squares should be. Black ink.',
+      'Otro formulario. Las casillas están numeradas, como corresponde. Tinta negra.',
+      'Un altro modulo. Le caselle sono numerate, come si deve. Inchiostro nero.',
+    ),
+    L(
+      'A client left this unfinished. I do not keep unfinished things. Complete it or return it.',
+      'Un cliente dejó esto sin terminar. No guardo cosas sin terminar. Complételo o devuélvalo.',
+      "Un cliente l'ha lasciato a metà. Non conservo cose a metà. Lo completi o lo restituisca.",
+    ),
+  ],
+  omar: [
+    L(
+      'A whole phrase went under and only the letters came up. Find the words. Mind the diagonals, they bite.',
+      'Se hundió una frase entera y subieron solo las letras. Encontrá las palabras. Ojo con las diagonales, muerden.',
+      'Una frase intera è andata a fondo e sono risalite solo le lettere. Trova le parole. Occhio alle diagonali, mordono.',
+    ),
+    L(
+      'More letters in the filter. Same as before: words in there somewhere. Bring a towel.',
+      'Más letras en el filtro. Como la otra vez: hay palabras ahí adentro. Traé toalla.',
+      "Altre lettere nel filtro. Come l'altra volta: lì dentro ci sono parole. Porta un asciugamano.",
+    ),
+    L(
+      'Drained a room. Alphabet all over the floor. Sort it, I have a pump on.',
+      'Vacié un cuarto. Quedó el abecedario en el piso. Ordenalo, tengo una bomba andando.',
+      'Svuotata una stanza. Alfabeto su tutto il pavimento. Sistemalo tu, ho una pompa accesa.',
+    ),
+  ],
+  federico: [
+    L(
+      '…hello? The last word arrived in pieces. All the letters are there. The order was lost on the way.',
+      '…¿hola? La última palabra llegó en pedazos. Las letras están todas. El orden se perdió en el camino.',
+      "…pronto? L'ultima parola è arrivata a pezzi. Le lettere ci sono tutte. L'ordine si è perso per strada.",
+    ),
+    L(
+      '…it happened again. The end of the sentence came first, in a bag. Could you put it together?',
+      '…pasó de nuevo. El final de la frase llegó primero, en una bolsa. ¿Me lo arma?',
+      '…è successo di nuovo. La fine della frase è arrivata prima, in un sacchetto. Me la rimette insieme?',
+    ),
+    L(
+      '…one word is missing, and I am holding all of its letters. I have tried shaking them.',
+      '…falta una palabra y tengo todas sus letras en la mano. Ya probé sacudirlas.',
+      '…manca una parola e ho in mano tutte le sue lettere. Ho già provato a scuoterle.',
+    ),
+  ],
+  soledad: [
+    L(
+      'Someone sent me a note in numbers. Stones are clearer. Read it for me, there is no hurry.',
+      'Alguien me mandó una nota en números. Las piedras son más claras. Leémela, no hay apuro.',
+      "Qualcuno mi ha mandato un biglietto in numeri. Le pietre sono più chiare. Leggimelo, non c'è fretta.",
+    ),
+    L(
+      'Another note in numbers. Whoever writes them has time. I like that in a person.',
+      'Otra nota en números. Quien las escribe tiene tiempo. Eso me gusta en una persona.',
+      'Un altro biglietto in numeri. Chi li scrive ha tempo. In una persona mi piace.',
+    ),
+    L(
+      'This was under a stone. The stone could not read it either.',
+      'Esto estaba debajo de una piedra. La piedra tampoco supo leerlo.',
+      'Questo era sotto una pietra. Nemmeno la pietra è riuscita a leggerlo.',
+    ),
+  ],
+  mabel: [
+    L(
+      'The clinic boat has slipped its rope, dear, with our papers on it. Would you bring them in? Do sit down first.',
+      'Se nos soltó la lancha de la clínica, con los papeles arriba. ¿Los trae? Siéntese primero.',
+      'Si è slegata la barca della clinica, con le nostre carte sopra. Ce le riporta? Prima si sieda, però.',
+    ),
+    L(
+      'The boat is off again. We tied it very kindly, perhaps too kindly. Would you?',
+      'La lancha se soltó otra vez. La atamos con mucho cariño, quizás demasiado. ¿Nos ayuda?',
+      "La barca se n'è andata di nuovo. L'avevamo legata con dolcezza, forse troppa. Ci aiuta?",
+    ),
+    L(
+      'Our papers are out on the water, enjoying themselves. Please bring them in before supper.',
+      'Nuestros papeles andan por el agua, muy contentos. Tráigalos antes de la cena, por favor.',
+      "Le nostre carte sono in giro sull'acqua, contentissime. Ce le riporti prima di cena, per favore.",
+    ),
+  ],
+  lalo: [
+    L(
+      'Boss, the boat has no brakes today. You steer, I grab the papers. What could go wrong.',
+      'Che, hoy la lancha no tiene frenos. Vos manejás, yo agarro los papeles. Qué puede salir mal.',
+      'Senti, oggi la barca è senza freni. Tu guidi, io prendo le carte. Cosa può andare storto.',
+    ),
+    L(
+      'I found the brakes. They were in the other boat. We are in this one.',
+      'Encontré los frenos. Estaban en la otra lancha. Nosotros estamos en esta.',
+      "Ho trovato i freni. Erano nell'altra barca. Noi siamo in questa.",
+    ),
+    L(
+      'Same boat, same problem, new papers. I brought sandwiches. One is wet.',
+      'La misma lancha, el mismo problema, otros papeles. Traje sándwiches. Uno está mojado.',
+      'Stessa barca, stesso problema, altre carte. Ho portato i panini. Uno è bagnato.',
+    ),
+  ],
+};
+
+/** Ordinary sentences to hide. None says anything about the case. */
+const NOTES = {
+  ines: [
+    L(
+      'The stamp is in the second drawer. Please do not lend it to anyone before lunch.',
+      'El sello está en el segundo cajón. Por favor no se lo preste a nadie antes del almuerzo.',
+      'Il timbro è nel secondo cassetto. Per favore non prestarlo a nessuno prima di pranzo.',
+    ),
+  ],
+  omar: [
+    L(
+      'Bring dry gloves and a long rope. The pump works again but it sings at night.',
+      'Traé guantes secos y una soga larga. La bomba anda de nuevo pero canta de noche.',
+      'Porta guanti asciutti e una corda lunga. La pompa funziona di nuovo ma canta di notte.',
+    ),
+  ],
+  federico: [
+    L(
+      'If you hear me twice it is the echo. If you hear me once please call again.',
+      'Si me escuchás dos veces es el eco. Si me escuchás una sola volvé a llamar.',
+      "Se mi senti due volte è l'eco. Se mi senti una volta sola richiama per favore.",
+    ),
+  ],
+  mabel: [
+    L(
+      'The kettle is on and the good cups are out. Nobody leaves before the second biscuit.',
+      'La pava está en el fuego y saqué las tazas buenas. Nadie se va antes de la segunda galletita.',
+      'Il bollitore è sul fuoco e ho tirato fuori le tazze buone. Nessuno va via prima del secondo biscotto.',
+    ),
+  ],
+  soledad: [
+    L(
+      'I left the salt samples on your chair. They are older than the chair so sit elsewhere.',
+      'Dejé las muestras de sal en tu silla. Son más viejas que la silla así que sentate en otro lado.',
+      'Ho lasciato i campioni di sale sulla tua sedia. Sono più vecchi della sedia quindi siediti altrove.',
+    ),
+  ],
+  lalo: [
+    L(
+      'I fixed the bicycle with a spoon. Do not ask which spoon and do not eat the soup.',
+      'Arreglé la bicicleta con una cuchara. No preguntes qué cuchara y no tomes la sopa.',
+      'Ho riparato la bicicletta con un cucchiaio. Non chiedere quale cucchiaio e non mangiare la zuppa.',
+    ),
+  ],
+};
+const WRITERS = Object.keys(NOTES);
+
+const CLUES = {
+  after: L(
+    'right after “{word}” in the list',
+    'justo después de “{word}” en la lista',
+    'subito dopo “{word}” nell’elenco',
+  ),
+  index: L(
+    'number {a} + {b} in the list',
+    'número {a} + {b} de la lista',
+    'numero {a} + {b} dell’elenco',
+  ),
+  start: L(
+    'begins with {letters}, {length} letters',
+    'empieza con {letters}, {length} letras',
+    'comincia con {letters}, {length} lettere',
+  ),
+};
+
+const SENDERS = {
+  crossword: 'ines',
+  search: 'omar',
+  anagram: 'federico',
+  cipher: 'soledad',
+  boat: 'mabel',
+};
+
+const object = (value) =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+const whole = (value) => (Number.isInteger(value) && value >= 0 ? value : 0);
+
+/** Where a puzzle is kept: the day's, a client's, or one of the player's own. */
+const SLOTS = ['daily', 'offer', ...KINDS.map((kind) => `free:${kind}`)];
+
+function readGame(value) {
+  const game = object(value);
+  if (!KINDS.includes(game.kind) || !COUNTS.includes(game.count)) return null;
+  if (!/^[a-z0-9-]{1,40}$/.test(game.seed ?? '')) return null;
+  return {
+    kind: game.kind,
+    count: game.count,
+    seed: game.seed,
+    who: PEOPLE[game.who] ? game.who : SENDERS[game.kind],
+    said: OFFERS[game.who]?.[game.said] ? game.said : 0,
+    lang: ['en', 'es', 'it'].includes(game.lang) ? game.lang : null,
+    input: object(game.input),
+    hints: whole(game.hints),
+    done: game.done === true,
+  };
+}
+
+function readState() {
+  let saved = {};
+  try {
+    saved = object(JSON.parse(localStorage.getItem(KEY) || '{}'));
+  } catch {
+    // A save that is not JSON is no save.
+  }
+  const games = {};
+  for (const slot of SLOTS) {
+    const game = readGame(object(saved.games)[slot]);
+    if (game) games[slot] = game;
+  }
+  return {
+    games,
+    solved: Object.fromEntries(
+      KINDS.map((kind) => [kind, whole(object(saved.solved)[kind])]),
+    ),
+    favours: Math.min(POCKET, whole(saved.favours)),
+    sent: Number.isInteger(saved.sent) ? saved.sent : null,
+    turn: whole(saved.turn),
+  };
+}
+
+const token = () => {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return `n${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+};
+
+const dayOf = (now) =>
+  Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+
+class Arcade {
+  constructor() {
+    this.state = readState();
+    this.made = new Map();
+  }
+
+  save() {
+    localStorage.setItem(KEY, JSON.stringify(this.state));
+  }
+
+  // ---- which puzzle ---------------------------------------------------------
+
+  board(game) {
+    const key = [game.kind, game.count, game.seed, game.lang, game.who].join();
+    if (!this.made.has(key)) {
+      if (this.made.size > 8) this.made.clear();
+      const note = NOTES[game.who] || NOTES[WRITERS[0]];
+      this.made.set(
+        key,
+        makeGame(
+          game.kind,
+          game.count,
+          game.seed,
+          pick(note[0], game.lang || 'en'),
+        ),
+      );
+    }
+    return this.made.get(key);
+  }
+
+  fresh(kind, count, seed, who) {
+    return { kind, count, seed, who, lang: null, input: {}, hints: 0, done: false };
+  }
+
+  /** The puzzle of the day: the same for everybody until midnight. */
+  daily(now = new Date()) {
+    const day = dayOf(now);
+    const seed = `d${day}`;
+    const kept = this.state.games.daily;
+    if (kept?.seed === seed) return kept;
+    const kind = KINDS[day % KINDS.length];
+    const count = COUNTS[Math.floor(day / KINDS.length) % 3];
+    return this.fresh(kind, count, seed, WRITERS[day % WRITERS.length]);
+  }
+
+  /** Open a slot, dealing a new puzzle into it when asked or when it is empty. */
+  start(slot, count, lang, { again = false, now = new Date() } = {}) {
+    if (!SLOTS.includes(slot)) return null;
+    const { games } = this.state;
+    if (slot === 'daily') games.daily = this.daily(now);
+    else if (slot !== 'offer' && (again || !games[slot])) {
+      const mine = slot.slice(5);
+      games[slot] = this.fresh(
+        mine,
+        COUNTS.includes(count) ? count : COUNTS[0],
+        token(),
+        mine === 'cipher'
+          ? WRITERS[this.state.turn % WRITERS.length]
+          : SENDERS[mine],
+      );
+      this.state.turn += 1;
+    }
+    const game = games[slot];
+    if (!game) return null;
+    // A note is written in one language, and stays in it.
+    if (game.kind === 'cipher' && !game.lang) game.lang = lang;
+    this.save();
+    return this.view(slot, lang);
+  }
+
+  /** A client's turn to send one. Answers the beat that brings it, or null. */
+  send(height, met) {
+    if (this.state.sent === null) {
+      this.state.sent = height;
+      this.save();
+      return null;
+    }
+    const { offer } = this.state.games;
+    const since = height - this.state.sent;
+    if (since < (offer && !offer.done ? STALE : EVERY)) return null;
+    const kind = KINDS[this.state.turn % KINDS.length];
+    const count = COUNTS[Math.floor(this.state.turn / KINDS.length) % 3];
+    const who = kind === 'boat' && met ? 'lalo' : SENDERS[kind];
+    const seed = token();
+    // Each asks in new words, until they have used all of theirs.
+    const said =
+      Math.floor(this.state.turn / KINDS.length) % OFFERS[who].length;
+    this.state.turn += 1;
+    this.state.sent = height;
+    this.state.games.offer = { ...this.fresh(kind, count, seed, who), said };
+    this.save();
+    return { kind: 'client', who, key: `game:${kind}:${seed}:${said}` };
+  }
+
+  /** Where the puzzle a message brought stands now. */
+  offered(seed) {
+    const { offer } = this.state.games;
+    if (offer?.seed !== seed) return 'gone';
+    return offer.done ? 'done' : 'open';
+  }
+
+  // ---- favours --------------------------------------------------------------
+
+  spend() {
+    if (!this.state.favours) return false;
+    this.state.favours -= 1;
+    this.save();
+    return true;
+  }
+
+  // ---- playing --------------------------------------------------------------
+
+  /** One move. What only this move shows (wrong squares) is not kept. */
+  play(slot, action, value, lang) {
+    const game = this.state.games[slot];
+    if (!game) return null;
+    let flash = {};
+    if (!game.done) {
+      const board = this.board(game);
+      flash = MOVES[game.kind](game, board, action, value) || {};
+      if (SOLVED[game.kind](game, board)) this.finish(slot, game);
+      this.save();
+    }
+    return this.view(slot, lang, flash);
+  }
+
+  finish(slot, game) {
+    game.done = true;
+    // The letters are the phrase; the board draws itself from the seed.
+    if (game.input.letters) game.input = {};
+    this.state.solved[game.kind] += 1;
+    if (!slot.startsWith('free:'))
+      this.state.favours = Math.min(POCKET, this.state.favours + 1);
+  }
+
+  view(slot, lang, flash = {}) {
+    const game = this.state.games[slot];
+    const board = this.board(game);
+    const shown = VIEWS[game.kind](game, board, flash, lang);
+    return {
+      slot,
+      kind: game.kind,
+      count: game.count,
+      name: pick(GAMES[game.kind].name, lang),
+      about: pick(GAMES[game.kind].about, lang),
+      how: pick(GAMES[game.kind].how, lang),
+      who: slot === 'offer' || game.kind === 'cipher' ? game.who : null,
+      person:
+        slot === 'offer' || game.kind === 'cipher'
+          ? pick(PEOPLE[game.who].name, lang)
+          : null,
+      done: game.done,
+      hints: game.hints,
+      earns: !slot.startsWith('free:'),
+      words: board.words.map((word, i) =>
+        game.done || shown.known(i) ? word : (shown.written?.(i) ?? null),
+      ),
+      crossword: null,
+      search: null,
+      anagram: null,
+      cipher: null,
+      boat: null,
+      [game.kind]: shown.board,
+    };
+  }
+
+  lobby(lang, now = new Date()) {
+    const card = (slot, game) => ({
+      slot,
+      kind: game.kind,
+      count: game.count,
+      name: pick(GAMES[game.kind].name, lang),
+      who: slot === 'offer' || game.kind === 'cipher' ? game.who : null,
+      person: pick(PEOPLE[game.who].name, lang),
+      line: slot === 'offer' ? pick(OFFERS[game.who][game.said ?? 0], lang) : null,
+      started: Object.keys(game.input).length > 0,
+      done: game.done,
+    });
+    const { games } = this.state;
+    return {
+      daily: card('daily', this.daily(now)),
+      offer: games.offer ? card('offer', games.offer) : null,
+      kinds: KINDS.map((kind) => ({
+        kind,
+        name: pick(GAMES[kind].name, lang),
+        about: pick(GAMES[kind].about, lang),
+        solved: this.state.solved[kind],
+        open:
+          games[`free:${kind}`] && !games[`free:${kind}`].done
+            ? games[`free:${kind}`].count
+            : null,
+      })),
+      favours: this.state.favours,
+      pocket: POCKET,
+    };
+  }
+}
+
+// ---- the rules of each: a move, the end, and what is drawn --------------------
+
+const ink = (game) => object(game.input.letters);
+const list = (value) => (Array.isArray(value) ? value : []);
+const letterOf = (value) => {
+  const letter = String(value ?? '').toLowerCase();
+  return /^[a-z]$/.test(letter) ? letter : null;
+};
+
+const MOVES = {
+  crossword(game, board, action, value) {
+    const { cell, letter } = object(value);
+    const shown = list(game.input.shown);
+    if (action === 'check') {
+      return {
+        wrong: Object.entries(ink(game))
+          .filter(([at, mark]) => board.letters[at] !== mark)
+          .map(([at]) => Number(at)),
+      };
+    }
+    if (!board.letters[cell] || shown.includes(cell)) return null;
+    const letters = { ...ink(game) };
+    if (action === 'put') {
+      const mark = letterOf(letter);
+      if (mark) letters[cell] = mark;
+      else delete letters[cell];
+    }
+    if (action === 'hint') {
+      letters[cell] = board.letters[cell];
+      game.input.shown = [...shown, cell];
+      game.hints += 1;
+    }
+    game.input.letters = letters;
+    return null;
+  },
+
+  search(game, board, action, value) {
+    const found = list(game.input.found);
+    if (action === 'hint') {
+      const next = board.words.findIndex((_, n) => !found.some((f) => f.n === n));
+      if (next < 0) return null;
+      game.hints += 1;
+      return { lit: board.spots[next][0] };
+    }
+    if (action !== 'pick') return null;
+    const cells = lineOf(board.side, value?.from, value?.to);
+    const said = cells.map((cell) => board.letters[cell]).join('');
+    const back = [...said].reverse().join('');
+    const n = board.words.findIndex((word) => word === said || word === back);
+    if (n < 0 || found.some((f) => f.n === n)) return null;
+    game.input.found = [...found, { n, cells }];
+    return { got: n };
+  },
+
+  anagram(game, board, action, value) {
+    const word = board.word;
+    let placed = list(game.input.placed);
+    // Letters a hint has put down stay down.
+    const locked = whole(game.input.locked);
+    if (action === 'put' && Number.isInteger(value) && board.bank[value]) {
+      if (!placed.includes(value) && placed.length < word.length)
+        placed = [...placed, value];
+    }
+    if (action === 'type') {
+      const at = board.bank.findIndex(
+        (letter, i) => letter === letterOf(value) && !placed.includes(i),
+      );
+      if (at >= 0) placed = [...placed, at];
+    }
+    if (action === 'back' && placed.length > locked) placed = placed.slice(0, -1);
+    if (action === 'take' && Number.isInteger(value) && value >= locked)
+      placed = placed.filter((_, i) => i !== value);
+    if (action === 'clear') placed = placed.slice(0, locked);
+    if (action === 'hint' && locked < word.length) {
+      const kept = placed.slice(0, locked);
+      const at = board.bank.findIndex(
+        (letter, i) => letter === word[locked] && !kept.includes(i),
+      );
+      placed = [...kept, at];
+      game.input.locked = locked + 1;
+      game.hints += 1;
+    }
+    game.input.placed = placed;
+    const full = placed.length === word.length;
+    return { wrong: full && placed.map((i) => board.bank[i]).join('') !== word };
+  },
+
+  cipher(game, board, action, value) {
+    const letters = { ...ink(game) };
+    const shown = list(game.input.shown);
+    const fixed = (code) => board.given.includes(code) || shown.includes(code);
+    if (action === 'check') {
+      return {
+        wrong: Object.entries(letters)
+          .filter(([code, letter]) => board.letters[code] !== letter)
+          .map(([code]) => Number(code)),
+      };
+    }
+    const code = object(value).code;
+    if (!board.letters[code] || fixed(code)) return null;
+    if (action === 'put') {
+      const mark = letterOf(value.letter);
+      const taken = [...board.given, ...shown].some((c) => board.letters[c] === mark);
+      if (taken) return null;
+      // One letter, one number: writing it again moves it.
+      for (const [other, letter] of Object.entries(letters))
+        if (letter === mark) delete letters[other];
+      if (mark) letters[code] = mark;
+      else delete letters[code];
+    }
+    if (action === 'hint') {
+      for (const [other, letter] of Object.entries(letters))
+        if (letter === board.letters[code]) delete letters[other];
+      letters[code] = board.letters[code];
+      game.input.shown = [...shown, code];
+      game.hints += 1;
+    }
+    game.input.letters = letters;
+    return null;
+  },
+
+  boat(game, board, action, value) {
+    const path = list(game.input.path);
+    const trip = voyage(board, path);
+    if (action === 'go' && HEADINGS[value]) {
+      if (slide(board.roofs, trip.at, value) !== trip.at)
+        game.input.path = [...path, value];
+    }
+    if (action === 'back') game.input.path = path.slice(0, -1);
+    if (action === 'clear') game.input.path = [];
+    if (action === 'hint') {
+      const way = route(board, trip.at, trip.left);
+      game.hints += 1;
+      return { heading: way?.[0] ?? null };
+    }
+    return null;
+  },
+};
+
+function voyage(board, path) {
+  let at = board.start;
+  const left = new Set(board.stops);
+  for (const heading of path) {
+    if (!HEADINGS[heading]) continue;
+    at = slide(board.roofs, at, heading);
+    left.delete(at);
+  }
+  return { at, left: [...left] };
+}
+
+const SOLVED = {
+  crossword: (game, board) =>
+    Object.entries(board.letters).every(([at, mark]) => ink(game)[at] === mark),
+  search: (game, board) => list(game.input.found).length === board.words.length,
+  anagram: (game, board) =>
+    list(game.input.placed)
+      .map((i) => board.bank[i])
+      .join('') === board.word,
+  cipher: (game, board) =>
+    Object.entries(board.letters).every(
+      ([code, letter]) =>
+        board.given.includes(Number(code)) || ink(game)[code] === letter,
+    ),
+  boat: (game, board) =>
+    voyage(board, list(game.input.path)).left.length === 0,
+};
+
+const VIEWS = {
+  crossword(game, board, flash, lang) {
+    const letters = game.done ? board.letters : ink(game);
+    const starts = {};
+    for (const { n, cells } of board.entries)
+      starts[cells[0]] = [...(starts[cells[0]] || []), n + 1];
+    const complete = (entry) => entry.cells.every((cell) => letters[cell]);
+    return {
+      known: () => false,
+      // What the player wrote, right or wrong: only a check says which.
+      written: (n) => {
+        const entry = board.entries.find((one) => one.n === n);
+        return complete(entry)
+          ? entry.cells.map((cell) => letters[cell]).join('')
+          : null;
+      },
+      board: {
+        width: board.width,
+        height: board.height,
+        cells: Object.keys(board.letters).map((at) => ({
+          at: Number(at),
+          number: starts[at]?.join('·') ?? null,
+          letter: letters[at] ?? null,
+          shown: list(game.input.shown).includes(Number(at)),
+          wrong: (flash.wrong || []).includes(Number(at)),
+        })),
+        entries: board.entries.map((entry) => {
+          const clue = board.clues[entry.n];
+          return {
+            number: entry.n + 1,
+            down: entry.down,
+            cells: entry.cells,
+            clue: fill(pick(CLUES[clue.type], lang), {
+              ...clue,
+              letters: clue.letters?.toUpperCase(),
+            }),
+            full: complete(entry),
+          };
+        }),
+      },
+    };
+  },
+
+  search(game, board, flash) {
+    const found = game.done
+      ? board.spots.map((cells, n) => ({ n, cells }))
+      : list(game.input.found);
+    return {
+      known: (n) => found.some((f) => f.n === n),
+      board: {
+        side: board.side,
+        letters: board.letters,
+        found: found.map(({ n, cells }) => ({ number: n + 1, cells })),
+        clues: board.words.map((word) => ({ first: word[0], length: word.length })),
+        lit: flash.lit ?? null,
+      },
+    };
+  },
+
+  anagram(game, board, flash) {
+    const placed = list(game.input.placed);
+    return {
+      known: (n) => n < board.words.length - 1,
+      board: {
+        bank: board.bank,
+        placed,
+        locked: whole(game.input.locked),
+        length: board.word.length,
+        fits: board.fits,
+        wrong: flash.wrong === true,
+      },
+    };
+  },
+
+  cipher(game, board, flash) {
+    const letters = game.done ? board.letters : ink(game);
+    const read = (code) =>
+      game.done || board.given.includes(code) ? board.letters[code] : letters[code];
+    return {
+      known: () => false,
+      board: {
+        note: board.note,
+        phrase: board.phrase,
+        codes: Object.keys(board.letters).map((key) => {
+          const code = Number(key);
+          return {
+            code,
+            letter: read(code) ?? null,
+            fixed:
+              board.given.includes(code) || list(game.input.shown).includes(code),
+            wrong: (flash.wrong || []).includes(code),
+          };
+        }),
+      },
+    };
+  },
+
+  boat(game, board, flash) {
+    const path = list(game.input.path);
+    const trip = voyage(board, path);
+    const left = game.done ? [] : trip.left;
+    return {
+      known: (n) => !left.includes(board.stops[Math.floor(n / 3)]),
+      board: {
+        side: BOAT_SIDE,
+        at: trip.at,
+        roofs: [...board.roofs],
+        stops: board.stops.map((cell, i) => ({
+          cell,
+          first: i * 3 + 1,
+          done: !left.includes(cell),
+        })),
+        moves: path.length,
+        par: board.par,
+        heading: flash.heading ?? null,
+      },
+    };
+  },
+};
+
+/** For the checks: whether the clues alone lead to this one phrase. */
+function solveByClues(board) {
+  const options = board.clues.map(candidates);
+  const known = new Map();
+  for (let pass = 0; pass <= options.length; pass++) {
+    board.entries.forEach(({ n, cells }) => {
+      options[n] = options[n].filter((word) =>
+        cells.every((cell, i) => !known.has(cell) || known.get(cell) === word[i]),
+      );
+      if (options[n].length === 1)
+        cells.forEach((cell, i) => known.set(cell, options[n][0][i]));
+    });
+  }
+  return options.every((left) => left.length === 1 && WORD_INDEX.has(left[0]))
+    ? options.map(([word]) => word)
+    : null;
+}
+
+  Object.defineProperties(__exports, {
+    POCKET: { get: () => POCKET, enumerable: true },
+    HURRY_BLOCKS: { get: () => HURRY_BLOCKS, enumerable: true },
+    EVERY: { get: () => EVERY, enumerable: true },
+    GAMES: { get: () => GAMES, enumerable: true },
+    OFFERS: { get: () => OFFERS, enumerable: true },
+    NOTES: { get: () => NOTES, enumerable: true },
+    CLUES: { get: () => CLUES, enumerable: true },
+    Arcade: { get: () => Arcade, enumerable: true },
+    solveByClues: { get: () => solveByClues, enumerable: true },
+  });
+});
+
+// ---- macos/EnigmaTerminal/Bridge/beats.js ----
+__define("macos/EnigmaTerminal/Bridge/beats.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// One block, one beat.
+//
+// The Mac app paces the city by the chain: each new block lets exactly one
+// thing reach the player. What is waiting is kept in a queue and the most
+// important goes first — the story, then an errand coming home, then a client,
+// then the noise of the city. After an absence the blocks have piled up, so the
+// first poll hands over a short digest instead: three beats at the most.
+//
+// Beats are stored by reference (who, which line), never as text, so a player
+// who changes language reads yesterday's messages in the new one.
+
+const PRIORITY = ['story', 'errand', 'client', 'city'];
+const DIGEST_LIMIT = 3;
+const FEED_LIMIT = 40;
+
+const rank = (kind) => {
+  const at = PRIORITY.indexOf(kind);
+  return at < 0 ? PRIORITY.length : at;
+};
+
+const emptyBeats = () => ({
+  height: null,
+  serial: 0,
+  queue: [],
+  feed: [],
+  city: 0,
+});
+
+/** The newest of each piece of noise: a chat where a line is said once. */
+const unrepeated = (feed) =>
+  feed.filter(
+    (item, i) =>
+      item.kind !== 'city' ||
+      feed.findIndex((other) => other.key === item.key) === i,
+  );
+
+/** A hand-edited save is a fresh one, as everywhere else in the game. */
+function readBeats(value) {
+  const base = emptyBeats();
+  if (!value || typeof value !== 'object') return base;
+  const list = (items) =>
+    Array.isArray(items)
+      ? items.filter((item) => item && typeof item.key === 'string')
+      : [];
+  return {
+    height: Number.isInteger(value.height) ? value.height : null,
+    serial: Number.isInteger(value.serial) ? value.serial : 0,
+    queue: list(value.queue),
+    feed: unrepeated(list(value.feed)),
+    city: Number.isInteger(value.city) ? value.city : 0,
+  };
+}
+
+/** Put a beat in line. The same beat never waits twice. */
+function enqueue(state, beat) {
+  if (state.queue.some((item) => item.key === beat.key)) return false;
+  state.queue.push(beat);
+  return true;
+}
+
+/** Show a beat now: at the top of the feed, numbered, unread unless told. */
+function deliver(state, beat, { height = null, read = false } = {}) {
+  state.serial += 1;
+  const shown = { ...beat, id: state.serial, height, read };
+  state.feed.unshift(shown);
+  state.feed.length = Math.min(state.feed.length, FEED_LIMIT);
+  return shown;
+}
+
+/** Take the most important beat; the oldest of equals. */
+function next(state) {
+  let best = -1;
+  state.queue.forEach((item, i) => {
+    if (best < 0 || rank(item.kind) < rank(state.queue[best].kind)) best = i;
+  });
+  return best < 0 ? null : state.queue.splice(best, 1)[0];
+}
+
+/**
+ * The chain stands at `height`. Answers what reaches the player.
+ *
+ * `errand()` brings the courier home if his blocks are up and answers the beat
+ * he already delivered, or null. `city(n)` answers the n-th line of city noise.
+ * The very first height only sets the clock: nothing happened "while you were
+ * away" to somebody who has just arrived.
+ */
+function onBlock(state, height, { errand, city }) {
+  if (state.height === null) {
+    state.height = height;
+    return { beats: [], missed: 0 };
+  }
+  const missed = height - state.height;
+  if (missed <= 0) return { beats: [], missed: 0 };
+  state.height = height;
+  const beats = [];
+  const room = Math.min(missed, DIGEST_LIMIT);
+  let quiet = false;
+  while (beats.length < room && !quiet) {
+    const story = state.queue.some((item) => item.kind === 'story');
+    const home = story ? null : errand();
+    if (home) {
+      beats.push(home);
+      continue;
+    }
+    const waiting = next(state);
+    if (waiting) {
+      beats.push(deliver(state, waiting, { height }));
+      continue;
+    }
+    // Noise fills a silence once. Three rumours in a row are not a digest.
+    const noise = city(state.city);
+    if (noise) {
+      state.city += 1;
+      beats.push(deliver(state, noise, { height }));
+    }
+    quiet = true;
+  }
+  return { beats, missed };
+}
+
+const unread = (state, who = null) =>
+  state.feed.filter((item) => !item.read && (!who || item.who === who)).length;
+
+function markRead(state, who = null) {
+  let changed = false;
+  for (const item of state.feed) {
+    if (!item.read && (!who || item.who === who)) {
+      item.read = true;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+  Object.defineProperties(__exports, {
+    PRIORITY: { get: () => PRIORITY, enumerable: true },
+    DIGEST_LIMIT: { get: () => DIGEST_LIMIT, enumerable: true },
+    emptyBeats: { get: () => emptyBeats, enumerable: true },
+    readBeats: { get: () => readBeats, enumerable: true },
+    enqueue: { get: () => enqueue, enumerable: true },
+    deliver: { get: () => deliver, enumerable: true },
+    onBlock: { get: () => onBlock, enumerable: true },
+    unread: { get: () => unread, enumerable: true },
+    markRead: { get: () => markRead, enumerable: true },
   });
 });
 
@@ -25711,9 +27427,9 @@ const CHAT = {
       '…è partito. Io mando sempre prima e mi accordo dopo. Alla fine si pareggia.',
     ),
     you: M(
-      '…fine, thank you. Ah. Who. Federico Val. I look after the cable and the cable is long.',
-      '…bien, gracias. Ah. Quién. Federico Val. Cuido el cable, y el cable es largo.',
-      '…bene, grazie. Ah. Chi. Federico Val. Mi occupo del cavo, e il cavo è lungo.',
+      '…fine, thank you. Ah. Who. Federico Valdunar. I look after the cable and the cable is long.',
+      '…bien, gracias. Ah. Quién. Federico Valdunar. Cuido el cable, y el cable es largo.',
+      '…bene, grazie. Ah. Chi. Federico Valdunar. Mi occupo del cavo, e il cavo è lungo.',
     ),
     help: M(
       '…I would help, but it would arrive after you had solved it. HINT in the terminal is closer.',
@@ -25858,9 +27574,9 @@ const CHAT = {
       'Paghiamo. Il sale si conserva, e i nostri conti pure.',
     ),
     you: M(
-      'Soledad Arancibia, geologist. I am the youngest thing for many kilometres.',
-      'Soledad Arancibia, geóloga. Soy lo más joven en muchos kilómetros.',
-      'Soledad Arancibia, geologa. Sono la cosa più giovane nel raggio di molti chilometri.',
+      'Soledad Quisuar, geologist. I am the youngest thing for many kilometres.',
+      'Soledad Quisuar, geóloga. Soy lo más joven en muchos kilómetros.',
+      'Soledad Quisuar, geologa. Sono la cosa più giovane nel raggio di molti chilometri.',
     ),
     help: M(
       'Stuck is a layer. There is another under it. HINT in the terminal will drill a little.',
@@ -25952,6 +27668,7 @@ __define("macos/EnigmaTerminal/Bridge/play.js", function (__exports, __require, 
 const { CAMPAIGN_CASES, CLIENTS, caseById, caseload, caseState, casesForClient, contractsLoaded, META, pick } = __require("docs/js/core.js");
 const { actaFiled, chainTip, currentAct, errandOut, errandStatus, floodLeft, isUnread, markRead: markPaperRead, paperById, paperLines, papers, STORY, witnessIds } = __require("docs/js/story.js");
 const { WORDLIST } = __require("docs/js/wordlist.js");
+const { Arcade, OFFERS } = __require("macos/EnigmaTerminal/Bridge/arcade.js");
 const { deliver, enqueue, markRead, onBlock, readBeats, unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
 const { CHAT, TOPICS } = __require("macos/EnigmaTerminal/Bridge/chat.js");
 const { ASIDES, CALLED, DOOR, DRAWN_UP, doorLines, emptyDoor, forTrainee, GLOSS, knock, looksLikeSeed, NAMES, radio, readFinding, retell, sameWord, TRAINEE, understand, wantsSolution } = __require("macos/EnigmaTerminal/Bridge/scenes.js");
@@ -26025,6 +27742,7 @@ class Play {
   constructor(progress) {
     this.progress = progress;
     this.state = readState();
+    this.arcade = new Arcade();
   }
 
   /**
@@ -26160,13 +27878,21 @@ class Play {
     const { beats } = this.state;
     // Nobody rings from a flooded room.
     if (dead) beats.queue = beats.queue.filter((item) => item.who !== 'levene');
+    const puzzle = this.arcade.send(height, actaFiled(this.progress));
+    if (puzzle) enqueue(beats, puzzle);
     const outcome = onBlock(beats, height, {
       errand: () => collect(),
       city: (n) => {
         const lines = CITY.map(([slug], i) => ({ slug, i })).filter(
           ({ slug }) => !dead || slug !== 'martillero',
         );
-        const { slug, i } = lines[n % lines.length];
+        // Nobody repeats what can still be read in their chat.
+        const said = new Set(beats.feed.map((beat) => beat.key));
+        const fresh = [...lines.slice(n % lines.length), ...lines].find(
+          (line) => !said.has(`city:${line.i}`),
+        );
+        if (!fresh) return null;
+        const { slug, i } = fresh;
         return { kind: 'city', who: FACES[slug], key: `city:${i}` };
       },
     });
@@ -26178,6 +27904,10 @@ class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    if (kind === 'game') {
+      const offers = OFFERS[beat.who];
+      return [pick(offers[beat.key.split(':')[3]] || offers[0], lang)];
+    }
     if (kind === 'letter') return pick(STORY.noise[id], lang) || [];
     if (kind === 'city') return CITY[id] ? [pick(CITY[id][1], lang)] : [];
     if (kind === 'errand') {
@@ -26223,6 +27953,12 @@ class Play {
       .map((paper) => ({ id: paper.id, title: pick(paper.title, lang) }));
   }
 
+  /** Whether the puzzle a message brought can still be opened. */
+  beatGame(beat) {
+    const [kind, , seed] = beat.key.split(':');
+    return kind === 'game' ? this.arcade.offered(seed) : null;
+  }
+
   beatView(beat, lang) {
     return {
       id: beat.id,
@@ -26234,6 +27970,7 @@ class Play {
       lines: this.beatLines(beat, lang),
       height: beat.height,
       read: Boolean(beat.read),
+      game: this.beatGame(beat),
     };
   }
 
@@ -26758,6 +28495,7 @@ class Play {
           ? pick(STORY.word_labels[entry.word], lang)
           : null,
       height: entry.height ?? null,
+      game: null,
     }));
     const heard = this.state.beats.feed
       .filter((beat) => beat.who === who)
@@ -26772,6 +28510,7 @@ class Play {
         papers: this.paperRefs(beat.papers, lang),
         word: null,
         height: beat.height,
+        game: this.beatGame(beat),
       }))
       .reverse();
     if (who === 'doorman') {
@@ -26786,6 +28525,7 @@ class Play {
         papers: [],
         word: null,
         height: null,
+        game: null,
       });
     }
     // Two histories, each in order; the chain says how they interleave.
@@ -27087,6 +28827,7 @@ class Play {
         what: pick(errand.label, lang),
         blocks: count('block', left, lang),
       }),
+      hurry: this.arcade.state.favours > 0,
     };
   }
 
@@ -27096,6 +28837,7 @@ class Play {
       moves: this.moves(lang),
       courier: this.courier(lang),
       daily: this.daily(lang),
+      games: this.arcade.lobby(lang),
       feed: this.state.beats.feed
         .slice(0, 6)
         .map((beat) => this.beatView(beat, lang)),
@@ -27154,7 +28896,8 @@ const { Journal, maskAddress, maskMnemonic, TOOLS } = __require("docs/js/journal
 const { btc, classify, ExplorerClient } = __require("docs/js/mempool.js");
 const { estimate: nfEstimate, humanise: nfHumanise, MAX_LENGTH: nfMaxLength, preview: nfPreview, validate: nfValidate, workerCount: nfWorkerCount } = __require("docs/js/nameforge.js");
 const { blockReward, formatHashrate, formatSpan, hashrate, untilHalving, untilRetarget } = __require("docs/js/pow.js");
-const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, isUnread, moreActaHints, notes, paperById, paperLines, papers, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, hurryErrand, isUnread, moreActaHints, notes, paperById, paperLines, papers, repay, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { HURRY_BLOCKS } = __require("macos/EnigmaTerminal/Bridge/arcade.js");
 const { unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
 const { topicOf } = __require("macos/EnigmaTerminal/Bridge/chat.js");
 const { face, Play, SLOTS } = __require("macos/EnigmaTerminal/Bridge/play.js");
@@ -28982,6 +30725,42 @@ function today(lang) {
   return play.today(lang);
 }
 
+// ---- the puzzles ------------------------------------------------------------
+
+function games(lang) {
+  sync();
+  return {
+    ...play.arcade.lobby(lang),
+    owed: debt(progress),
+    courier: Boolean(errandOut(progress)),
+    sooner: HURRY_BLOCKS,
+  };
+}
+
+const gameStart = (slot, count, again, lang) =>
+  play.arcade.start(slot, count, lang, { again });
+
+function gamePlay(slot, action, value, lang) {
+  const before = play.arcade.state.games[slot]?.done;
+  const view = play.arcade.play(slot, action, value, lang);
+  if (view?.done && !before) emit('changed', { progress: true });
+  return view;
+}
+
+/** Spend a favour. Nothing is taken when there is nothing to spend it on. */
+function favour(what, lang) {
+  sync();
+  const { arcade } = play;
+  if (arcade.state.favours) {
+    const used =
+      what === 'debt' ? repay(progress) : hurryErrand(progress, HURRY_BLOCKS);
+    if (used) arcade.spend();
+    if (used && what !== 'debt') errandsView(lang);
+    if (used) emit('changed', { progress: true });
+  }
+  return games(lang);
+}
+
 function line(who, lang) {
   sync();
   return play.line(who, lang);
@@ -29052,6 +30831,10 @@ const API = {
   paper,
   beats,
   readBeats,
+  games,
+  gameStart,
+  gamePlay,
+  favour,
   caseDraft,
   inWordlist,
   contracts,

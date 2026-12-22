@@ -96,9 +96,10 @@ open "dist/Enigma Terminal.app"
 ```
 
 The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
-fourteen pages, each with its own icon, the block clock in the toolbar, the wordlist and
+fifteen pages, each with its own icon, the block clock in the toolbar, the wordlist and
 missing-word recovery in the inspector. Two pages are the Mac's own: the desk a session
-starts from, and the line, where clients write and can be answered and witnesses take questions. Each new block brings
+starts from, the line, where clients write and can be answered and witnesses take questions,
+and the puzzles, five small games that each hide a real BIP-39 phrase of 12 to 24 words. Each new block brings
 one message (`macos/EnigmaTerminal/Bridge/`), and case folders open as words go in. But
 everything it plays by is the web build's own code: `tools/build_engine_bundle.mjs` links
 `docs/js` into one script that runs in JavaScriptCore, with timers, `fetch`, storage and
@@ -454,7 +455,7 @@ tools/build_macos_app.sh   compiles and packages the native macOS desktop applic
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     524 tests, including the Python ↔ JavaScript diff
+tests/                     525 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -464,7 +465,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 524 tests
+python -m pytest tests -v          # 525 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

@@ -93,6 +93,8 @@ struct Move: Codable, Hashable, Identifiable {
 struct Courier: Codable, Equatable {
     let title: String
     let detail: String
+    /// A favour in hand could bring him home sooner.
+    let hurry: Bool
 }
 
 struct DailyCase: Codable, Equatable {
@@ -119,6 +121,8 @@ struct Beat: Codable, Hashable, Identifiable {
     let papers: [PaperRef]
     let height: Int?
     let read: Bool
+    /// The puzzle it brought: open, done or gone.
+    let game: String?
 }
 
 struct Today: Codable {
@@ -126,6 +130,7 @@ struct Today: Codable {
     let moves: [Move]
     let courier: Courier?
     let daily: DailyCase?
+    let games: GameLobby
     let feed: [Beat]
     let act: Int?
     /// What the radio says tonight; nothing by day.
@@ -167,6 +172,7 @@ struct LineMessage: Codable, Hashable, Identifiable {
     let papers: [PaperRef]
     let word: String?
     let height: Int?
+    var game: String? = nil
 }
 
 struct LineWord: Codable, Hashable {

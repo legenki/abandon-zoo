@@ -237,6 +237,11 @@ struct LineView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(palette.accent)
                 }
+                if message.game == "open" {
+                    Button(app.chrome("gameOpen")) { app.openGame("offer") }.buttonStyle(PillStyle(prominent: true))
+                } else if let game = message.game {
+                    Text(app.chrome(game == "done" ? "gameSolved" : "gameGone")).font(.caption).foregroundStyle(.secondary)
+                }
                 if let word = message.word {
                     Text(app.chrome("newWordGot", ["w": word])).font(.caption.weight(.medium)).foregroundStyle(palette.accent)
                 }
