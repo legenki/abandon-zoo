@@ -24,9 +24,15 @@ const STORAGE_KEY = 'enigma-terminal/progress/v1';
 //: Menu order, not preference order — the page still opens in whatever the
 //: browser asks for. English leads because it is the language the project is
 //: written and documented in; Russian sits at the end.
-export const LANGS = ['en', 'es', 'pt', 'ru'];
+export const LANGS = ['en', 'es', 'it', 'pt', 'ru'];
 
-export const LANG_NAMES = { ru: 'РУС', en: 'ENG', es: 'ESP', pt: 'POR' };
+export const LANG_NAMES = {
+  ru: 'РУС',
+  en: 'ENG',
+  es: 'ESP',
+  it: 'ITA',
+  pt: 'POR',
+};
 
 //: The name each language has for itself. A language menu that lists them in
 //: the language you are leaving is no help to the person who cannot read it.
@@ -34,6 +40,7 @@ export const LANG_ENDONYMS = {
   ru: 'Русский',
   en: 'English',
   es: 'Español',
+  it: 'Italiano',
   pt: 'Português',
 };
 

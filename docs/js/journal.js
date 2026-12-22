@@ -16,23 +16,35 @@ const MAX_ENTRIES = 400;
 
 export const TOOLS = {
   book: {
-    label: { en: 'Book', ru: 'Книга', es: 'Libro', pt: 'Livro' },
+    label: { en: 'Book', ru: 'Книга', es: 'Libro', pt: 'Livro', it: 'Libro' },
     glyph: '#',
   },
   acta: {
-    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata' },
+    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata', it: 'Acta' },
     glyph: '§',
   },
   ask: {
-    label: { en: 'Witness', ru: 'Свидетель', es: 'Testigo', pt: 'Testemunha' },
+    label: {
+      en: 'Witness',
+      ru: 'Свидетель',
+      es: 'Testigo',
+      pt: 'Testemunha',
+      it: 'Testimone',
+    },
     glyph: '»',
   },
   send: {
-    label: { en: 'Errand', ru: 'Поручение', es: 'Recado', pt: 'Recado' },
+    label: {
+      en: 'Errand',
+      ru: 'Поручение',
+      es: 'Recado',
+      pt: 'Recado',
+      it: 'Commissione',
+    },
     glyph: '→',
   },
   note: {
-    label: { en: 'Note', ru: 'Заметка', es: 'Nota', pt: 'Nota' },
+    label: { en: 'Note', ru: 'Заметка', es: 'Nota', pt: 'Nota', it: 'Nota' },
     glyph: '✎',
   },
   decrypt: {
@@ -41,15 +53,28 @@ export const TOOLS = {
       ru: 'Дешифровка',
       es: 'Descifrado',
       pt: 'Decifração',
+      it: 'Decifra',
     },
     glyph: '⌘',
   },
   ledger: {
-    label: { en: 'Ledger', ru: 'Реестр', es: 'Registro', pt: 'Registro' },
+    label: {
+      en: 'Ledger',
+      ru: 'Реестр',
+      es: 'Registro',
+      pt: 'Registro',
+      it: 'Registro',
+    },
     glyph: '₿',
   },
   sweep: {
-    label: { en: 'Sweep', ru: 'Обход', es: 'Recorrido', pt: 'Percurso' },
+    label: {
+      en: 'Sweep',
+      ru: 'Обход',
+      es: 'Recorrido',
+      pt: 'Percurso',
+      it: 'Percorsi',
+    },
     glyph: '≡',
   },
   txlog: {
@@ -58,15 +83,28 @@ export const TOOLS = {
       ru: 'Транзакции',
       es: 'Transacciones',
       pt: 'Transações',
+      it: 'Transazioni',
     },
     glyph: '⇄',
   },
   search: {
-    label: { en: 'Wordlist', ru: 'Словарь', es: 'Lista', pt: 'Lista' },
+    label: {
+      en: 'Wordlist',
+      ru: 'Словарь',
+      es: 'Lista',
+      pt: 'Lista',
+      it: 'Lista',
+    },
     glyph: '⌕',
   },
   archive: {
-    label: { en: 'Archive', ru: 'Архив', es: 'Archivo', pt: 'Arquivo' },
+    label: {
+      en: 'Archive',
+      ru: 'Архив',
+      es: 'Archivo',
+      pt: 'Arquivo',
+      it: 'Archivio',
+    },
     glyph: '▤',
   },
   complete: {
@@ -75,6 +113,7 @@ export const TOOLS = {
       ru: 'Восстановление',
       es: 'Recuperación',
       pt: 'Recuperação',
+      it: 'Recupero',
     },
     glyph: '?',
   },
@@ -84,6 +123,7 @@ export const TOOLS = {
       ru: 'Рандомайзер',
       es: 'Aleatorio',
       pt: 'Aleatório',
+      it: 'Casuale',
     },
     glyph: '⚄',
   },
@@ -93,15 +133,22 @@ export const TOOLS = {
       ru: 'Nameforge',
       es: 'Nameforge',
       pt: 'Nameforge',
+      it: 'Nameforge',
     },
     glyph: '✦',
   },
   case: {
-    label: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso' },
+    label: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso', it: 'Caso' },
     glyph: '★',
   },
   hint: {
-    label: { en: 'Hint', ru: 'Подсказка', es: 'Pista', pt: 'Dica' },
+    label: {
+      en: 'Hint',
+      ru: 'Подсказка',
+      es: 'Pista',
+      pt: 'Dica',
+      it: 'Indizio',
+    },
     glyph: '!',
   },
 };
@@ -126,6 +173,11 @@ const EXPORT_CAPTIONS = {
     title: 'ЖУРНАЛ РАССЛЕДОВАНИЯ',
     exported: 'Выгружено',
     entries: 'Записей',
+  },
+  it: {
+    title: "DIARIO DELL'INDAGINE",
+    exported: 'Esportato',
+    entries: 'Voci',
   },
   es: {
     title: 'DIARIO DE INVESTIGACIÓN',

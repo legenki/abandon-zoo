@@ -71,6 +71,20 @@
           "",
           "Работа описывается просто. Прочитать то, что он оставил. Собрать фразы заново.",
           "Этот терминал выводит адреса по-настоящему и стучится в живую сеть."
+        ],
+        "it": [
+          "BUENOS AIRES. LA SUDESTADA NON MOLLA DA DICIOTTO GIORNI.",
+          "",
+          "Il vento da sud-est ricaccia il Río de la Plata dentro la città. Nel Microcentro",
+          "l'acqua arriva alle caviglie, sotto La City si pompano cantine da due settimane, e in",
+          "Calle Florida gli arbolitos gridano tre cambi del dollaro insieme, nessuno vero.",
+          "",
+          "Un archivista che si firma ORACLE se n'è andato, e con lui otto cold wallet.",
+          "Non si fida di nessun cloud, di nessun server, di nessuna persona. Si fida delle parole:",
+          "dodici per wallet, e sulla carta nemmeno una riga.",
+          "",
+          "Il lavoro è semplice da descrivere. Leggi quello che ha lasciato. Ricostruisci le frasi.",
+          "Questo terminale deriva gli indirizzi per davvero e bussa alla rete reale."
         ]
       }
     },
@@ -131,6 +145,19 @@
           "имеет смысл прятать ключ — и ORACLE спрятал восемь.",
           "",
           "Читайте его архивы. Собирайте фразы. Цепь подтвердит или не подтвердит."
+        ],
+        "it": [
+          "CALLE FLORIDA, METÀ MATTINA. GLI ARBOLITOS SONO USCITI.",
+          "",
+          "In tre lavorano l'isolato tra Lavalle e Córdoba, e ognuno grida un cambio diverso",
+          "per lo stesso dollaro. Nessuno ti dirà da dove viene quel numero. Due isolati più a est,",
+          "uno schermo in una vetrina dice {price} per un bitcoin, e quel numero non discute",
+          "con nessuno: è lo stesso in ogni vetrina della terra.",
+          "",
+          "È tutto qui il motivo per cui il cliente è venuto da te. Un numero che non si può trattare",
+          "è un numero dietro cui vale la pena nascondere una chiave, e ORACLE ne ha nascoste otto.",
+          "",
+          "Leggi i suoi archivi. Ricostruisci le frasi. La catena confermerà, oppure no."
         ]
       }
     },
@@ -192,6 +219,19 @@
           "кошельков за двенадцать слов каждый и ушёл из собственного архива.",
           "",
           "Клиент платит за восстановленный сид. Цепь рассчитывает каждое ваше утверждение."
+        ],
+        "it": [
+          "BLOCCO {height}. MINATO DA {pool}, CIRCA DIECI MINUTI FA.",
+          "",
+          "Da qualche parte un capannone di macchine che non vedrai mai ha scritto un numero",
+          "che nessuno ha votato, e ogni registro del pianeta è stato d'accordo all'istante.",
+          "Nessun notaio, nessun sigillo, nessuna firma di qualcuno su cui fare pressione.",
+          "",
+          "A ORACLE piaceva per questo. Diceva che un orologio senza padrone è l'unico su cui",
+          "valga la pena regolare un testamento; poi ha messo otto wallet dietro dodici parole",
+          "ciascuno ed è uscito dal suo stesso archivio.",
+          "",
+          "Il cliente paga a seed recuperato. Ogni cosa che affermi qui la decide la catena."
         ]
       }
     },
@@ -253,6 +293,19 @@
           "",
           "Комиссии в сети сегодня утром — {fee} s/vByte: цепь спокойна, никто не торопится.",
           "Хорошая погода, чтобы читать архив."
+        ],
+        "it": [
+          "ESCRIBANÍA CERO. OTTO PIANI VICINO A RECONQUISTA, NEMMENO UNA FINESTRA.",
+          "",
+          "Non possiedono nulla e non vogliono possedere nulla. Trovano. Il contratto è di una pagina,",
+          "l'onorario arriva entro un'ora, e nessuno lì ti chiederà che cos'altro hai visto.",
+          "",
+          "I loro analisti non pensano affatto in parole: pensano nei byte da cui le parole",
+          "sono cresciute. Dagli una frase e ti restituiranno l'entropia, e poi ti chiederanno,",
+          "con garbo, se sei proprio sicuro dell'ultima.",
+          "",
+          "Stamattina le commissioni di rete sono a {fee} s/vByte, il che vuol dire che la catena",
+          "è calma e nessuno ha fretta. Tempo buono per leggere un archivio."
         ]
       }
     },
@@ -312,6 +365,19 @@
           "",
           "Доказать — значит вывести адрес и прочитать цепь. Именно это делает терминал,",
           "и ничьё слово он на веру не берёт."
+        ],
+        "it": [
+          "MARTILLERO. RECOLETA, UN PRIMO PIANO SOPRA UNA GALLERIA CHIUSA.",
+          "",
+          "La casa d'aste tratta le eredità di questa città da quattro generazioni, e non ha mai",
+          "dovuto spiegare che cosa sia un lotto. Adesso ha un problema che non può mettere in",
+          "catalogo: un'eredità senza oggetto. Nessun quadro, nessun atto, nessuna cassaforte.",
+          "",
+          "Dodici parole. Gli eredi sono nella stanza accanto, e ci sono da sei settimane.",
+          "Il banditore non aprirà la vendita finché qualcuno non dimostra che il lotto esiste.",
+          "",
+          "Dimostrarlo vuol dire derivare l'indirizzo e leggere la catena. È quello che fa questo",
+          "terminale, e non si fida della parola del venditore su niente."
         ]
       }
     },
@@ -372,6 +438,19 @@
           "",
           "У него есть фраза. Почти вся. Он хочет знать, сколько стоит остаток, прежде чем решит,",
           "кому ещё сказать, что она существует."
+        ],
+        "it": [
+          "BAJOFONDO. DÁRSENA SUR, DOVE LE GRU SI SONO FERMATE E NESSUNO L'HA SCRITTO.",
+          "",
+          "In questo piazzale tutto aspetta qualcosa. I container aspettano i documenti,",
+          "i documenti aspettano una firma, la firma aspetta un uomo che non viene più.",
+          "",
+          "Stanotte la mempool trattiene {mempool} transazioni, anche loro in attesa, e il",
+          "paragone al tuo cliente non sfugge. Dice che la differenza è che la catena prima o poi",
+          "si svuota e il porto no.",
+          "",
+          "Ha una frase. Quasi tutta. Vuole sapere quanto vale il resto prima di decidere",
+          "a chi altri dire che esiste."
         ]
       }
     },
@@ -430,6 +509,19 @@
           "сумма единственное в этом городе, что ответит на него честно.",
           "",
           "Читайте. Проверяйте. Цепи всё равно, чей это был почерк."
+        ],
+        "it": [
+          "ALEPH. SAN TELMO, SE LE VOCI SONO VERE, E DI SOLITO NON LO SONO.",
+          "",
+          "Nessuno ha un loro indirizzo. Il lavoro arriva come una pagina scansionata con",
+          "l'intestazione tagliata via, e il pagamento arriva prima che tu abbia accettato",
+          "qualcosa, che è un modo tutto suo di fare pressione.",
+          "",
+          "Stavolta la pagina è un elenco di diciannove parole, in una scrittura che a metà cambia.",
+          "Dodici sono un wallet. Quali dodici è la domanda, e il checksum è l'unica cosa in",
+          "questa città che risponderà con onestà.",
+          "",
+          "Leggila. Provala. Alla catena non importa di chi fosse la scrittura."
         ]
       }
     },
@@ -489,6 +581,19 @@
           "",
           "Фраза из двенадцати слов несёт четыре бита контрольной суммы. Одно пропущенное слово",
           "оставляет на ногах около ста двадцати восьми кандидатов. Это ночь работы, не чудо."
+        ],
+        "it": [
+          "LE TRE DEL MATTINO. {hashrate} DI MACCHINE CHE NON DORMONO.",
+          "",
+          "Tirano tutte a indovinare. Il trucco è tutto lì: l'hardware di un pianeta intero che",
+          "lancia numeri contro un muro, e più o meno ogni dieci minuti uno resta attaccato.",
+          "Non c'è niente di geniale. È solo che mentire costa caro.",
+          "",
+          "ORACLE ha scritto quella riga a margine di un taccuino che il cliente ha fotografato male,",
+          "e sotto, quattro parole e un vuoto dove dovrebbe esserci la quinta.",
+          "",
+          "Una frase di dodici parole porta quattro bit di checksum. Se ne manca una, restano in piedi",
+          "circa centoventotto candidate. È il lavoro di una notte, non un miracolo."
         ]
       }
     },
@@ -549,6 +654,19 @@
           "Ровно поэтому им нужен сид доказанный, а не заявленный.",
           "",
           "Выведите его. Запросите цепь. Принесите то, с чем реестр уже согласен."
+        ],
+        "it": [
+          "{topPool} HA TROVATO IL {topShare}% DEI BLOCCHI DELL'ULTIMO GIORNO.",
+          "",
+          "Il tuo cliente di CRUZ DEL SUR legge quel numero come un navigatore legge una bussola",
+          "che deriva. Non è rotta. Non ancora. Va tenuta d'occhio, e va annotata ogni mattina",
+          "nella stessa colonna dello stesso libro, come fanno da quando Paseo Colón",
+          "era ancora una strada doganale.",
+          "",
+          "Tengono i registri alla vecchia maniera perché non credono a nulla che non si possa",
+          "controllare due volte. Ed è proprio per questo che vogliono un seed provato, non dichiarato.",
+          "",
+          "Derivalo. Interrogalo. Riporta qualcosa su cui il registro è già d'accordo."
         ]
       }
     },
@@ -609,6 +727,19 @@
           "интересует не баланс. Их интересует история.",
           "",
           "Здесь каждый адрес выводится по-настоящему. Каждый баланс читается из живой цепи."
+        ],
+        "it": [
+          "CATALINAS NORTE. IL PIANO DI SALAR È ILLUMINATO E VUOTO, COME SEMPRE.",
+          "",
+          "I soldi del litio hanno costruito queste torri, e i soldi del litio hanno una pazienza",
+          "che questa città trova offensiva. SALAR non tratta, non commenta e non richiama",
+          "nessuno il cui nome sia su un giornale.",
+          "",
+          "Hanno una sola istruzione per te, e sta su un biglietto di cortesia: conferma che il",
+          "wallet esiste, conferma che cosa ha fatto, non toccarlo. A {price} a moneta, il saldo",
+          "non li incuriosisce. Li incuriosisce la storia.",
+          "",
+          "Qui ogni indirizzo è derivato per davvero. Ogni saldo è letto dalla catena reale."
         ]
       }
     },
@@ -667,6 +798,19 @@
           "",
           "Она не отдаст его ни банку, ни адвокату. Сначала она хочет знать, что это.",
           "Выведите адреса и посмотрите."
+        ],
+        "it": [
+          "SANATORIO NORTE. BARRIO NORTE, IL PIANO DEGLI ARCHIVI, CHE È UNO SCANTINATO.",
+          "",
+          "Quarant'anni di fascicoli che non dovevano essere letti due volte, e un'amministratrice",
+          "che ha deciso, a fine carriera, che la differenza tra un documento e una diceria",
+          "sta nel fatto che qualcuno possa controllarla.",
+          "",
+          "D'inverno un paziente ha lasciato una busta all'accettazione e non è tornato a",
+          "riprenderla. Dentro: nessun nome, nessuna istruzione, dodici parole in stampatello.",
+          "",
+          "Non la darà a una banca e non la darà a un avvocato. Prima vuole sapere che cos'è.",
+          "Deriva gli indirizzi e vai a vedere."
         ]
       }
     },
@@ -728,6 +872,19 @@
           "",
           "У него есть запись в книге, ссылающаяся на кошелёк, который никто никогда не",
           "индексировал. Ему хотелось бы, чтобы хоть раз посмотрели как следует."
+        ],
+        "it": [
+          "MESA DE ENTRADAS. BALVANERA. PRENDI UN NUMERO; IL NUMERO NON SIGNIFICA NIENTE.",
+          "",
+          "Qui tutto è archiviato, timbrato e impossibile da trovare. L'impiegato che ti ha chiamato",
+          "ha passato diciannove anni a imparare con esattezza come si perde un documento",
+          "che, tecnicamente, non ha mai lasciato l'edificio.",
+          "",
+          "Ecco perché lo affascina il blocco {height}. Archiviato una volta, timbrato da tutti,",
+          "e trovabile da chiunque chieda: nessuno sportello, nessuna fila, nessun modulo 4-B.",
+          "",
+          "Ha una voce in un registro che rimanda a un wallet che nessuno ha mai indicizzato.",
+          "Gli piacerebbe che, per una volta, qualcuno cercasse come si deve."
         ]
       }
     },
@@ -787,6 +944,19 @@
           "выстроил по нему свой архив. Восемь кошельков, восемь загадок и записка: даты важны.",
           "",
           "Откройте дела. Цепь ведёт собственное время и подводить его под вас не станет."
+        ],
+        "it": [
+          "{halvingDays} GIORNI AL DIMEZZAMENTO DELLA RICOMPENSA. NON SARÀ MESSO AI VOTI.",
+          "",
+          "È questa la parte che la città non riesce a mandare giù. Qui tutti hanno visto una moneta",
+          "cambiare nome, perdere zeri e svuotarsi in silenzio, sempre per mano di qualcuno con una",
+          "firma e un motivo. Questa fa soltanto l'aritmetica che aveva detto di fare, puntuale,",
+          "in pubblico, senza nessuno da supplicare.",
+          "",
+          "Per ORACLE era l'unico calendario onesto mai stampato, e su quello ha regolato il suo",
+          "archivio. Otto wallet, otto enigmi, e una nota che dice che le date contano.",
+          "",
+          "Apri i fascicoli. La catena tiene il suo tempo e non lo aggiusterà per te."
         ]
       }
     },
@@ -850,6 +1020,19 @@
           "не двигавшихся годами.",
           "",
           "Начните с CASES. Цепь скажет, какие части этой истории правда."
+        ],
+        "it": [
+          "È APPENA ARRIVATO IL BLOCCO {height}. L'HA PRESO {pool}. COMMISSIONI A {fee} s/vByte.",
+          "",
+          "Tieni quella finestra aperta sul secondo monitor come altri lasciano accesa la radio.",
+          "Dieci minuti, più o meno, per sempre, che qualcuno guardi o no: più di quanto si possa",
+          "dire dei tribunali, del catasto o dell'ufficio cambi di Sarmiento.",
+          "",
+          "La cartella sulla scrivania è più sottile dell'onorario che chiedi: la foto di una pagina",
+          "di taccuino, un cliente che non dice come l'ha avuta, e otto wallet",
+          "fermi da anni.",
+          "",
+          "Comincia con CASES. La catena ti dirà quali parti della storia sono vere."
         ]
       }
     },
@@ -912,6 +1095,20 @@
           "ему сказали.",
           "",
           "Это два разных вопроса. На первый отвечает контрольная сумма. На второй — цепь."
+        ],
+        "it": [
+          "UNA NOTTE TRANQUILLA IN RETE: {mempool} IN ATTESA, {fee} s/vByte PER SALTARE LA FILA.",
+          "",
+          "È nella quiete che si lavora. Niente congestione, niente panico, nessun motivo perché",
+          "qualcuno guardi un indirizzo di dieci anni fa che non spende un satoshi da prima",
+          "di questo governo.",
+          "",
+          "L'istruzione del cliente era lunga una frase, e l'hai letta quattro volte:",
+          "scopri se le parole sono un wallet, e se lo sono, scopri se è proprio",
+          "il wallet che gli hanno detto.",
+          "",
+          "Sono due domande diverse. Alla prima risponde il checksum. Alla seconda risponde",
+          "la catena."
         ]
       }
     },
@@ -974,6 +1171,19 @@
           "",
           "Вам не нужно верить клиенту. Вам не нужно верить ORACLE. Выведите адрес, спросите",
           "сеть и верьте только тому, что вернулось."
+        ],
+        "it": [
+          "UNA MONETA: {price}. ULTIMO BLOCCO: {height}. A NESSUNO DEI DUE NUMERI IMPORTA CHI CHIEDE.",
+          "",
+          "È la battuta su cui gira tutto il mestiere. In questa città un numero è una posizione",
+          "di trattativa: il cambio ufficiale, il cambio blue, il cambio che ti fa tuo cugino prima",
+          "delle sei. Poi c'è il registro, che tiene gli stessi conti dal 2009",
+          "e che nessuno ha mai convinto di niente.",
+          "",
+          "Otto wallet. Otto enigmi. L'archivio di un morto e un cliente con una scadenza.",
+          "",
+          "Non devi fidarti del cliente. Non devi fidarti di ORACLE. Deriva l'indirizzo,",
+          "interroga la rete, e credi soltanto a ciò che torna indietro."
         ]
       }
     }

@@ -53,7 +53,8 @@ export const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -89,6 +90,14 @@ export const STORY = {
           "book 1 vai mostrar.",
           "dezesseis linhas por página, cento e vinte e oito páginas.",
           "se travar, digite acta hint. eu vou contar, e não vou apressar você."
+        ],
+        "it": [
+          "minuscole. nessuna firma. era nella cartella prima che tu la aprissi.",
+          "",
+          "ne hai chiuso uno. adesso guarda che cosa hai chiuso.",
+          "una parola della lista è una riga nel libro della caja mutual del puerto: stesso numero. book 1 te lo mostra.",
+          "sedici righe per pagina, centoventotto pagine.",
+          "se ti blocchi, scrivi acta hint. io lo conterò, e non ti metterò fretta."
         ]
       },
       "act": 1
@@ -102,7 +111,8 @@ export const STORY = {
         "en": "Wet sheet: attestation",
         "ru": "Мокрый лист: акт заверения",
         "es": "Hoja mojada: certificación",
-        "pt": "Folha molhada: atestado"
+        "pt": "Folha molhada: atestado",
+        "it": "Foglio bagnato: attestazione"
       },
       "body": {
         "en": [
@@ -147,6 +157,16 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Nested de COFRE ZERO.",
           "",
           "Arquivado: ent. 0392/T"
+        ],
+        "it": [
+          "Pompato fuori da uno scantinato vicino a Reconquista e asciugato su un termosifone. L'intestazione è colata.",
+          "",
+          "CON LA PRESENTE ATTESTO il ripristino del legittimo accesso a un conto dormiente.",
+          "La firma del titolare è stata confrontata e confermata. La parola 'sequestro' non si applica a questo documento.",
+          "Titolare: socio della Caja Mutual del Puerto, libro, p. 112:15.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Nested di CAVEAU ZERO.",
+          "",
+          "Archiviato: ent. 0392/T"
         ]
       },
       "act": 1
@@ -160,7 +180,8 @@ export const STORY = {
         "en": "Wet sheet: certificate",
         "ru": "Мокрый лист: справка",
         "es": "Hoja mojada: certificado",
-        "pt": "Folha molhada: certidão"
+        "pt": "Folha molhada: certidão",
+        "it": "Foglio bagnato: certificato"
       },
       "body": {
         "en": [
@@ -202,6 +223,16 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de SETE-EFF.",
           "",
           "Arquivado: ent. 0405/T"
+        ],
+        "it": [
+          "Il retro di un modulo di consenso informato. C'è appuntato l'inventario degli effetti di un paziente.",
+          "",
+          "CERTIFICATO. Paziente ricoverato, paziente dimesso. Esito: deceduto.",
+          "Chiave passata all'istituto, come previsto dal contratto di rateizzazione.",
+          "Paziente: socio della Caja Mutual del Puerto, libro, p. 33:3.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di SETTE-EFFE.",
+          "",
+          "Archiviato: ent. 0405/T"
         ]
       },
       "act": 1
@@ -213,7 +244,8 @@ export const STORY = {
         "en": "Memo from I. Rocamora",
         "ru": "Записка от И. Рокаморы",
         "es": "Memo de I. Rocamora",
-        "pt": "Memorando de I. Rocamora"
+        "pt": "Memorando de I. Rocamora",
+        "it": "Promemoria di I. Rocamora"
       },
       "body": {
         "en": [
@@ -248,6 +280,13 @@ export const STORY = {
           "Agustín Levene, de MARTILLERO, comprou arquivos como estes e os revendeu em leilão.",
           "Isso é verdade, e posso atestar.",
           "Escreva MARTILLERO na Ata como cliente, e seus honorários saem antes do próximo bloco."
+        ],
+        "it": [
+          "ESCRIBANÍA CERO. Inés Rocamora, all'operatore.",
+          "",
+          "Si chiederà perché nella sua cartella compaia carta bagnata. È stata trovata durante il pompaggio, e non lo nascondo a chi pago.",
+          "Agustín Levene di MARTILLERO ha comprato fascicoli come questi e li ha rivenduti all'asta. È vero, e posso attestarlo.",
+          "Scriva MARTILLERO nell'Acta come cliente e il suo onorario sarà accreditato prima del prossimo blocco."
         ]
       },
       "act": 1
@@ -261,7 +300,8 @@ export const STORY = {
         "en": "Wet sheet: renunciation",
         "ru": "Мокрый лист: отказ",
         "es": "Hoja mojada: renuncia",
-        "pt": "Folha molhada: renúncia"
+        "pt": "Folha molhada: renúncia",
+        "it": "Foglio bagnato: rinuncia"
       },
       "body": {
         "en": [
@@ -302,6 +342,15 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Legacy de SETE-EFF.",
           "",
           "Arquivado: ent. 0411/T"
+        ],
+        "it": [
+          "Un foglio di una cartella speciale. Un numero d'entrata, nessuna intestazione e una parola cancellata.",
+          "",
+          "RINUNCIA ALLA QUOTA. Copia undici di undici.",
+          "Io, socio della Caja Mutual del Puerto, libro, p. 1:1, rinuncio alla mia ██████ in favore del successore legale.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Legacy di SETTE-EFFE.",
+          "",
+          "Archiviato: ent. 0411/T"
         ]
       },
       "act": 1
@@ -313,7 +362,8 @@ export const STORY = {
         "en": "Courier's card",
         "ru": "Визитка посыльного",
         "es": "Tarjeta del cadete",
-        "pt": "Cartão do mensageiro"
+        "pt": "Cartão do mensageiro",
+        "it": "Biglietto del fattorino"
       },
       "body": {
         "en": [
@@ -360,6 +410,17 @@ export const STORY = {
           "CITE <papel> quando achar que alguém tá mentindo. Mostra a folha. Eles odeiam isso.",
           "NOTE <texto> se quiser deixar anotado. Ninguém lê. Quem ia ler?",
           "Tarifas: pergunta pro meu avô. Reclamações: o rio."
+        ],
+        "it": [
+          "Un biglietto ritagliato a mano da un orario degli autobus. Un angolo è già umido.",
+          "",
+          "L. FUNES. Fattorino. Bicicletta se è asciutto, barca se non lo è.",
+          "SEND <commissione> e vado. Una cosa alla volta: vedi sopra, alla voce bicicletta.",
+          "ASK <chi> <parola> per sentirlo da loro: levene, ines, abel, o me.",
+          "Usa una parola trovata su un foglio. La gente risponde alle parole che le fanno paura.",
+          "CITE <foglio> quando pensi che qualcuno menta. Mostragli il foglio. Lo detestano.",
+          "NOTE <testo> se vuoi metterlo per iscritto. Nessuno le legge. Chi vuoi che le legga.",
+          "Tariffe: chiedi a mio nonno. Reclami: al fiume."
         ]
       },
       "act": 2
@@ -371,7 +432,8 @@ export const STORY = {
         "en": "Auction catalogue, copy 7 of 12",
         "ru": "Каталог торгов, экземпляр 7 из 12",
         "es": "Catálogo de remate, copia 7 de 12",
-        "pt": "Catálogo do leilão, cópia 7 de 12"
+        "pt": "Catálogo do leilão, cópia 7 de 12",
+        "it": "Catalogo d'asta, copia 7 di 12"
       },
       "body": {
         "en": [
@@ -426,6 +488,19 @@ export const STORY = {
           "Margem: 'Para os literais. Atribuído a: provavelmente não. Círculo de: ele conhecia um sujeito.",
           "À maneira de: uma cópia. O nome sozinho, sem ressalva: a coisa em si.",
           "Em trinta anos imprimi isso talvez duas vezes.'"
+        ],
+        "it": [
+          "Una pagina del catalogo d'asta, annotata con una calligrafia piena di svolazzi.",
+          "",
+          "Lotto 38. Ritratto di un armatore. Attribuito a qualcuno che aveva visto un armatore.",
+          "Lotto 39. Marina. Cerchia di un uomo con una barca.",
+          "Lotto 40. Statuto di una società mutua, Dársena Sur. Un volume, con macchie d'umidità.",
+          "Restituito da tre acquirenti.",
+          "Lotto 41. Pianoforte annegato. Da un pianoforte.",
+          "",
+          "A margine: 'Per chi prende tutto alla lettera. Attribuito a: probabilmente no. Cerchia di: conosceva uno.",
+          "Da: una copia. Il nome da solo, senza altro: la cosa in sé.",
+          "In trent'anni l'ho stampato forse due volte.'"
         ]
       },
       "act": 2
@@ -437,7 +512,8 @@ export const STORY = {
         "en": "Hand-written invoice",
         "ru": "Счёт, выписанный от руки",
         "es": "Factura manuscrita",
-        "pt": "Fatura manuscrita"
+        "pt": "Fatura manuscrita",
+        "it": "Fattura scritta a mano"
       },
       "body": {
         "en": [
@@ -487,6 +563,18 @@ export const STORY = {
           "Ela está correta. Está sempre correta. Pergunte-se o que ela não escreveu.",
           "Pergunte a mim, aliás: ASK levene <palavra>. Respondo a tudo que está no catálogo.",
           "P.S. O rapaz me levou no colo pelo meu próprio pátio. Estimativa: nove. Estou sendo generoso."
+        ],
+        "it": [
+          "Sulla carta della casa, con gli stessi svolazzi. Non c'è nulla da pagare. È una perizia.",
+          "",
+          "All'operatore, da A. Levene, che ha saputo che le hanno detto di scrivere il suo nome.",
+          "Lotto: un operatore. Attribuito a una scrivania in centro. Condizioni: insonne.",
+          "Provenienza: non dichiarata, che è il genere migliore. Stima a seguire.",
+          "Il promemoria di una notaia dice che ho comprato fascicoli e li ho rivenduti.",
+          "Io direi acquisiti e trasferiti.",
+          "Ha ragione. Ha sempre ragione. Si chieda che cosa non ha scritto.",
+          "Lo chieda a me, già che c'è: ASK levene <parola>. Rispondo a tutto ciò che è in catalogo.",
+          "P.S. Il ragazzo mi ha portato in braccio attraverso il mio stesso cortile. Stima: nove. Sono generoso."
         ]
       },
       "act": 2
@@ -498,7 +586,8 @@ export const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -532,6 +621,14 @@ export const STORY = {
           "depois book 1 e book 2048. a primeira linha do livro e a última.",
           "a primeira linha larga a cota onze vezes. a última pega a cota onze vezes.",
           "a cota viaja de uma ponta do livro à outra."
+        ],
+        "it": [
+          "minuscole. nessuna firma. stessa cartella, stesso trucco.",
+          "",
+          "metti due fogli uno accanto all'altro: la rinuncia e l'accettazione. tutti e due dicono copia undici di undici.",
+          "poi book 1 e book 2048. la prima riga del libro e l'ultima.",
+          "la prima riga lascia andare la sua quota undici volte. l'ultima la prende undici volte.",
+          "la quota viaggia da un capo all'altro del libro."
         ]
       },
       "act": 2
@@ -545,7 +642,8 @@ export const STORY = {
         "en": "Wet sheet: acceptance",
         "ru": "Мокрый лист: принятие",
         "es": "Hoja mojada: aceptación",
-        "pt": "Folha molhada: aceite"
+        "pt": "Folha molhada: aceite",
+        "it": "Foglio bagnato: accettazione"
       },
       "body": {
         "en": [
@@ -591,6 +689,17 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de TODOS UNS.",
           "",
           "Arquivado: ent. 0398/T"
+        ],
+        "it": [
+          "Una ricevuta di trasferimento di titolo, scritta a mano, l'inchiostro passato fino alla pagina sotto.",
+          "",
+          "ACCETTAZIONE. Copia undici di undici.",
+          "Il sottoscritto accetta il lotto e il trasferimento del titolo al valore di perizia indicato.",
+          "Nel prezzo è cucita una cifra. Che cosa passi di mano, questo documento non lo nomina.",
+          "Acquirente: socio della Caja Mutual del Puerto, libro, p. 128:16.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di TUTTI UNO.",
+          "",
+          "Archiviato: ent. 0398/T"
         ]
       },
       "act": 2
@@ -602,7 +711,8 @@ export const STORY = {
         "en": "Courier's expense sheet",
         "ru": "Расходный лист посыльного",
         "es": "Planilla de gastos del cadete",
-        "pt": "Folha de despesas do mensageiro"
+        "pt": "Folha de despesas do mensageiro",
+        "it": "Nota spese del fattorino"
       },
       "body": {
         "en": [
@@ -650,6 +760,17 @@ export const STORY = {
           "carrego ele de graça pro resto da vida. Até agora pagou todas as vezes.",
           "Ele diz 'a contrapartida'.",
           "Estimativa atual do mensageiro, segundo o leiloeiro: doze. Subiu de nove."
+        ],
+        "it": [
+          "L. Funes. Consegnata che tu l'abbia chiesta o no.",
+          "",
+          "Voce: un fascio di carte, bagnato, da Reconquista alla tua scrivania. Tariffa: normale.",
+          "Voce: un banditore, dal cortile al portone, Quintana. Quaranta metri, acqua al ginocchio.",
+          "Motivo: le scarpe. Dice che sono l'ultima cosa asciutta di Recoleta. Intende che restino tali.",
+          "Non scende nemmeno nel suo scantinato. 'Di sotto si va per la provenienza.'",
+          "Scommessa aperta: il giorno che dice la parola semplice per quello che passa di mano,",
+          "lo porto in braccio gratis a vita. Finora ha sempre pagato. Dice 'il corrispettivo'.",
+          "Stima attuale del fattorino, secondo il banditore: dodici. Era nove."
         ]
       },
       "act": 2
@@ -661,7 +782,8 @@ export const STORY = {
         "en": "Contract board notice",
         "ru": "Объявление с доски контрактов",
         "es": "Aviso del tablero de contratos",
-        "pt": "Aviso do quadro de contratos"
+        "pt": "Aviso do quadro de contratos",
+        "it": "Avviso della bacheca contratti"
       },
       "body": {
         "en": [
@@ -703,6 +825,16 @@ export const STORY = {
           "",
           "A lápis, embaixo:",
           "mão rápida, essa. nenhum favor devido a ninguém."
+        ],
+        "it": [
+          "Stampato per chi ancora li legge.",
+          "",
+          "CONTRATTO RIASSEGNATO. Chiuso da un altro operatore prima che il tuo terminale lo aprisse.",
+          "Onorario pagato per intero. La tua prenotazione è nulla. Non è ammesso ricorso.",
+          "Operatore registrato: non divulgato.",
+          "",
+          "Sotto, a matita:",
+          "veloce, questo. non deve favori a nessuno."
         ]
       },
       "act": 2
@@ -716,7 +848,8 @@ export const STORY = {
         "en": "Wet sheet: energy contract",
         "ru": "Мокрый лист: энергетический контракт",
         "es": "Hoja mojada: contrato de energía",
-        "pt": "Folha molhada: contrato de energia"
+        "pt": "Folha molhada: contrato de energia",
+        "it": "Foglio bagnato: contratto energetico"
       },
       "body": {
         "en": [
@@ -768,6 +901,18 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Legacy de TODOS UNS.",
           "",
           "Arquivado: ent. 0399/T"
+        ],
+        "it": [
+          "Il retro di un diagramma di carico di una sottostazione. Le note a margine vanno da destra a sinistra.",
+          "",
+          "CONTRATTO ENERGETICO. Durata: quarant'anni. Leggere dal capo opposto.",
+          "La clausola uno è la clausola nove, allo specchio.",
+          "L'offerta risponde alla domanda, riga per riga, come sulla pianta.",
+          "Utente: socio della Caja Mutual del Puerto, libro, p. 112:15.",
+          "L'utente è un episodio breve. La sua conclusione non incide sul contratto.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Legacy di TUTTI UNO.",
+          "",
+          "Archiviato: ent. 0399/T"
         ]
       },
       "act": 2
@@ -779,7 +924,8 @@ export const STORY = {
         "en": "Desk line, last recording",
         "ru": "Рабочий телефон, последняя запись",
         "es": "Línea del escritorio, última grabación",
-        "pt": "Linha da mesa, última gravação"
+        "pt": "Linha da mesa, última gravação",
+        "it": "Linea della scrivania, ultima registrazione"
       },
       "body": {
         "en": [
@@ -829,6 +975,18 @@ export const STORY = {
           "de uma linha de um livro. Leia o Lote 40, se ainda não leu. Se leu, leia de novo.'",
           "'Pronto. Diga ao rapaz que ele ganhou. Diga que vou querer colo.'",
           "'Alguém na porta do pátio. Eu ligo de volta. Não venda nada.'"
+        ],
+        "it": [
+          "Trascritta dal fattorino, che ha chiesto di farlo lui.",
+          "",
+          "'Operatore. Levene. È tardi, il ragazzo è andato a casa, sono in cortile con le mie scarpe.'",
+          "'Qualcuno mi ha mandato un foglio con sopra il suo numero.",
+          "Lo guardo da un'ora.'",
+          "'Adesso userò una parola. Voglio che sia messo a verbale. Non la uso da trent'anni.'",
+          "'Si tratta di soldi. Ogni lotto, ogni modulo, ogni foglio della sua cartella. Soldi, in viaggio",
+          "verso una riga di un libro. Legga il Lotto 40, se non l'ha fatto. Se l'ha fatto, lo rilegga.'",
+          "'Ecco. Dica al ragazzo che ha vinto. Gli dica che vorrò essere portato.'",
+          "'C'è qualcuno al portone del cortile. La richiamo. Non venda niente.'"
         ]
       },
       "act": 2
@@ -840,7 +998,8 @@ export const STORY = {
         "en": "List of withdrawn lots",
         "ru": "Список отозванных лотов",
         "es": "Lista de lotes retirados",
-        "pt": "Lista de lotes retirados"
+        "pt": "Lista de lotes retirados",
+        "it": "Elenco dei lotti ritirati"
       },
       "body": {
         "en": [
@@ -886,6 +1045,17 @@ export const STORY = {
           "Última entrada, tinta fresca:",
           "L. Funes, mensageiro. Escola de ninguém. Corrige como seguro o martelo. Tem razão.",
           "Estimativa: retirada. Não está à venda, a preço nenhum, para ninguém."
+        ],
+        "it": [
+          "Trovato sotto il fascicolo aperto. La calligrafia con gli svolazzi, ormai stanca.",
+          "",
+          "Lotto 12. Un vescovo, da un vescovo. Ritirato su richiesta del vescovo.",
+          "Lotto 31. Le mie scarpe. Non in vendita. Non chiedere più.",
+          "Lotto 40. Statuto. Ritirato, restituito, ritirato.",
+          "",
+          "Ultima voce, inchiostro fresco:",
+          "L. Funes, fattorino. Scuola di nessuno. Corregge come impugno il martello. Ha ragione.",
+          "Stima: ritirata. Non in vendita, a nessuna cifra, per nessuno."
         ]
       },
       "act": 2
@@ -899,7 +1069,8 @@ export const STORY = {
         "en": "Wet sheet: custody release",
         "ru": "Мокрый лист: выдача из хранения",
         "es": "Hoja mojada: liberación de custodia",
-        "pt": "Folha molhada: liberação de custódia"
+        "pt": "Folha molhada: liberação de custódia",
+        "it": "Foglio bagnato: svincolo della custodia"
       },
       "body": {
         "en": [
@@ -952,6 +1123,18 @@ export const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de MOAGEM.",
           "",
           "Arquivado: ent. 0413/T"
+        ],
+        "it": [
+          "Il registro di una stazione di terra. Un esperto di balistica ha fatto i conti a margine del tabulato.",
+          "",
+          "SVINCOLO DELLA CUSTODIA. La chiave viene riportata a terra su richiesta del titolare.",
+          "Richiesta inviata. Confermata due secondi e mezzo dopo. Nessuna obiezione è sopravvissuta al ritardo.",
+          "Nessuna pretesa verso il custode. Nessuna assicurazione è coinvolta.",
+          "Titolare: socio della Caja Mutual del Puerto, libro, p. 21:7.",
+          "A margine: le pagine prima di questa, per sedici, più la riga. Qui si calcola tutto.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di CHURN.",
+          "",
+          "Archiviato: ent. 0413/T"
         ]
       },
       "act": 2
@@ -963,7 +1146,8 @@ export const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -999,6 +1183,13 @@ export const STORY = {
           "a carteira 6 também não: 287, 1761, 706, 562.",
           "quem escolheu as primeiras gostava de números.",
           "outra pessoa escolheu a quinta frase e a sexta."
+        ],
+        "it": [
+          "minuscole. nessuna firma.",
+          "",
+          "book ti dà il numero di qualsiasi parola. nel wallet 3 i numeri seguono una regola: 5, 9, 17, 33, 65, 129.",
+          "il wallet 5 non ha regola: 1269, 536, 811, 686. nemmeno il wallet 6: 287, 1761, 706, 562.",
+          "chi ha scelto i primi amava i numeri. la quinta frase e la sesta le ha scelte qualcun altro."
         ]
       },
       "act": 2
@@ -1010,7 +1201,8 @@ export const STORY = {
         "en": "Courier's expense sheet",
         "ru": "Расходный лист посыльного",
         "es": "Planilla de gastos del cadete",
-        "pt": "Folha de despesas do mensageiro"
+        "pt": "Folha de despesas do mensageiro",
+        "it": "Nota spese del fattorino"
       },
       "body": {
         "en": [
@@ -1045,6 +1237,14 @@ export const STORY = {
           "Item: um leiloeiro, do pátio até o furgão, Quintana. Quarenta metros, água no joelho.",
           "Sapatos: transportados à parte.",
           "Cobrança: nenhuma. Aposta liquidada."
+        ],
+        "it": [
+          "L. Funes. Nemmeno questa l'ha chiesta nessuno.",
+          "",
+          "Voce: un fascio di carte, bagnato, da Reconquista alla tua scrivania. Tariffa: normale.",
+          "Voce: un banditore, dal cortile al furgone, Quintana. Quaranta metri, acqua al ginocchio.",
+          "Scarpe: portate a parte.",
+          "Tariffa: nessuna. Scommessa saldata."
         ]
       },
       "act": 2
@@ -1056,7 +1256,8 @@ export const STORY = {
         "en": "Lot 40: statutes of the Caja",
         "ru": "Лот 40: устав Caja",
         "es": "Lote 40: estatutos de la Caja",
-        "pt": "Lote 40: estatuto da Caja"
+        "pt": "Lote 40: estatuto da Caja",
+        "it": "Lotto 40: statuto della Caja"
       },
       "body": {
         "en": [
@@ -1110,6 +1311,19 @@ export const STORY = {
           "",
           "Margem, em letra floreada: 'Uma tontina. Instrumento muito antigo. O último vivo ganha.",
           "Já vendi coisa pior. Não muitas vezes.'"
+        ],
+        "it": [
+          "Un volume, con macchie d'umidità. Tre acquirenti lo hanno letto e rimandato indietro.",
+          "",
+          "STATUTO DELLA CAJA MUTUAL DEL PUERTO. Un libro di 128 pagine, 16 righe per pagina.",
+          "Art. 3. Ogni socio versa finché è in vita. Nessun socio preleva prima della ripartizione.",
+          "Art. 7. La quota del socio che muore o rinuncia non passa ai suoi eredi.",
+          "Passa in parti uguali ai soci ancora in vita.",
+          "Art. 8. Un socio è in vita finché non è certificato il contrario.",
+          "Art. 11. Quando nel libro resta una sola riga, quella riga prende tutto.",
+          "",
+          "A margine, con gli svolazzi: 'Una tontina. Strumento antichissimo. L'ultimo vivo vince.",
+          "Ho venduto di peggio. Non spesso.'"
         ]
       },
       "act": 2
@@ -1121,7 +1335,8 @@ export const STORY = {
         "en": "Carbon of page 128",
         "ru": "Копирка страницы 128",
         "es": "Carbónico de la página 128",
-        "pt": "Carbono da página 128"
+        "pt": "Carbono da página 128",
+        "it": "Copia carbone della pagina 128"
       },
       "body": {
         "en": [
@@ -1163,6 +1378,16 @@ export const STORY = {
           "Linha 16: nada. Não está em branco por acaso. Pautada e vazia.",
           "",
           "O seu exemplar do livro tem um nome nessa linha."
+        ],
+        "it": [
+          "Copia carbone dell'ultima pagina del libro. C'è sopra il cerchio di una tazza di tè.",
+          "",
+          "In alto a matita, nello stampatello di un guardiano: PRESA A MEZZANOTTE PER I REVISORI.",
+          "Riga 6: Funes, Abel. Guardiano notturno.",
+          "Righe da 7 a 15: ci sono tutte, tutte nello stesso blu-nero stanco.",
+          "Riga 16: niente. Non bianca per caso. Rigata, e vuota.",
+          "",
+          "La tua copia del libro ha un nome su quella riga."
         ]
       },
       "act": 2
@@ -1174,7 +1399,8 @@ export const STORY = {
         "en": "Pumping log, Reconquista",
         "ru": "Журнал откачки, Реконкиста",
         "es": "Parte de bombeo, Reconquista",
-        "pt": "Registro de bombeamento, Reconquista"
+        "pt": "Registro de bombeamento, Reconquista",
+        "it": "Registro di pompaggio, Reconquista"
       },
       "body": {
         "en": [
@@ -1216,6 +1442,16 @@ export const STORY = {
           "Porão do outro lado da viela, mesma equipe, mesma hora: 0,30 m.",
           "Bombeado: onze horas. Sedimento: leve. Papel: nenhum recuperável, salvo o listado.",
           "Observação do encarregado: nenhuma."
+        ],
+        "it": [
+          "Foglio della ditta, tenuto a penna biro, preciso al centimetro.",
+          "",
+          "Il nostro scantinato, prima lettura: 2,40 m.",
+          "Edificio a nord, stessa squadra, stessa ora: 0,30 m.",
+          "Edificio a sud, stessa squadra, stessa ora: 0,35 m.",
+          "Scantinato oltre il vicolo, stessa squadra, stessa ora: 0,30 m.",
+          "Pompaggio: undici ore. Sedimenti: scarsi. Carta: nessuna recuperabile, salvo quella in elenco.",
+          "Osservazioni del caposquadra: nessuna."
         ]
       },
       "act": 2
@@ -1227,7 +1463,8 @@ export const STORY = {
         "en": "Copied off a door, Dársena Sur",
         "ru": "Списано с двери, Дарсена-Сур",
         "es": "Copiado de una puerta, Dársena Sur",
-        "pt": "Copiado de uma porta, Dársena Sur"
+        "pt": "Copiado de uma porta, Dársena Sur",
+        "it": "Copiato da una porta, Dársena Sur"
       },
       "body": {
         "en": [
@@ -1265,6 +1502,15 @@ export const STORY = {
           "Farmácia a duas ruas dali: um recibo em nome de R. Olmos, este mês, pago em moedas.",
           "Vizinho: 'Morto? Ele consertou meu joelho no inverno. Não conta pra ele que eu falei.'",
           "Bati dez minutos. Ninguém veio. Dava pra sentir a chaleira quente pela parede."
+        ],
+        "it": [
+          "Scrittura di Lalo, sul retro di un biglietto dell'autobus. Ha disegnato la porta, male.",
+          "",
+          "Biglietto sulla porta: 'R. Olmos. Visite sospese. Torno quando torno.'",
+          "Cassetta della posta: vuota. Qualcuno la svuota.",
+          "Farmacia a due strade da lì: uno scontrino a nome R. Olmos, di questo mese, pagato in monete.",
+          "La vicina: 'Morto? Quest'inverno mi ha rimesso a posto il ginocchio. Non gli dica che gliel'ho detto.'",
+          "Ho bussato per dieci minuti. Non è venuto nessuno. Il bollitore, dentro, era caldo attraverso il muro."
         ]
       },
       "act": 2
@@ -1276,7 +1522,8 @@ export const STORY = {
         "en": "Page of the incoming register",
         "ru": "Страница журнала входящих",
         "es": "Página del registro de entradas",
-        "pt": "Página do livro de entradas"
+        "pt": "Página do livro de entradas",
+        "it": "Pagina del registro delle entrate"
       },
       "body": {
         "en": [
@@ -1315,6 +1562,15 @@ export const STORY = {
           "O resultado não afeta a guarda. Todas as apresentações são guardadas, com suas linhas,",
           "sob os nomes que mencionam, para consulta pelas partes interessadas.",
           "As partes interessadas não são listadas."
+        ],
+        "it": [
+          "Una pagina, asciutta, timbrata. La cosa più ordinata che tu abbia visto questo mese.",
+          "",
+          "Ogni pratica riceve un numero d'entrata al momento della consegna.",
+          "Esito: ACCETTATA o RESPINTA, annotato nella colonna di destra.",
+          "L'esito non incide sulla conservazione. Tutte le pratiche vengono conservate, con le loro righe,",
+          "sotto i nomi che menzionano, a disposizione delle parti interessate.",
+          "Le parti interessate non sono elencate."
         ]
       },
       "act": 2
@@ -1327,13 +1583,15 @@ export const STORY = {
         "en": "stevedore, founding member",
         "ru": "стивидор, член-основатель",
         "es": "estibador, socio fundador",
-        "pt": "estivador, sócio fundador"
+        "pt": "estivador, sócio fundador",
+        "it": "scaricatore di porto, socio fondatore"
       },
       "note": {
         "en": "Died 1998.",
         "ru": "Умер в 1998 году.",
         "es": "Murió en 1998.",
-        "pt": "Morreu em 1998."
+        "pt": "Morreu em 1998.",
+        "it": "Morto nel 1998."
       }
     },
     "4": {
@@ -1342,13 +1600,15 @@ export const STORY = {
         "en": "cashier",
         "ru": "кассир",
         "es": "cajera",
-        "pt": "caixa"
+        "pt": "caixa",
+        "it": "cassiera"
       },
       "note": {
         "en": "Left the Caja in 1999, share paid out.",
         "ru": "Вышла из Caja в 1999 году, доля выплачена.",
         "es": "Se fue de la Caja en 1999, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1999, cota paga."
+        "pt": "Saiu da Caja em 1999, cota paga.",
+        "it": "Uscita dalla Caja nel 1999, quota liquidata."
       }
     },
     "5": {
@@ -1357,13 +1617,15 @@ export const STORY = {
         "en": "engine driver",
         "ru": "машинист",
         "es": "maquinista",
-        "pt": "maquinista"
+        "pt": "maquinista",
+        "it": "macchinista"
       },
       "note": {
         "en": "Died 2011.",
         "ru": "Умер в 2011 году.",
         "es": "Murió en 2011.",
-        "pt": "Morreu em 2011."
+        "pt": "Morreu em 2011.",
+        "it": "Morto nel 2011."
       }
     },
     "9": {
@@ -1372,13 +1634,15 @@ export const STORY = {
         "en": "seamstress, sail loft",
         "ru": "швея, парусная мастерская",
         "es": "costurera, taller de velas",
-        "pt": "costureira, velaria"
+        "pt": "costureira, velaria",
+        "it": "cucitrice, veleria"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "17": {
@@ -1387,13 +1651,15 @@ export const STORY = {
         "en": "ship's carpenter",
         "ru": "судовой плотник",
         "es": "carpintero de ribera",
-        "pt": "carpinteiro naval"
+        "pt": "carpinteiro naval",
+        "it": "maestro d'ascia"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "33": {
@@ -1402,13 +1668,15 @@ export const STORY = {
         "en": "the board's legal clerk",
         "ru": "юрист правления",
         "es": "auxiliar legal de la comisión directiva",
-        "pt": "escrevente jurídica da diretoria"
+        "pt": "escrevente jurídica da diretoria",
+        "it": "addetta legale del consiglio"
       },
       "note": {
         "en": "Left the Caja in 2000.",
         "ru": "Вышла из Caja в 2000 году.",
         "es": "Se fue de la Caja en 2000.",
-        "pt": "Saiu da Caja em 2000."
+        "pt": "Saiu da Caja em 2000.",
+        "it": "Uscita dalla Caja nel 2000."
       }
     },
     "65": {
@@ -1417,13 +1685,15 @@ export const STORY = {
         "en": "tally clerk",
         "ru": "счётчик грузов",
         "es": "apuntador",
-        "pt": "conferente de carga"
+        "pt": "conferente de carga",
+        "it": "spuntatore di carico"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "129": {
@@ -1432,13 +1702,15 @@ export const STORY = {
         "en": "tugboat hand",
         "ru": "матрос на буксире",
         "es": "marinero de remolcador",
-        "pt": "marinheiro de rebocador"
+        "pt": "marinheiro de rebocador",
+        "it": "marinaio di rimorchiatore"
       },
       "note": {
         "en": "Died 2019.",
         "ru": "Умер в 2019 году.",
         "es": "Murió en 2019.",
-        "pt": "Morreu em 2019."
+        "pt": "Morreu em 2019.",
+        "it": "Morto nel 2019."
       }
     },
     "258": {
@@ -1447,13 +1719,15 @@ export const STORY = {
         "en": "crane operator",
         "ru": "крановщица",
         "es": "guinchera",
-        "pt": "operadora de guindaste"
+        "pt": "operadora de guindaste",
+        "it": "gruista"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "515": {
@@ -1462,13 +1736,15 @@ export const STORY = {
         "en": "port medic",
         "ru": "портовый фельдшер",
         "es": "médico del puerto",
-        "pt": "médico do porto"
+        "pt": "médico do porto",
+        "it": "infermiere del porto"
       },
       "note": {
         "en": "Contributions stop in 2001. Pencilled later: seen alive, Dársena Sur, 2024.",
         "ru": "Взносы обрываются в 2001 году. Позже карандашом: видели живым, Дарсена-Сур, 2024.",
         "es": "Los aportes se cortan en 2001. A lápiz, más tarde: visto vivo, Dársena Sur, 2024.",
-        "pt": "Contribuições param em 2001. Depois, a lápis: visto vivo, Dársena Sur, 2024."
+        "pt": "Contribuições param em 2001. Depois, a lápis: visto vivo, Dársena Sur, 2024.",
+        "it": "I versamenti si fermano nel 2001. Aggiunto a matita: visto vivo, Dársena Sur, 2024."
       }
     },
     "1020": {
@@ -1477,13 +1753,15 @@ export const STORY = {
         "en": "secretary to the board",
         "ru": "секретарь правления",
         "es": "secretario de la comisión directiva",
-        "pt": "secretário da diretoria"
+        "pt": "secretário da diretoria",
+        "it": "segretario del consiglio"
       },
       "note": {
         "en": "Died 2015.",
         "ru": "Умер в 2015 году.",
         "es": "Murió en 2015.",
-        "pt": "Morreu em 2015."
+        "pt": "Morreu em 2015.",
+        "it": "Morto nel 2015."
       }
     },
     "1029": {
@@ -1491,14 +1769,16 @@ export const STORY = {
       "trade": {
         "en": "port postwoman",
         "ru": "почтальон порта",
-        "es": "cartera del puerto",
-        "pt": "carteira do correio do porto"
+        "es": "billetera del puerto",
+        "pt": "carteira do correio do porto",
+        "it": "postina del porto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1534": {
@@ -1507,13 +1787,15 @@ export const STORY = {
         "en": "dock cook",
         "ru": "повар в доках",
         "es": "cocinero del muelle",
-        "pt": "cozinheiro das docas"
+        "pt": "cozinheiro das docas",
+        "it": "cuoco di banchina"
       },
       "note": {
         "en": "Died 2008.",
         "ru": "Умер в 2008 году.",
         "es": "Murió en 2008.",
-        "pt": "Morreu em 2008."
+        "pt": "Morreu em 2008.",
+        "it": "Morto nel 2008."
       }
     },
     "1791": {
@@ -1522,13 +1804,15 @@ export const STORY = {
         "en": "treasurer",
         "ru": "казначей",
         "es": "tesorero",
-        "pt": "tesoureiro"
+        "pt": "tesoureiro",
+        "it": "tesoriere"
       },
       "note": {
         "en": "Died December 2001, in the port. Remarks struck out.",
         "ru": "Умер в декабре 2001 года, в порту. Примечания вымараны.",
         "es": "Murió en diciembre de 2001, en el puerto. Observaciones tachadas.",
-        "pt": "Morreu em dezembro de 2001, no porto. Observações riscadas."
+        "pt": "Morreu em dezembro de 2001, no porto. Observações riscadas.",
+        "it": "Morto nel dicembre 2001, nel porto. Osservazioni cancellate."
       }
     },
     "1920": {
@@ -1537,13 +1821,15 @@ export const STORY = {
         "en": "net mender",
         "ru": "починка сетей",
         "es": "remendadora de redes",
-        "pt": "remendeira de redes"
+        "pt": "remendeira de redes",
+        "it": "rammendatrice di reti"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1984": {
@@ -1552,13 +1838,15 @@ export const STORY = {
         "en": "diver",
         "ru": "водолаз",
         "es": "buzo",
-        "pt": "mergulhador"
+        "pt": "mergulhador",
+        "it": "palombaro"
       },
       "note": {
         "en": "Died 2003.",
         "ru": "Умер в 2003 году.",
         "es": "Murió en 2003.",
-        "pt": "Morreu em 2003."
+        "pt": "Morreu em 2003.",
+        "it": "Morto nel 2003."
       }
     },
     "2016": {
@@ -1567,13 +1855,15 @@ export const STORY = {
         "en": "harbour pilot",
         "ru": "портовый лоцман",
         "es": "práctico del puerto",
-        "pt": "prático do porto"
+        "pt": "prático do porto",
+        "it": "pilota del porto"
       },
       "note": {
         "en": "Left the Caja in 1997.",
         "ru": "Вышел из Caja в 1997 году.",
         "es": "Se fue de la Caja en 1997.",
-        "pt": "Saiu da Caja em 1997."
+        "pt": "Saiu da Caja em 1997.",
+        "it": "Uscito dalla Caja nel 1997."
       }
     },
     "2032": {
@@ -1582,13 +1872,15 @@ export const STORY = {
         "en": "warehouse keeper",
         "ru": "кладовщица",
         "es": "encargada de depósito",
-        "pt": "almoxarife"
+        "pt": "almoxarife",
+        "it": "magazziniera"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2040": {
@@ -1597,13 +1889,15 @@ export const STORY = {
         "en": "boilerman",
         "ru": "кочегар",
         "es": "foguista",
-        "pt": "foguista"
+        "pt": "foguista",
+        "it": "caldaista"
       },
       "note": {
         "en": "Died 2020.",
         "ru": "Умер в 2020 году.",
         "es": "Murió en 2020.",
-        "pt": "Morreu em 2020."
+        "pt": "Morreu em 2020.",
+        "it": "Morto nel 2020."
       }
     },
     "2041": {
@@ -1612,13 +1906,15 @@ export const STORY = {
         "en": "ticket clerk, ferry",
         "ru": "кассир парома",
         "es": "boletera del ferry",
-        "pt": "bilheteira de balsa"
+        "pt": "bilheteira de balsa",
+        "it": "bigliettaia del traghetto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2038": {
@@ -1627,13 +1923,15 @@ export const STORY = {
         "en": "night watchman",
         "ru": "ночной сторож",
         "es": "sereno",
-        "pt": "vigia noturno"
+        "pt": "vigia noturno",
+        "it": "guardiano notturno"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2048": {
@@ -1642,13 +1940,15 @@ export const STORY = {
         "en": "the last member entered",
         "ru": "последний член в книге",
         "es": "última socia inscripta",
-        "pt": "a última sócia inscrita"
+        "pt": "a última sócia inscrita",
+        "it": "l'ultima riga iscritta"
       },
       "note": {
         "en": "Entered in November 2001, three weeks before the end.",
         "ru": "Внесена в ноябре 2001 года, за три недели до конца.",
         "es": "Inscripta en noviembre de 2001, tres semanas antes del final.",
-        "pt": "Inscrita em novembro de 2001, três semanas antes do fim."
+        "pt": "Inscrita em novembro de 2001, três semanas antes do fim.",
+        "it": "Iscrizione del novembre 2001, tre settimane prima della fine."
       }
     },
     "56": {
@@ -1657,13 +1957,15 @@ export const STORY = {
         "en": "buoy tender",
         "ru": "смотритель буёв",
         "es": "encargada de boyas",
-        "pt": "encarregada das boias"
+        "pt": "encarregada das boias",
+        "it": "addetta alle boe"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "287": {
@@ -1672,13 +1974,15 @@ export const STORY = {
         "en": "ratcatcher, grain sheds",
         "ru": "крысоловка, зерновые склады",
         "es": "cazadora de ratas, galpones de granos",
-        "pt": "caçadora de ratos, silos de grãos"
+        "pt": "caçadora de ratos, silos de grãos",
+        "it": "derattizzatrice, silos del grano"
       },
       "note": {
         "en": "Contributions stop in 2001. Claimed eleven cats as dependants. Allowed four.",
         "ru": "Взносы обрываются в 2001 году. Заявила иждивенцами одиннадцать кошек. Признали четырёх.",
         "es": "Los aportes se cortan en 2001. Declaró once gatos a cargo. Le aceptaron cuatro.",
-        "pt": "Contribuições param em 2001. Declarou onze gatos como dependentes. Aceitaram quatro."
+        "pt": "Contribuições param em 2001. Declarou onze gatos como dependentes. Aceitaram quatro.",
+        "it": "I versamenti si fermano nel 2001. Dichiarò undici gatti a carico. Gliene riconobbero quattro."
       }
     },
     "327": {
@@ -1687,13 +1991,15 @@ export const STORY = {
         "en": "left-luggage keeper, Retiro",
         "ru": "хранительница камеры, Ретиро",
         "es": "encargada de guardaequipajes, Retiro",
-        "pt": "encarregada do guarda-volumes, Retiro"
+        "pt": "encarregada do guarda-volumes, Retiro",
+        "it": "custode del deposito bagagli, Retiro"
       },
       "note": {
         "en": "Contributions stop in 2001. Forty years of other people's keys. Not one lost.",
         "ru": "Взносы обрываются в 2001 году. Сорок лет чужих ключей. Ни один не потерян.",
         "es": "Los aportes se cortan en 2001. Cuarenta años de llaves ajenas. Ni una perdida.",
-        "pt": "Contribuições param em 2001. Quarenta anos de chaves alheias. Nenhuma perdida."
+        "pt": "Contribuições param em 2001. Quarenta anos de chaves alheias. Nenhuma perdida.",
+        "it": "I versamenti si fermano nel 2001. Quarant'anni di chiavi altrui. Mai persa una."
       }
     },
     "422": {
@@ -1702,13 +2008,15 @@ export const STORY = {
         "en": "ferry purser",
         "ru": "судовой казначей, паром",
         "es": "comisario de a bordo, ferry",
-        "pt": "comissário de balsa"
+        "pt": "comissário de balsa",
+        "it": "commissario di bordo, traghetto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "434": {
@@ -1717,13 +2025,15 @@ export const STORY = {
         "en": "stage hand, seamen's club",
         "ru": "рабочая сцены, клуб моряков",
         "es": "tramoyista, club de marineros",
-        "pt": "contrarregra, clube dos marítimos"
+        "pt": "contrarregra, clube dos marítimos",
+        "it": "macchinista di scena, circolo dei marinai"
       },
       "note": {
         "en": "Left the Caja in 1996, share paid out.",
         "ru": "Вышла из Caja в 1996 году, доля выплачена.",
         "es": "Se fue de la Caja en 1996, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1996, cota paga."
+        "pt": "Saiu da Caja em 1996, cota paga.",
+        "it": "Uscita dalla Caja nel 1996, quota liquidata."
       }
     },
     "536": {
@@ -1732,13 +2042,15 @@ export const STORY = {
         "en": "bosun",
         "ru": "боцман",
         "es": "contramaestre",
-        "pt": "contramestre"
+        "pt": "contramestre",
+        "it": "nostromo"
       },
       "note": {
         "en": "Died 2007.",
         "ru": "Умер в 2007 году.",
         "es": "Murió en 2007.",
-        "pt": "Morreu em 2007."
+        "pt": "Morreu em 2007.",
+        "it": "Morto nel 2007."
       }
     },
     "562": {
@@ -1747,13 +2059,15 @@ export const STORY = {
         "en": "third-class steward",
         "ru": "стюард третьего класса",
         "es": "camarero de tercera",
-        "pt": "comissário da terceira classe"
+        "pt": "comissário da terceira classe",
+        "it": "cameriere di terza classe"
       },
       "note": {
         "en": "Died 2012.",
         "ru": "Умер в 2012 году.",
         "es": "Murió en 2012.",
-        "pt": "Morreu em 2012."
+        "pt": "Morreu em 2012.",
+        "it": "Morto nel 2012."
       }
     },
     "568": {
@@ -1762,13 +2076,15 @@ export const STORY = {
         "en": "stowage clerk",
         "ru": "учётчица погрузки",
         "es": "empleada de estiba",
-        "pt": "conferente de estiva"
+        "pt": "conferente de estiva",
+        "it": "addetta allo stivaggio"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco.",
         "ru": "Взносы обрываются в 2001 году. Должна А. Фунесу в труко.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco."
       }
     },
     "571": {
@@ -1777,13 +2093,15 @@ export const STORY = {
         "en": "members' delegate",
         "ru": "делегат от членов",
         "es": "delegado de los socios",
-        "pt": "delegado dos sócios"
+        "pt": "delegado dos sócios",
+        "it": "delegato dei soci"
       },
       "note": {
         "en": "Died 2009.",
         "ru": "Умер в 2009 году.",
         "es": "Murió en 2009.",
-        "pt": "Morreu em 2009."
+        "pt": "Morreu em 2009.",
+        "it": "Morto nel 2009."
       }
     },
     "686": {
@@ -1792,13 +2110,15 @@ export const STORY = {
         "en": "ropewalk hand",
         "ru": "канатчица",
         "es": "obrera de cordelería",
-        "pt": "cordoeira"
+        "pt": "cordoeira",
+        "it": "operaia della corderia"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "706": {
@@ -1807,13 +2127,15 @@ export const STORY = {
         "en": "signal station",
         "ru": "сигнальная станция",
         "es": "estación de señales",
-        "pt": "estação de sinais"
+        "pt": "estação de sinais",
+        "it": "stazione semaforica"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "811": {
@@ -1822,13 +2144,15 @@ export const STORY = {
         "en": "grab-crane operator",
         "ru": "машинист грейфера",
         "es": "guinchero de almeja",
-        "pt": "operador de guindaste de garra"
+        "pt": "operador de guindaste de garra",
+        "it": "gruista di benna"
       },
       "note": {
         "en": "Died 2014.",
         "ru": "Умер в 2014 году.",
         "es": "Murió en 2014.",
-        "pt": "Morreu em 2014."
+        "pt": "Morreu em 2014.",
+        "it": "Morto nel 2014."
       }
     },
     "812": {
@@ -1837,13 +2161,15 @@ export const STORY = {
         "en": "seamen's chaplain",
         "ru": "капеллан моряков",
         "es": "capellán de marineros",
-        "pt": "capelão dos marítimos"
+        "pt": "capelão dos marítimos",
+        "it": "cappellano dei marinai"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco. Says he will pray about it.",
         "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко. Обещает за это помолиться.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco. Dice que va a rezar por eso.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Diz que vai rezar por isso."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Diz que vai rezar por isso.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco. Dice che ci pregherà sopra."
       }
     },
     "1269": {
@@ -1852,13 +2178,15 @@ export const STORY = {
         "en": "ship's radio operator",
         "ru": "судовой радист",
         "es": "radiooperadora de a bordo",
-        "pt": "radiotelegrafista de bordo"
+        "pt": "radiotelegrafista de bordo",
+        "it": "radiotelegrafista di bordo"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1287": {
@@ -1867,13 +2195,15 @@ export const STORY = {
         "en": "sailmaker's mate",
         "ru": "помощник парусного мастера",
         "es": "ayudante de velero",
-        "pt": "ajudante de veleiro"
+        "pt": "ajudante de veleiro",
+        "it": "aiuto velaio"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco. Offered to pay in trousers.",
         "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко. Предлагал отдать штанами.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco. Ofreció pagar en pantalones.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Ofereceu pagar em calças."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Ofereceu pagar em calças.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco. Ha offerto di pagare in pantaloni."
       }
     },
     "1314": {
@@ -1882,13 +2212,15 @@ export const STORY = {
         "en": "secretary, annual outing",
         "ru": "секретарь ежегодной прогулки",
         "es": "secretario, paseo anual",
-        "pt": "secretário do passeio anual"
+        "pt": "secretário do passeio anual",
+        "it": "segretario, gita annuale"
       },
       "note": {
         "en": "Outing cancelled 1989. Contributions stop in 2001. Still holds the float.",
         "ru": "Прогулка отменена в 1989 году. Взносы обрываются в 2001 году. Касса до сих пор у него.",
         "es": "Paseo suspendido en 1989. Los aportes se cortan en 2001. Todavía tiene la caja chica.",
-        "pt": "Passeio cancelado em 1989. Contribuições param em 2001. Ainda está com o caixa."
+        "pt": "Passeio cancelado em 1989. Contribuições param em 2001. Ainda está com o caixa.",
+        "it": "Gita annullata nel 1989. I versamenti si fermano nel 2001. Ha ancora il fondo cassa."
       }
     },
     "1386": {
@@ -1897,13 +2229,15 @@ export const STORY = {
         "en": "canteen cook",
         "ru": "повар в столовой",
         "es": "cocinera de cantina",
-        "pt": "cozinheira da cantina"
+        "pt": "cozinheira da cantina",
+        "it": "cuoca della mensa"
       },
       "note": {
         "en": "Died 2017. The board minuted her flan twice.",
         "ru": "Умерла в 2017 году. Её флан дважды внесён в протокол правления.",
         "es": "Murió en 2017. La comisión dejó constancia de su flan dos veces.",
-        "pt": "Morreu em 2017. A diretoria lançou o flan dela em ata duas vezes."
+        "pt": "Morreu em 2017. A diretoria lançou o flan dela em ata duas vezes.",
+        "it": "Morta nel 2017. Il consiglio mise a verbale il suo flan due volte."
       }
     },
     "1464": {
@@ -1912,13 +2246,15 @@ export const STORY = {
         "en": "copy typist, harbour office",
         "ru": "машинистка, портовая контора",
         "es": "dactilógrafa, oficina del puerto",
-        "pt": "datilógrafa, capitania do porto"
+        "pt": "datilógrafa, capitania do porto",
+        "it": "dattilografa, ufficio del porto"
       },
       "note": {
         "en": "Left the Caja in 2000, share paid out.",
         "ru": "Вышла из Caja в 2000 году, доля выплачена.",
         "es": "Se fue de la Caja en 2000, con la parte cobrada.",
-        "pt": "Saiu da Caja em 2000, cota paga."
+        "pt": "Saiu da Caja em 2000, cota paga.",
+        "it": "Uscita dalla Caja nel 2000, quota liquidata."
       }
     },
     "1673": {
@@ -1927,13 +2263,15 @@ export const STORY = {
         "en": "tug engineer",
         "ru": "механик на буксире",
         "es": "maquinista de remolcador",
-        "pt": "maquinista de rebocador"
+        "pt": "maquinista de rebocador",
+        "it": "motorista di rimorchiatore"
       },
       "note": {
         "en": "Died 2006.",
         "ru": "Умер в 2006 году.",
         "es": "Murió en 2006.",
-        "pt": "Morreu em 2006."
+        "pt": "Morreu em 2006.",
+        "it": "Morto nel 2006."
       }
     },
     "1696": {
@@ -1942,13 +2280,15 @@ export const STORY = {
         "en": "groundsman, port workers' club",
         "ru": "смотритель поля, клуб портовых",
         "es": "cuidador de cancha, club portuario",
-        "pt": "zelador do campo, clube dos portuários"
+        "pt": "zelador do campo, clube dos portuários",
+        "it": "custode del campo, circolo dei portuali"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1761": {
@@ -1957,13 +2297,15 @@ export const STORY = {
         "en": "crane signalman",
         "ru": "сигнальщик при кране",
         "es": "señalero de grúa",
-        "pt": "sinaleiro de guindaste"
+        "pt": "sinaleiro de guindaste",
+        "it": "segnalatore di gru"
       },
       "note": {
         "en": "Left the Caja in 1998, share paid out.",
         "ru": "Вышел из Caja в 1998 году, доля выплачена.",
         "es": "Se fue de la Caja en 1998, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1998, cota paga."
+        "pt": "Saiu da Caja em 1998, cota paga.",
+        "it": "Uscito dalla Caja nel 1998, quota liquidata."
       }
     },
     "1849": {
@@ -1972,13 +2314,15 @@ export const STORY = {
         "en": "port railway shunter",
         "ru": "сцепщик портовой дороги",
         "es": "cambista del ferrocarril del puerto",
-        "pt": "manobreiro da ferrovia do porto"
+        "pt": "manobreiro da ferrovia do porto",
+        "it": "manovratore, ferrovia del porto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1901": {
@@ -1987,13 +2331,15 @@ export const STORY = {
         "en": "hull sign painter",
         "ru": "художница по бортам",
         "es": "rotulista de cascos",
-        "pt": "pintora de cascos"
+        "pt": "pintora de cascos",
+        "it": "pittrice di scritte sugli scafi"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     }
   },
@@ -2002,505 +2348,589 @@ export const STORY = {
       "en": "Type CASES to see the desk, OPEN 1 to start, HELP for every command.",
       "ru": "CASES покажет дела, OPEN 1 начнёт первое, HELP выведет все команды.",
       "es": "CASES muestra los casos, OPEN 1 empieza el primero, HELP lista todos los comandos.",
-      "pt": "CASES mostra os casos, OPEN 1 começa o primeiro, HELP lista todos os comandos."
+      "pt": "CASES mostra os casos, OPEN 1 começa o primeiro, HELP lista todos os comandos.",
+      "it": "Scrivi CASES per vedere la scrivania, OPEN 1 per cominciare, HELP per tutti i comandi."
     },
     "filing": {
       "en": "OPINION No. {n} · BLOCK {height} · OPERATOR {operator}",
       "ru": "ЗАКЛЮЧЕНИЕ № {n} · БЛОК {height} · ОПЕРАТОР {operator}",
       "es": "DICTAMEN N.º {n} · BLOQUE {height} · OPERADOR {operator}",
-      "pt": "PARECER N.º {n} · BLOCO {height} · OPERADOR {operator}"
+      "pt": "PARECER N.º {n} · BLOCO {height} · OPERADOR {operator}",
+      "it": "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}"
     },
     "filedBy": {
       "en": "Filed: in. {n}/T",
       "ru": "Подшито: вх. {n}/Т",
       "es": "Archivado: ent. {n}/T",
-      "pt": "Arquivado: ent. {n}/T"
+      "pt": "Arquivado: ent. {n}/T",
+      "it": "Archiviato: ent. {n}/T"
     },
     "newPaper": {
       "en": "NEW IN YOUR FOLDER: {title}. RUN PAPERS.",
       "ru": "В ПАПКЕ НОВОЕ: {title}. КОМАНДА PAPERS.",
-      "es": "NUEVO EN TU CARPETA: {title}. USA PAPERS.",
-      "pt": "NOVO NA SUA PASTA: {title}. USE PAPERS."
+      "es": "NUEVO EN TU CARPETA: {title}. USÁ PAPERS.",
+      "pt": "NOVO NA SUA PASTA: {title}. USE PAPERS.",
+      "it": "NUOVO NELLA TUA CARTELLA: {title}. ESEGUI PAPERS."
     },
     "papersTitle": {
       "en": "YOUR FOLDER",
       "ru": "ВАША ПАПКА",
       "es": "TU CARPETA",
-      "pt": "SUA PASTA"
+      "pt": "SUA PASTA",
+      "it": "LA TUA CARTELLA"
     },
     "papersEmpty": {
       "en": "THE FOLDER IS EMPTY. CLOSE A CASE.",
       "ru": "ПАПКА ПУСТА. ЗАКРОЙТЕ ДЕЛО.",
-      "es": "LA CARPETA ESTÁ VACÍA. CIERRA UN CASO.",
-      "pt": "A PASTA ESTÁ VAZIA. FECHE UM CASO."
+      "es": "LA CARPETA ESTÁ VACÍA. CERRÁ UN CASO.",
+      "pt": "A PASTA ESTÁ VAZIA. FECHE UM CASO.",
+      "it": "LA CARTELLA È VUOTA. CHIUDI UN CASO."
     },
     "papersUsage": {
       "en": "PAPERS <n> READS ONE. PAPERS NEW READS WHATEVER YOU HAVE NOT SEEN. * MARKS UNREAD.",
       "ru": "PAPERS <n> ОТКРОЕТ ЛИСТ. PAPERS NEW ОТКРОЕТ ВСЁ НЕПРОЧИТАННОЕ. * ОТМЕЧАЕТ НОВЫЕ.",
       "es": "PAPERS <n> ABRE UNO. PAPERS NEW ABRE LO NO LEÍDO. * MARCA LOS NUEVOS.",
-      "pt": "PAPERS <n> ABRE UM. PAPERS NEW ABRE O NÃO LIDO. * MARCA OS NOVOS."
+      "pt": "PAPERS <n> ABRE UM. PAPERS NEW ABRE O NÃO LIDO. * MARCA OS NOVOS.",
+      "it": "PAPERS <n> NE LEGGE UNO. PAPERS NEW LEGGE TUTTO CIÒ CHE NON HAI VISTO. * SEGNA I NON LETTI."
     },
     "paperMissing": {
       "en": "NO PAPER {n} IN THE FOLDER.",
       "ru": "В ПАПКЕ НЕТ ЛИСТА {n}.",
       "es": "NO HAY PAPEL {n} EN LA CARPETA.",
-      "pt": "NÃO HÁ PAPEL {n} NA PASTA."
+      "pt": "NÃO HÁ PAPEL {n} NA PASTA.",
+      "it": "NESSUN FOGLIO {n} NELLA CARTELLA."
     },
     "bookUsage": {
       "en": "USAGE: BOOK <number> | <page>:<line> | <word>",
       "ru": "ФОРМАТ: BOOK <номер> | <страница>:<строка> | <слово>",
       "es": "USO: BOOK <número> | <página>:<línea> | <palabra>",
-      "pt": "USO: BOOK <número> | <página>:<linha> | <palavra>"
+      "pt": "USO: BOOK <número> | <página>:<linha> | <palavra>",
+      "it": "USO: BOOK <numero> | <pagina>:<riga> | <parola>"
     },
     "bookMissing": {
       "en": "THE BOOK HAS NO SUCH LINE: {query}",
       "ru": "В КНИГЕ НЕТ ТАКОЙ СТРОКИ: {query}",
       "es": "EL LIBRO NO TIENE ESA LÍNEA: {query}",
-      "pt": "O LIVRO NÃO TEM ESSA LINHA: {query}"
+      "pt": "O LIVRO NÃO TEM ESSA LINHA: {query}",
+      "it": "IL LIBRO NON HA QUESTA RIGA: {query}"
     },
     "bookFlooded": {
       "en": "The page got wet. This line cannot be read.",
       "ru": "Страница намокла. Эту строку не прочитать.",
       "es": "La página se mojó. Esta línea no se puede leer.",
-      "pt": "A página molhou. Esta linha não pode ser lida."
+      "pt": "A página molhou. Esta linha não pode ser lida.",
+      "it": "La pagina si è bagnata. Questa riga non si legge."
     },
     "bookLabel": {
       "en": "CAJA MUTUAL DEL PUERTO · MEMBER {number} · p. {page}:{line} · {word}",
       "ru": "CAJA MUTUAL DEL PUERTO · ЧЛЕН {number} · стр. {page}:{line} · {word}",
       "es": "CAJA MUTUAL DEL PUERTO · SOCIO {number} · p. {page}:{line} · {word}",
-      "pt": "CAJA MUTUAL DEL PUERTO · SÓCIO {number} · p. {page}:{line} · {word}"
+      "pt": "CAJA MUTUAL DEL PUERTO · SÓCIO {number} · p. {page}:{line} · {word}",
+      "it": "CAJA MUTUAL DEL PUERTO · SOCIO {number} · p. {page}:{line} · {word}"
     },
     "actaTitle": {
       "en": "THE ACTA // WHO ORDERED WHAT, IN WHOSE NAME, AND WHEN",
       "ru": "АКТ // КТО ЧТО ЗАКАЗАЛ, НА ЧЬЁ ИМЯ И КОГДА",
       "es": "EL ACTA // QUIÉN ENCARGÓ QUÉ, A NOMBRE DE QUIÉN Y CUÁNDO",
-      "pt": "A ATA // QUEM ENCOMENDOU O QUÊ, EM NOME DE QUEM E QUANDO"
+      "pt": "A ATA // QUEM ENCOMENDOU O QUÊ, EM NOME DE QUEM E QUANDO",
+      "it": "L'ACTA // CHI HA ORDINATO COSA, A NOME DI CHI, E QUANDO"
     },
     "actaRowOpen": {
       "en": "not written",
       "ru": "не заполнено",
       "es": "sin escribir",
-      "pt": "não escrito"
+      "pt": "não escrito",
+      "it": "non scritta"
     },
     "actaUsage": {
       "en": "ACTA <wallet> <client> <form> <member: number, page:line or word> <year> · ACTA FILE · ACTA HINT",
       "ru": "ACTA <кошелёк> <заказчик> <форма> <член: номер, стр:строка или слово> <год> · ACTA FILE · ACTA HINT",
-      "es": "ACTA <cartera> <cliente> <forma> <socio: número, pág:línea o palabra> <año> · ACTA FILE · ACTA HINT",
-      "pt": "ACTA <carteira> <cliente> <forma> <sócio: número, pág:linha ou palavra> <ano> · ACTA FILE · ACTA HINT"
+      "es": "ACTA <billetera> <cliente> <forma> <socio: número, pág:línea o palabra> <año> · ACTA FILE · ACTA HINT",
+      "pt": "ACTA <carteira> <cliente> <forma> <sócio: número, pág:linha ou palavra> <ano> · ACTA FILE · ACTA HINT",
+      "it": "ACTA <wallet> <cliente> <modulo> <socio: numero, pagina:riga o parola> <anno> · ACTA FILE · ACTA HINT"
     },
     "actaForms": {
       "en": "FORMS: {forms}",
       "ru": "ФОРМЫ: {forms}",
       "es": "FORMAS: {forms}",
-      "pt": "FORMAS: {forms}"
+      "pt": "FORMAS: {forms}",
+      "it": "MODULI: {forms}"
     },
     "actaDebt": {
       "en": "FAVOURS OWED: {debt}. THE THIRD COMES DUE: A WORD GOES MISSING FROM EVERY PAPER YOU HOLD, UNTIL THE COURIER BRINGS CLEAN COPIES.",
       "ru": "ДОЛГ ЗА ПОДСКАЗКИ: {debt}. ТРЕТИЙ ДОЛГ ПРИДЁТСЯ ОПЛАТИТЬ: ИЗ КАЖДОГО ВАШЕГО ЛИСТА ПРОПАДЁТ СЛОВО, ПОКА ПОСЫЛЬНЫЙ НЕ ПРИВЕЗЁТ ЧИСТЫЕ КОПИИ.",
       "es": "FAVORES DEBIDOS: {debt}. EL TERCERO SE COBRA: FALTARÁ UNA PALABRA EN CADA PAPEL, HASTA QUE EL CADETE TRAIGA COPIAS LIMPIAS.",
-      "pt": "FAVORES DEVIDOS: {debt}. O TERCEIRO É COBRADO: FALTARÁ UMA PALAVRA EM CADA PAPEL, ATÉ O MENSAGEIRO TRAZER CÓPIAS LIMPAS."
+      "pt": "FAVORES DEVIDOS: {debt}. O TERCEIRO É COBRADO: FALTARÁ UMA PALAVRA EM CADA PAPEL, ATÉ O MENSAGEIRO TRAZER CÓPIAS LIMPAS.",
+      "it": "FAVORI DOVUTI: {debt}. AL TERZO SI PAGA: DA OGNI FOGLIO CHE HAI SPARISCE UNA PAROLA, FINCHÉ IL FATTORINO NON PORTA COPIE PULITE."
     },
     "actaSaved": {
       "en": "ROW {wallet} WRITTEN, NOT CHECKED. ACTA FILE WHEN ALL ROWS ARE DONE.",
       "ru": "СТРОКА {wallet} ЗАПИСАНА, НО НЕ ПРОВЕРЕНА. КОГДА ГОТОВЫ ВСЕ СТРОКИ: ACTA FILE.",
       "es": "FILA {wallet} ESCRITA, SIN COMPROBAR. ACTA FILE CUANDO ESTÉN TODAS.",
-      "pt": "LINHA {wallet} ESCRITA, SEM VERIFICAR. ACTA FILE QUANDO TODAS ESTIVEREM PRONTAS."
+      "pt": "LINHA {wallet} ESCRITA, SEM VERIFICAR. ACTA FILE QUANDO TODAS ESTIVEREM PRONTAS.",
+      "it": "RIGA {wallet} SCRITTA, NON VERIFICATA. ACTA FILE QUANDO TUTTE LE RIGHE SONO PRONTE."
     },
     "actaClosedFirst": {
       "en": "CLOSE THAT WALLET'S CASE FIRST.",
       "ru": "СНАЧАЛА ЗАКРОЙТЕ ДЕЛО ЭТОГО КОШЕЛЬКА.",
-      "es": "PRIMERO CIERRA EL CASO DE ESA CARTERA.",
-      "pt": "PRIMEIRO FECHE O CASO DESSA CARTEIRA."
+      "es": "PRIMERO CERRÁ EL CASO DE ESA BILLETERA.",
+      "pt": "PRIMEIRO FECHE O CASO DESSA CARTEIRA.",
+      "it": "PRIMA CHIUDI IL CASO DI QUEL WALLET."
     },
     "actaInvalid": {
       "en": "THAT {field} IS NOT ON FILE: {value}",
       "ru": "ТАКОГО ЗНАЧЕНИЯ НЕТ ({field}): {value}",
       "es": "ESE VALOR NO CONSTA ({field}): {value}",
-      "pt": "ESSE VALOR NÃO CONSTA ({field}): {value}"
+      "pt": "ESSE VALOR NÃO CONSTA ({field}): {value}",
+      "it": "CAMPO {field} NON IN ARCHIVIO: {value}"
     },
     "actaIncomplete": {
       "en": "THE ACTA NEEDS ALL THREE WALLETS CLOSED AND ALL THREE ROWS WRITTEN.",
       "ru": "ДЛЯ ПОДАЧИ НУЖНЫ ТРИ ЗАКРЫТЫХ КОШЕЛЬКА И ТРИ ЗАПОЛНЕННЫЕ СТРОКИ.",
-      "es": "EL ACTA NECESITA LAS TRES CARTERAS CERRADAS Y LAS TRES FILAS ESCRITAS.",
-      "pt": "A ATA PRECISA DAS TRÊS CARTEIRAS FECHADAS E DAS TRÊS LINHAS ESCRITAS."
+      "es": "EL ACTA NECESITA LAS TRES BILLETERAS CERRADAS Y LAS TRES FILAS ESCRITAS.",
+      "pt": "A ATA PRECISA DAS TRÊS CARTEIRAS FECHADAS E DAS TRÊS LINHAS ESCRITAS.",
+      "it": "L'ACTA RICHIEDE TUTTI E TRE I WALLET CHIUSI E TUTTE E TRE LE RIGHE SCRITTE."
     },
     "actaRejected": {
       "en": "REJECTED. AT LEAST ONE ROW IS WRONG. TRIES LEFT THIS BLOCK: {left}",
       "ru": "ОТКЛОНЕНО. КАК МИНИМУМ ОДНА СТРОКА НЕВЕРНА. ПОПЫТОК В ЭТОМ БЛОКЕ: {left}",
       "es": "RECHAZADA. AL MENOS UNA FILA ES INCORRECTA. INTENTOS EN ESTE BLOQUE: {left}",
-      "pt": "REJEITADA. PELO MENOS UMA LINHA ESTÁ ERRADA. TENTATIVAS NESTE BLOCO: {left}"
+      "pt": "REJEITADA. PELO MENOS UMA LINHA ESTÁ ERRADA. TENTATIVAS NESTE BLOCO: {left}",
+      "it": "RESPINTA. ALMENO UNA RIGA È SBAGLIATA. TENTATIVI RIMASTI IN QUESTO BLOCCO: {left}"
     },
     "actaWait": {
       "en": "THE REGISTRY IS CLOSED UNTIL THE NEXT BLOCK. ACTA FILE NOW COSTS ONE FAVOUR.",
       "ru": "КАНЦЕЛЯРИЯ ЗАКРЫТА ДО СЛЕДУЮЩЕГО БЛОКА. ACTA FILE NOW СТОИТ ОДНОГО ДОЛГА.",
       "es": "EL REGISTRO ESTÁ CERRADO HASTA EL PRÓXIMO BLOQUE. ACTA FILE NOW CUESTA UN FAVOR.",
-      "pt": "O REGISTRO ESTÁ FECHADO ATÉ O PRÓXIMO BLOCO. ACTA FILE NOW CUSTA UM FAVOR."
+      "pt": "O REGISTRO ESTÁ FECHADO ATÉ O PRÓXIMO BLOCO. ACTA FILE NOW CUSTA UM FAVOR.",
+      "it": "IL REGISTRO È CHIUSO FINO AL PROSSIMO BLOCCO. ACTA FILE NOW COSTA UN FAVORE."
     },
     "actaAccepted": {
       "en": "ACCEPTED.",
       "ru": "ACCEPTED. АКТ ПРИНЯТ.",
       "es": "ACCEPTED. ACTA ADMITIDA.",
-      "pt": "ACCEPTED. ATA ACEITA."
+      "pt": "ACCEPTED. ATA ACEITA.",
+      "it": "ACCETTATA."
     },
     "actaAlready": {
       "en": "THE ACTA IS ALREADY ON FILE.",
       "ru": "АКТ УЖЕ ПОДШИТ.",
       "es": "EL ACTA YA ESTÁ ARCHIVADA.",
-      "pt": "A ATA JÁ ESTÁ ARQUIVADA."
+      "pt": "A ATA JÁ ESTÁ ARQUIVADA.",
+      "it": "L'ACTA È GIÀ DEPOSITATA."
     },
     "actaNoHints": {
       "en": "NOTHING MORE FROM THAT QUARTER.",
       "ru": "С ЭТОЙ СТОРОНЫ БОЛЬШЕ НИЧЕГО.",
       "es": "NADA MÁS DE ESE LADO.",
-      "pt": "NADA MAIS DAQUELE LADO."
+      "pt": "NADA MAIS DAQUELE LADO.",
+      "it": "DA QUELLA PARTE NON ARRIVA ALTRO."
     },
     "actaFile": {
       "en": "File the Acta",
       "ru": "Подать Акт",
       "es": "Presentar el Acta",
-      "pt": "Apresentar a Ata"
+      "pt": "Apresentar a Ata",
+      "it": "Deposita l'Acta"
     },
     "actaPay": {
       "en": "File now (one favour)",
       "ru": "Подать сейчас (один долг)",
       "es": "Presentar ahora (un favor)",
-      "pt": "Apresentar agora (um favor)"
+      "pt": "Apresentar agora (um favor)",
+      "it": "Deposita ora (un favore)"
     },
     "actaHintButton": {
       "en": "Ask the informant",
       "ru": "Спросить информатора",
       "es": "Preguntar a quien escribe",
-      "pt": "Perguntar a quem escreve"
+      "pt": "Perguntar a quem escreve",
+      "it": "Chiedi all'informatore"
     },
     "actaClient": {
       "en": "client",
       "ru": "заказчик",
       "es": "cliente",
-      "pt": "cliente"
+      "pt": "cliente",
+      "it": "cliente"
     },
     "actaForm": {
       "en": "form",
       "ru": "форма",
       "es": "forma",
-      "pt": "forma"
+      "pt": "forma",
+      "it": "modulo"
     },
     "actaMember": {
       "en": "member no.",
       "ru": "№ члена",
       "es": "n.º de socio",
-      "pt": "n.º de sócio"
+      "pt": "n.º de sócio",
+      "it": "n. di socio"
     },
     "actaYear": {
       "en": "year",
       "ru": "год",
       "es": "año",
-      "pt": "ano"
+      "pt": "ano",
+      "it": "anno"
     },
     "actaWallet": {
       "en": "Wallet {id}",
       "ru": "Кошелёк {id}",
-      "es": "Cartera {id}",
-      "pt": "Carteira {id}"
+      "es": "Billetera {id}",
+      "pt": "Carteira {id}",
+      "it": "Wallet {id}"
     },
     "actaNotClosed": {
       "en": "case not closed",
       "ru": "дело не закрыто",
       "es": "caso sin cerrar",
-      "pt": "caso não fechado"
+      "pt": "caso não fechado",
+      "it": "caso non chiuso"
     },
     "bookLookupLabel": {
       "en": "The book of the Caja",
       "ru": "Книга Caja",
       "es": "El libro de la Caja",
-      "pt": "O livro da Caja"
+      "pt": "O livro da Caja",
+      "it": "Il libro della Caja"
     },
     "bookPlaceholder": {
       "en": "number, page:line or word",
       "ru": "номер, страница:строка или слово",
       "es": "número, página:línea o palabra",
-      "pt": "número, página:linha ou palavra"
+      "pt": "número, página:linha ou palavra",
+      "it": "numero, pagina:riga o parola"
     },
     "bookLookupButton": {
       "en": "Open the line",
       "ru": "Открыть строку",
       "es": "Abrir la línea",
-      "pt": "Abrir a linha"
+      "pt": "Abrir a linha",
+      "it": "Apri la riga"
     },
     "actaRule": {
       "en": "A ROW BELONGS TO THE WALLET WHOSE PHRASE HOLDS THE MEMBER'S WORD. A PAPER'S DATE MAY POINT AT ANOTHER WALLET.",
       "ru": "СТРОКА ОТНОСИТСЯ К КОШЕЛЬКУ, В ЧЬЕЙ ФРАЗЕ ЕСТЬ СЛОВО ЧЛЕНА. ДАТА НА ЛИСТЕ МОЖЕТ ССЫЛАТЬСЯ НА ДРУГОЙ КОШЕЛЁК.",
-      "es": "UNA FILA PERTENECE A LA CARTERA CUYA FRASE CONTIENE LA PALABRA DEL SOCIO. LA FECHA PUEDE SEÑALAR OTRA CARTERA.",
-      "pt": "UMA LINHA PERTENCE À CARTEIRA CUJA FRASE CONTÉM A PALAVRA DO SÓCIO. A DATA PODE APONTAR OUTRA CARTEIRA."
+      "es": "UNA FILA PERTENECE A LA BILLETERA CUYA FRASE CONTIENE LA PALABRA DEL SOCIO. LA FECHA PUEDE SEÑALAR OTRA BILLETERA.",
+      "pt": "UMA LINHA PERTENCE À CARTEIRA CUJA FRASE CONTÉM A PALAVRA DO SÓCIO. A DATA PODE APONTAR OUTRA CARTEIRA.",
+      "it": "UNA RIGA APPARTIENE AL WALLET LA CUI FRASE CONTIENE LA PAROLA DEL SOCIO. LA DATA DI UN FOGLIO PUÒ INDICARE UN ALTRO WALLET."
     },
     "actaLimit": {
       "en": "THE REGISTRY JUDGES ALL ROWS TOGETHER, TWICE A BLOCK. A BLOCK IS ABOUT 10 MINUTES.",
       "ru": "КАНЦЕЛЯРИЯ ОЦЕНИВАЕТ ВСЕ СТРОКИ РАЗОМ, ДВА РАЗА ЗА БЛОК. БЛОК ДЛИТСЯ ОКОЛО 10 МИНУТ.",
       "es": "EL REGISTRO JUZGA TODAS LAS FILAS JUNTAS, DOS VECES POR BLOQUE. UN BLOQUE DURA UNOS 10 MINUTOS.",
-      "pt": "O REGISTRO JULGA TODAS AS LINHAS JUNTAS, DUAS VEZES POR BLOCO. UM BLOCO DURA CERCA DE 10 MINUTOS."
+      "pt": "O REGISTRO JULGA TODAS AS LINHAS JUNTAS, DUAS VEZES POR BLOCO. UM BLOCO DURA CERCA DE 10 MINUTOS.",
+      "it": "IL REGISTRO GIUDICA TUTTE LE RIGHE INSIEME, DUE VOLTE PER BLOCCO. UN BLOCCO DURA CIRCA 10 MINUTI."
     },
     "actaReady": {
       "en": "THESE WALLETS ARE ALL CLOSED. THE ACTA IS WAITING: RUN ACTA.",
       "ru": "ЭТИ КОШЕЛЬКИ ЗАКРЫТЫ. АКТ ЖДЁТ: КОМАНДА ACTA.",
-      "es": "ESTAS CARTERAS ESTÁN CERRADAS. EL ACTA ESPERA: USA ACTA.",
-      "pt": "ESTAS CARTEIRAS ESTÃO FECHADAS. A ATA ESPERA: USE ACTA."
+      "es": "ESTAS BILLETERAS ESTÁN CERRADAS. EL ACTA ESPERA: USÁ ACTA.",
+      "pt": "ESTAS CARTEIRAS ESTÃO FECHADAS. A ATA ESPERA: USE ACTA.",
+      "it": "QUESTI WALLET SONO TUTTI CHIUSI. L'ACTA TI ASPETTA: ESEGUI ACTA."
     },
     "txlogWhole": {
       "en": "{count} TX(s), NEWEST FIRST. THIS IS THE WHOLE HISTORY: THE LAST LINE IS THE FIRST MOVEMENT.",
       "ru": "ТРАНЗАКЦИЙ: {count}, НОВЫЕ СВЕРХУ. ЭТО ВСЯ ИСТОРИЯ: ПОСЛЕДНЯЯ СТРОКА — ПЕРВОЕ ДВИЖЕНИЕ.",
       "es": "{count} TX, LAS NUEVAS PRIMERO. ES TODA LA HISTORIA: LA ÚLTIMA LÍNEA ES EL PRIMER MOVIMIENTO.",
-      "pt": "{count} TX, AS NOVAS PRIMEIRO. É TODA A HISTÓRIA: A ÚLTIMA LINHA É O PRIMEIRO MOVIMENTO."
+      "pt": "{count} TX, AS NOVAS PRIMEIRO. É TODA A HISTÓRIA: A ÚLTIMA LINHA É O PRIMEIRO MOVIMENTO.",
+      "it": "{count} TX, DALLA PIÙ RECENTE. QUESTA È TUTTA LA STORIA: L'ULTIMA RIGA È IL PRIMO MOVIMENTO."
     },
     "txlogPartial": {
       "en": "{count} TX(s), NEWEST FIRST. THE FIRST MOVEMENT MAY BE OLDER THAN THIS LIST; THE EXPLORER PANEL PAGES FURTHER.",
       "ru": "ТРАНЗАКЦИЙ: {count}, НОВЫЕ СВЕРХУ. БОЛЕЕ РАННИЕ ДВИЖЕНИЯ МОГУТ БЫТЬ СТАРШЕ ЭТОГО СПИСКА; ПАНЕЛЬ ЭКСПЛОРЕРА ЛИСТАЕТ ИХ.",
       "es": "{count} TX, LAS NUEVAS PRIMERO. PUEDE HABER MOVIMIENTOS ANTERIORES; EL EXPLORADOR LOS PAGINA.",
-      "pt": "{count} TX, AS NOVAS PRIMEIRO. PODE HAVER MOVIMENTOS ANTERIORES; O EXPLORADOR OS PAGINA."
+      "pt": "{count} TX, AS NOVAS PRIMEIRO. PODE HAVER MOVIMENTOS ANTERIORES; O EXPLORADOR OS PAGINA.",
+      "it": "{count} TX, DALLA PIÙ RECENTE. IL PRIMO MOVIMENTO PUÒ ESSERE PIÙ VECCHIO DI QUESTO ELENCO; IL PANNELLO EXPLORER VA PIÙ INDIETRO."
     },
     "actEnd": {
       "en": "THE SECOND ACT ENDS HERE. THE NEXT ONE IS NOT WRITTEN YET.",
       "ru": "ЗДЕСЬ ВТОРОЙ АКТ ЗАКАНЧИВАЕТСЯ. СЛЕДУЮЩИЙ ЕЩЁ НЕ НАПИСАН.",
       "es": "AQUÍ TERMINA EL SEGUNDO ACTO. EL SIGUIENTE AÚN NO ESTÁ ESCRITO.",
-      "pt": "AQUI TERMINA O SEGUNDO ATO. O PRÓXIMO AINDA NÃO FOI ESCRITO."
+      "pt": "AQUI TERMINA O SEGUNDO ATO. O PRÓXIMO AINDA NÃO FOI ESCRITO.",
+      "it": "IL SECONDO ATTO FINISCE QUI. IL PROSSIMO NON È ANCORA SCRITTO."
     },
     "askUsage": {
       "en": "USAGE: ASK <who> <word>  ·  WHO: {who}",
       "ru": "ФОРМАТ: ASK <кто> <слово>  ·  КТО: {who}",
       "es": "USO: ASK <quién> <palabra>  ·  QUIÉN: {who}",
-      "pt": "USO: ASK <quem> <palavra>  ·  QUEM: {who}"
+      "pt": "USO: ASK <quem> <palavra>  ·  QUEM: {who}",
+      "it": "USO: ASK <chi> <parola>  ·  CHI: {who}"
     },
     "askClosed": {
       "en": "NOBODY TO ASK YET. FILE THE ACTA FIRST.",
       "ru": "СПРАШИВАТЬ ПОКА НЕКОГО. СНАЧАЛА ПОДАЙТЕ АКТ.",
-      "es": "AÚN NO HAY A QUIÉN PREGUNTAR. PRESENTA EL ACTA.",
-      "pt": "AINDA NÃO HÁ A QUEM PERGUNTAR. APRESENTE A ATA."
+      "es": "AÚN NO HAY A QUIÉN PREGUNTAR. PRESENTÁ EL ACTA.",
+      "pt": "AINDA NÃO HÁ A QUEM PERGUNTAR. APRESENTE A ATA.",
+      "it": "ANCORA NESSUNO A CUI CHIEDERE. PRIMA DEPOSITA L'ACTA."
     },
     "askUnknown": {
       "en": "NO WITNESS CALLED {who}.",
       "ru": "НЕТ СВИДЕТЕЛЯ {who}.",
       "es": "NO HAY TESTIGO LLAMADO {who}.",
-      "pt": "NÃO HÁ TESTEMUNHA CHAMADA {who}."
+      "pt": "NÃO HÁ TESTEMUNHA CHAMADA {who}.",
+      "it": "NESSUN TESTIMONE DI NOME {who}."
     },
     "newWord": {
       "en": "NEW WORD TO ASK ABOUT: {word}",
       "ru": "НОВОЕ СЛОВО ДЛЯ ВОПРОСА: {word}",
       "es": "NUEVA PALABRA PARA PREGUNTAR: {word}",
-      "pt": "NOVA PALAVRA PARA PERGUNTAR: {word}"
+      "pt": "NOVA PALAVRA PARA PERGUNTAR: {word}",
+      "it": "NUOVA PAROLA SU CUI CHIEDERE: {word}"
     },
     "citeUsage": {
       "en": "USAGE: CITE <who> <paper number>. CITE <who> ASKS WHAT THEY WOULD ANSWER TO.",
       "ru": "ФОРМАТ: CITE <кто> <номер листа>. CITE <кто> СПРОСИТ, НА ЧТО СВИДЕТЕЛЬ ОТВЕТИТ.",
       "es": "USO: CITE <quién> <número de papel>. CITE <quién> PREGUNTA A QUÉ RESPONDERÍA.",
-      "pt": "USO: CITE <quem> <número do papel>. CITE <quem> PERGUNTA A QUE RESPONDERIA."
+      "pt": "USO: CITE <quem> <número do papel>. CITE <quem> PERGUNTA A QUE RESPONDERIA.",
+      "it": "USO: CITE <chi> <numero del foglio>. CITE <chi> CHIEDE A CHE COSA RISPONDEREBBE."
     },
     "citeNothing": {
       "en": "{who} READS IT AND HANDS IT BACK.",
       "ru": "{who}: ЧИТАЕТ И ВОЗВРАЩАЕТ.",
       "es": "{who} LO LEE Y LO DEVUELVE.",
-      "pt": "{who} LÊ E DEVOLVE."
+      "pt": "{who} LÊ E DEVOLVE.",
+      "it": "{who} LO LEGGE E LO RESTITUISCE."
     },
     "sendTitle": {
       "en": "ERRANDS // ONE AT A TIME",
       "ru": "ПОРУЧЕНИЯ // ПО ОДНОМУ ЗА РАЗ",
       "es": "RECADOS // UNO A LA VEZ",
-      "pt": "RECADOS // UM DE CADA VEZ"
+      "pt": "RECADOS // UM DE CADA VEZ",
+      "it": "COMMISSIONI // UNA ALLA VOLTA"
     },
     "sendUsage": {
       "en": "SEND <errand> · SEND NOW brings him back at once: one favour, and the sluice it opens raises the water by {blocks} blocks",
       "ru": "SEND <поручение> · SEND NOW вернёт его сразу: один долг, а открытый шлюз поднимет воду на блоков: {blocks}",
       "es": "SEND <recado> · SEND NOW lo trae de inmediato: un favor, y la esclusa que abre sube el agua {blocks} bloques",
-      "pt": "SEND <recado> · SEND NOW o traz de imediato: um favor, e a eclusa que abre sobe a água {blocks} blocos"
+      "pt": "SEND <recado> · SEND NOW o traz de imediato: um favor, e a eclusa que abre sobe a água {blocks} blocos",
+      "it": "SEND <commissione> · SEND NOW lo richiama subito: un favore, e la chiusa che apre alza l'acqua di {blocks} blocchi"
     },
     "sendBusy": {
       "en": "LALO IS OUT: {label}. BACK IN ABOUT {blocks} BLOCK(S). SEND NOW COSTS A FAVOUR AND RAISES THE WATER.",
       "ru": "ЛАЛО В ПУТИ: {label}. ВЕРНЁТСЯ ПРИМЕРНО ЧЕРЕЗ БЛОКОВ: {blocks}. SEND NOW СТОИТ ДОЛГА И ПОДНИМАЕТ ВОДУ.",
       "es": "LALO ESTÁ FUERA: {label}. VUELVE EN UNOS {blocks} BLOQUES. SEND NOW CUESTA UN FAVOR Y SUBE EL AGUA.",
-      "pt": "LALO ESTÁ FORA: {label}. VOLTA EM CERCA DE {blocks} BLOCOS. SEND NOW CUSTA UM FAVOR E SOBE A ÁGUA."
+      "pt": "LALO ESTÁ FORA: {label}. VOLTA EM CERCA DE {blocks} BLOCOS. SEND NOW CUSTA UM FAVOR E SOBE A ÁGUA.",
+      "it": "LALO È FUORI: {label}. DI RITORNO TRA CIRCA {blocks} BLOCCO/I. SEND NOW COSTA UN FAVORE E ALZA L'ACQUA."
     },
     "sendIdle": {
       "en": "LALO IS NOT OUT.",
       "ru": "ЛАЛО НИКУДА НЕ УЕХАЛ.",
       "es": "LALO NO ESTÁ FUERA.",
-      "pt": "LALO NÃO ESTÁ FORA."
+      "pt": "LALO NÃO ESTÁ FORA.",
+      "it": "LALO NON È FUORI."
     },
     "sendUnknown": {
       "en": "NO SUCH ERRAND: {id}",
       "ru": "НЕТ ТАКОГО ПОРУЧЕНИЯ: {id}",
       "es": "NO EXISTE ESE RECADO: {id}",
-      "pt": "ESSE RECADO NÃO EXISTE: {id}"
+      "pt": "ESSE RECADO NÃO EXISTE: {id}",
+      "it": "NESSUNA COMMISSIONE CON QUESTO NOME: {id}"
     },
     "sendDone": {
       "en": "ALREADY DONE: {label}",
       "ru": "УЖЕ СДЕЛАНО: {label}",
       "es": "YA HECHO: {label}",
-      "pt": "JÁ FEITO: {label}"
+      "pt": "JÁ FEITO: {label}",
+      "it": "GIÀ FATTA: {label}"
     },
     "sendFlooded": {
       "en": "THE WATER GOT THERE FIRST: {label}",
       "ru": "ВОДА УСПЕЛА РАНЬШЕ: {label}",
       "es": "EL AGUA LLEGÓ ANTES: {label}",
-      "pt": "A ÁGUA CHEGOU ANTES: {label}"
+      "pt": "A ÁGUA CHEGOU ANTES: {label}",
+      "it": "L'ACQUA È ARRIVATA PRIMA: {label}"
     },
     "sendBack": {
       "en": "LALO IS BACK.",
       "ru": "ЛАЛО ВЕРНУЛСЯ.",
-      "es": "LALO HA VUELTO.",
-      "pt": "LALO VOLTOU."
+      "es": "LALO VOLVIÓ.",
+      "pt": "LALO VOLTOU.",
+      "it": "LALO È TORNATO."
     },
     "statusOpen": {
       "en": "open",
       "ru": "доступно",
       "es": "disponible",
-      "pt": "disponível"
+      "pt": "disponível",
+      "it": "aperta"
     },
     "statusDone": {
       "en": "done",
       "ru": "сделано",
       "es": "hecho",
-      "pt": "feito"
+      "pt": "feito",
+      "it": "fatta"
     },
     "statusFlooded": {
       "en": "flooded",
       "ru": "затоплено",
       "es": "inundado",
-      "pt": "inundado"
+      "pt": "inundado",
+      "it": "allagata"
     },
     "statusOut": {
       "en": "Lalo is out",
       "ru": "Лало в пути",
       "es": "Lalo fuera",
-      "pt": "Lalo fora"
+      "pt": "Lalo fora",
+      "it": "Lalo è fuori"
     },
     "noteUsage": {
       "en": "NOTE <text> KEEPS A LINE. NOTE ALONE LISTS THEM.",
       "ru": "NOTE <текст> ЗАПИШЕТ СТРОКУ. NOTE БЕЗ ТЕКСТА ПОКАЖЕТ ВСЕ.",
       "es": "NOTE <texto> GUARDA UNA LÍNEA. NOTE SOLO LAS LISTA.",
-      "pt": "NOTE <texto> GUARDA UMA LINHA. NOTE SOZINHO AS LISTA."
+      "pt": "NOTE <texto> GUARDA UMA LINHA. NOTE SOZINHO AS LISTA.",
+      "it": "NOTE <testo> CONSERVA UNA RIGA. NOTE DA SOLO LE ELENCA."
     },
     "noteSaved": {
       "en": "NOTED. {count} IN ALL.",
       "ru": "ЗАПИСАНО. ВСЕГО: {count}.",
       "es": "ANOTADO. {count} EN TOTAL.",
-      "pt": "ANOTADO. {count} NO TOTAL."
+      "pt": "ANOTADO. {count} NO TOTAL.",
+      "it": "ANNOTATO. {count} IN TUTTO."
     },
     "noteEmpty": {
       "en": "NO NOTES.",
       "ru": "ЗАМЕТОК НЕТ.",
       "es": "SIN NOTAS.",
-      "pt": "SEM NOTAS."
+      "pt": "SEM NOTAS.",
+      "it": "NESSUNA NOTA."
     },
     "panelWitness": {
       "en": "Ask a witness",
       "ru": "Спросить свидетеля",
       "es": "Preguntar a un testigo",
-      "pt": "Perguntar a uma testemunha"
+      "pt": "Perguntar a uma testemunha",
+      "it": "Interroga un testimone"
     },
     "panelWord": {
       "en": "a word from the papers",
       "ru": "слово с листа",
       "es": "una palabra de los papeles",
-      "pt": "uma palavra dos papéis"
+      "pt": "uma palavra dos papéis",
+      "it": "una parola delle carte"
     },
     "panelAsk": {
       "en": "Ask",
       "ru": "Спросить",
       "es": "Preguntar",
-      "pt": "Perguntar"
+      "pt": "Perguntar",
+      "it": "Chiedi"
     },
     "panelCite": {
       "en": "Show this paper",
       "ru": "Показать этот лист",
       "es": "Mostrar este papel",
-      "pt": "Mostrar este papel"
+      "pt": "Mostrar este papel",
+      "it": "Mostra questo foglio"
     },
     "panelErrands": {
       "en": "Errands",
       "ru": "Поручения",
       "es": "Recados",
-      "pt": "Recados"
+      "pt": "Recados",
+      "it": "Commissioni"
     },
     "panelSend": {
       "en": "Send Lalo",
       "ru": "Послать Лало",
       "es": "Enviar a Lalo",
-      "pt": "Enviar Lalo"
+      "pt": "Enviar Lalo",
+      "it": "Manda Lalo"
     },
     "panelCheck": {
       "en": "Is he back?",
       "ru": "Он вернулся?",
-      "es": "¿Ha vuelto?",
-      "pt": "Ele voltou?"
+      "es": "¿Volvió?",
+      "pt": "Ele voltou?",
+      "it": "È tornato?"
     },
     "panelPayNow": {
       "en": "Bring him back now (one favour, and the water rises)",
       "ru": "Вернуть сейчас (один долг, и вода поднимется)",
       "es": "Traerlo ahora (un favor, y sube el agua)",
-      "pt": "Trazê-lo agora (um favor, e a água sobe)"
+      "pt": "Trazê-lo agora (um favor, e a água sobe)",
+      "it": "Richiamalo subito (un favore, e l'acqua sale)"
     },
     "panelNotes": {
       "en": "Notes",
       "ru": "Заметки",
       "es": "Notas",
-      "pt": "Notas"
+      "pt": "Notas",
+      "it": "Note"
     },
     "panelNote": {
       "en": "a line for yourself",
       "ru": "строка для себя",
-      "es": "una línea para ti",
-      "pt": "uma linha para você"
+      "es": "una línea para vos",
+      "pt": "uma linha para você",
+      "it": "una riga per te"
     },
     "panelSave": {
       "en": "Keep",
       "ru": "Сохранить",
       "es": "Guardar",
-      "pt": "Guardar"
+      "pt": "Guardar",
+      "it": "Conserva"
     },
     "actaNeedsStatute": {
       "en": "THE REGISTRY WILL NOT TAKE THIS ACTA WITHOUT THE CAJA'S STATUTE. IT IS LOT 40: ASK LEVENE LOT, OR SEND STATUTE.",
       "ru": "КАНЦЕЛЯРИЯ НЕ ПРИМЕТ ЭТОТ АКТ БЕЗ УСТАВА CAJA. ЭТО ЛОТ 40: ASK LEVENE ЛОТ ИЛИ SEND STATUTE.",
       "es": "EL REGISTRO NO ADMITE ESTA ACTA SIN LOS ESTATUTOS DE LA CAJA. ES EL LOTE 40: ASK LEVENE LOT O SEND STATUTE.",
-      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. É O LOTE 40: ASK LEVENE LOT OU SEND STATUTE."
+      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. É O LOTE 40: ASK LEVENE LOT OU SEND STATUTE.",
+      "it": "IL REGISTRO NON ACCETTA QUESTA ACTA SENZA LO STATUTO DELLA CAJA. È IL LOTTO 40: ASK LEVENE LOTTO, O SEND STATUTE."
     },
     "reactionsHead": {
       "en": "COPIES WENT TO EVERY CLIENT YOU NAMED, RIGHT OR WRONG. THEIR REPLIES ARE NOT A VERDICT:",
       "ru": "КОПИИ УШЛИ ВСЕМ НАЗВАННЫМ ЗАКАЗЧИКАМ, ВЕРНО ИХ НАЗВАЛИ ИЛИ НЕТ. ИХ ОТВЕТЫ НЕ ВЕРДИКТ:",
       "es": "LAS COPIAS FUERON A CADA CLIENTE NOMBRADO, CON RAZÓN O SIN ELLA. SUS RESPUESTAS NO SON UN VEREDICTO:",
-      "pt": "AS CÓPIAS FORAM A CADA CLIENTE NOMEADO, COM RAZÃO OU NÃO. AS RESPOSTAS NÃO SÃO UM VEREDITO:"
+      "pt": "AS CÓPIAS FORAM A CADA CLIENTE NOMEADO, COM RAZÃO OU NÃO. AS RESPOSTAS NÃO SÃO UM VEREDITO:",
+      "it": "SONO PARTITE COPIE PER OGNI CLIENTE CHE HAI NOMINATO, A RAGIONE O A TORTO. LE LORO RISPOSTE NON SONO UN VERDETTO:"
     },
     "leveneRings": {
       "en": "THE TELEPHONE. LEVENE, ASKING WHETHER YOU HAVE A MOMENT. ASK LEVENE <WORD FROM A PAPER>.",
       "ru": "ТЕЛЕФОН. ЛЕВЕНЕ СПРАШИВАЕТ, ЕСТЬ ЛИ У ВАС МИНУТА. ASK LEVENE <СЛОВО С ЛИСТА>.",
-      "es": "EL TELÉFONO. LEVENE PREGUNTA SI TIENES UN MINUTO. ASK LEVENE <PALABRA DE UN PAPEL>.",
-      "pt": "O TELEFONE. LEVENE PERGUNTA SE VOCÊ TEM UM MINUTO. ASK LEVENE <PALAVRA DE UM PAPEL>."
+      "es": "EL TELÉFONO. LEVENE PREGUNTA SI TENÉS UN MINUTO. ASK LEVENE <PALABRA DE UN PAPEL>.",
+      "pt": "O TELEFONE. LEVENE PERGUNTA SE VOCÊ TEM UM MINUTO. ASK LEVENE <PALAVRA DE UM PAPEL>.",
+      "it": "IL TELEFONO. LEVENE, CHE CHIEDE SE HAI UN MOMENTO. ASK LEVENE <PAROLA DI UN FOGLIO>."
     },
     "papersNone": {
       "en": "NOTHING NEW IN THE FOLDER.",
       "ru": "В ПАПКЕ НИЧЕГО НОВОГО.",
       "es": "NADA NUEVO EN LA CARPETA.",
-      "pt": "NADA DE NOVO NA PASTA."
+      "pt": "NADA DE NOVO NA PASTA.",
+      "it": "NIENTE DI NUOVO NELLA CARTELLA."
     },
     "knewIt": {
       "en": "lower case, no signature: you closed a wallet without opening its case. so you already knew what was on that list. and you signed anyway. i wondered who would.",
       "ru": "строчные буквы, без подписи: ты закрыл кошелёк, не открывая его дела. значит, ты уже знал, что есть в этом списке. и всё равно подписал. мне было интересно, кто так сделает.",
-      "es": "minúsculas, sin firma: cerraste una cartera sin abrir su caso. entonces ya sabías lo que hay en esa lista. y firmaste igual. me preguntaba quién lo haría.",
-      "pt": "minúsculas, sem assinatura: você fechou uma carteira sem abrir o caso. então já sabia o que há nessa lista. e assinou mesmo assim. eu me perguntava quem faria isso."
+      "es": "minúsculas, sin firma: cerraste una billetera sin abrir su caso. entonces ya sabías lo que hay en esa lista. y firmaste igual. me preguntaba quién lo haría.",
+      "pt": "minúsculas, sem assinatura: você fechou uma carteira sem abrir o caso. então já sabia o que há nessa lista. e assinou mesmo assim. eu me perguntava quem faria isso.",
+      "it": "minuscole, nessuna firma: hai chiuso un wallet senza aprirne il caso. quindi sapevi già che cosa c'era in quella lista. e hai firmato lo stesso. mi chiedevo chi l'avrebbe fatto."
     },
     "rushCost": {
       "en": "THEY OPENED A SLUICE TO LET THE BOAT THROUGH. THE WATER WENT DOWNSTREAM.",
       "ru": "РАДИ ЛОДКИ ОТКРЫЛИ ШЛЮЗ. ВОДА УШЛА ВНИЗ ПО ТЕЧЕНИЮ.",
       "es": "ABRIERON UNA ESCLUSA PARA DEJAR PASAR EL BOTE. EL AGUA BAJÓ RÍO ABAJO.",
-      "pt": "ABRIRAM UMA ECLUSA PARA A BARCA PASSAR. A ÁGUA DESCEU O RIO."
+      "pt": "ABRIRAM UMA ECLUSA PARA A BARCA PASSAR. A ÁGUA DESCEU O RIO.",
+      "it": "HANNO APERTO UNA CHIUSA PER FAR PASSARE LA BARCA. L'ACQUA È ANDATA A VALLE."
     },
     "floodLeft": {
       "en": "the water reaches it in about {blocks} block(s), and then this errand is lost",
       "ru": "вода дойдёт примерно через блоков: {blocks}, и тогда это поручение пропадёт",
       "es": "el agua llega en unos {blocks} bloques, y entonces este recado se pierde",
-      "pt": "a água chega em cerca de {blocks} blocos, e então este recado se perde"
+      "pt": "a água chega em cerca de {blocks} blocos, e então este recado se perde",
+      "it": "l'acqua ci arriva tra circa {blocks} blocco/i, e allora questa commissione è persa"
     },
     "actaNeedsStatuteDead": {
       "en": "THE REGISTRY WILL NOT TAKE THIS ACTA WITHOUT THE CAJA'S STATUTE. LEVENE CANNOT HAND IT OVER NOW: SEND STATUTE.",
       "ru": "КАНЦЕЛЯРИЯ НЕ ПРИМЕТ ЭТОТ АКТ БЕЗ УСТАВА CAJA. ЛЕВЕНЕ ЕГО УЖЕ НЕ ОТДАСТ: SEND STATUTE.",
       "es": "EL REGISTRO NO ADMITE ESTA ACTA SIN LOS ESTATUTOS DE LA CAJA. LEVENE YA NO PUEDE DARLOS: SEND STATUTE.",
-      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. LEVENE JÁ NÃO PODE ENTREGÁ-LO: SEND STATUTE."
+      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. LEVENE JÁ NÃO PODE ENTREGÁ-LO: SEND STATUTE.",
+      "it": "IL REGISTRO NON ACCETTA QUESTA ACTA SENZA LO STATUTO DELLA CAJA. LEVENE NON PUÒ PIÙ CONSEGNARLO: SEND STATUTE."
     }
   },
   "acts": [
@@ -2519,7 +2949,8 @@ export const STORY = {
             "en": "renunciation of a share",
             "ru": "отказ от доли",
             "es": "renuncia a una parte",
-            "pt": "renúncia de cota"
+            "pt": "renúncia de cota",
+            "it": "rinuncia a una quota"
           }
         },
         {
@@ -2528,7 +2959,8 @@ export const STORY = {
             "en": "attestation of access",
             "ru": "заверение доступа",
             "es": "certificación de acceso",
-            "pt": "atestado de acesso"
+            "pt": "atestado de acesso",
+            "it": "attestazione di accesso"
           }
         },
         {
@@ -2537,7 +2969,8 @@ export const STORY = {
             "en": "death certificate",
             "ru": "справка о смерти",
             "es": "certificado de defunción",
-            "pt": "certidão de óbito"
+            "pt": "certidão de óbito",
+            "it": "certificato di morte"
           }
         },
         {
@@ -2546,7 +2979,8 @@ export const STORY = {
             "en": "auction lot",
             "ru": "лот на торгах",
             "es": "lote de remate",
-            "pt": "lote de leilão"
+            "pt": "lote de leilão",
+            "it": "lotto d'asta"
           }
         }
       ],
@@ -2569,6 +3003,9 @@ export const STORY = {
               "os papéis são assinados com pessoas, não com carteiras.",
               "book <página>:<linha> abre uma linha. procure a palavra dessa linha nas suas frases.",
               "quando achar a frase, você tem a linha da ata."
+            ],
+            "it": [
+              "le carte sono firmate con le persone, non con i wallet. book <pagina>:<riga> apre una riga. cerca la parola di quella riga nelle tue frasi. quando ne hai una, hai la riga dell'acta."
             ]
           }
         },
@@ -2588,6 +3025,9 @@ export const STORY = {
             "pt": [
               "cada cliente tem sua letra. board <cliente> mostra o credo.",
               "compare o palavreado de cada folha com ele."
+            ],
+            "it": [
+              "ogni cliente ha la sua mano. board <cliente> ti mostra il suo credo. mettici accanto il linguaggio di ogni foglio."
             ]
           }
         },
@@ -2609,6 +3049,9 @@ export const STORY = {
               "a data a lápis não está no papel. está na cadeia.",
               "txlog <endereço> all lista cada movimento com a data. o primeiro fica embaixo.",
               "você só precisa do ano."
+            ],
+            "it": [
+              "la data a matita non è sulla carta. è sulla catena. txlog <indirizzo> all elenca ogni movimento con la sua data. il primo è in fondo. ti serve solo l'anno."
             ]
           }
         }
@@ -2760,6 +3203,16 @@ export const STORY = {
           "minúsculas, sem assinatura:",
           "bom. agora leia a carteira 3 pelos números: 5, 9, 17, 33, 65, 129.",
           "cada um é o anterior dobrado, tirando um. quem escolhe assim gosta de números."
+        ],
+        "it": [
+          "Tre fogli, tre righe del libro.",
+          "Il socio 1 è morto nel 1998, e ventitré anni dopo ha rinunciato alla sua quota per l'undicesima volta.",
+          "Il socio 1791 è morto nel dicembre 2001, e nel 2018 la sua firma è stata confrontata e confermata.",
+          "Il socio 515 è morto sulla carta dal 2022. Qualcuno l'ha visto vivo nel 2024.",
+          "Nessuno dei tre ha firmato niente. Tu sì: la tua perizia è agli atti sotto ognuno di questi wallet.",
+          "",
+          "minuscole, nessuna firma:",
+          "bene. adesso leggi il wallet 3 per numeri: 5, 9, 17, 33, 65, 129. ognuno è il precedente raddoppiato, meno uno. chi sceglie così ama i numeri."
         ]
       },
       "id": 1
@@ -2780,7 +3233,8 @@ export const STORY = {
             "en": "acceptance of title",
             "ru": "принятие права",
             "es": "aceptación de título",
-            "pt": "aceite de título"
+            "pt": "aceite de título",
+            "it": "accettazione del titolo"
           }
         },
         {
@@ -2789,7 +3243,8 @@ export const STORY = {
             "en": "energy contract",
             "ru": "энергетический контракт",
             "es": "contrato de energía",
-            "pt": "contrato de energia"
+            "pt": "contrato de energia",
+            "it": "contratto energetico"
           }
         },
         {
@@ -2798,7 +3253,8 @@ export const STORY = {
             "en": "custody release",
             "ru": "выдача из хранения",
             "es": "liberación de custodia",
-            "pt": "liberação de custódia"
+            "pt": "liberação de custódia",
+            "it": "svincolo della custodia"
           }
         },
         {
@@ -2807,7 +3263,8 @@ export const STORY = {
             "en": "auction lot",
             "ru": "лот на торгах",
             "es": "lote de remate",
-            "pt": "lote de leilão"
+            "pt": "lote de leilão",
+            "it": "lotto d'asta"
           }
         },
         {
@@ -2816,7 +3273,8 @@ export const STORY = {
             "en": "insurance claim",
             "ru": "страховое требование",
             "es": "reclamo de seguro",
-            "pt": "aviso de sinistro"
+            "pt": "aviso de sinistro",
+            "it": "denuncia di sinistro"
           }
         }
       ],
@@ -2843,6 +3301,11 @@ export const STORY = {
               "abra a primeira linha do livro e a última, e conte quantas vezes cada uma assina.",
               "ponha as duas frases lado a lado. uma folha é assinada por uma linha, a linha é uma palavra,",
               "e a palavra está em uma frase que você já tem."
+            ],
+            "it": [
+              "apri la prima riga del libro e l'ultima, e conta quante volte firma ciascuna.",
+              "metti le due frasi una accanto all'altra. un foglio è firmato da una riga, la riga è una parola,",
+              "e la parola è in una frase che hai già."
             ]
           }
         },
@@ -2872,6 +3335,12 @@ export const STORY = {
               "ele morreu muito antes daquele contrato. o livro não discute.",
               "ache a letra como antes, board <cliente>. uma fala em lotes e avaliações. uma lê do fim.",
               "uma conta o atraso de um sinal."
+            ],
+            "it": [
+              "una parola sta in due frasi. una sola. book thank.",
+              "lui è morto molto prima di quel contratto. il libro non discute.",
+              "trova la mano come prima, board <cliente>. uno parla per lotti e perizie. uno legge dal fondo.",
+              "uno conta il ritardo di un segnale."
             ]
           }
         },
@@ -2899,6 +3368,11 @@ export const STORY = {
               "duas folhas são datadas pela carteira todos uns: uma pelo endereço native, outra pelo legacy.",
               "a terceira é datada pela moagem. txlog <endereço> all, e o primeiro movimento fica embaixo.",
               "você só precisa do ano."
+            ],
+            "it": [
+              "due fogli sono datati dal wallet tutti uno: uno dal suo indirizzo native, uno dal suo legacy.",
+              "il terzo è datato da churn. txlog <indirizzo> all, e il primo movimento è in fondo.",
+              "ti serve solo l'anno."
             ]
           }
         }
@@ -3118,6 +3592,29 @@ export const STORY = {
           "ninguém precisava das suas mãos para aquelas carteiras. precisavam do seu juramento.",
           "pergunte quem contrata uma testemunha honesta na semana em que o papel se afoga.",
           "a sétima já está paga. foi paga antes de contratarem você."
+        ],
+        "it": [
+          "Altri tre fogli, altre tre righe del libro.",
+          "Il socio 2048 ha accettato un trasferimento di titolo nel 2019, per l'undicesima volta.",
+          "Il socio 1 sta lasciando andare, undici volte di fila. Un libro, due capi.",
+          "Il socio 1791 è morto nel dicembre 2001, e nel 2019 ha stipulato quarant'anni di elettricità.",
+          "Il socio 327 ha custodito chiavi altrui per quarant'anni.",
+          "Nel 2023 la sua è stata svincolata, su richiesta.",
+          "Hai firmato sotto tutto questo. Un uomo che vendeva carta è morto, con il tuo numero nel fascicolo.",
+          "",
+          "Lalo entra senza sacchetto del pane. Ha un solo foglio stampato, e lo tiene per i bordi.",
+          "'Terminale della facoltà. Cercavo un'altra cosa.'",
+          "Una pagina pubblica dello standard: i vettori di prova con cui chi fa wallet si controlla.",
+          "Quella lista è pubblica dal 2013. Può leggerla chiunque.",
+          "Tutte e otto le tue frasi sono lì.",
+          "'Hai giurato di averle tirate fuori dalle carte di un morto', dice Lalo. Non finisce la frase.",
+          "",
+          "minuscole, nessuna firma:",
+          "cercalo da te. cerca il nome dello standard e le parole test vectors.",
+          "leggi soltanto. non scrivere mai una frase in una pagina che te la chiede.",
+          "a nessuno servivano le tue mani per quei wallet. serviva il tuo giuramento.",
+          "chiediti chi assume un testimone onesto nella settimana in cui la carta affoga.",
+          "il settimo è già pagato. era pagato prima che assumessero te."
         ]
       },
       "requires_paper": "statute"
@@ -3195,6 +3692,22 @@ export const STORY = {
       "'E um homem na Quintana diz que mandaram você escrever o nome dele.'",
       "'Ele não tá bravo. Só pediu pra eu descobrir que grafia você vai usar.'",
       "A porta bate atrás dele. Ele fecha porta do jeito que bate."
+    ],
+    "it": [
+      "ACCETTATA è ancora sullo schermo quando qualcuno prende la porta a calci due volte.",
+      "È il suo modo di bussare: ha le mani piene.",
+      "Un sacchetto del pane atterra sulla scrivania. Dentro, un altro sacchetto del pane. Dentro quello, carta.",
+      "'Non alzarti. Ti bagni e basta, e poi siamo in due.'",
+      "'Lalo Funes. Ventidue. Fattorino. Qualcuno ha pagato un mese in anticipo senza lasciare il nome,",
+      "perché d'ora in poi la carta bagnata qualcuno deve portarla. Da sola non cammina. Ho controllato.'",
+      "'Hai fatto tre righe. Il libro ne ha duemilaquarantotto. Io ho una bicicletta.'",
+      "'Mio nonno ti saluta. C'è anche lui, nel libro.",
+      "È anche morto, legalmente, da un martedì.'",
+      "'Sta bene. È in cucina. Ogni mese faccio la fila in banca per dimostrare il contrario.'",
+      "Posa una busta sopra i sacchetti con due dita, come se potesse mordere.",
+      "'E un signore di Quintana dice che ti hanno detto di scrivere il suo nome.'",
+      "'Non è arrabbiato. Mi ha chiesto di scoprire come lo scrivi.'",
+      "La porta sbatte alle sue spalle. Le porte le chiude come le bussa."
     ]
   },
   "witnesses": {
@@ -3203,7 +3716,8 @@ export const STORY = {
         "en": "Agustín Levene",
         "ru": "Агустин Левене",
         "es": "Agustín Levene",
-        "pt": "Agustín Levene"
+        "pt": "Agustín Levene",
+        "it": "Agustín Levene"
       },
       "intro": {
         "en": [
@@ -3224,6 +3738,10 @@ export const STORY = {
           "Recoleta. Atende no primeiro toque, como se já estivesse com o fone na mão.",
           "'Levene. Pergunte com palavras que o senhor já viu, operador.",
           "Pergunta sem procedência eu devolvo.'"
+        ],
+        "it": [
+          "Recoleta. Risponde al primo squillo, come se avesse già la cornetta in mano.",
+          "'Levene. Chieda con parole che ha visto, operatore. Le domande senza provenienza le rimando indietro.'"
         ]
       },
       "fallback": [
@@ -3240,6 +3758,9 @@ export const STORY = {
           ],
           "pt": [
             "Sem procedência, essa palavra. Traga algo de uma folha: um lote, uma linha, um formulário."
+          ],
+          "it": [
+            "Quella parola non ha provenienza. Mi porti qualcosa da un foglio: un lotto, una riga, un modulo."
           ]
         },
         {
@@ -3256,6 +3777,9 @@ export const STORY = {
           ],
           "pt": [
             "Atribuída ao senhor, e duvido. Tente o catálogo, o memorando ou meus sapatos. Todos tentam."
+          ],
+          "it": [
+            "Attribuita a lei, e ne dubito. Provi il catalogo, il promemoria, o le mie scarpe. Lo fanno tutti."
           ]
         },
         {
@@ -3270,6 +3794,9 @@ export const STORY = {
           ],
           "pt": [
             "Não avalio o que não vi. De que folha é isso? Leia para mim a palavra."
+          ],
+          "it": [
+            "Non stimo ciò che non ho visto. Da quale foglio viene? Mi legga la parola che c'è scritta."
           ]
         }
       ],
@@ -3286,6 +3813,9 @@ export const STORY = {
           ],
           "pt": [
             "A linha toca numa sala alagada. Ninguém atende."
+          ],
+          "it": [
+            "La linea squilla in una stanza allagata. Non risponde nessuno."
           ]
         },
         {
@@ -3300,6 +3830,9 @@ export const STORY = {
           ],
           "pt": [
             "A gravação da casa: 'Agustín Levene lamenta. Deixe sua estimativa após o sinal.'"
+          ],
+          "it": [
+            "La registrazione della casa: 'Agustín Levene è spiacente. Lasci una stima dopo il segnale.'"
           ]
         },
         {
@@ -3317,6 +3850,10 @@ export const STORY = {
           "pt": [
             "Toca por muito tempo. Alguém pagou a conta adiantado.",
             "Vai tocar até pararem."
+          ],
+          "it": [
+            "Squilla a lungo. Qualcuno ha pagato la bolletta in anticipo.",
+            "Squillerà finché non smetteranno."
           ]
         }
       ],
@@ -3344,7 +3881,12 @@ export const STORY = {
             "leilao",
             "leilões",
             "leiloes",
-            "leiloeiro"
+            "leiloeiro",
+            "asta",
+            "aste",
+            "cortile",
+            "quadri",
+            "banditore"
           ],
           "text": {
             "en": [
@@ -3366,8 +3908,14 @@ export const STORY = {
               "Uma sala, um pátio, doze catálogos. Vendo pinturas que ninguém viu",
               "para gente que ninguém conhece. É o último ofício honesto da cidade:",
               "todo mundo sabe exatamente o que não está levando."
+            ],
+            "it": [
+              "Una sala, un cortile, dodici cataloghi. Vendo quadri che nessuno ha visto",
+              "a persone che nessuno conosce. È l'ultimo mestiere onesto della città:",
+              "tutti sanno esattamente che cosa non stanno ricevendo."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -3389,7 +3937,10 @@ export const STORY = {
             "verbos",
             "memorando",
             "tabeliã",
-            "tabelia"
+            "tabelia",
+            "promemoria",
+            "notaia",
+            "verbi"
           ],
           "text": {
             "en": [
@@ -3407,8 +3958,13 @@ export const STORY = {
             "pt": [
               "Inés Rocamora. Escola da verdade. Só pinta o que está lá e deixa o resto de fora.",
               "Disse ao senhor que comprei e vendi. Comprei e vendi. Repare nos verbos que ela não usou."
+            ],
+            "it": [
+              "Inés Rocamora. Scuola della verità. Dipinge solo quello che c'è e tralascia il resto.",
+              "Le ha detto che ho comprato e venduto. È vero. Guardi i verbi che non ha usato."
             ]
-          }
+          },
+          "it_from": 19
         },
         {
           "keys": [
@@ -3429,7 +3985,12 @@ export const STORY = {
             "catalogo",
             "catálogos",
             "catalogos",
-            "tomo"
+            "tomo",
+            "lotto",
+            "lotti",
+            "statuto",
+            "cataloghi",
+            "volume"
           ],
           "text": {
             "en": [
@@ -3447,9 +4008,14 @@ export const STORY = {
             "pt": [
               "Lote 40. Vendi três vezes e ele sempre volta para casa. Eles leem, o senhor entende.",
               "Leve. Sob aprovação. Não, não me agradeça, já avaliei o seu agradecimento."
+            ],
+            "it": [
+              "Lotto 40. L'ho venduto tre volte e continua a tornare a casa. Lo leggono, capisce.",
+              "Lo prenda. In visione. No, non mi ringrazi, i suoi ringraziamenti li ho già stimati."
             ]
           },
-          "gives": "statute"
+          "gives": "statute",
+          "it_from": 18
         },
         {
           "keys": [
@@ -3465,7 +4031,10 @@ export const STORY = {
             "artículos",
             "articulos",
             "artigo",
-            "art"
+            "art",
+            "strumento",
+            "articolo",
+            "articoli"
           ],
           "text": {
             "en": [
@@ -3487,8 +4056,14 @@ export const STORY = {
               "Um instrumento antigo. Paga-se, sobrevive-se.",
               "Como forma, admiro: um só licitante, sem preço mínimo.",
               "Depois li o Artigo 8. Fui me sentar no pátio um pouco. De sapatos."
+            ],
+            "it": [
+              "Uno strumento antico. Si versa, si sopravvive agli altri.",
+              "Come forma la ammiro: resta un solo offerente, senza prezzo di riserva.",
+              "Poi ho letto l'articolo 8. Sono andato a sedermi un po' in cortile. Con le mie scarpe."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -3505,7 +4080,10 @@ export const STORY = {
             "espelho",
             "espelhos",
             "espelhada",
-            "espelhado"
+            "espelhado",
+            "specchio",
+            "coppia",
+            "accoppiata"
           ],
           "text": {
             "en": [
@@ -3526,8 +4104,14 @@ export const STORY = {
               "O senhor já pôs lado a lado? A primeira linha larga onze vezes.",
               "A última pega onze vezes.",
               "No meu ofício isso é um par casado, e cobramos o dobro."
+            ],
+            "it": [
+              "Li ha messi uno accanto all'altro? La prima riga lascia andare undici volte.",
+              "L'ultima riga prende undici volte.",
+              "Nel mio mestiere si chiama coppia, e si fa pagare il doppio."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -3545,7 +4129,11 @@ export const STORY = {
             "copia",
             "copias",
             "renúncia",
-            "renúncias"
+            "renúncias",
+            "rinuncia",
+            "rinunce",
+            "rinunciare",
+            "copie"
           ],
           "text": {
             "en": [
@@ -3563,8 +4151,13 @@ export const STORY = {
             "pt": [
               "Cópia onze de onze, de um homem que morreu no século passado. Já cataloguei",
               "coisas menos convincentes. Nunca de alguém tão determinado."
+            ],
+            "it": [
+              "Copia undici di undici, da un uomo morto nel secolo scorso. Ho catalogato",
+              "cose meno convincenti. Mai di qualcuno così ostinato."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -3600,7 +4193,15 @@ export const STORY = {
             "avaliação",
             "avaliacao",
             "avaliações",
-            "avaliacoes"
+            "avaliacoes",
+            "accettazione",
+            "titolo",
+            "titoli",
+            "ricevuta",
+            "trasferimento",
+            "perizia",
+            "modulo",
+            "moduli"
           ],
           "text": {
             "en": [
@@ -3618,8 +4219,13 @@ export const STORY = {
             "pt": [
               "O palavreado é meu. O formulário é da casa. Imprimo doze e não perco nenhum.",
               "Sim, já transferi título nele. Se havia lote é questão de atribuição."
+            ],
+            "it": [
+              "Quelle parole sono mie. Il modulo è della casa. Ne stampo dodici e non ne perdo nessuno.",
+              "Sì, con quello ho trasferito un titolo. Se ci fosse un lotto, è questione di attribuzione."
             ]
-          }
+          },
+          "it_from": 33
         },
         {
           "keys": [
@@ -3643,7 +4249,14 @@ export const STORY = {
             "contrapartida",
             "soma",
             "preço",
-            "preco"
+            "preco",
+            "soldi",
+            "denaro",
+            "corrispettivo",
+            "somma",
+            "cifre",
+            "prezzo",
+            "scommessa"
           ],
           "text": {
             "en": [
@@ -3661,8 +4274,13 @@ export const STORY = {
             "pt": [
               "A contrapartida. A soma. A cifra. A avaliação lançada. Tenho onze palavras para isso",
               "e as uso em rodízio. O rapaz acha que vai ganhar aquela aposta. Tem ouvido de moço."
+            ],
+            "it": [
+              "Il corrispettivo. La somma. La cifra. Il valore di perizia indicato. Ho undici parole",
+              "e le uso a rotazione. Il ragazzo crede che vincerà quella scommessa. Ha l'orecchio dei giovani."
             ]
-          }
+          },
+          "it_from": 21
         },
         {
           "keys": [
@@ -3674,7 +4292,9 @@ export const STORY = {
             "calzado",
             "31",
             "sapato",
-            "sapatos"
+            "sapatos",
+            "scarpe",
+            "scarpa"
           ],
           "text": {
             "en": [
@@ -3694,8 +4314,13 @@ export const STORY = {
               "Sangue de boi, forma feita à mão, mais velhos que o mensageiro.",
               "Sem ressalva: são a coisa em si.",
               "Há uma enchente nesta cidade. Pode levar o resto da Recoleta. Estes, não."
+            ],
+            "it": [
+              "Bordeaux, montate a mano, più vecchie del fattorino. Nessuna attribuzione: sono la cosa in sé.",
+              "In questa città c'è un'alluvione. Può prendersi il resto di Recoleta. Queste no."
             ]
-          }
+          },
+          "it_from": 9
         },
         {
           "keys": [
@@ -3720,7 +4345,14 @@ export const STORY = {
             "poroes",
             "embaixo",
             "escada",
-            "procedência"
+            "procedência",
+            "scantinato",
+            "scantinati",
+            "cantina",
+            "sotto",
+            "scala",
+            "scale",
+            "provenienza"
           ],
           "text": {
             "en": [
@@ -3741,8 +4373,14 @@ export const STORY = {
               "Lá embaixo é para a procedência. As coisas descem para adquirir um passado.",
               "Não piso naquela escada há anos. Tenho um homem para isso. Tinha um homem.",
               "Agora tenho água."
+            ],
+            "it": [
+              "Di sotto si va per la provenienza. Le cose scendono laggiù per procurarsi un passato.",
+              "Non metto piede su quella scala da anni. Ho un uomo apposta. Avevo un uomo.",
+              "Adesso ho l'acqua."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -3762,7 +4400,11 @@ export const STORY = {
             "martillo",
             "mensageiro",
             "rapaz",
-            "martelo"
+            "martelo",
+            "fattorino",
+            "ragazzo",
+            "stima",
+            "martello"
           ],
           "text": {
             "en": [
@@ -3781,8 +4423,13 @@ export const STORY = {
             "pt": [
               "Estimativa: em alta. Lê tábuas de maré por prazer e me disse que seguro o martelo errado,",
               "como alavanca. Perdi trinta anos de força no pulso. Ele tem razão. Não conte a ele."
+            ],
+            "it": [
+              "Stima: in rialzo. Legge le tavole delle maree per piacere e mi ha detto che impugno male il martello,",
+              "come leva. Ho sprecato trent'anni di forza nel polso. Ha ragione. Non glielo dica."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -3805,7 +4452,14 @@ export const STORY = {
             "reatribuído",
             "reatribuido",
             "quadro",
-            "board"
+            "board",
+            "operatore",
+            "operatori",
+            "contratto",
+            "contratti",
+            "riassegnato",
+            "bacheca",
+            "rivale"
           ],
           "text": {
             "en": [
@@ -3823,8 +4477,13 @@ export const STORY = {
             "pt": [
               "O senhor é o segundo operador a me perguntar isso nesta semana. Essa outra mão paga adiantado",
               "e não ri. Sem nome. Mas consegui uma estimativa: alta."
+            ],
+            "it": [
+              "È il secondo operatore che me lo chiede questa settimana. L'altro paga in anticipo",
+              "e non ride. Niente nome. Una stima l'ho avuta: alta."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -3853,7 +4512,12 @@ export const STORY = {
             "datas",
             "datado",
             "movimento",
-            "movimentos"
+            "movimentos",
+            "matita",
+            "datato",
+            "movimenti",
+            "indirizzo",
+            "monete"
           ],
           "text": {
             "en": [
@@ -3878,8 +4542,15 @@ export const STORY = {
               "Ninguém consegue antedatar as moedas de um estranho.",
               "Assim, todo mentiroso desta cidade agora diz a verdade sobre a hora. TXLOG.",
               "O mais antigo fica embaixo."
+            ],
+            "it": [
+              "Datato a matita, con un movimento su un indirizzo. Elegante.",
+              "Nessuno può retrodatare le monete di uno sconosciuto.",
+              "Così ogni bugiardo di questa città adesso dice la verità sull'ora. TXLOG.",
+              "Il più vecchio è in fondo."
             ]
-          }
+          },
+          "it_from": 26
         },
         {
           "keys": [
@@ -3900,7 +4571,13 @@ export const STORY = {
             "encomendar",
             "encomenda",
             "encomendado",
-            "encomendada"
+            "encomendada",
+            "ordinato",
+            "ordinata",
+            "ordine",
+            "ordini",
+            "clienti",
+            "committente"
           ],
           "text": {
             "en": [
@@ -3918,8 +4595,13 @@ export const STORY = {
             "pt": [
               "Encomendou? Eu disse o que vendi. Nunca me disseram para que servia.",
               "É assim que se conserva um martelo. Ninguém explica o prego."
+            ],
+            "it": [
+              "Ordinato? Le ho detto che cosa ho venduto. Nessuno mi ha mai detto a che cosa servisse.",
+              "È così che si tiene un martello. Nessuno gli spiega il chiodo."
             ]
-          }
+          },
+          "it_from": 18
         }
       ],
       "cite_nudge": {
@@ -3939,6 +4621,10 @@ export const STORY = {
         "pt": [
           "Belo papel. Não é lote meu, e não avalio o que não é meu.",
           "Mostre algo da minha quadra: um aceite, uma renúncia, ou o que aquela tabeliã escreveu de mim."
+        ],
+        "it": [
+          "Bella carta. Non è un mio lotto, e non stimo ciò che non è mio.",
+          "Mi mostri qualcosa passato sotto il mio martello: un'accettazione, una rinuncia, o quello che ha scritto di me quella notaia."
         ]
       }
     },
@@ -3947,7 +4633,8 @@ export const STORY = {
         "en": "Inés Rocamora",
         "ru": "Инес Рокамора",
         "es": "Inés Rocamora",
-        "pt": "Inés Rocamora"
+        "pt": "Inés Rocamora",
+        "it": "Inés Rocamora"
       },
       "intro": {
         "en": [
@@ -3969,6 +4656,11 @@ export const STORY = {
           "Reconquista, oitavo andar. Atende no segundo toque, exatamente.",
           "'Direi ao senhor o que posso atestar. Verá que é muito, e é um limite.'",
           "'Comece pelo que está no papel: meu memorando, o bombeamento, seus honorários.'"
+        ],
+        "it": [
+          "Reconquista, ottavo piano. Risponde al secondo squillo, esatto.",
+          "'Le dirò ciò che posso attestare. Scoprirà che è molto, e che è un limite.'",
+          "'Cominci da ciò che è scritto: il mio promemoria, il pompaggio, il suo onorario.'"
         ]
       },
       "fallback": [
@@ -3987,6 +4679,10 @@ export const STORY = {
           "pt": [
             "Posso atestar o que vi. Isso eu não vi.",
             "Pergunte sobre o memorando, o porão, os honorários."
+          ],
+          "it": [
+            "Posso attestare ciò che ho visto. Questo non l'ho visto.",
+            "Chieda del promemoria, dello scantinato, dell'onorario."
           ]
         },
         {
@@ -4001,6 +4697,9 @@ export const STORY = {
           ],
           "pt": [
             "Essa não é uma palavra a que eu possa responder sob juramento. Dê-me uma de uma folha."
+          ],
+          "it": [
+            "Non è una parola a cui possa rispondere sotto giuramento. Me ne dia una presa da un foglio."
           ]
         },
         {
@@ -4015,6 +4714,9 @@ export const STORY = {
           ],
           "pt": [
             "O senhor está me pedindo que adivinhe. Não adivinho. Ponha no papel e eu leio."
+          ],
+          "it": [
+            "Mi sta chiedendo di tirare a indovinare. Non lo faccio. Lo metta per iscritto e lo leggerò."
           ]
         }
       ],
@@ -4029,7 +4731,8 @@ export const STORY = {
             "memorándum",
             "memorandum",
             "nota",
-            "memorando"
+            "memorando",
+            "promemoria"
           ],
           "text": {
             "en": [
@@ -4047,8 +4750,13 @@ export const STORY = {
             "pt": [
               "Cada frase ali era verdadeira quando a escrevi.",
               "Ele comprava e vendia. Seus honorários teriam saído. Releia, se o senhor quiser."
+            ],
+            "it": [
+              "Ogni frase era vera quando l'ho scritta.",
+              "Ha comprato e ha venduto. Il suo onorario sarebbe stato accreditato. Lo rilegga, se vuole."
             ]
-          }
+          },
+          "it_from": 9
         },
         {
           "keys": [
@@ -4059,7 +4767,9 @@ export const STORY = {
             "agustin",
             "muerto",
             "muerte",
-            "leiloeiro"
+            "leiloeiro",
+            "morto",
+            "morte"
           ],
           "text": {
             "en": [
@@ -4073,6 +4783,9 @@ export const STORY = {
             ],
             "pt": [
               "Ele compra e vende. Isso está atestado."
+            ],
+            "it": [
+              "Compra e vende. Questo è attestato."
             ]
           },
           "after_found": {
@@ -4091,8 +4804,13 @@ export const STORY = {
             "pt": [
               "Ele está morto. Li a certidão, e ela está exata.",
               "Não sei quem o matou."
+            ],
+            "it": [
+              "È morto. Ho letto il certificato, ed è esatto.",
+              "Non so chi l'abbia ucciso."
             ]
-          }
+          },
+          "it_from": 8
         },
         {
           "keys": [
@@ -4120,7 +4838,14 @@ export const STORY = {
             "porão",
             "porao",
             "água",
-            "enchente"
+            "enchente",
+            "scantinato",
+            "scantinati",
+            "alluvione",
+            "allagamento",
+            "acqua",
+            "protocollo",
+            "carta"
           ],
           "text": {
             "en": [
@@ -4138,8 +4863,13 @@ export const STORY = {
             "pt": [
               "O porão recebeu água na noite da sudestada. O protocolo em papel estava nele.",
               "Já não existe. Esses são os fatos que posso atestar."
+            ],
+            "it": [
+              "Lo scantinato si è allagato la notte della sudestada. Il protocollo cartaceo era lì.",
+              "Non c'è più. Questi sono i fatti che posso attestare."
             ]
-          }
+          },
+          "it_from": 25
         },
         {
           "keys": [
@@ -4157,7 +4887,12 @@ export const STORY = {
             "partes",
             "bombeamento",
             "bombeado",
-            "registro"
+            "registro",
+            "pompaggio",
+            "pompa",
+            "pompe",
+            "pompato",
+            "bagnato"
           ],
           "text": {
             "en": [
@@ -4171,9 +4906,13 @@ export const STORY = {
             ],
             "pt": [
               "O senhor pode ver o registro. Está exato. Pedi que fosse mantido com exatidão."
+            ],
+            "it": [
+              "Può vedere il registro. È esatto. Ho chiesto che fosse tenuto con esattezza."
             ]
           },
-          "gives": "pump-log"
+          "gives": "pump-log",
+          "it_from": 15
         },
         {
           "keys": [
@@ -4203,7 +4942,17 @@ export const STORY = {
             "apresentação",
             "apresentacao",
             "apresentações",
-            "apresentacoes"
+            "apresentacoes",
+            "respinta",
+            "respinte",
+            "respinto",
+            "respinti",
+            "rifiutata",
+            "entrata",
+            "entrate",
+            "pratica",
+            "pratiche",
+            "conservazione"
           ],
           "text": {
             "en": [
@@ -4221,9 +4970,14 @@ export const STORY = {
             "pt": [
               "Apresentações rejeitadas são guardadas. Todas. Isso está impresso, e ninguém lê.",
               "O senhor pode ver o livro de entradas."
+            ],
+            "it": [
+              "Le pratiche respinte vengono conservate. Tutte. È stampato, e nessuno lo legge.",
+              "Può vedere il registro delle entrate."
             ]
           },
-          "gives": "incoming-register"
+          "gives": "incoming-register",
+          "it_from": 27
         },
         {
           "keys": [
@@ -4239,7 +4993,11 @@ export const STORY = {
             "mentiras",
             "mensageiro",
             "chapéu",
-            "chapeu"
+            "chapeu",
+            "fattorino",
+            "cappello",
+            "bugia",
+            "bugie"
           ],
           "text": {
             "en": [
@@ -4257,8 +5015,13 @@ export const STORY = {
             "pt": [
               "Ele já me fez onze perguntas feitas para me pegar numa mentira.",
               "Perguntou se eu gostava do chapéu dele. Eu disse que era um chapéu."
+            ],
+            "it": [
+              "Mi ha fatto undici domande pensate per cogliermi in una bugia.",
+              "Mi ha chiesto se mi piacesse il suo cappello. Gli ho detto che era un cappello."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -4276,7 +5039,13 @@ export const STORY = {
             "opuesto",
             "contrato",
             "extremidade",
-            "oposta"
+            "oposta",
+            "energetico",
+            "elettricità",
+            "elettricita",
+            "utente",
+            "capo",
+            "opposto"
           ],
           "text": {
             "en": [
@@ -4294,8 +5063,13 @@ export const STORY = {
             "pt": [
               "Esse palavreado não é nosso. Não escrevemos a partir da extremidade oposta.",
               "Vi uma torre que escreve assim."
+            ],
+            "it": [
+              "Quelle parole non sono nostre. Noi non scriviamo dal capo opposto.",
+              "Ho visto una torre che lo fa."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -4319,7 +5093,12 @@ export const STORY = {
             "liberação",
             "liberacao",
             "chave",
-            "chaves"
+            "chaves",
+            "svincolo",
+            "chiave",
+            "chiavi",
+            "titolare",
+            "esperto"
           ],
           "text": {
             "en": [
@@ -4340,8 +5119,14 @@ export const STORY = {
               "Uma liberação exige uma só coisa: o parecer de um perito",
               "de que o titular controla a frase em arquivo.",
               "É aí que o senhor entra. É aí que o senhor entrou."
+            ],
+            "it": [
+              "Per uno svincolo serve una cosa sola: la perizia di un esperto che attesti",
+              "che il titolare controlla la frase agli atti.",
+              "È lì che entra in gioco lei. È lì che è entrato in gioco."
             ]
-          }
+          },
+          "it_from": 21
         },
         {
           "keys": [
@@ -4361,7 +5146,11 @@ export const STORY = {
             "honorário",
             "honorários",
             "taxa",
-            "pagamento"
+            "pagamento",
+            "onorario",
+            "ufficiale",
+            "tariffa",
+            "ricevuta"
           ],
           "text": {
             "en": [
@@ -4378,8 +5167,13 @@ export const STORY = {
             "pt": [
               "Foram pagos. Serão pagos. Na taxa oficial, em dia.",
               "Isso posso atestar sem ler."
+            ],
+            "it": [
+              "È stato accreditato. Sarà accreditato. Al cambio ufficiale, puntuale.",
+              "Questo posso attestarlo senza leggere."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -4402,7 +5196,13 @@ export const STORY = {
             "pareceres",
             "assinatura",
             "assinaturas",
-            "perito"
+            "perito",
+            "perizia",
+            "perizie",
+            "firme",
+            "dichiarazione",
+            "giurata",
+            "giuramento"
           ],
           "text": {
             "en": [
@@ -4423,8 +5223,14 @@ export const STORY = {
               "Um parecer é uma declaração juramentada de que uma frase foi recuperada",
               "dos papéis do falecido,",
               "por trabalho honesto. O senhor fez trabalho honesto. Eu o vi fazê-lo."
+            ],
+            "it": [
+              "Una perizia è una dichiarazione giurata che una frase è stata recuperata dalle carte",
+              "del defunto,",
+              "con un lavoro onesto. Il suo lavoro è stato onesto. L'ho vista lavorare."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -4447,7 +5253,13 @@ export const STORY = {
             "contratou",
             "contratado",
             "histórico",
-            "historico"
+            "historico",
+            "operatore",
+            "operatori",
+            "incaricata",
+            "incarico",
+            "assunto",
+            "precedenti"
           ],
           "text": {
             "en": [
@@ -4469,8 +5281,14 @@ export const STORY = {
               "Contratei o senhor porque os pareceres precisam ser assinados de novo",
               "e o senhor não tem histórico com este arquivo.",
               "O senhor perguntou por quê. Isso é uma resposta."
+            ],
+            "it": [
+              "L'ho incaricata perché le perizie vanno firmate di nuovo e lei non ha precedenti",
+              "con questo fascicolo.",
+              "Ha chiesto perché. Questa è una risposta."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -4489,7 +5307,11 @@ export const STORY = {
             "artículos",
             "articulos",
             "lot",
-            "lote"
+            "lote",
+            "statuto",
+            "articolo",
+            "articoli",
+            "lotto"
           ],
           "text": {
             "en": [
@@ -4503,8 +5325,12 @@ export const STORY = {
             ],
             "pt": [
               "Sim. Li. Já atestei documentos sob ele. É o que faz uma tabeliã."
+            ],
+            "it": [
+              "Sì. L'ho letto. Ho attestato documenti in base a quello. È ciò che fa un notaio."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -4521,7 +5347,13 @@ export const STORY = {
             "correta",
             "certo",
             "verdadeira",
-            "verdadeiro"
+            "verdadeiro",
+            "corretta",
+            "corretto",
+            "risposta",
+            "verità",
+            "verita",
+            "vero"
           ],
           "text": {
             "en": [
@@ -4537,8 +5369,12 @@ export const STORY = {
             "pt": [
               "O nome dele era a resposta correta para aquelas três linhas?",
               "O senhor me perguntou diretamente. Não."
+            ],
+            "it": [
+              "Il suo nome era la risposta corretta per quelle tre righe? Me lo chiede direttamente. No."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -4559,7 +5395,13 @@ export const STORY = {
             "guardado",
             "guarda",
             "pasta",
-            "pastas"
+            "pastas",
+            "conservate",
+            "conservata",
+            "conservati",
+            "conservare",
+            "cartella",
+            "cartelle"
           ],
           "text": {
             "en": [
@@ -4580,8 +5422,14 @@ export const STORY = {
               "Vão para as mesmas pastas que as demais.",
               "Quem tem acesso às pastas pode lê-las",
               "e levá-las aonde quiser. O senhor deve presumir que alguém o faz."
+            ],
+            "it": [
+              "Finiscono nelle stesse cartelle di tutte le altre.",
+              "Chiunque abbia accesso alle cartelle può leggerle,",
+              "e portarle dove vuole. Dia per scontato che qualcuno lo faccia."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -4608,7 +5456,15 @@ export const STORY = {
             "vizinho",
             "vizinhas",
             "vizinha",
-            "nível"
+            "nível",
+            "vicini",
+            "vicino",
+            "vicina",
+            "vicine",
+            "valvola",
+            "valvole",
+            "livello",
+            "centimetri"
           ],
           "text": {
             "en": [
@@ -4630,8 +5486,14 @@ export const STORY = {
               "Os vizinhos mediram trinta centímetros. Nós medimos dois metros e quarenta.",
               "A água busca o próprio nível, operador. Isso é física, e física eu posso atestar.",
               "De quem era a mão em qual válvula não é frase que direi por este telefone."
+            ],
+            "it": [
+              "I vicini hanno misurato trenta centimetri. Noi due metri e quaranta.",
+              "L'acqua trova da sé il proprio livello, operatore. È fisica, e la fisica posso attestarla.",
+              "Di chi fosse la mano su quale valvola non è una frase che dirò a questo telefono."
             ]
-          }
+          },
+          "it_from": 24
         }
       ],
       "cite_nudge": {
@@ -4656,6 +5518,11 @@ export const STORY = {
           "Mostre-me o que eu mesma escrevi, ou os números do meu porão,",
           "ou a regra do registro sobre apresentações rejeitadas.",
           "Para os dois últimos, o senhor terá de mandar o mensageiro. SEND pump-log, SEND register."
+        ],
+        "it": [
+          "Su quel foglio oggi non attesterò nulla.",
+          "Mi mostri ciò che ho scritto io, o le cifre del mio scantinato, o la regola del registro sulle pratiche respinte.",
+          "Per gli ultimi due dovrà mandare il fattorino: SEND pump-log, SEND register."
         ]
       }
     },
@@ -4664,7 +5531,8 @@ export const STORY = {
         "en": "Abel Funes",
         "ru": "Абель Фунес",
         "es": "Abel Funes",
-        "pt": "Abel Funes"
+        "pt": "Abel Funes",
+        "it": "Abel Funes"
       },
       "intro": {
         "en": [
@@ -4684,6 +5552,10 @@ export const STORY = {
           "Barracas, uma cozinha, uma chaleira. O menino segura o telefone. Há uma longa pausa.",
           "'Hein? Fala alto. Não, você não, o menino. Você eu ouvi.",
           "Linha 2038. Falecido. O que você quer?'"
+        ],
+        "it": [
+          "Barracas, una cucina, un bollitore. Il ragazzo tiene su il telefono. C'è una lunga pausa.",
+          "'Eh? Parla forte. No, non tu, il ragazzo. A te ti sento. Riga 2038. Deceduto. Che vuoi?'"
         ]
       },
       "fallback": [
@@ -4699,6 +5571,9 @@ export const STORY = {
           ],
           "pt": [
             "Hein? Desse lado sou surdo. Diz um nome do livro. Desses eu ouço."
+          ],
+          "it": [
+            "Eh? Da quella parte sono sordo. Dimmi un nome del libro. Quelli li sento."
           ]
         },
         {
@@ -4718,6 +5593,10 @@ export const STORY = {
           "pt": [
             "Quarenta anos de noites e ninguém me perguntou isso. Pergunta da tinta. Pergunta dos mortos.",
             "Esses eu conheço."
+          ],
+          "it": [
+            "Quarant'anni di notti e questo non me l'ha mai chiesto nessuno. Chiedi dell'inchiostro. Chiedi dei morti.",
+            "Li conosco."
           ]
         },
         {
@@ -4735,6 +5614,10 @@ export const STORY = {
           "pt": [
             "A chaleira está no fogo. Com a chaleira não te ouço. Não está no fogo.",
             "Tenta uma palavra de uma das suas folhas."
+          ],
+          "it": [
+            "Il bollitore è sul fuoco. Col bollitore non ti sento. Non è sul fuoco.",
+            "Prova con una parola di uno dei tuoi fogli."
           ]
         },
         {
@@ -4749,6 +5632,9 @@ export const STORY = {
           ],
           "pt": [
             "Isso é acima de um vigia. Abaixo de um vigia só tem o chão. Pergunta do chão."
+          ],
+          "it": [
+            "Questo sta sopra a un guardiano. Sotto a un guardiano c'è solo il pavimento. Chiedimi del pavimento."
           ]
         }
       ],
@@ -4770,7 +5656,11 @@ export const STORY = {
             "linea",
             "errado",
             "vigia",
-            "noturno"
+            "noturno",
+            "guardiano",
+            "guardiani",
+            "sbagliato",
+            "sbagliata"
           ],
           "text": {
             "en": [
@@ -4789,8 +5679,13 @@ export const STORY = {
             "pt": [
               "Linha 2038. A palavra é wrong. Errado. Pode rir. O menino riu aos seis anos e não parou mais.",
               "Posto por último numa frase pra fechar a conta dos outros. História de vigia noturno."
+            ],
+            "it": [
+              "Riga 2038. La parola è wrong, sbagliato. Dai. Il ragazzo ha riso a sei anni e non ha più smesso.",
+              "Messo ultimo in una frase per far tornare i conti di un altro. Storia di un guardiano notturno."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -4828,7 +5723,15 @@ export const STORY = {
             "certidão",
             "certidao",
             "viva",
-            "gás"
+            "gás",
+            "morti",
+            "deceduto",
+            "certificato",
+            "certificati",
+            "banca",
+            "bolletta",
+            "martedì",
+            "martedi"
           ],
           "text": {
             "en": [
@@ -4857,8 +5760,16 @@ export const STORY = {
               "Paguei. Ninguém vai dizer que morri devendo.",
               "O menino pega fila no banco com a minha fe de vida.",
               "Minha assinatura nunca bate. Coisa terrível, a idade."
+            ],
+            "it": [
+              "Sono morto da un martedì.",
+              "L'ho saputo dalla compagnia del gas: condoglianze e ultima bolletta.",
+              "L'ho pagata. Nessuno dirà che sono morto con dei debiti.",
+              "Il ragazzo fa la fila in banca con la mia fe de vida, il certificato che sono vivo.",
+              "La mia firma continua a non corrispondere. Brutta cosa, l'età."
             ]
-          }
+          },
+          "it_from": 35
         },
         {
           "keys": [
@@ -4890,7 +5801,14 @@ export const STORY = {
             "cópia",
             "copia",
             "meia-noite",
-            "meianoite"
+            "meianoite",
+            "inchiostro",
+            "notte",
+            "notti",
+            "carbone",
+            "mezzanotte",
+            "sottobicchiere",
+            "revisori"
           ],
           "text": {
             "en": [
@@ -4909,9 +5827,14 @@ export const STORY = {
               "A noite em que entrou a última linha? Eu estava dormindo.",
               "Está no meu relatório. Escrevi adiantado.",
               "Tem um carbono dessa página em algum lugar. Dá um bom porta-copo. Manda o menino buscar."
+            ],
+            "it": [
+              "La notte che hanno scritto l'ultima riga? Dormivo. È nel mio rapporto. L'ho scritto in anticipo.",
+              "C'è una copia carbone di quella pagina, da qualche parte. È un ottimo sottobicchiere. Fattela portare dal ragazzo."
             ]
           },
-          "gives": "page-128"
+          "gives": "page-128",
+          "it_from": 29
         },
         {
           "keys": [
@@ -4932,7 +5855,8 @@ export const STORY = {
             "dama",
             "final",
             "sócia",
-            "socia"
+            "socia",
+            "signora"
           ],
           "text": {
             "en": [
@@ -4955,8 +5879,14 @@ export const STORY = {
               "Um porto inteiro de nomes e termina em uma linha, como música que alguém cortou.",
               "Ela está no livro. Três semanas antes do fim, diz lá, e eu não discuto com livro.",
               "Eu estava na porta. É tudo que um vigia sabe de uma dama. Pergunta da tinta."
+            ],
+            "it": [
+              "Un porto intero di nomi, e finisce su una riga sola, come una canzone che qualcuno ha tagliato a metà.",
+              "Lei nel libro c'è. Tre settimane prima della fine, dice, e io con un libro non discuto.",
+              "Io ero alla porta. Di una signora, un guardiano sa solo questo. Chiedimi dell'inchiostro."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -4975,7 +5905,12 @@ export const STORY = {
             "luz",
             "obrigado",
             "tesoureiro",
-            "eletricidade"
+            "eletricidade",
+            "grazie",
+            "tesoriere",
+            "elettricità",
+            "elettricita",
+            "luce"
           ],
           "text": {
             "en": [
@@ -5000,8 +5935,14 @@ export const STORY = {
               "A palavra dele é thank.",
               "Obrigado, ninguém disse. Depois falaram bastante dele, quase sempre no papel.",
               "Ele assinou por eletricidade? Com o quê? Lia com a luz da escada. A minha luz."
+            ],
+            "it": [
+              "Héctor teneva i conti della Caja, e non ho mai visto nessun altro farli tornare. La sua parola è thank, grazie.",
+              "Non gliel'ha detto nessuno. Dopo, di lui ne hanno dette tante, quasi tutte per iscritto.",
+              "Ha firmato per l'elettricità? Con che cosa? Leggeva alla luce delle scale. La mia luce."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -5022,7 +5963,9 @@ export const STORY = {
             "doutor",
             "baralho",
             "cartão",
-            "cartao"
+            "cartao",
+            "infermiere",
+            "cartolina"
           ],
           "text": {
             "en": [
@@ -5052,8 +5995,15 @@ export const STORY = {
               "Ramiro me deve uma partida. No inverno passado chegou um cartão sem remetente,",
               "com uma mão perdedora desenhada. Morto não perde no baralho, só para.",
               "Não vá procurar. O menino foi."
+            ],
+            "it": [
+              "Mezzo libro mi deve partite di truco, ed è un registro migliore del loro.",
+              "Un uomo che ti deve ancora qualcosa e ancora litiga è vivo, qualunque cosa dica il timbro.",
+              "Ramiro mi deve una partita. L'inverno scorso è arrivata una cartolina senza mittente, con disegnata",
+              "una mano perdente. I morti a carte non perdono, smettono e basta. Non andarlo a cercare. Il ragazzo ci è andato."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -5079,7 +6029,12 @@ export const STORY = {
             "guarda-volumes",
             "volumes",
             "chave",
-            "chaves"
+            "chaves",
+            "bagagli",
+            "deposito",
+            "chiave",
+            "chiavi",
+            "stazione"
           ],
           "text": {
             "en": [
@@ -5097,8 +6052,13 @@ export const STORY = {
             "pt": [
               "Delia guardou chaves dos outros na estação por quarenta anos.",
               "Preferia comer uma a liberar. Quem assinou aquela folha nunca conheceu a Delia."
+            ],
+            "it": [
+              "Delia ha custodito le chiavi degli altri alla stazione per quarant'anni.",
+              "Prima di svincolarne una se la sarebbe mangiata. Chi ha firmato quel foglio non l'ha mai conosciuta."
             ]
-          }
+          },
+          "it_from": 23
         },
         {
           "keys": [
@@ -5116,7 +6076,11 @@ export const STORY = {
             "chiste",
             "rosa",
             "lamas",
-            "piada"
+            "piada",
+            "statuto",
+            "barzelletta",
+            "articolo",
+            "articoli"
           ],
           "text": {
             "en": [
@@ -5138,8 +6102,14 @@ export const STORY = {
               "Li quando assinei. Tudo. Vigia noturno, a gente tinha tempo.",
               "A gente achava graça. Você sobrevive a Rosa Lamas, fica com a parte dela de coisa nenhuma.",
               "Era uma piada que você pagava todo mês. Era uma boa piada."
+            ],
+            "it": [
+              "L'ho letto quando l'ho firmato. Tutto. Guardiano notturno, il tempo ce l'avevamo.",
+              "Ci faceva ridere. Se sopravvivi a Rosa Lamas, ti prendi la sua parte di niente.",
+              "Era una barzelletta che pagavi ogni mese. Era una bella barzelletta."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -5158,7 +6128,12 @@ export const STORY = {
             "menino",
             "neto",
             "mensageiro",
-            "chaleira"
+            "chaleira",
+            "ragazzo",
+            "nipote",
+            "fattorino",
+            "idraulica",
+            "bollitore"
           ],
           "text": {
             "en": [
@@ -5176,8 +6151,13 @@ export const STORY = {
             "pt": [
               "Reprovou duas vezes em hidráulica e corrige a minha chaleira. Ele tem razão sobre a chaleira.",
               "Conta pra ele e eu nego. Estou morto. Não me intimam."
+            ],
+            "it": [
+              "L'hanno bocciato due volte in idraulica e mi corregge il bollitore. Sul bollitore ha ragione.",
+              "Diglielo e io nego tutto. Sono morto. Non possono chiamarmi a testimoniare."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -5194,7 +6174,10 @@ export const STORY = {
             "silla",
             "leiloeiro",
             "cadeira",
-            "garrafa"
+            "garrafa",
+            "banditore",
+            "bottiglia",
+            "sedia"
           ],
           "text": {
             "en": [
@@ -5213,6 +6196,10 @@ export const STORY = {
             "pt": [
               "O leiloeiro veio quando eu morri. O único que veio. Trouxe uma garrafa e avaliou minha cadeira.",
               "É uma boa cadeira. Ele disse. Atribuída a uma cadeira, disse."
+            ],
+            "it": [
+              "Il banditore è venuto quando sono morto. L'unico. Ha portato una bottiglia e ha stimato la mia sedia.",
+              "È una buona sedia. L'ha detto lui. Attribuita a una sedia, ha detto."
             ]
           },
           "after_found": {
@@ -5231,8 +6218,13 @@ export const STORY = {
             "pt": [
               "Ele veio quando eu morri. Não teve enterro. Veio assim mesmo, com uma garrafa.",
               "Pra ele vai ter. Eu cuido disso. Morto tem tempo."
+            ],
+            "it": [
+              "È venuto quando sono morto. Il funerale non c'era. È venuto lo stesso, con una bottiglia.",
+              "Per lui ci sarà. Ci penso io. Ai morti il tempo non manca."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -5264,7 +6256,18 @@ export const STORY = {
             "água",
             "enchente",
             "porão",
-            "porao"
+            "porao",
+            "pompa",
+            "pompe",
+            "pompaggio",
+            "vicini",
+            "vicino",
+            "acqua",
+            "scantinato",
+            "scantinati",
+            "cantina",
+            "messa",
+            "alluvione"
           ],
           "text": {
             "en": [
@@ -5283,8 +6286,13 @@ export const STORY = {
             "pt": [
               "Quarenta anos vigiei água neste porto. Ela sobe uma rua toda de uma vez,",
               "todo porão na mesma hora, como gente indo à missa. Pergunta pro menino. Ele reprovou no exame."
+            ],
+            "it": [
+              "Quarant'anni ho guardato l'acqua in questo porto. Sale per una strada tutta insieme,",
+              "ogni cantina alla stessa ora, come la gente a messa. Chiedi al ragazzo. L'esame l'ha fallito."
             ]
-          }
+          },
+          "it_from": 29
         },
         {
           "keys": [
@@ -5301,7 +6309,10 @@ export const STORY = {
             "renunciar",
             "tranvía",
             "tranvia",
-            "renúncia"
+            "renúncia",
+            "rinuncia",
+            "rinunciare",
+            "tram"
           ],
           "text": {
             "en": [
@@ -5322,8 +6333,14 @@ export const STORY = {
               "Aurelio Cané, morto em noventa e oito, e ainda renunciando.",
               "Nunca cedeu lugar no bonde",
               "enquanto vivo. Onze vezes, é? Ia fazer pedirem doze."
+            ],
+            "it": [
+              "Aurelio Cané, morto nel novantotto, e ancora rinuncia.",
+              "Da vivo non ha mai ceduto un posto",
+              "sul tram. Undici volte, eh? Lui si sarebbe fatto pregare la dodicesima."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -5342,7 +6359,12 @@ export const STORY = {
             "lampada",
             "luminária",
             "luminaria",
-            "abajur"
+            "abajur",
+            "lampade",
+            "luce",
+            "accesa",
+            "stufa",
+            "chi"
           ],
           "text": {
             "en": [
@@ -5360,8 +6382,13 @@ export const STORY = {
             "pt": [
               "Uma lâmpada. Uma cadeira puxada. Um mata-borrão que foi pro fogão na manhã seguinte.",
               "Eu dou horas. Não dou gente. Pergunta quem e vai ver que fiquei surdo."
+            ],
+            "it": [
+              "Una lampada. Una sedia accostata. Una carta assorbente finita nella stufa la mattina dopo.",
+              "Io dico le ore. Non dico le persone. Chiedimi chi e scoprirai che sono diventato sordo."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -5377,7 +6404,12 @@ export const STORY = {
             "assinatura",
             "assinaturas",
             "fe de vida",
-            "vida"
+            "vida",
+            "firme",
+            "mano",
+            "calligrafia",
+            "vita",
+            "firmare"
           ],
           "text": {
             "en": [
@@ -5395,8 +6427,13 @@ export const STORY = {
             "pt": [
               "É uma boa assinatura. Tenho faz sessenta anos. O banco já viu cem vezes.",
               "Você leu o Artigo 8. Faz a conta. E não fala nada na frente do menino."
+            ],
+            "it": [
+              "È una buona firma. Ce l'ho da sessant'anni. La banca l'ha vista cento volte.",
+              "L'articolo 8 l'hai letto. Arrivaci da te. E davanti al ragazzo non dici niente."
             ]
-          }
+          },
+          "it_from": 13
         }
       ],
       "cite_nudge": {
@@ -5416,6 +6453,10 @@ export const STORY = {
         "pt": [
           "Sou vigia noturno, não tabelião. Isso não me diz nada.",
           "Mostra alguma coisa daquela noite, dos artigos, ou de um homem que os papéis dizem que morreu."
+        ],
+        "it": [
+          "Sono un guardiano notturno, non un notaio. Quello non mi dice niente.",
+          "Mostrami qualcosa su quella notte, sugli articoli, o su un uomo che le carte danno per morto."
         ]
       }
     },
@@ -5424,7 +6465,8 @@ export const STORY = {
         "en": "Lalo Funes",
         "ru": "Лало Фунес",
         "es": "Lalo Funes",
-        "pt": "Lalo Funes"
+        "pt": "Lalo Funes",
+        "it": "Lalo Funes"
       },
       "intro": {
         "en": [
@@ -5442,6 +6484,10 @@ export const STORY = {
         "pt": [
           "Ele está na escada, ou na porta, ou no telefone, debaixo de um toldo.",
           "'Pergunta. Eu carrego papel, não leio. Mentira, leio tudo, o caminho é longo.'"
+        ],
+        "it": [
+          "È sulle scale, o sulla porta, o al telefono da sotto una tenda.",
+          "'Chiedi. Io la carta la porto, non la leggo. È una bugia, la leggo tutta, la strada è lunga.'"
         ]
       },
       "fallback": [
@@ -5460,6 +6506,10 @@ export const STORY = {
           "pt": [
             "Isso não tá em nenhuma folha que eu trouxe. Me dá uma palavra de uma folha,",
             "ou manda um SEND que eu acho uma."
+          ],
+          "it": [
+            "Non era su nessun foglio che ho portato. Dammi una parola di un foglio,",
+            "o mandami da qualche parte con SEND e ne trovo una."
           ]
         },
         {
@@ -5474,6 +6524,9 @@ export const STORY = {
           ],
           "pt": [
             "Isso é com o meu avô, e ele vai fingir que não ouviu. ASK abel. Grita."
+          ],
+          "it": [
+            "Per quello ti serve mio nonno, e farà finta di non sentire. ASK abel. Urla."
           ]
         },
         {
@@ -5488,6 +6541,9 @@ export const STORY = {
           ],
           "pt": [
             "Nem ideia. Reprovei duas vezes em hidráulica, leva isso em conta. Pergunta algo com nome."
+          ],
+          "it": [
+            "Non ne ho idea. Mi hanno bocciato due volte in idraulica, regolati. Chiedimi una cosa con un nome sopra."
           ]
         }
       ],
@@ -5508,7 +6564,10 @@ export const STORY = {
             "hidraulica",
             "bici",
             "bicicleta",
-            "mensageiro"
+            "mensageiro",
+            "fattorino",
+            "idraulica",
+            "bicicletta"
           ],
           "text": {
             "en": [
@@ -5527,8 +6586,13 @@ export const STORY = {
               "Vinte e dois. Terceiro ano de hidráulica, segunda tentativa.",
               "Numa enchente, que meus professores",
               "chamam de oportunidade pedagógica e minha bicicleta chama de outra coisa."
+            ],
+            "it": [
+              "Ventidue. Terzo anno di idraulica, secondo tentativo. Durante un'alluvione, che i miei professori",
+              "chiamano un'occasione didattica e la mia bicicletta chiama in un altro modo."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -5553,7 +6617,11 @@ export const STORY = {
             "vovo",
             "cozinha",
             "fe de vida",
-            "assinatura"
+            "assinatura",
+            "nonno",
+            "cucina",
+            "banca",
+            "fila"
           ],
           "text": {
             "en": [
@@ -5580,8 +6648,15 @@ export const STORY = {
               "eu pego fila, o banco diz que a assinatura não confere.",
               "Ele assina feito quem tá sendo perseguido.",
               "Falei pra ele treinar. Ele diz que tá velho demais pra aprender o próprio nome."
+            ],
+            "it": [
+              "L'hanno certificato anni fa. Da allora, ogni mese, una fe de vida:",
+              "lui firma che è vivo,",
+              "io faccio la fila, la banca dice che la firma non corrisponde. Firma come uno che scappa.",
+              "Gli ho detto di esercitarsi. Dice che è troppo vecchio per imparare il suo nome."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -5614,7 +6689,13 @@ export const STORY = {
             "aposta",
             "apostas",
             "sanduíche",
-            "sanduiche"
+            "sanduiche",
+            "scarpe",
+            "scarpa",
+            "banditore",
+            "scommessa",
+            "panino",
+            "stima"
           ],
           "text": {
             "en": [
@@ -5639,6 +6720,12 @@ export const STORY = {
               "Perguntei quanto custa um sanduíche. Ele disse: 'Por quanto um sanduíche é transferido.'",
               "É gente boa.",
               "Não conta pra ele. Ia querer atribuição."
+            ],
+            "it": [
+              "Mi ha stimato nove. Poi dodici. La parola non la dice. Le ho provate tutte.",
+              "Gli ho chiesto quanto costa un panino. Ha detto: 'A quanto viene trasferito un panino.'",
+              "È un brav'uomo.",
+              "Non dirglielo. La vorrebbe attribuita."
             ]
           },
           "after_found": {
@@ -5657,8 +6744,13 @@ export const STORY = {
             "pt": [
               "Doze. Foi a última que vi. Achei que chegava a quinze até a Páscoa.",
               "Pergunta outra coisa."
+            ],
+            "it": [
+              "Dodici. È l'ultima che ho visto. Pensavo di arrivare a quindici per Pasqua.",
+              "Chiedimi altro."
             ]
-          }
+          },
+          "it_from": 30
         },
         {
           "keys": [
@@ -5675,7 +6767,11 @@ export const STORY = {
             "mentiras",
             "sombrero",
             "chapéu",
-            "chapeu"
+            "chapeu",
+            "notaia",
+            "bugia",
+            "bugie",
+            "cappello"
           ],
           "text": {
             "en": [
@@ -5693,8 +6789,13 @@ export const STORY = {
             "pt": [
               "Mantenho a conta das mentiras que peguei ela contando. Onze perguntas até agora.",
               "Segue zero. Perguntei se tava chovendo. Ela disse: 'Estava, quando olhei pela última vez.'"
+            ],
+            "it": [
+              "Tengo il conto delle bugie in cui l'ho colta. Undici domande finora.",
+              "Siamo ancora a zero. Le ho chiesto se pioveva. Ha detto: 'Pioveva l'ultima volta che ho guardato.'"
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -5722,7 +6823,10 @@ export const STORY = {
             "lápis",
             "lapis",
             "data",
-            "datas"
+            "datas",
+            "matita",
+            "anno",
+            "indirizzo"
           ],
           "text": {
             "en": [
@@ -5743,8 +6847,14 @@ export const STORY = {
               "A data não tá no papel. Esse é o truque todo.",
               "TXLOG <endereço> ALL, o mais antigo embaixo.",
               "Quem escreve isso vê as horas pelos estranhos. Eu faço igual, com ônibus."
+            ],
+            "it": [
+              "La data non è sulla carta. Il trucco è tutto lì.",
+              "TXLOG <indirizzo> ALL, il più vecchio in fondo.",
+              "Chi scrive questi fogli legge l'ora dagli sconosciuti. Io faccio lo stesso con gli autobus."
             ]
-          }
+          },
+          "it_from": 25
         },
         {
           "keys": [
@@ -5777,7 +6887,15 @@ export const STORY = {
             "porão",
             "porao",
             "meia",
-            "meias"
+            "meias",
+            "pompa",
+            "pompe",
+            "pompaggio",
+            "vicini",
+            "vicino",
+            "scantinato",
+            "scantinati",
+            "calzini"
           ],
           "text": {
             "en": [
@@ -5803,8 +6921,15 @@ export const STORY = {
               "Dois prédios, uma rua, uma noite.",
               "Já reprovei duas vezes nessa matéria, então não tô dizendo nada.",
               "Só tô dizendo que as meias tavam secas."
+            ],
+            "it": [
+              "Sono stato nello scantinato accanto. In calzini. Calzini asciutti.",
+              "Due palazzi, una strada, una notte.",
+              "Mi hanno bocciato due volte a questo esame, quindi non dico niente.",
+              "Dico solo che i calzini erano asciutti."
             ]
-          }
+          },
+          "it_from": 30
         },
         {
           "keys": [
@@ -5829,7 +6954,15 @@ export const STORY = {
             "propina",
             "reatribuído",
             "reatribuido",
-            "quadro"
+            "quadro",
+            "rivale",
+            "operatore",
+            "operatori",
+            "contratto",
+            "contratti",
+            "riassegnato",
+            "bacheca",
+            "mancia"
           ],
           "text": {
             "en": [
@@ -5850,8 +6983,14 @@ export const STORY = {
               "Tem alguém mexendo no seu quadro. Pega antes de você abrir, sem favor, sem conversa.",
               "Já fiz uma entrega pra essa pessoa. Gorjeta na medida exata. Perguntou como você era.",
               "Falei: pingando."
+            ],
+            "it": [
+              "C'è qualcuno che lavora sulla tua bacheca. Prende i contratti prima che li apra tu, niente favori, niente chiacchiere.",
+              "Ho fatto una consegna per loro, una volta. Mancia esatta. Mi hanno chiesto che tipo sei.",
+              "Ho detto: bagnato."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -5870,7 +7009,12 @@ export const STORY = {
             "letras",
             "diccionario",
             "palavra",
-            "palavras"
+            "palavras",
+            "liste",
+            "parola",
+            "parole",
+            "lettere",
+            "dizionario"
           ],
           "text": {
             "en": [
@@ -5888,8 +7032,13 @@ export const STORY = {
             "pt": [
               "Duas mil e quarenta e oito palavras, e cada uma se resolve nas quatro primeiras letras.",
               "Neste país mais nada se resolve com coisa nenhuma. Li no ônibus. Relaxa."
+            ],
+            "it": [
+              "Duemilaquarantotto parole, e ognuna si decide dalle prime quattro lettere.",
+              "In questo paese nient'altro si decide con niente. La leggo sull'autobus. Rilassa."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -5923,7 +7072,14 @@ export const STORY = {
             "estação",
             "estacao",
             "alô",
-            "alo"
+            "alo",
+            "svincolo",
+            "ritardo",
+            "antenna",
+            "antenne",
+            "stazione",
+            "satellite",
+            "pronto"
           ],
           "text": {
             "en": [
@@ -5941,8 +7097,13 @@ export const STORY = {
             "pt": [
               "Liguei pro pessoal das antenas. Falei alô. Dois segundos e meio depois, alô.",
               "Aí eu já tinha falado alô de novo. Isso durou um tempo. É o produto inteiro deles."
+            ],
+            "it": [
+              "Ho chiamato quelli delle antenne. Ho detto pronto. Due secondi e mezzo dopo, pronto.",
+              "Intanto avevo ridetto pronto. È andata avanti un bel po'. È tutto quello che vendono."
             ]
-          }
+          },
+          "it_from": 31
         },
         {
           "keys": [
@@ -5958,7 +7119,9 @@ export const STORY = {
             "dársena",
             "darsena",
             "puerta",
-            "doutor"
+            "doutor",
+            "infermiere",
+            "porta"
           ],
           "text": {
             "en": [
@@ -5977,8 +7140,13 @@ export const STORY = {
             "pt": [
               "Fui uma vez. Ninguém abre. Ninguém morreu também, diga sua folha o que disser:",
               "alguém recolhe o correio. Eu voltava, mas Dársena Sur tá afundando, rua por rua."
+            ],
+            "it": [
+              "Ci sono andato una volta. Non apre nessuno. E nessuno è morto, qualunque cosa dica il tuo foglio:",
+              "la posta qualcuno la ritira. Ci tornerei, ma Dársena Sur sta finendo sott'acqua, una strada alla volta."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -5997,7 +7165,11 @@ export const STORY = {
             "quadra",
             "quadras",
             "quarteirão",
-            "quarteirao"
+            "quarteirao",
+            "blocco",
+            "blocchi",
+            "isolato",
+            "isolati"
           ],
           "text": {
             "en": [
@@ -6016,8 +7188,13 @@ export const STORY = {
             "pt": [
               "Você conta em blocos. Eu também, só que os meus têm nome de quadra.",
               "Os seus duram dez minutos, os meus têm cem metros. Os dois tamos certos. Eu, mais molhado."
+            ],
+            "it": [
+              "Tu conti a blocchi, e io conto a isolati. I tuoi durano dieci minuti. I miei cento metri.",
+              "Abbiamo ragione tutti e due. Io sono più bagnato."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -6037,7 +7214,11 @@ export const STORY = {
             "opuesto",
             "extremidade",
             "oposta",
-            "elevador"
+            "elevador",
+            "energetico",
+            "ascensore",
+            "capo",
+            "opposto"
           ],
           "text": {
             "en": [
@@ -6058,8 +7239,14 @@ export const STORY = {
               "Uma vez fiz entrega em Catalinas. O elevador para no vinte e oito pra todo mundo.",
               "Um homem disse que alguém ia descer pra buscar,",
               "num tom de ainda nesta vida, ou não."
+            ],
+            "it": [
+              "Una volta ho fatto una consegna a Catalinas. L'ascensore si ferma al ventotto, per tutti gli altri.",
+              "Un tizio ha detto che qualcuno sarebbe sceso a prenderla,",
+              "con un tono che voleva dire: forse in questa vita, forse no."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -6085,7 +7272,12 @@ export const STORY = {
             "artigo",
             "artigos",
             "conta",
-            "contas"
+            "contas",
+            "statuto",
+            "articolo",
+            "articoli",
+            "conto",
+            "somma"
           ],
           "text": {
             "en": [
@@ -6103,8 +7295,13 @@ export const STORY = {
             "pt": [
               "Fiz a conta. Queria não ter feito. Não pergunta pro meu avô, já tentei.",
               "Ele fingiu que a chaleira tava no fogo. Ele não tem chaleira tão barulhenta."
+            ],
+            "it": [
+              "Ho fatto il conto. Vorrei non averlo fatto. Non chiederlo a mio nonno, ci ho già provato.",
+              "Ha fatto finta che ci fosse il bollitore sul fuoco. Non ce l'ha, un bollitore così rumoroso."
             ]
-          }
+          },
+          "it_from": 23
         }
       ],
       "cite_nudge": {
@@ -6119,6 +7316,9 @@ export const STORY = {
         ],
         "pt": [
           "Por que mostrar pra mim? Fui eu que trouxe. Mostra pra alguém que esteja mentindo."
+        ],
+        "it": [
+          "Perché lo mostri a me? L'ho portato io. Mostralo a qualcuno che mente."
         ]
       }
     }
@@ -6146,6 +7346,11 @@ export const STORY = {
           "Comprou. Vendeu. Agora me ache 'encomendou'. Vá, eu espero.",
           "Ela manda escrever meu nome como cliente e nem uma vez diz que fui.",
           "Isso é ofício."
+        ],
+        "it": [
+          "Comprato. Venduto. Adesso mi trovi 'ordinato'. Prego, aspetto.",
+          "Le dice di scrivere me come cliente, e non dice mai che lo fossi.",
+          "Questo è mestiere."
         ]
       },
       "gives": "ordered"
@@ -6173,6 +7378,11 @@ export const STORY = {
           "Ah. Sim. Essa é das minhas. Eu disse 'se havia lote', e estava sendo espirituoso.",
           "Agora paro. Não havia lote. Havia uma linha num livro.",
           "Se quiser saber o porquê, leia o Lote 40."
+        ],
+        "it": [
+          "Ah. Sì. Questo è uno dei miei. Ho detto 'se ci fosse un lotto', e volevo essere spiritoso.",
+          "Adesso smetto. Non c'era nessun lotto. C'era una riga in un libro.",
+          "Se vuole sapere perché, legga il Lotto 40."
         ]
       },
       "gives": "statute"
@@ -6196,6 +7406,10 @@ export const STORY = {
         "pt": [
           "Cópia onze de onze. A minha também. Nunca soube que tinha uma irmã.",
           "Há anos alguém me vende meio par. Descubro que isso me ofende, profissionalmente."
+        ],
+        "it": [
+          "Copia undici di undici. Anche la mia. Non ho mai saputo che avesse un fratello.",
+          "Da anni qualcuno mi vende mezza coppia. Scopro che, professionalmente, mi offende."
         ]
       },
       "gives": "mirror"
@@ -6221,6 +7435,10 @@ export const STORY = {
           "Escrevi que ele comprava e vendia.",
           "Escrevi que seus honorários sairiam se o senhor escrevesse o nome dele.",
           "Não escrevi que era correto. O senhor pode me perguntar isso agora."
+        ],
+        "it": [
+          "Ho scritto che ha comprato e venduto. Ho scritto che il suo onorario sarebbe stato accreditato se avesse scritto quel nome.",
+          "Non ho scritto che fosse la risposta corretta. Adesso può chiedermelo."
         ]
       },
       "gives": "correct"
@@ -6250,6 +7468,12 @@ export const STORY = {
           "Os números são os medidos.",
           "O senhor viu a coluna dos vizinhos. Eu disse que o registro estava exato.",
           "Não acrescentarei nada a isso hoje."
+        ],
+        "it": [
+          "Sì. Il nostro scantinato e altri tre, la stessa squadra, la stessa ora.",
+          "Le cifre sono quelle misurate.",
+          "La colonna dei vicini l'ha vista. Le avevo detto che era esatto.",
+          "Oggi non aggiungerò altro."
         ]
       },
       "gives": "neighbours"
@@ -6273,6 +7497,10 @@ export const STORY = {
         "pt": [
           "O senhor disse 'rejeitada' como se isso fosse o fim de alguma coisa. Nunca lhe disse que era.",
           "É uma coluna numa página. A apresentação fica onde está."
+        ],
+        "it": [
+          "Ha detto 'respinta' come se fosse la fine di qualcosa. Non le ho mai detto che lo fosse.",
+          "È una colonna su una pagina. La pratica resta dov'è."
         ]
       },
       "gives": "retained"
@@ -6303,6 +7531,12 @@ export const STORY = {
           "Lâmpada acesa no escritório. Alguém trouxe tinta própria, dava pra sentir o cheiro, coisa cara,",
           "não o nosso azul-preto. A cópia dos auditores já não estava lá.",
           "Assim ninguém ia saber nunca, só a escada."
+        ],
+        "it": [
+          "E va bene. La carta carbone non dorme. Ero sulle scale alle due e dieci.",
+          "Lampada accesa in ufficio. Qualcuno si era portato il suo inchiostro, si sentiva l'odore, roba cara,",
+          "non il nostro blu-nero. La copia dei revisori era già partita.",
+          "Quindi non l'avrebbe saputo nessuno, tranne le scale."
         ]
       },
       "gives": "lamp"
@@ -6334,6 +7568,12 @@ export const STORY = {
           "Na lista eu sou um número entre alguém e o lote inteiro.",
           "Fora dela sou um velho com uma chaleira.",
           "O menino acha que é papelada. Continua papelada. Estamos entendidos? Estou ouvindo muito bem."
+        ],
+        "it": [
+          "Allora l'articolo 8 l'hai letto. Allora sai che cosa mi farebbe una buona firma.",
+          "Sulla lista sono un numero tra qualcuno e tutto il malloppo.",
+          "Fuori dalla lista sono un vecchio con un bollitore.",
+          "Il ragazzo pensa che siano scartoffie. Restano scartoffie. Siamo intesi? Ti sento benissimo."
         ]
       },
       "gives": "signature"
@@ -6358,6 +7598,10 @@ export const STORY = {
         "pt": [
           "Ramiro? Morto nesse papel, estou vendo. Bonito papel. Quem escreveu nunca jogou com ele.",
           "Ele não está morto, está perdendo. E não atende a porta, então não me faz repetir."
+        ],
+        "it": [
+          "Ramiro? Su quel foglio è morto, vedo. È un bel foglio. Chi l'ha scritto non ha mai giocato con lui.",
+          "Non è morto, sta perdendo. E la porta non la apre, quindi non farmelo dire due volte."
         ]
       },
       "gives": "truco"
@@ -6370,13 +7614,15 @@ export const STORY = {
         "en": "Recoleta",
         "ru": "Реколета",
         "es": "Recoleta",
-        "pt": "Recoleta"
+        "pt": "Recoleta",
+        "it": "Recoleta"
       },
       "label": {
         "en": "Fetch Lot 40 from the room on Quintana",
         "ru": "Забрать лот 40 из зала на Кинтане",
         "es": "Traer el Lote 40 del salón de Quintana",
-        "pt": "Buscar o Lote 40 na sala da Quintana"
+        "pt": "Buscar o Lote 40 na sala da Quintana",
+        "it": "Ritirare il Lotto 40 nella sala di Quintana"
       },
       "blocks": 2,
       "gives": "statute",
@@ -6393,6 +7639,9 @@ export const STORY = {
         ],
         "pt": [
           "Quintana. Se alguém perguntar, sou licitante. Tenho plaquinha. É uma frigideira, mas tenho."
+        ],
+        "it": [
+          "Quintana. Se qualcuno chiede, sono un offerente. Ho la paletta. È una padella, ma ce l'ho."
         ]
       },
       "lalo_back": {
@@ -6411,6 +7660,10 @@ export const STORY = {
         "pt": [
           "Lote 40. Ele tentou me cobrar comissão de comprador no caminho até a porta.",
           "Falei que a porta era eu. É mais pesado do que parece, e ainda te encara."
+        ],
+        "it": [
+          "Lotto 40. Ha provato a farmi pagare i diritti d'asta nel tragitto fino alla porta.",
+          "Gli ho detto che la porta ero io. Pesa più di quanto sembra, e ti guarda."
         ]
       },
       "lalo_back_after_found": {
@@ -6430,6 +7683,10 @@ export const STORY = {
         "pt": [
           "Lote 40. O pátio tá isolado. Ninguém na mesa. Tava na prateleira, com a etiqueta.",
           "Deixei recibo na gaveta dele. Ele ia querer recibo."
+        ],
+        "it": [
+          "Lotto 40. Il cortile è chiuso col nastro. Nessuno alla scrivania. Era sullo scaffale, col cartellino.",
+          "Gli ho lasciato una ricevuta nel cassetto. L'avrebbe voluta, una ricevuta."
         ]
       }
     },
@@ -6439,13 +7696,15 @@ export const STORY = {
         "en": "Barracas",
         "ru": "Барракас",
         "es": "Barracas",
-        "pt": "Barracas"
+        "pt": "Barracas",
+        "it": "Barracas"
       },
       "label": {
         "en": "Bring the carbon from your grandfather's kitchen",
         "ru": "Привезти копирку с кухни деда",
         "es": "Traer el carbónico de la cocina de tu abuelo",
-        "pt": "Trazer o carbono da cozinha do seu avô"
+        "pt": "Trazer o carbono da cozinha do seu avô",
+        "it": "Portare la copia carbone dalla cucina del nonno"
       },
       "blocks": 1,
       "gives": "page-128",
@@ -6463,6 +7722,9 @@ export const STORY = {
         ],
         "pt": [
           "Ele guarda debaixo do bule. Vai dizer que é porta-copo. É porta-copo. Volto em um bloco."
+        ],
+        "it": [
+          "La tiene sotto la teiera. Dirà che è un sottobicchiere. È un sottobicchiere. Torno tra un blocco."
         ]
       },
       "lalo_back": {
@@ -6481,6 +7743,10 @@ export const STORY = {
         "pt": [
           "Ele fingiu que não me ouviu. Depois fingiu ouvir outra coisa.",
           "Tem uma marca de chá, que dizem que valoriza."
+        ],
+        "it": [
+          "Ha fatto finta di non sentirmi. Poi ha fatto finta di sentire un'altra cosa.",
+          "C'è sopra il cerchio di una tazza di tè, che a quanto pare ne aumenta il valore."
         ]
       }
     },
@@ -6490,13 +7756,15 @@ export const STORY = {
         "en": "Microcentro, La City",
         "ru": "Микросентро, La City",
         "es": "Microcentro, La City",
-        "pt": "Microcentro, La City"
+        "pt": "Microcentro, La City",
+        "it": "Microcentro, La City"
       },
       "label": {
         "en": "Get the pumping log off Reconquista",
         "ru": "Взять журнал откачки на Реконкисте",
         "es": "Conseguir el parte de bombeo de Reconquista",
-        "pt": "Pegar o registro de bombeamento na Reconquista"
+        "pt": "Pegar o registro de bombeamento na Reconquista",
+        "it": "Prendere il registro di pompaggio a Reconquista"
       },
       "blocks": 1,
       "gives": "pump-log",
@@ -6513,6 +7781,9 @@ export const STORY = {
         ],
         "pt": [
           "Registro de bombeamento. Até que enfim, minha matéria. Calma, já reprovei duas vezes."
+        ],
+        "it": [
+          "Un registro di pompaggio. Finalmente la mia materia. Non farti illusioni, mi hanno bocciato due volte."
         ]
       },
       "lalo_back": {
@@ -6531,6 +7802,10 @@ export const STORY = {
         "pt": [
           "Toma. O vizinho me deixou ficar no porão dele. De meia. Meia seca.",
           "Não tô dizendo nada. Quero que fique registrado que não tô dizendo nada."
+        ],
+        "it": [
+          "Ecco. Il vicino mi ha fatto stare nel suo scantinato. In calzini. Calzini asciutti.",
+          "Io non dico niente. Vorrei che fosse messo a verbale che non dico niente."
         ]
       }
     },
@@ -6540,13 +7815,15 @@ export const STORY = {
         "en": "Balvanera",
         "ru": "Бальванера",
         "es": "Balvanera",
-        "pt": "Balvanera"
+        "pt": "Balvanera",
+        "it": "Balvanera"
       },
       "label": {
         "en": "Ask what happens to a rejected filing",
         "ru": "Узнать, что бывает с отклонённой подачей",
         "es": "Preguntar qué pasa con una presentación rechazada",
-        "pt": "Perguntar o que acontece com uma apresentação rejeitada"
+        "pt": "Perguntar o que acontece com uma apresentação rejeitada",
+        "it": "Chiedere che fine fa una pratica respinta"
       },
       "blocks": 1,
       "gives": "incoming-register",
@@ -6565,6 +7842,9 @@ export const STORY = {
         "pt": [
           "Rincón. Em cima do armarinho. A placa foi embora, o número da sala ficou.",
           "Meu tipo de escritório."
+        ],
+        "it": [
+          "Rincón. Sopra la merceria. L'insegna non c'è più, il numero della stanza sì. Il mio tipo di ufficio."
         ]
       },
       "lalo_back": {
@@ -6587,6 +7867,11 @@ export const STORY = {
           "A única fila da cidade que anda.",
           "Fiz a pergunta, ganhei uma página, seca, carimbada, vinte segundos.",
           "Já esperei mais pro banco me dizer que meu avô morreu."
+        ],
+        "it": [
+          "L'unica fila della città che si muove.",
+          "Ho fatto la domanda, mi hanno dato una pagina, asciutta, timbrata, venti secondi.",
+          "Ho aspettato di più in banca per sentirmi dire che mio nonno è morto."
         ]
       }
     },
@@ -6596,13 +7881,15 @@ export const STORY = {
         "en": "Dársena Sur",
         "ru": "Дарсена-Сур",
         "es": "Dársena Sur",
-        "pt": "Dársena Sur"
+        "pt": "Dársena Sur",
+        "it": "Dársena Sur"
       },
       "label": {
         "en": "Knock on R. Olmos's door, while there's still a street",
         "ru": "Постучать к Р. Ольмосу, пока там ещё есть улица",
         "es": "Golpear la puerta de R. Olmos, mientras quede calle",
-        "pt": "Bater na porta de R. Olmos, enquanto ainda há rua"
+        "pt": "Bater na porta de R. Olmos, enquanto ainda há rua",
+        "it": "Bussare alla porta di R. Olmos, finché c'è ancora una strada"
       },
       "blocks": 2,
       "gives": "olmos-door",
@@ -6622,6 +7909,9 @@ export const STORY = {
         "pt": [
           "Dársena Sur. O último ônibus ainda roda. O último ônibus é um barco.",
           "Volto em dois, se o barco voltar."
+        ],
+        "it": [
+          "Dársena Sur. L'ultimo autobus c'è ancora. L'ultimo autobus è una barca. Torno tra due, se torna la barca."
         ]
       },
       "lalo_back": {
@@ -6640,6 +7930,10 @@ export const STORY = {
         "pt": [
           "Ninguém atendeu. Bati dez minutos e desenhei a porta pra você.",
           "Ele não morreu. Só é muito bom em não estar em casa."
+        ],
+        "it": [
+          "Nessuna risposta. Ho bussato per dieci minuti e ti ho disegnato la porta.",
+          "Non è morto. È solo bravissimo a non essere in casa."
         ]
       }
     }
@@ -6661,6 +7955,10 @@ export const STORY = {
       "pt": [
         "Chega um recibo, no minuto exato, na taxa oficial. Datilografado embaixo: 'Nós encontramos.",
         "O resto dessa linha é seu.'"
+      ],
+      "it": [
+        "Arriva una ricevuta, puntuale al minuto, al cambio ufficiale. Sotto, a macchina: 'Noi troviamo.",
+        "Il resto di quella riga è suo.'"
       ]
     },
     "martillero": {
@@ -6679,6 +7977,10 @@ export const STORY = {
       "pt": [
         "Um envelope sem remetente.",
         "Dentro, sua linha rejeitada, avaliada: 'Atribuída a um amador.'"
+      ],
+      "it": [
+        "Una busta senza mittente.",
+        "Dentro, la tua riga respinta, con la stima: 'Attribuita a un dilettante.'"
       ]
     },
     "bajofondo": {
@@ -6697,6 +7999,10 @@ export const STORY = {
       "pt": [
         "O próximo pagamento do BAJOFONDO chega duas marés atrasado. Junto, uma carta por setores.",
         "Sua rua está marcada, a lápis, como profundidade."
+      ],
+      "it": [
+        "Il prossimo pagamento di BAJOFONDO arriva con due maree di ritardo. Insieme, una carta di settore.",
+        "La tua strada è segnata, a matita, come una profondità."
       ]
     },
     "cruz-del-sur": {
@@ -6715,6 +8021,10 @@ export const STORY = {
       "pt": [
         "A CRUZ DEL SUR confirma sua acusação dois segundos e meio depois de você parar de pensar nela.",
         "Depois de novo, de hora em hora."
+      ],
+      "it": [
+        "CRUZ DEL SUR conferma la tua accusa due secondi e mezzo dopo che hai smesso di",
+        "pensarci. Poi di nuovo, ogni ora."
       ]
     },
     "sanatorio": {
@@ -6733,6 +8043,10 @@ export const STORY = {
       "pt": [
         "O SANATORIO NORTE agradece seu interesse e lembra que seu check-up é gratuito.",
         "Da primeira vez."
+      ],
+      "it": [
+        "SANATORIO NORTE ti ringrazia dell'interesse e ti ricorda che il controllo è",
+        "gratuito. La prima volta."
       ]
     },
     "mesa-entradas": {
@@ -6751,6 +8065,10 @@ export const STORY = {
       "pt": [
         "Sua apresentação citando esta repartição foi recebida e numerada.",
         "Resposta em seis meses. Falta a esta carta uma ██████."
+      ],
+      "it": [
+        "La Sua pratica che nomina questo ufficio è stata ricevuta e numerata.",
+        "Seguirà risposta entro sei mesi. In questa lettera manca una ██████."
       ]
     },
     "salar": {
@@ -6769,6 +8087,10 @@ export const STORY = {
       "pt": [
         "O SALAR não responde. No mês seguinte a conta de luz da sua quadra vem um pouco mais alta.",
         "Em algumas décadas isso não terá tido importância."
+      ],
+      "it": [
+        "SALAR non risponde. Il mese prossimo la bolletta del tuo isolato è un po' più alta.",
+        "Tra qualche decennio non avrà avuto importanza."
       ]
     },
     "aleph": {
@@ -6787,6 +8109,10 @@ export const STORY = {
       "pt": [
         "Sua conta do bar está exatamente onde você deixou. Nela, a lápis: 'o erro de outra pessoa.",
         "também guardamos esses.'"
+      ],
+      "it": [
+        "Il tuo conto al bar è esattamente dove l'avevi lasciato. Sopra, a matita: 'l'errore di qualcun altro.",
+        "conserviamo anche quelli.'"
       ]
     }
   },
@@ -6820,6 +8146,14 @@ export const STORY = {
       "",
       "Embaixo, a caneta: 'São eles. Uma palavra de cada vez. Para de chutar.",
       "Posso trazer cópias limpas.'"
+    ],
+    "it": [
+      "AVVISO. Il numero delle tue pratiche respinte è giunto all'attenzione della cartella",
+      "speciale.",
+      "Le carte in tuo possesso potranno essere completate con ██████ senza ulteriore preavviso.",
+      "",
+      "Sotto, a penna biro: 'Sono loro. Una parola alla volta. Smettila di tirare a indovinare.",
+      "Posso portarti copie pulite.'"
     ]
   },
   "levene_found": {
@@ -6888,6 +8222,21 @@ export const STORY = {
         "Queria dizer uma pasta,",
         "e a pasta chegou até ele. 'Você escreveu o nome dele', diz Lalo. Não é uma pergunta.",
         "Ele pega os sacos vazios. Pela primeira vez, fecha a porta sem barulho."
+      ],
+      "it": [
+        "Lalo non bussa. Bussa sempre. È un numero che fa, con il piede.",
+        "'Quintana. Lo scantinato si è allagato. L'hanno pompato stamattina. Lui era laggiù.'",
+        "'Le scarpe erano sul terzo gradino. Una accanto all'altra. Asciutte.'",
+        "'Martedì mi ha pagato perché restassero asciutte. Lui non scende. Non scende mai.'",
+        "'Nessun parente agli atti. Il medico ha chiesto se qualcuno poteva dire chi fosse. L'ho detto io.'",
+        "'Agustín Levene. Niente attribuito a. Niente cerchia di. Solo il nome. Poi ho firmato per lui.'",
+        "Nessuno sa chi sia stato. Il suo fascicolo era aperto sulla scrivania. In cima, un foglio che conosci:",
+        "ACTA. Cliente: MARTILLERO. RESPINTA.",
+        "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}",
+        "A margine, la sua mano: 'Attribuita all'operatore. Scuola di Rocamora.'",
+        "Credevi che respinta volesse dire cestino. Non ha mai voluto dire non archiviata. Voleva dire una cartella,",
+        "e la cartella è arrivata a lui. 'Hai scritto il suo nome', dice Lalo. Non è una domanda.",
+        "Raccoglie i sacchetti vuoti. Per la prima volta, chiude la porta piano."
       ]
     },
     "b": {
@@ -6957,6 +8306,22 @@ export const STORY = {
         "e isso chegou até ele. 'Você não escreveu', diz Lalo. 'Eu olhei. Você não escreveu.'",
         "Ele pega os sacos vazios. 'Alguém queria que ele achasse que você ia escrever.'",
         "Pela primeira vez, fecha a porta sem barulho."
+      ],
+      "it": [
+        "Lalo non bussa. Bussa sempre. È un numero che fa, con il piede.",
+        "'Quintana. Lo scantinato si è allagato. L'hanno pompato stamattina. Lui era laggiù.'",
+        "'Le scarpe erano sul terzo gradino. Una accanto all'altra. Asciutte.'",
+        "'Martedì mi ha pagato perché restassero asciutte. Lui non scende. Non scende mai.'",
+        "'Nessun parente agli atti. Il medico ha chiesto se qualcuno poteva dire chi fosse. L'ho detto io.'",
+        "'Agustín Levene. Niente attribuito a. Niente cerchia di. Solo il nome. Poi ho firmato per lui.'",
+        "Nessuno sa chi sia stato. Il suo fascicolo era aperto sulla scrivania. In cima, un foglio che conosci:",
+        "ESCRIBANÍA CERO. 'Scriva MARTILLERO nell'Acta come cliente.' Fermato con una graffetta, un tagliando:",
+        "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}",
+        "A margine, la sua mano: 'Vero. Attribuito a una notaia. Chi è l'operatore?'",
+        "Il suo nome non l'hai mai scritto. Qualcuno ci ha tenuto accanto il tuo numero lo stesso,",
+        "ed è arrivato a lui. 'Non l'hai scritto', dice Lalo. 'Ho guardato. Non l'hai scritto.'",
+        "Raccoglie i sacchetti vuoti. 'Qualcuno voleva fargli credere che l'avresti fatto.'",
+        "Per la prima volta, chiude la porta piano."
       ]
     }
   },
@@ -7021,6 +8386,21 @@ export const STORY = {
       "'Duas mil e quarenta e oito linhas.' Ele faz a conta assim mesmo.",
       "'Precisam de todas menos uma.'",
       "Ele levanta os olhos. 'Qual?'"
+    ],
+    "it": [
+      "Lalo legge lo statuto in piedi, gocciolando sull'articolo 7. Poi si siede,",
+      "cosa che non fa mai.",
+      "'È una tontina. Tutti versano. Muori, e la tua quota va a chi resta.'",
+      "'L'ultima riga del libro prende tutto. Va bene. Macabro, legale, molto ottocentesco.'",
+      "Torna all'articolo 8 e lo segue con il dito.",
+      "'Un socio è in vita finché non è certificato il contrario. Non finché non muore.",
+      "Finché non è certificato.'",
+      "Tu hai un certificato per la riga 515. Qualcuno l'ha visto vivo nel 2024.",
+      "'Quello di mio nonno l'abbiamo incorniciato. È sopra il bollitore.'",
+      "Qui nessuno deruba i morti. Non ce n'è bisogno. Ne fanno di nuovi,",
+      "con gente che è ancora in cucina.",
+      "'Duemilaquarantotto righe.' Il conto lo fa lo stesso. 'Gli servono tutte tranne una.'",
+      "Alza lo sguardo. 'Quale?'"
     ]
   },
   "word_labels": {
@@ -7028,49 +8408,57 @@ export const STORY = {
       "en": "ordered",
       "ru": "заказывал",
       "es": "encargó",
-      "pt": "encomendou"
+      "pt": "encomendou",
+      "it": "ordinato"
     },
     "mirror": {
       "en": "mirror",
       "ru": "зеркало",
       "es": "espejo",
-      "pt": "espelho"
+      "pt": "espelho",
+      "it": "specchio"
     },
     "correct": {
       "en": "correct",
       "ru": "верно",
       "es": "correcto",
-      "pt": "correto"
+      "pt": "correto",
+      "it": "corretta"
     },
     "neighbours": {
       "en": "neighbours",
       "ru": "соседи",
       "es": "vecinos",
-      "pt": "vizinhos"
+      "pt": "vizinhos",
+      "it": "vicini"
     },
     "retained": {
       "en": "retained",
       "ru": "хранятся",
       "es": "conservadas",
-      "pt": "guardadas"
+      "pt": "guardadas",
+      "it": "conservate"
     },
     "lamp": {
       "en": "lamp",
       "ru": "лампа",
       "es": "lámpara",
-      "pt": "lâmpada"
+      "pt": "lâmpada",
+      "it": "lampada"
     },
     "signature": {
       "en": "signature",
       "ru": "подпись",
       "es": "firma",
-      "pt": "assinatura"
+      "pt": "assinatura",
+      "it": "firma"
     },
     "truco": {
       "en": "truco",
       "ru": "труко",
       "es": "truco",
-      "pt": "truco"
+      "pt": "truco",
+      "it": "truco"
     }
   },
   "debt_call": {
@@ -7098,6 +8486,12 @@ export const STORY = {
       "três. avisaram que estava sendo contado.",
       "não aceito dinheiro. suas cópias passaram uma noite comigo e voltaram sem uma palavra cada.",
       "o mensageiro pode trazer cópias limpas. o próximo favor vai custar mais que uma palavra."
+    ],
+    "it": [
+      "minuscole, nessuna firma:",
+      "tre. ti era stato detto che si contava.",
+      "soldi non ne prendo. le tue copie hanno passato una notte da me e sono tornate con una parola in meno ciascuna.",
+      "il fattorino può portarne di pulite. il prossimo favore costerà più di una parola."
     ]
   }
 };

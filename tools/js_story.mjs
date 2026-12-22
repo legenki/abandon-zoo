@@ -344,7 +344,7 @@ const playerFor = (lang) => {
 };
 
 report.terminal = {};
-for (const lang of ['en', 'ru', 'es', 'pt']) {
+for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   const { player, lines } = playerFor(lang);
   player.chain.transactions = async (_, limit) => {
     report.terminal.txlogLimit = limit;
@@ -572,7 +572,7 @@ memory.set(
   };
 }
 report.terminal2 = {};
-for (const lang of ['en', 'ru', 'es', 'pt']) {
+for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   const { player, lines } = playerFor(lang);
   const run = async (line) => {
     lines.length = 0;

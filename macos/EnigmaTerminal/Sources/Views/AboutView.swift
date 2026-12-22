@@ -1,58 +1,49 @@
 import SwiftUI
-import AppKit
 
-public struct AboutView: View {
-    public init() {}
+/// What the game is, in the player's language — the web's About text.
+struct AboutView: View {
+    @EnvironmentObject private var app: AppState
 
-    public var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable()
-                    .frame(width: 96, height: 96)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .shadow(radius: 6)
-
-                VStack(spacing: 4) {
-                    Text("ENIGMA TERMINAL")
-                        .font(.title.bold())
-                    Text("Version 3.1.0 · macOS 26+ Native Edition")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+    var body: some View {
+        PanelPage {
+            EmptyView()
+        } content: {
+            HeroPanel(art: "folder", folder: .almost) {
+                Text(app.meta.map { "v\($0.version) · macOS" } ?? "").font(.caption).foregroundStyle(.secondary)
+                Text("Enigma Terminal").font(.system(size: 28, weight: .medium, design: .serif))
+                HelpText(text: app.chrome("native"))
+                HStack(spacing: 8) {
+                    Link(app.chrome("source"), destination: URL(string: "https://github.com/legenki/enigma-terminal")!)
+                    Link(app.chrome("web"), destination: URL(string: "https://legenki.github.io/enigma-terminal/")!)
                 }
-
-                Text("A detective quest played against the live Bitcoin network.\nBuenos Aires, now — or a version of now.")
-                    .multilineTextAlignment(.center)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: 480)
-
-                Divider()
-                    .frame(maxWidth: 440)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Label("100% Native macOS 26 HIG User Interface", systemImage: "macwindow")
-                    Label("BIP-39 / BIP-32 / secp256k1 Bit-for-Bit Verified Cryptography", systemImage: "lock.shield.fill")
-                    Label("Live Bitcoin Network Blockchain Explorer Integration", systemImage: "network")
-                    Label("256 Machine-Verified Forensic Contracts Across 8 Employers", systemImage: "checkerboard.rectangle")
-                }
-                .font(.subheadline)
-                .frame(maxWidth: 440, alignment: .leading)
-
-                HStack(spacing: 16) {
-                    Link(destination: URL(string: "https://github.com/legenki/enigma-terminal")!) {
-                        Label("GitHub Repository", systemImage: "arrow.up.right.square")
-                    }
-                    .buttonStyle(.bordered)
-
-                    Link(destination: URL(string: "https://legenki.github.io/enigma-terminal/")!) {
-                        Label("Web Edition", systemImage: "globe")
-                    }
-                    .buttonStyle(.bordered)
+                .buttonStyle(PillStyle())
+            }
+            HStack(alignment: .top, spacing: 12) {
+                fact(.decrypt, "realCrypto")
+                fact(.explorer, "liveChain")
+                fact(.cases, "nothingToSteal")
+            }
+            Card { NotifyToggle() }
+            Card { StoryLines(lines: app.lexicon.about) }
+            WaterNote(symbol: "lock", text: app.chrome("neverReal"))
+            if let meta = app.meta {
+                Card {
+                    PairsView(rows: [
+                        ["OPERATOR", meta.operator],
+                        ["CLIENT", meta.client],
+                        ["SEAL", meta.seal],
+                        ["BUILD", "\(meta.version) (macOS)"],
+                    ])
                 }
             }
-            .padding(32)
-            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func fact(_ panel: Panel, _ key: String) -> some View {
+        Card {
+            PanelIcon(panel: panel, size: 22)
+            Text(app.chrome(key)).font(.callout.weight(.semibold))
+            HelpText(text: app.chrome("\(key)Help"))
         }
     }
 }

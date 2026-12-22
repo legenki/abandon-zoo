@@ -305,7 +305,7 @@ def test_taking_a_contract_is_persisted_in_the_shared_store():
 
 # --- the web build must speak every language it offers ----------------------
 
-LANGS = ("en", "es", "pt", "ru")
+LANGS = ("en", "es", "it", "pt", "ru")
 
 
 def test_no_front_end_decides_language_with_a_binary_ternary():
@@ -338,7 +338,7 @@ def test_the_language_switcher_offers_every_shipped_language():
     gui = (DOCS / "js" / "gui" / "app.js").read_text(encoding="utf-8")
     assert "btn--lang" not in gui, "the four sidebar language buttons are back"
     engine = (DOCS / "js" / "engine.js").read_text(encoding="utf-8")
-    assert "LANGS.includes(choice)" in engine, "LANG rejects languages the game ships"
+    assert "this.langs.includes(choice)" in engine, "LANG rejects languages the game ships"
 
     # Every language names itself in the menu, so it is readable by whoever
     # needs to pick it.

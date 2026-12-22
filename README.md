@@ -22,7 +22,7 @@ HTTP calls to public block explorers.
 
 ▶ **Play in the browser: <https://legenki.github.io/enigma-terminal/>**
 
-In Russian, English, Argentine Spanish and Brazilian Portuguese. The first two acts
+In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. The first two acts
 are written, covering wallets 1 to 6; wallets 7 and 8 still carry their older text.
 
 ---
@@ -94,6 +94,27 @@ Or build and run the native macOS desktop application (macOS 26+):
 ./tools/build_macos_app.sh
 open "dist/Enigma Terminal.app"
 ```
+
+The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
+fourteen pages, each with its own icon, the block clock in the toolbar, the wordlist and
+missing-word recovery in the inspector. Two pages are the Mac's own: the desk a session
+starts from, and the line where clients write and witnesses answer. Each new block brings
+one message (`macos/EnigmaTerminal/Bridge/`), and case folders open as words go in. But
+everything it plays by is the web build's own code: `tools/build_engine_bundle.mjs` links
+`docs/js` into one script that runs in JavaScriptCore, with timers, `fetch`, storage and
+the Nameforge workers answered natively.
+
+It speaks English, Argentine Spanish and Italian. Where Apple's on-device model is there,
+a witness can be asked a question in the player's own words, a finding can be written as a
+sentence, a doorman can be talked round. The model only picks from what the game offers it
+(`Sources/Core/Wits.swift`): it writes nothing that is shown, is never told what the player
+has not found, and never says whether an answer is right. Without it, or when it is slow or
+unsure, single words and forms work as they always did. `tools/measure_model.sh` counts how
+often it understands; `tools/check_scenes.mjs` checks what it is offered.
+
+Progress, the journal, the language and the daylight setting are kept under the browser's
+own keys. The sigils are the browser's too: minidenticons, ported so that an address looks
+the same in both.
 
 ## The interface
 
@@ -175,7 +196,7 @@ a second design living inside the first.
 | Command | What it does |
 |---|---|
 | `HELP` / `ABOUT` | this list / what the program actually does |
-| `LANG RU\|EN\|ES\|PT` | narrative language |
+| `LANG RU\|EN\|ES\|PT\|IT` | narrative language |
 | `CASES` | the desk: the campaign plus taken contracts |
 | `CLIENTS` | the eight employers and their contract counts |
 | `BOARD <client>` | one employer's thirty-two contracts |
@@ -417,6 +438,7 @@ docs/                      the web build; GitHub Pages publishes from here
   js/heartbeat.js          one watcher for the block clock, shared by the whole page
   js/chime.js              the three notes a new block makes
   js/pow.js                subsidy, halving and retarget, derived from the height
+  js/format.js             heights, fee rates, times and ages, written one way
   js/storage.js            the one place that talks to localStorage
   js/opening.js            picks an opening the live figures can actually fill
   js/nameforge.js          what a stamp costs, measured rather than assumed
@@ -429,8 +451,10 @@ tools/js_vectors.mjs       runs the JS crypto under Node for the parity tests
 tools/js_commands.mjs      reports the web build's command and panel surface
 tools/smoke_web.mjs        opens the page in a browser and presses the buttons
 tools/build_macos_app.sh   compiles and packages the native macOS desktop application
-macos/                     native Swift/AppKit wrapper for macOS 26+
-tests/                     482 tests, including the Python ↔ JavaScript diff
+tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
+tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
+macos/                     the native SwiftUI app for macOS 26+, over the same game core
+tests/                     524 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -440,7 +464,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 482 tests
+python -m pytest tests -v          # 524 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

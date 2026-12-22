@@ -36,6 +36,7 @@ import {
 import { fromHex, toHex } from '../crypto/hash.js';
 import { readHeader } from '../crypto/header.js';
 import { deriveWallet } from '../crypto/wallet.js';
+import { ago, clock, fmtRate, group, stamp } from '../format.js';
 import { pad2, splitAge } from '../heartbeat.js';
 import { addressSigil, caseSigil, mnemonicSigil, sigil } from '../identicon.js';
 import { Journal, maskAddress, maskMnemonic, TOOLS } from '../journal.js';
@@ -112,13 +113,25 @@ export const PANELS = [
   {
     id: 'terminal',
     glyph: 'terminal',
-    label: { en: 'Terminal', ru: 'Терминал', es: 'Terminal', pt: 'Terminal' },
+    label: {
+      en: 'Terminal',
+      ru: 'Терминал',
+      es: 'Terminal',
+      pt: 'Terminal',
+      it: 'Terminale',
+    },
     key: '1',
   },
   {
     id: 'cases',
     glyph: 'folder',
-    label: { en: 'Case files', ru: 'Дела', es: 'Casos', pt: 'Casos' },
+    label: {
+      en: 'Case files',
+      ru: 'Дела',
+      es: 'Casos',
+      pt: 'Casos',
+      it: 'Casi',
+    },
     key: '2',
   },
   {
@@ -129,13 +142,14 @@ export const PANELS = [
       ru: 'Контракты',
       es: 'Contratos',
       pt: 'Contratos',
+      it: 'Contratti',
     },
     key: '3',
   },
   {
     id: 'acta',
     glyph: 'folder',
-    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata' },
+    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata', it: 'Acta' },
     key: 'A',
   },
   {
@@ -146,13 +160,20 @@ export const PANELS = [
       ru: 'Дешифровка',
       es: 'Descifrado',
       pt: 'Decifração',
+      it: 'Decifra',
     },
     key: '4',
   },
   {
     id: 'ledger',
     glyph: 'database',
-    label: { en: 'Ledger', ru: 'Реестр', es: 'Registro', pt: 'Registro' },
+    label: {
+      en: 'Ledger',
+      ru: 'Реестр',
+      es: 'Registro',
+      pt: 'Registro',
+      it: 'Registro',
+    },
     key: '5',
   },
   {
@@ -163,13 +184,20 @@ export const PANELS = [
       ru: 'Эксплорер',
       es: 'Explorador',
       pt: 'Explorador',
+      it: 'Explorer',
     },
     key: '6',
   },
   {
     id: 'archive',
     glyph: 'search',
-    label: { en: 'Archive', ru: 'Архив дел', es: 'Archivo', pt: 'Arquivo' },
+    label: {
+      en: 'Archive',
+      ru: 'Архив дел',
+      es: 'Archivo',
+      pt: 'Arquivo',
+      it: 'Archivio',
+    },
     key: '7',
   },
   {
@@ -180,6 +208,7 @@ export const PANELS = [
       ru: 'Рандомайзер',
       es: 'Aleatorio',
       pt: 'Aleatório',
+      it: 'Casuale',
     },
     key: '8',
   },
@@ -190,6 +219,7 @@ export const PANELS = [
       en: 'Nameforge',
       es: 'Nameforge',
       pt: 'Nameforge',
+      it: 'Nameforge',
       ru: 'Nameforge',
     },
     key: 'F',
@@ -197,23 +227,28 @@ export const PANELS = [
   {
     id: 'journal',
     glyph: 'bookOpen',
-    label: { en: 'Journal', ru: 'Журнал', es: 'Diario', pt: 'Diário' },
+    label: {
+      en: 'Journal',
+      ru: 'Журнал',
+      es: 'Diario',
+      pt: 'Diário',
+      it: 'Diario',
+    },
     key: '9',
   },
   {
     id: 'about',
     glyph: 'info',
-    label: { en: 'About', ru: 'О программе', es: 'Acerca de', pt: 'Sobre' },
+    label: {
+      en: 'About',
+      ru: 'О программе',
+      es: 'Acerca de',
+      pt: 'Sobre',
+      it: 'Informazioni',
+    },
     key: '0',
   },
 ];
-
-//: A fee rate as people quote it: whole numbers over ten, one decimal under.
-const fmtRate = (rate) => {
-  const value = Number(rate);
-  if (!Number.isFinite(value)) return '—';
-  return value >= 10 ? value.toFixed(0) : value.toFixed(1);
-};
 
 //: Whether each rail window is folded, one key apiece.
 const RAIL_FOLD_KEY = 'enigma-terminal/rail';
@@ -223,33 +258,7 @@ const RAIL_FOLD_KEY = 'enigma-terminal/rail';
 const stored = read;
 const store = write;
 
-//: UTC, to the second, the way a chain writes its times.
-const stamp = (seconds) =>
-  `${new Date(Number(seconds) * 1000).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
-
-//: 964 238 rather than 964,238 — the way a chain height is usually set.
-const group = (value) =>
-  Number(value).toLocaleString('en-US').replace(/,/g, ' ');
-
-const AGO = {
-  en: ['just now', 'm ago', 'h ago', 'd ago'],
-  ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
-  es: ['ahora', ' min', ' h', ' d'],
-  pt: ['agora', ' min', ' h', ' d'],
-};
-
-/** How long ago, in the coarsest unit that still says something. */
-const ago = (seconds, lang) => {
-  const words = AGO[lang] || AGO.en;
-  const delta = Math.max(0, Math.floor(Date.now() / 1000) - Number(seconds));
-  if (delta < 60) return words[0];
-  if (delta < 3600) return `${Math.floor(delta / 60)}${words[1]}`;
-  if (delta < 86400) return `${Math.floor(delta / 3600)}${words[2]}`;
-  return `${Math.floor(delta / 86400)}${words[3]}`;
-};
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const clock = (at) => new Date(at).toTimeString().slice(0, 8);
 
 export class GuiApp {
   constructor(

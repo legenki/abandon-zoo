@@ -7,7 +7,8 @@ export const CAMPAIGN = {
       "ru": "СИМУЛЯТОР ЦИФРОВОГО ДЕТЕКТИВА // REAL NET BUILD",
       "en": "DIGITAL DETECTIVE SIMULATOR // REAL NET BUILD",
       "es": "SIMULADOR DE DETECTIVE DIGITAL // RED REAL",
-      "pt": "SIMULADOR DE DETETIVE DIGITAL // REDE REAL"
+      "pt": "SIMULADOR DE DETETIVE DIGITAL // REDE REAL",
+      "it": "SIMULATORE DI INDAGINE DIGITALE // EDIZIONE RETE REALE"
     },
     "version": "3.1.0",
     "operator": "NULLSEC",
@@ -21,7 +22,8 @@ export const CAMPAIGN = {
         "ru": "НУЛЕВОЕ ХРАНИЛИЩЕ",
         "en": "ZERO VAULT",
         "es": "BÓVEDA CERO",
-        "pt": "COFRE ZERO"
+        "pt": "COFRE ZERO",
+        "it": "CAVEAU ZERO"
       },
       "difficulty": 1,
       "fingerprint": "c557eec878dfd852ba3f88087c4f350f09c55537ab5e549c3cd14320ec3cef38",
@@ -42,6 +44,10 @@ export const CAMPAIGN = {
         "pt": [
           "ORACLE chamou a primeira carteira de seu 'cofre zero'.",
           "Seu caderno contém uma linha e nem uma única palavra completa."
+        ],
+        "it": [
+          "ORACLE chiamava il primo wallet il suo 'caveau zero'.",
+          "Nel suo taccuino c'è una riga sola e nemmeno una parola intera."
         ]
       },
       "evidence": {
@@ -76,6 +82,14 @@ export const CAMPAIGN = {
           "   \"onze vezes, renuncie a tudo.\"",
           "FRAGMENTO #3 (mensagem de voz, 3 segundos):",
           "   \"...e a décima segunda palavra é apenas uma preposição. Sobre o que restou.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (nastro di stampante strappato):",
+          "   \"l'entropia è rumore. io sono partito dal silenzio.\"",
+          "FRAMMENTO #2 (pennarello sul vetro della sala server):",
+          "   \"undici volte, rinuncia a tutto.\"",
+          "FRAMMENTO #3 (messaggio vocale, 3 secondi):",
+          "   \"...e la dodicesima parola è solo una preposizione. Riguardo a ciò che resta.\""
         ]
       },
       "clues": {
@@ -92,7 +106,7 @@ export const CAMPAIGN = {
           "Mechanic hint: the checksum will reject any wrong candidate."
         ],
         "es": [
-          "1-11. Palabra #1 de la lista BIP-39. Verifica con: WORD 1",
+          "1-11. Palabra #1 de la lista BIP-39. Verificá con: WORD 1",
           "12.   Una preposición de cinco letras situada junto a ella en la lista.",
           "",
           "Pista de mecánica: la suma de comprobación rechazará cualquier candidato incorrecto."
@@ -102,6 +116,12 @@ export const CAMPAIGN = {
           "12.   Uma preposição de cinco letras ao lado dela na lista.",
           "",
           "Dica de mecânica: o checksum rejeitará qualquer candidato incorreto."
+        ],
+        "it": [
+          "1-11. Parola n. 1 della lista BIP-39. Verificá con: WORD 1",
+          "12.   Una preposizione inglese di cinque lettere, poco più in là nella lista.",
+          "",
+          "Suggerimento: il checksum respingerà ogni candidata sbagliata."
         ]
       },
       "hints": {
@@ -116,7 +136,7 @@ export const CAMPAIGN = {
           "the twelfth word is: about."
         ],
         "es": [
-          "la entropía de esta billetera es de 128 bits cero. prueba ENTROPY 00000000000000000000000000000000",
+          "la entropía de esta billetera es de 128 bits cero. probá ENTROPY 00000000000000000000000000000000",
           "la primera palabra de la lista es abandon. se repite once veces.",
           "la duodécima palabra es: about."
         ],
@@ -124,6 +144,11 @@ export const CAMPAIGN = {
           "a entropia desta carteira é de 128 bits zero. tente ENTROPY 00000000000000000000000000000000",
           "a primeira palavra da lista é abandon. ela se repete onze vezes.",
           "a décima segunda palavra é: about."
+        ],
+        "it": [
+          "l'entropia di questo wallet è di 128 bit a zero. prova ENTROPY 00000000000000000000000000000000",
+          "la prima parola della lista è abandon. si ripete undici volte.",
+          "la dodicesima parola è: about."
         ]
       },
       "epilogue": {
@@ -139,13 +164,18 @@ export const CAMPAIGN = {
         ],
         "es": [
           "La bóveda está abierta. La dirección ha vivido en la red principal de Bitcoin desde noviembre de 2014",
-          "y contiene docenas de transacciones genuinas; ejecuta SYNC_LEDGER y compruébalo tú mismo.",
+          "y contiene docenas de transacciones genuinas; ejecutá SYNC_LEDGER y comprobalo vos mismo.",
           "El saldo es cero. ORACLE la vació mucho antes de que te sentaras frente a esta terminal."
         ],
         "pt": [
           "O cofre está aberto. O endereço vive na mainnet do Bitcoin desde novembro de 2014",
           "e carrega dezenas de transações genuínas — execute SYNC_LEDGER e veja por si mesmo.",
           "O saldo é zero. ORACLE o esvaziou muito antes de você se sentar neste terminal."
+        ],
+        "it": [
+          "Il caveau è aperto. L'indirizzo vive sulla mainnet di Bitcoin dal novembre 2014",
+          "e porta decine di transazioni autentiche: esegui SYNC_LEDGER e guarda tu.",
+          "Il saldo è zero. ORACLE l'ha svuotato molto prima che tu ti sedessi a questo terminale."
         ]
       }
     },
@@ -155,7 +185,8 @@ export const CAMPAIGN = {
         "ru": "СЕМЬ-ЭФ",
         "en": "SEVEN-EFF",
         "es": "SIETE-EFF",
-        "pt": "SETE-EFF"
+        "pt": "SETE-EFF",
+        "it": "SETTE-EFFE"
       },
       "difficulty": 2,
       "fingerprint": "ecb0e7ba498c5920991f0b3483e91f7abafa9ecc6bd82a9a51494589592b1a8f",
@@ -176,6 +207,10 @@ export const CAMPAIGN = {
         "pt": [
           "ORACLE mantinha a segunda carteira num laptop velho com um adesivo '7F'.",
           "Ele nunca anotou a seed — ele anotou a entropia. Dezesseis bytes, todos idênticos."
+        ],
+        "it": [
+          "ORACLE teneva il secondo wallet su un vecchio portatile con l'adesivo '7F'.",
+          "Non ha mai scritto il seed: ha scritto l'entropia. Sedici byte, tutti identici."
         ]
       },
       "evidence": {
@@ -198,10 +233,10 @@ export const CAMPAIGN = {
         "es": [
           "FRAGMENTO #1 (pegatina en la tapa del portátil):",
           "   \"7F — dieciséis veces seguidas.\"",
-          "FRAGMENTO #2 (comentario de la fuente):",
+          "FRAGMENTO #2 (comentario en el código):",
           "   // el máximo que cabe en un byte con signo",
           "FRAGMENTO #3:",
-          "   \"dejé el bit de mayor peso desactivado. odio los números negativos.\""
+          "   \"dejé el bit de mayor peso desactivado. no me gustan los números negativos.\""
         ],
         "pt": [
           "FRAGMENTO #1 (adesivo na tampa do laptop):",
@@ -210,6 +245,14 @@ export const CAMPAIGN = {
           "   // o máximo que cabe em um byte com sinal",
           "FRAGMENTO #3:",
           "   \"deixei o bit de sinal desligado. não gosto de números negativos.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (adesivo sul coperchio del portatile):",
+          "   \"7F — sedici volte di fila.\"",
+          "FRAMMENTO #2 (commento nel codice):",
+          "   // il massimo che entra in un byte con segno",
+          "FRAMMENTO #3:",
+          "   \"il bit alto l'ho lasciato spento. non mi piacciono i numeri negativi.\""
         ]
       },
       "clues": {
@@ -229,13 +272,19 @@ export const CAMPAIGN = {
           "Entropía: un byte repetido dieciséis veces.",
           "El byte es el valor positivo más grande de un byte con signo (127).",
           "",
-          "Ensambla 32 caracteres hexadecimales e introdúcelos en: ENTROPY <hex>"
+          "Armá 32 caracteres hexadecimales y pasalos a: ENTROPY <hex>"
         ],
         "pt": [
           "Entropia: um byte repetido dezesseis vezes.",
           "O byte é o maior valor positivo de um byte com sinal (127).",
           "",
           "Monte 32 caracteres hexadecimais e envie-os para: ENTROPY <hex>"
+        ],
+        "it": [
+          "Entropia: un byte ripetuto sedici volte.",
+          "Il byte è il massimo valore positivo di un byte con segno (127).",
+          "",
+          "Componi 32 caratteri esadecimali e passali a: ENTROPY <hex>"
         ]
       },
       "hints": {
@@ -258,6 +307,11 @@ export const CAMPAIGN = {
           "127 em hexadecimal é 0x7f.",
           "dezesseis bytes 0x7f em sequência te dão 32 caracteres.",
           "ENTROPY 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+        ],
+        "it": [
+          "127 in esadecimale è 0x7f.",
+          "sedici byte 0x7f di fila ti danno 32 caratteri.",
+          "ENTROPY 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
         ]
       },
       "epilogue": {
@@ -272,7 +326,7 @@ export const CAMPAIGN = {
           "Identical bytes produce identical 11-bit groups."
         ],
         "es": [
-          "El portátil reveló su clave. Observa cómo las palabras se repiten en pares —",
+          "El portátil reveló su clave. Fijate cómo las palabras se repiten en pares —",
           "'legal winner thank' aparece dos veces. No es una coincidencia, es la estructura de entropía.",
           "Bytes idénticos producen grupos de 11 bits idénticos."
         ],
@@ -280,6 +334,11 @@ export const CAMPAIGN = {
           "O laptop entregou sua chave. Note como as palavras se repetem em pares —",
           "'legal winner thank' aparece duas vezes. Isso não é coincidência, é a estrutura de entropia.",
           "Bytes idênticos produzem grupos de 11 bits idênticos."
+        ],
+        "it": [
+          "Il portatile ha ceduto la sua chiave. Nota come le parole si ripetono a gruppi:",
+          "'legal winner thank' compare due volte. Non è una coincidenza, è la struttura dell'entropia.",
+          "Byte identici fanno tornare gli stessi gruppi di 11 bit."
         ]
       }
     },
@@ -289,7 +348,8 @@ export const CAMPAIGN = {
         "ru": "СТАРШИЙ БИТ",
         "en": "HIGH BIT",
         "es": "BIT ALTO",
-        "pt": "BIT ALTO"
+        "pt": "BIT ALTO",
+        "it": "BIT ALTO"
       },
       "difficulty": 2,
       "fingerprint": "3a64bcd9cea43c0aba67ba0bf2ddff8137a492bccbc672107fcbf7381086f698",
@@ -304,12 +364,16 @@ export const CAMPAIGN = {
           "'Last time I kept the high bit down,' he wrote, 'now I raise only that one.'"
         ],
         "es": [
-          "La tercera cartera refleja la segunda. ORACLE invirtió su propia regla.",
+          "La tercera billetera refleja la segunda. ORACLE invirtió su propia regla.",
           "'La última vez mantuve el bit alto abajo', escribió, 'ahora solo levanto ese'."
         ],
         "pt": [
           "A terceira carteira espelha a segunda. ORACLE inverteu sua própria regra.",
           "'Da última vez mantive o bit alto baixo', ele escreveu, 'agora levanto apenas esse'."
+        ],
+        "it": [
+          "Il terzo wallet è lo specchio del secondo. ORACLE ha rovesciato la sua stessa regola.",
+          "'L'altra volta ho tenuto giù il bit alto', scrisse, 'adesso alzo soltanto quello.'"
         ]
       },
       "evidence": {
@@ -344,6 +408,14 @@ export const CAMPAIGN = {
           "   80 80 80 80 80 80 80 80 ...",
           "FRAGMENTO #3:",
           "   \"128. exatamente a metade de 256. exatamente o início da segunda metade.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (biglietto attaccato al monitor):",
+          "   \"un bit in cima, sette muti sotto.\"",
+          "FRAMMENTO #2 (dump di memoria, schema ripetuto):",
+          "   80 80 80 80 80 80 80 80 ...",
+          "FRAMMENTO #3:",
+          "   \"128. esattamente la metà di 256. esattamente l'inizio della seconda metà.\""
         ]
       },
       "clues": {
@@ -361,7 +433,7 @@ export const CAMPAIGN = {
         ],
         "es": [
           "El byte: 1000 0000 en binario.",
-          "Repítelo dieciséis veces y pásalo a ENTROPY.",
+          "Repetilo dieciséis veces y pasalo a ENTROPY.",
           "",
           "La primera palabra del resultado comienza con 'let'."
         ],
@@ -370,6 +442,12 @@ export const CAMPAIGN = {
           "Repita dezesseis vezes e passe para ENTROPY.",
           "",
           "A primeira palavra do resultado começa com 'let'."
+        ],
+        "it": [
+          "Il byte: 1000 0000 in binario.",
+          "Ripetilo sedici volte e passalo a ENTROPY.",
+          "",
+          "La prima parola del risultato comincia con 'let'."
         ]
       },
       "hints": {
@@ -385,12 +463,17 @@ export const CAMPAIGN = {
         ],
         "es": [
           "1000 0000 = 0x80.",
-          "necesitas dieciséis bytes: 80 repetido 16 veces.",
+          "necesitás dieciséis bytes: 80 repetido 16 veces.",
           "ENTROPY 80808080808080808080808080808080"
         ],
         "pt": [
           "1000 0000 = 0x80.",
           "você precisa de dezesseis bytes: 80 repetido 16 vezes.",
+          "ENTROPY 80808080808080808080808080808080"
+        ],
+        "it": [
+          "1000 0000 = 0x80.",
+          "ti servono sedici byte: 80 ripetuto 16 volte.",
           "ENTROPY 80808080808080808080808080808080"
         ]
       },
@@ -410,6 +493,10 @@ export const CAMPAIGN = {
         "pt": [
           "Um novo nome aparece nos registros de ORACLE: 'O CURADOR'.",
           "Alguém pagava a ele para manter estas carteiras intocadas."
+        ],
+        "it": [
+          "Nei log di ORACLE compare un nome nuovo: 'IL CURATORE'.",
+          "Qualcuno lo pagava perché questi wallet restassero intatti."
         ]
       }
     },
@@ -419,7 +506,8 @@ export const CAMPAIGN = {
         "ru": "ВСЕ ЕДИНИЦЫ",
         "en": "ALL ONES",
         "es": "TODO UNOS",
-        "pt": "TODOS UNS"
+        "pt": "TODOS UNS",
+        "it": "TUTTI UNO"
       },
       "difficulty": 2,
       "fingerprint": "3c0949435a7e4277fac2fbe27975cdd9f5b5abf94d282112eaf4cebbb8560984",
@@ -440,6 +528,10 @@ export const CAMPAIGN = {
         "pt": [
           "ORACLE chamou a quarta carteira de 'o teto'.",
           "Entropia além da qual nada existe: todos os 128 bits elevados."
+        ],
+        "it": [
+          "ORACLE chiamava il quarto wallet 'il soffitto'.",
+          "L'entropia oltre la quale non esiste nulla: tutti i 128 bit alzati."
         ]
       },
       "evidence": {
@@ -474,6 +566,14 @@ export const CAMPAIGN = {
           "   \"a primeira palavra é a última da lista. o animal em uma jaula.\"",
           "FRAGMENTO #3:",
           "   \"e a décima segunda palavra a lista escolheu por si só. eu discordei.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (graffito in un data center sotterraneo):",
+          "   \"MASSIMO. NEMMENO UNO ZERO.\"",
+          "FRAMMENTO #2 (una riga del suo diario):",
+          "   \"la prima parola è l'ultima della lista. gli animali in gabbia.\"",
+          "FRAMMENTO #3:",
+          "   \"e la dodicesima parola la lista l'ha scelta da sola. io non ero d'accordo.\""
         ]
       },
       "clues": {
@@ -490,16 +590,22 @@ export const CAMPAIGN = {
           "Check yourself: WORD 2048 shows the last word of the list."
         ],
         "es": [
-          "Entropía: 128 bits, todo listo.",
+          "Entropía: 128 bits, todos en uno.",
           "En hexadecimal, eso es el carácter 'f' repetido 32 veces.",
           "",
-          "Compruébalo: WORD 2048 muestra la última palabra de la lista."
+          "Comprobalo: WORD 2048 muestra la última palabra de la lista."
         ],
         "pt": [
           "Entropia: 128 bits, tudo pronto.",
           "Em hexadecimal, isso é o caractere 'f' repetido 32 vezes.",
           "",
           "Verifique você mesmo: WORD 2048 mostra a última palavra da lista."
+        ],
+        "it": [
+          "Entropia: 128 bit, tutti a uno.",
+          "In esadecimale è il carattere 'f' ripetuto 32 volte.",
+          "",
+          "Controlla: WORD 2048 mostra l'ultima parola della lista."
         ]
       },
       "hints": {
@@ -514,13 +620,18 @@ export const CAMPAIGN = {
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ],
         "es": [
-          "Todos los bits activos significan que cada nibble es igual a f.",
+          "Con todos los bits en uno, cada grupo de cuatro vale f.",
           "128 bits = 32 caracteres hexadecimales.",
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ],
         "pt": [
           "Todos os bits definidos significam que cada nibble é igual a f.",
           "128 bits = 32 caracteres hexadecimais.",
+          "ENTROPY ffffffffffffffffffffffffffffffff"
+        ],
+        "it": [
+          "Se tutti i bit sono a uno, ogni gruppo di quattro vale f.",
+          "128 bit = 32 caratteri esadecimali.",
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ]
       },
@@ -558,6 +669,15 @@ export const CAMPAIGN = {
           "Ponha ao lado da frase da primeira carteira.",
           "SWEEP: os endereços Native e Legacy dela se moveram, os dois.",
           "Ninguém neste arquivo fez esses movimentos. Aqui a cadeia só marca a hora."
+        ],
+        "it": [
+          "Il 'soffitto' è aperto. Undici volte l'ultima parola della lista,",
+          "e una dodicesima che la lista ha scelto da sola: 'wrong', sbagliato. Il diario non era d'accordo.",
+          "La somma sì.",
+          "Letta come righe del libro, questa frase è una persona e un guardiano notturno.",
+          "Mettila accanto alla frase del primo wallet.",
+          "SWEEP: i suoi indirizzi Native e Legacy si sono mossi tutti e due.",
+          "Nessuno in questo fascicolo ha fatto quei movimenti. Qui la catena dice soltanto l'ora."
         ]
       }
     },
@@ -567,7 +687,8 @@ export const CAMPAIGN = {
         "ru": "ПРОТОКОЛ ОЗОН",
         "en": "OZONE PROTOCOL",
         "es": "PROTOCOLO OZONO",
-        "pt": "PROTOCOLO OZÔNIO"
+        "pt": "PROTOCOLO OZÔNIO",
+        "it": "PROTOCOLLO OZONO"
       },
       "difficulty": 3,
       "fingerprint": "d6da54d12db9eac818868b841c1c9cc7c39f5294c8620ad24b7715b7820febc0",
@@ -584,7 +705,7 @@ export const CAMPAIGN = {
           "Line order is word order. Every word exists in the BIP-39 list."
         ],
         "es": [
-          "A partir de la quinta cartera, ORACLE dejó de confiar en los números.",
+          "A partir de la quinta billetera, ORACLE dejó de confiar en los números.",
           "Codificó cada palabra como una definición: doce líneas, doce palabras.",
           "El orden de las líneas es el orden de las palabras. Cada palabra existe en la lista BIP-39."
         ],
@@ -592,6 +713,11 @@ export const CAMPAIGN = {
           "A partir da quinta carteira, o ORACLE parou de confiar em números.",
           "Ele codificou cada palavra como uma definição — doze linhas, doze palavras.",
           "A ordem das linhas é a ordem das palavras. Cada palavra existe na lista BIP-39."
+        ],
+        "it": [
+          "Dal quinto wallet in poi ORACLE smise di fidarsi dei numeri.",
+          "Cifrò ogni parola come una definizione: dodici righe, dodici parole.",
+          "L'ordine delle righe è l'ordine delle parole. Ogni parola è nella lista BIP-39, in inglese."
         ]
       },
       "evidence": {
@@ -622,6 +748,13 @@ export const CAMPAIGN = {
           "   No rodapé: 'SEARCH é seu aliado, detetive'.",
           "",
           "O comando SEARCH <prefix> busca entradas na lista de palavras por prefixo."
+        ],
+        "it": [
+          "FRAMMENTO (pagina di taccuino intitolata 'PROTOCOLLO OZONO'):",
+          "   Dodici definizioni scritte a mano.",
+          "   In fondo: 'SEARCH è tuo amico, detective'.",
+          "",
+          "Il comando SEARCH <prefisso> cerca le parole della lista che cominciano così."
         ]
       },
       "clues": {
@@ -659,7 +792,7 @@ export const CAMPAIGN = {
         ],
         "es": [
           " 1. o____  La capa que mantiene los rayos ultravioleta fuera.",
-          " 2. d____  Una herramienta que perfora un muro, y la disciplina de un soldado.",
+          " 2. d____  Una herramienta que perfora un muro, y en inglés, también la instrucción de un soldado.",
           " 3. g___  Agarrar con la mano, rápido y sin pedir permiso.",
           " 4. f____  Un hilo de vidrio donde la luz transporta dinero.",
           " 5. c______  Lo que cae al final de la función.",
@@ -667,9 +800,9 @@ export const CAMPAIGN = {
           " 7. p______  El postre inglés donde dicen que está la prueba.",
           " 8. t____  La primera palabra de alguien educado tras un favor.",
           " 9. c_____  El viaje pausado de un barco, y un misil del mismo nombre.",
-          "10. e____  El mayor de una comunidad; también el arbusto cuyas bayas hacen vino.",
+          "10. e____  El mayor de una comunidad; en inglés, también el saúco.",
           "11. e____  El infinito puesto en pie.",
-          "12. p_____  Almuerzo sobre la hierba; jerga para 'un trabajo fácil'.",
+          "12. p_____  Almuerzo sobre la hierba; en inglés, también 'una pavada'.",
           "",
           "Junto a cada línea: la primera letra y el largo de la palabra. SEARCH <letra> lista las opciones."
         ],
@@ -688,6 +821,22 @@ export const CAMPAIGN = {
           "12. p_____  Almoço na grama; gíria para 'um trabalho fácil'.",
           "",
           "Ao lado de cada linha: a primeira letra e o tamanho da palavra. SEARCH <letra> lista as opções."
+        ],
+        "it": [
+          " 1. o____  Lo strato che tiene fuori gli ultravioletti.",
+          " 2. d____  Attrezzo che buca un muro; in inglese, anche l'addestramento dei soldati.",
+          " 3. g___  Afferrare con la mano, in fretta e senza chiedere.",
+          " 4. f____  Un filo di vetro in cui la luce trasporta denaro.",
+          " 5. c______  Quello che cala alla fine dello spettacolo.",
+          " 6. g____  Eleganza nei movimenti e misericordia dall'alto, in una parola.",
+          " 7. p______  Il dolce inglese in cui, secondo il proverbio, sta la prova.",
+          " 8. t____  La prima parola di una persona educata dopo un favore.",
+          " 9. c_____  Il viaggio senza fretta di una nave; e un missile con lo stesso nome.",
+          "10. e____  Il più anziano di una comunità; in inglese, anche il sambuco.",
+          "11. e____  L'infinito in piedi.",
+          "12. p_____  Un pranzo sull'erba; in inglese, anche 'una cosa facile'.",
+          "",
+          "Accanto a ogni riga: l'iniziale della parola e la sua lunghezza. SEARCH <lettera> elenca le possibilità."
         ]
       },
       "hints": {
@@ -710,6 +859,11 @@ export const CAMPAIGN = {
           "Primeiras três palavras: ozone, drill, grab.",
           "Linhas 4-8: fiber, curtain, grace, pudding, thank.",
           "Linhas 9-12: cruise, elder, eight, picnic."
+        ],
+        "it": [
+          "Prime tre parole: ozone, drill, grab.",
+          "Righe 4-8: fiber, curtain, grace, pudding, thank.",
+          "Righe 9-12: cruise, elder, eight, picnic."
         ]
       },
       "epilogue": {
@@ -740,6 +894,13 @@ export const CAMPAIGN = {
           "Rode SWEEP e anote a altura: até ali, esta semente nunca se moveu.",
           "BOOK em cada palavra. Não há regra entre os números.",
           "Uma palavra daqui está em uma outra carteira."
+        ],
+        "it": [
+          "Le dodici definizioni cedono le loro parole. Nel taccuino ci sono l'indirizzo di un incontro",
+          "e una data già passata. ORACLE aspettava qualcuno. Qualcuno è arrivato in anticipo.",
+          "Esegui SWEEP e annota l'altezza: fino a lì, questo seed non si è mai mosso.",
+          "Fai BOOK di ogni parola. Tra i numeri non c'è nessuna regola.",
+          "Una di queste parole sta anche in un altro wallet."
         ]
       }
     },
@@ -749,7 +910,8 @@ export const CAMPAIGN = {
         "ru": "ОТТОК",
         "en": "CHURN",
         "es": "MAQUINARIA",
-        "pt": "MOAGEM"
+        "pt": "MOAGEM",
+        "it": "CHURN"
       },
       "difficulty": 3,
       "fingerprint": "b2e71100d10bee74156b69806498a2e3d90e432160c2e266465ba669a220d50b",
@@ -774,6 +936,11 @@ export const CAMPAIGN = {
           "A sexta carteira estava num armário de depósito da estação ferroviária.",
           "Dentro, o mesmo esquema: doze definições, nenhuma palavra clara.",
           "ORACLE assinou a página: 'para aqueles que partem'."
+        ],
+        "it": [
+          "Il sesto wallet era nella cassetta di sicurezza di una stazione ferroviaria.",
+          "Dentro, lo stesso schema: dodici definizioni, nemmeno una parola in chiaro.",
+          "ORACLE ha firmato la pagina: 'per quelli che se ne vanno'."
         ]
       },
       "evidence": {
@@ -790,12 +957,17 @@ export const CAMPAIGN = {
         "es": [
           "FRAGMENTO (página de la caja n.º 1147):",
           "   Doce líneas escritas en una máquina de escribir mecánica.",
-          "   Al dorso: un horario de trenes con una palabra rodeada al final de la lista."
+          "   Al dorso: un horario de trenes con una palabra marcada con un círculo al final de la lista."
         ],
         "pt": [
           "FRAGMENTO (página da caixa nº 1147):",
           "   Doze linhas datilografadas em uma máquina de escrever mecânica.",
           "   No verso: um horário de trem com uma palavra circulada no final da lista."
+        ],
+        "it": [
+          "FRAMMENTO (pagina dalla cassetta n. 1147):",
+          "   Dodici righe battute con una macchina da scrivere meccanica.",
+          "   Sul retro: un orario dei treni con una parola cerchiata in fondo all'elenco."
         ]
       },
       "clues": {
@@ -838,12 +1010,12 @@ export const CAMPAIGN = {
           " 4. e______  La ciencia de la escasez; también la clase más barata en cabina.",
           " 5. s______  Un cuenco de hormigón donde la hinchada grita los sábados.",
           " 6. a____  Sin nadie más: así queda un nodo sin pares.",
-          " 7. c____  Batir mantequilla — y perder clientes en un informe.",
+          " 7. c____  Batir manteca — y perder clientes en un informe.",
           " 8. s____  Distancia dividida por tiempo.",
           " 9. u_____  Tal que el conjunto contiene exactamente uno.",
-          "10. p____  Un remiendo en los vaqueros — y en el núcleo del sistema.",
+          "10. p____  Un remiendo en los jeans — y en el núcleo del sistema.",
           "11. r_____  El papel en el escritorio del jefe que nadie lee hasta el final.",
-          "12. t____  Coches sobre raíles; también lo que le haces a una red neuronal.",
+          "12. t____  Vagones sobre rieles; en inglés, también lo que se le hace a una red neuronal.",
           "",
           "Junto a cada línea: la primera letra y el largo de la palabra. SEARCH <letra> lista las opciones."
         ],
@@ -862,6 +1034,22 @@ export const CAMPAIGN = {
           "12. t____  Carros sobre trilhos; também o que você faz com uma rede neural.",
           "",
           "Ao lado de cada linha: a primeira letra e o tamanho da palavra. SEARCH <letra> lista as opções."
+        ],
+        "it": [
+          " 1. c__  Il predatore domestico che ha scelto il divano.",
+          " 2. s____  Un sedile al parco giochi; e il jazz che fa ballare.",
+          " 3. f___  Stoffa in cima a un'asta; anche un indicatore che vale 0 o 1.",
+          " 4. e______  La scienza della scarsità; anche la classe più economica in aereo.",
+          " 5. s______  Una conca di cemento dove i tifosi urlano la domenica.",
+          " 6. a____  Senza nessun altro: come resta un nodo senza peer.",
+          " 7. c____  Sbattere la panna per farne burro; e perdere clienti in un rapporto.",
+          " 8. s____  Distanza diviso tempo.",
+          " 9. u_____  Tale che l'insieme ne contenga esattamente uno.",
+          "10. p____  Una toppa sui jeans; e sul kernel di un sistema.",
+          "11. r_____  La carta sulla scrivania del capo che nessuno legge fino in fondo.",
+          "12. t____  Vagoni su rotaie; in inglese, anche ciò che si fa a una rete neurale.",
+          "",
+          "Accanto a ogni riga: l'iniziale della parola e la sua lunghezza. SEARCH <lettera> elenca le possibilità."
         ]
       },
       "hints": {
@@ -884,6 +1072,11 @@ export const CAMPAIGN = {
           "Primeiros quatro: cat, swing, flag, economy.",
           "Linhas 5-8: stadium, alone, churn, speed.",
           "Linhas 9-12: unique, patch, report, train."
+        ],
+        "it": [
+          "Prime quattro: cat, swing, flag, economy.",
+          "Righe 5-8: stadium, alone, churn, speed.",
+          "Righe 9-12: unique, patch, report, train."
         ]
       },
       "epilogue": {
@@ -914,6 +1107,13 @@ export const CAMPAIGN = {
           "Alguém segue passando pequenas quantias por ali. Ninguém neste arquivo sabe quem.",
           "'Para os que partem.' Num relatório, churn é cliente indo embora.",
           "Num livro, é uma linha."
+        ],
+        "it": [
+          "La cassetta è vuota, il wallet no. L'indirizzo legacy è pulito, ma il ramo",
+          "Native SegWit porta trasferimenti autentici: esegui SWEEP per confrontare i tre percorsi.",
+          "Qualcuno continua a farci passare piccole somme. Nessuno in questo fascicolo sa chi.",
+          "'Per quelli che se ne vanno.' In un rapporto, churn sono i clienti che escono dalla porta.",
+          "In un libro, è una riga."
         ]
       }
     },
@@ -923,7 +1123,8 @@ export const CAMPAIGN = {
         "ru": "СОСУД",
         "en": "VESSEL",
         "es": "RECIPIENTE",
-        "pt": "RECIPIENTE"
+        "pt": "RECIPIENTE",
+        "it": "VASCELLO"
       },
       "difficulty": 4,
       "fingerprint": "b1bff22ae077ce1ae482e4dcb01c144ff8a44e97fbb3f3a5f62567f4ac19da7c",
@@ -944,6 +1145,10 @@ export const CAMPAIGN = {
         "pt": [
           "ORACLE escondeu a sétima carteira no diário de bordo do cargueiro 'Cassandra'.",
           "Doze definições escritas sobre os registros meteorológicos."
+        ],
+        "it": [
+          "ORACLE ha nascosto il settimo wallet nel giornale di bordo del mercantile 'Cassandra'.",
+          "Dodici definizioni scritte sopra le annotazioni del tempo."
         ]
       },
       "evidence": {
@@ -955,17 +1160,22 @@ export const CAMPAIGN = {
         "en": [
           "FRAGMENT (ship's log, a page torn out and glued back):",
           "   Twelve lines in someone else's handwriting.",
-          "   ORACLE's note above them: 'the first word means this ship and my blood at once'."
+          "   ORACLE's note above them: 'la primera palabra es a la vez este barco y mi sangre'."
         ],
         "es": [
           "FRAGMENTO (registro de la nave, una página arrancada y pegada de nuevo):",
           "   Doce líneas con la letra de alguien más.",
-          "   Nota de ORACLE sobre ellas: 'the first word means this ship and my blood at once'."
+          "   Nota de ORACLE sobre ellas: 'la primera palabra es a la vez este barco y mi sangre'."
         ],
         "pt": [
           "FRAGMENTO (diário de bordo, uma página arrancada e colada de volta):",
           "   Doze linhas na caligrafia de outra pessoa.",
-          "   Nota de ORACLE acima delas: 'the first word means this ship and my blood at once'."
+          "   Nota de ORACLE acima delas: 'la primera palabra es a la vez este barco y mi sangre'."
+        ],
+        "it": [
+          "FRAMMENTO (giornale di bordo, una pagina strappata e rincollata):",
+          "   Dodici righe nella scrittura di qualcun altro.",
+          "   Sopra, una nota di ORACLE: 'la prima parola è insieme questa nave e il mio sangue'."
         ]
       },
       "clues": {
@@ -999,13 +1209,13 @@ export const CAMPAIGN = {
         ],
         "es": [
           " 1. Un contenedor, un barco y una vena: una sola palabra en inglés.",
-          " 2. Peldaños que no se sostienen solos: te apoyas en ellos.",
-          " 3. Cambiar; a una letra de distancia de un altar.",
+          " 2. Peldaños que no se sostienen solos: hay que apoyarlos.",
+          " 3. Cambiar; en inglés, a una letra de un altar.",
           " 4. Lo que atrapa un try/except.",
           " 5. El nivel de poder que está por encima de los estados.",
           " 6. Hermano o hermana, en una sola palabra.",
           " 7. Una sala donde el texto finge ser una voz.",
-          " 8. Una habilidad registrada en un expediente personal.",
+          " 8. Una habilidad registrada en un legajo de personal.",
           " 9. Un reactor de fusión a ciento cincuenta millones de kilómetros.",
           "10. Arena que sobrevivió al fuego.",
           "11. La compuerta que decide hacia dónde va el flujo.",
@@ -1024,6 +1234,20 @@ export const CAMPAIGN = {
           "10. Areia que sobreviveu ao fogo.",
           "11. O portão que decide para onde o fluxo vai.",
           "12. Mil palavras que cabem em um único arquivo."
+        ],
+        "it": [
+          " 1. Un recipiente, una nave e una vena: una sola parola inglese.",
+          " 2. I pioli che da soli non stanno in piedi: vanno appoggiati.",
+          " 3. Cambiare; in inglese, a una lettera da un altare.",
+          " 4. Quello che try/except cattura.",
+          " 5. Il livello di potere che sta sopra gli stati.",
+          " 6. Fratello o sorella, in una parola sola.",
+          " 7. Una stanza dove il testo finge di essere una voce.",
+          " 8. Una capacità annotata in un fascicolo del personale.",
+          " 9. Un reattore a fusione a centocinquanta milioni di chilometri.",
+          "10. Sabbia sopravvissuta al fuoco.",
+          "11. Il cancello che decide dove va il flusso.",
+          "12. Mille parole che entrano in un solo file."
         ]
       },
       "hints": {
@@ -1046,6 +1270,11 @@ export const CAMPAIGN = {
           "Primeiros quatro: vessel, ladder, alter, error.",
           "Linhas 5-8: federal, sibling, chat, ability.",
           "Linhas 9-12: sun, glass, valve, picture."
+        ],
+        "it": [
+          "Prime quattro: vessel, ladder, alter, error.",
+          "Righe 5-8: federal, sibling, chat, ability.",
+          "Righe 9-12: sun, glass, valve, picture."
         ]
       },
       "epilogue": {
@@ -1061,13 +1290,18 @@ export const CAMPAIGN = {
         ],
         "es": [
           "El 'Cassandra' se hundió el pasado marzo. Alguien sacó el registro antes de que el agua llegara al puente.",
-          "La dirección de legado de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
+          "La dirección Legacy de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
           "Solo queda una billetera. Y un nombre que ORACLE nunca escribió por completo."
         ],
         "pt": [
           "O 'Cassandra' afundou em março passado. Alguém levou o registro antes que a água chegasse à ponte.",
           "O endereço legado desta seed nunca foi tocado, mas seu caminho Nested SegWit registrou nove transações.",
           "Uma carteira permanece. E um nome que o ORACLE nunca escreveu por completo."
+        ],
+        "it": [
+          "Il 'Cassandra' è affondato lo scorso marzo. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
+          "L'indirizzo legacy di questo seed non è mai stato toccato, eppure il percorso Nested SegWit ha visto nove transazioni.",
+          "Resta un wallet. E un nome che ORACLE non ha mai scritto per intero."
         ]
       }
     },
@@ -1077,7 +1311,8 @@ export const CAMPAIGN = {
         "ru": "ПОСЛЕДНЯЯ СХЕМА",
         "en": "LAST SCHEME",
         "es": "ÚLTIMO ESQUEMA",
-        "pt": "ÚLTIMO ESQUEMA"
+        "pt": "ÚLTIMO ESQUEMA",
+        "it": "ULTIMO SCHEMA"
       },
       "difficulty": 5,
       "fingerprint": "6d828debd306e21a02511899832f7ee5591de0693b2f2bd78967fb1e09bafdbb",
@@ -1104,13 +1339,18 @@ export const CAMPAIGN = {
         ],
         "es": [
           "ORACLE no ocultó la octava billetera. La dejó a la vista, en una carta abierta dirigida a ESCRIBANÍA CERO.",
-          "'Si estás leyendo esto, detective, es que ya has abierto las siete anteriores.",
+          "'Si estás leyendo esto, detective, es que ya abriste las siete anteriores.",
           " Estas últimas doce palabras tratan sobre cómo empezó todo.'"
         ],
         "pt": [
           "ORACLE não escondeu a oitava carteira. Ele a deixou à vista — em uma carta aberta endereçada a ESCRIBANÍA CERO.",
           "'Se você está lendo isto, detetive, você já abriu as sete anteriores.",
           " Estas últimas doze palavras são sobre como tudo começou.'"
+        ],
+        "it": [
+          "ORACLE non ha nascosto l'ottavo wallet. L'ha lasciato in piena vista, in una lettera aperta indirizzata a ESCRIBANÍA CERO.",
+          "'Se stai leggendo questo, detective, hai già aperto i sette precedenti.",
+          " Queste ultime dodici parole parlano di come è cominciato tutto.'"
         ]
       },
       "evidence": {
@@ -1133,6 +1373,11 @@ export const CAMPAIGN = {
           "FRAGMENTO (carta entregue por um mensageiro dois dias após a partida):",
           "   Doze linhas e uma assinatura: ORACLE.",
           "   No canto inferior direito, uma impressão digital que não consta em nenhum banco de dados."
+        ],
+        "it": [
+          "FRAMMENTO (lettera consegnata dal corriere due giorni dopo che se ne era andato):",
+          "   Dodici righe e una firma: ORACLE.",
+          "   Nell'angolo in basso a destra, un'impronta digitale che non corrisponde a nessuno in archivio."
         ]
       },
       "clues": {
@@ -1191,6 +1436,20 @@ export const CAMPAIGN = {
           "10. Um acordo selado pelo medo, e não por uma assinatura.",
           "11. O operador SQL que une duas tabelas.",
           "12. Pegar com a promessa de devolver."
+        ],
+        "it": [
+          " 1. Un piano con un netto odore di truffa.",
+          " 2. Una macchia sulla camicia; in inglese, anche il posto di un appuntamento.",
+          " 3. Luce catturata nei sali d'argento.",
+          " 4. Un rettangolo che apre porte e conti.",
+          " 5. Il passeggero più rumoroso dell'aereo.",
+          " 6. Quella che non va da Maometto.",
+          " 7. Qualsiasi scatola con un firmware dentro.",
+          " 8. Un colpo di piede; e il comando che ti butta fuori da un canale.",
+          " 9. Una culla; in inglese, anche il supporto su cui riposa la cornetta.",
+          "10. Un accordo sigillato dalla paura e non da una firma.",
+          "11. L'operatore SQL che incolla due tabelle.",
+          "12. Prendere con la promessa di restituire."
         ]
       },
       "hints": {
@@ -1213,6 +1472,11 @@ export const CAMPAIGN = {
           "Primeiros quatro: scheme, spot, photo, card.",
           "Linhas 5-8: baby, mountain, device, kick.",
           "Linhas 9-12: cradle, pact, join, borrow."
+        ],
+        "it": [
+          "Prime quattro: scheme, spot, photo, card.",
+          "Righe 5-8: baby, mountain, device, kick.",
+          "Righe 9-12: cradle, pact, join, borrow."
         ]
       },
       "epilogue": {
@@ -1240,8 +1504,8 @@ export const CAMPAIGN = {
           "Ocho de ocho. El terminal permanece en silencio más tiempo de lo habitual, luego imprime:",
           "",
           "\"buscabas dinero y encontraste palabras. yo también empecé con dinero.",
-          " las veinticuatro direcciones son reales — compruébalas en cualquier explorador,",
-          " no te fíes de mi palabra. algunas tienen cientos de transacciones, otras",
+          " las veinticuatro direcciones son reales — comprobalas en cualquier explorador,",
+          " no me creas a mí. algunas tienen cientos de transacciones, otras",
           " nunca han visto una. y ninguna de ellas contiene nada. ese es el punto.\"",
           "",
           "                                                    — ORACLE"
@@ -1255,6 +1519,16 @@ export const CAMPAIGN = {
           " nunca viram uma. e nenhum deles contém nada. esse é o ponto.\"",
           "",
           "                                                    — ORÁCULO"
+        ],
+        "it": [
+          "Otto su otto. Il terminale resta muto più a lungo del solito, poi stampa:",
+          "",
+          "\"cercavi soldi e hai trovato parole. anch'io ho cominciato dai soldi.",
+          " tutti e ventiquattro gli indirizzi sono veri: controllali in qualsiasi explorer,",
+          " non fidarti della mia parola. alcuni portano centinaia di transazioni, altri",
+          " non ne hanno mai vista una. e nessuno contiene niente. è questo il punto.\"",
+          "",
+          "                                                    — ORACLE"
         ]
       }
     }

@@ -1,128 +1,125 @@
 import SwiftUI
-import AppKit
 
-public struct DecryptView: View {
-    @EnvironmentObject private var appState: AppState
+@MainActor
+final class DecryptModel: ObservableObject {
+    @Published var phrase = ""
+    @Published var result: DecryptResult?
+    @Published var warning: Notice?
+    @Published var working = false
 
-    @State private var phraseInput: String = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
-    @State private var validationResult: ValidationResult?
-    @State private var derivedAddresses: [DerivedAddress] = []
-    @State private var copiedIndex: Int?
+    func run(lang: String) async {
+        let text = phrase.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        working = true
+        warning = nil
+        result = try? await Engine.decrypt(text, lang)
+        working = false
+    }
+}
 
-    public init() {}
+/// A phrase in, its keys and addresses out — and its case closed, if it has one.
+struct DecryptView: View {
+    @ObservedObject var model: DecryptModel
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @State private var askingEntropy = false
+    @State private var entropy = ""
 
-    public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                // Header
+    var body: some View {
+        PanelPage {
+            EmptyView()
+        } content: {
+            HeroPanel(art: "key") {
+                Text("BIP-39 · BIP-32 · BIP-44/49/84").font(.caption).foregroundStyle(.secondary)
+                Text(app.chrome("oneKey")).font(.system(size: 26, weight: .medium, design: .serif))
+                PhraseEditor(text: $model.phrase, placeholder: app.t("seedPlaceholder"))
                 HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("BIP-39 / BIP-32 Key Derivation")
-                            .font(.title2.bold())
-                        Text("Validate mnemonic checksum and walk secp256k1 derivation paths to live Bitcoin addresses.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Button("Fill Test Vector") {
-                        phraseInput = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
-                        runDerivation()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                }
-
-                // Input Box
-                GroupBox("Mnemonic Phrase") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        TextEditor(text: $phraseInput)
-                            .font(.system(size: 14, weight: .regular, design: .monospaced))
-                            .frame(minHeight: 64)
-                            .padding(4)
-                            .background(Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
-                            .onChange(of: phraseInput) { _, _ in
-                                runDerivation()
-                            }
-
-                        HStack {
-                            if let res = validationResult {
-                                if res.isValid {
-                                    Label("BIP-39 Checksum Valid (\(res.words.count) words)", systemImage: "checkmark.circle.fill")
-                                        .foregroundStyle(.green)
-                                        .font(.caption.bold())
-                                } else {
-                                    Label(res.errorMessage ?? "Invalid Checksum", systemImage: "exclamationmark.triangle.fill")
-                                        .foregroundStyle(.red)
-                                        .font(.caption.bold())
-                                }
-                            }
-                            Spacer()
-                            Button("Derive Addresses") {
-                                runDerivation()
-                            }
-                            .buttonStyle(.borderedProminent)
-                        }
-                    }
-                    .padding(8)
-                }
-
-                // Derivations Result
-                if !derivedAddresses.isEmpty {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Derived Public Addresses")
-                            .font(.headline)
-
-                        ForEach(Array(derivedAddresses.enumerated()), id: \.element.id) { index, item in
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack {
-                                        Text(item.label)
-                                            .font(.subheadline.bold())
-                                        Text("· \(item.derivationPath)")
-                                            .font(.caption.monospaced())
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Text(item.address)
-                                        .font(.system(size: 13, design: .monospaced))
-                                        .foregroundStyle(.primary)
-                                        .textSelection(.enabled)
-                                }
-                                Spacer()
-                                Button {
-                                    NSPasteboard.general.clearContents()
-                                    NSPasteboard.general.setString(item.address, forType: .string)
-                                    copiedIndex = index
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                                        if copiedIndex == index { copiedIndex = nil }
-                                    }
-                                } label: {
-                                    Label(copiedIndex == index ? "Copied" : "Copy", systemImage: copiedIndex == index ? "checkmark" : "doc.on.doc")
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                            }
-                            .padding(12)
-                            .background(Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
-                        }
-                    }
+                    Button(app.t("derive")) { Task { await model.run(lang: app.lang) } }
+                        .buttonStyle(PillStyle(prominent: true))
+                        .keyboardShortcut(.return, modifiers: .command)
+                        .disabled(model.working || model.phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button(app.t("fromEntropy")) { askingEntropy = true }
+                        .popover(isPresented: $askingEntropy, arrowEdge: .bottom) { entropyPrompt }
+                    if model.working { WorkingLine(text: app.t("deriving")) }
                 }
             }
-            .padding(20)
+            HStack(spacing: 10) {
+                step("pipeWords", "BIP-39")
+                step("pipeSum", "SHA-256")
+                step("pipeSeed", "PBKDF2 × 2048")
+                step("pipeKey", "secp256k1")
+                step("pipeAddress", "BIP-44/49/84")
+            }
+            HelpText(text: app.t("decryptHelp"))
+
+            if let warning = model.warning { NoticeView(notice: warning) }
+
+            if let result = model.result {
+                NoticeStack(notices: result.notices)
+                if let hex = result.entropy {
+                    Card { PairsView(rows: [["ENTROPY", hex]]) }
+                }
+                if let wallet = result.wallet { WalletView(wallet: wallet) }
+            }
+            WaterNote(symbol: "lock", text: app.chrome("neverReal"))
         }
-        .onAppear {
-            runDerivation()
+        .onHandoff(.decrypt, perform: receive)
+    }
+
+    /// The road from words to an address; it lights once a phrase has walked it.
+    private func step(_ key: String, _ detail: String) -> some View {
+        let done = model.result?.wallet != nil
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(app.chrome(key)).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(done ? palette.accent : palette.line, lineWidth: 1))
+    }
+
+    private var entropyPrompt: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(app.t("entropyPrompt")).font(.callout)
+            TextField("00000000000000000000000000000000", text: $entropy)
+                .modifier(FieldStyle())
+                .font(.body.monospaced())
+                .frame(width: 320)
+                .onSubmit(useEntropy)
+            HStack {
+                Spacer()
+                Button(app.chrome("cancel")) { askingEntropy = false }
+                Button(app.t("derive"), action: useEntropy)
+                    .buttonStyle(PillStyle(prominent: true))
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(16)
+    }
+
+    private func useEntropy() {
+        let hex = entropy
+        askingEntropy = false
+        Task {
+            do {
+                let answer = try await Engine.fromEntropy(hex)
+                model.phrase = answer.mnemonic
+                await model.run(lang: app.lang)
+            } catch {
+                model.result = nil
+                model.warning = Notice(kind: "danger", title: "ENTROPY REJECTED", lines: [error.localizedDescription])
+            }
         }
     }
 
-    private func runDerivation() {
-        let trimmed = phraseInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        let res = appState.core.validate(mnemonic: trimmed)
-        self.validationResult = res
-        if res.isValid {
-            self.derivedAddresses = appState.core.derive(mnemonic: trimmed)
-            appState.log(tool: "decrypt", summary: "Derived \(derivedAddresses.count) addresses from valid mnemonic")
+    private func receive(_ handoff: Handoff) {
+        if handoff.masked {
+            model.result = nil
+            model.warning = Notice(kind: "warn", title: app.t("maskedNote"), lines: [])
         } else {
-            self.derivedAddresses = []
+            model.phrase = handoff.value
+            Task { await model.run(lang: app.lang) }
         }
     }
 }
