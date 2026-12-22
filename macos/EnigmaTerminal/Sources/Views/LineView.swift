@@ -8,11 +8,31 @@ struct LineView: View {
     @State private var model: LineModel?
     @State private var word = ""
     @State private var busy = false
+    /// What was just said, on screen before the core has taken it in.
+    @State private var pending: LineMessage?
+    @State private var hold: Hold?
+    @State private var pacing: Task<Void, Never>?
     @FocusState private var typing: Bool
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    /// Answers that have come but are not shown yet.
+    private struct Hold {
+        let who: String
+        /// The line as it was: a new word is not listed before it is spoken.
+        let before: LineModel
+        var left: Int
+        var dots = false
+    }
+
+    private var answering: Bool { hold?.dots == true && person?.silent == false }
+
+    private func shown(_ model: LineModel) -> [LineMessage] {
+        Array(model.messages.dropLast(hold?.left ?? 0)) + (pending.map { [$0] } ?? [])
+    }
 
     private var person: LinePerson? { model?.people.first { $0.id == model?.who } }
     private var canAsk: Bool { person?.askable == true && !busy }
-    private var canSay: Bool { canAsk || (person?.door == true && !busy) }
+    private var canSay: Bool { !busy && (person?.askable == true || person?.door == true || person?.chat == true) }
     /// Whether a sentence will be understood, or only a word.
     private var ownWords: Bool { Wits.ready(app.lang) }
 
@@ -29,7 +49,7 @@ struct LineView: View {
                             people(model).frame(width: proxy.size.width > 760 ? 210 : 176)
                             conversation(model)
                             if proxy.size.width > 700 && person?.askable == true {
-                                evidence(model).frame(width: 196)
+                                evidence(hold?.before ?? model).frame(width: 196)
                             }
                         }
                         .padding(16)
@@ -40,12 +60,24 @@ struct LineView: View {
             }
         }
         .background(palette.bg)
-        .task(id: "\(app.lineWho ?? "")·\(app.lang)·\(app.revision)") { await load() }
+        .task(id: "\(app.lineWho ?? "")·\(app.lang)·\(app.revision)") {
+            // Whoever is speaking loads the line when they are done.
+            if busy, app.lineWho == nil || app.lineWho == model?.who { return }
+            await load()
+        }
+        #if SNAPSHOTS
+        .onReceive(NotificationCenter.default.publisher(for: .init("snapshot.say"))) { note in
+            ask(note.object as? String ?? "")
+        }
+        #endif
     }
 
     private func load() async {
         let unread = app.desk.unread
         guard let next = try? await Engine.line(app.lineWho, app.lang) else { return }
+        if next.who != hold?.who { settle() }
+        // What was said to one person does not follow the player to another.
+        if next.who != model?.who { pending = nil }
         model = next
         // Opening a thread reads it; the counts in the sidebar follow.
         if unread > 0 { await app.refreshDesk() }
@@ -62,7 +94,7 @@ struct LineView: View {
                             Portrait(who: entry.id, name: entry.name, size: 32)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(entry.name).font(.callout.weight(.semibold)).lineLimit(1)
-                                Text(entry.preview).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                Text(entry.id == hold?.who ? app.chrome(answering ? "answering" : "onLine") : entry.preview).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                             }
                             Spacer(minLength: 0)
                             if entry.unread > 0 {
@@ -90,15 +122,18 @@ struct LineView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        ForEach(model.messages) { message in
+                        ForEach(shown(model)) { message in
                             bubble(message).id(message.id)
                         }
+                        if answering { dots.id("answering") }
                     }
                     .padding(14)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .defaultScrollAnchor(.bottom)
-                .onChange(of: model.messages.last?.id) { _, last in
+                .contentShape(Rectangle())
+                .onTapGesture { settle() }
+                .onChange(of: answering ? "answering" : shown(model).last?.id) { _, last in
                     guard let last else { return }
                     withAnimation { proxy.scrollTo(last, anchor: .bottom) }
                     // The footer can change height with the answer: settle again.
@@ -113,8 +148,8 @@ struct LineView: View {
                     composer(app.chrome(ownWords ? "askOwn" : "wordField"))
                 } else if person.door {
                     doorway(model.tactics)
-                } else {
-                    HelpText(text: app.chrome("writesOnlyHelp")).padding(14)
+                } else if person.chat {
+                    correspondence(model.tactics)
                 }
             }
         }
@@ -134,7 +169,7 @@ struct LineView: View {
                 }
             }
             Spacer(minLength: 6)
-            Text(app.chrome(person.silent ? "noAnswer" : person.askable || person.door ? "onLine" : "writesOnly"))
+            Text(app.chrome(person.silent ? "noAnswer" : answering ? "answering" : "onLine"))
                 .font(.caption)
                 .padding(.horizontal, 9)
                 .padding(.vertical, 3)
@@ -142,6 +177,24 @@ struct LineView: View {
                 .fixedSize()
         }
         .padding(14)
+    }
+
+    /// Somebody is answering. A click brings the answer at once.
+    private var dots: some View {
+        Button { settle() } label: {
+            Image(systemName: "ellipsis")
+                .font(.title3.weight(.bold))
+                .symbolEffect(.variableColor.iterative, options: .repeating, isActive: !still)
+                .foregroundStyle(palette.muted)
+                .padding(.horizontal, 14)
+                .frame(height: 36)
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .help(app.chrome("answerNow"))
+        .accessibilityLabel(app.chrome("answering"))
+        .accessibilityHint(app.chrome("answerNow"))
     }
 
     @ViewBuilder
@@ -202,17 +255,7 @@ struct LineView: View {
             if !tactics.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     if ownWords { Text(app.chrome("doorChips")).font(.caption).foregroundStyle(.secondary) }
-                    Flow {
-                        ForEach(tactics.filter { $0.label != nil }) { tactic in
-                            Button(tactic.label ?? "") { knock(tactic.id) }
-                                .buttonStyle(.plain)
-                                .font(.callout)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(palette.surface, in: Capsule())
-                                .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
-                        }
-                    }
+                    chips(tactics) { knock($0) }
                 }
                 .disabled(busy)
                 .padding(.horizontal, 14)
@@ -224,6 +267,31 @@ struct LineView: View {
                     .buttonStyle(PillStyle())
                     .disabled(busy)
                     .padding(14)
+            }
+        }
+    }
+
+    /// A client: any words, or one of the ready phrases.
+    private func correspondence(_ topics: [LineTactic]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            chips(topics) { write($0) }
+                .disabled(busy)
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+            composer(app.chrome("writeField"))
+        }
+    }
+
+    private func chips(_ tactics: [LineTactic], _ action: @escaping (String) -> Void) -> some View {
+        Flow {
+            ForEach(tactics.filter { $0.label != nil }) { tactic in
+                Button(tactic.label ?? "") { action(tactic.id) }
+                    .buttonStyle(.plain)
+                    .font(.callout)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(palette.surface, in: Capsule())
+                    .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
             }
         }
     }
@@ -308,37 +376,99 @@ struct LineView: View {
 
     private func ask(_ text: String) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let model, let who = model.who, canSay, !clean.isEmpty else { return }
-        busy = true
+        guard let model, let who = model.who, let person, canSay, !clean.isEmpty else { return }
         word = ""
-        Task {
-            if person?.door == true {
+        let sentence = person.door || person.chat || clean.contains(" ")
+        speak(mine(ask: clean, own: sentence)) {
+            if person.door {
                 await Scenes.say(clean, model.tactics, app.lang)
+            } else if person.chat {
+                await Scenes.chat(who, clean, model.tactics, app.lang)
             } else {
                 await Scenes.ask(who, clean, app.lang)
             }
-            await load()
-            busy = false
         }
+    }
+
+    private func write(_ topic: String) {
+        guard let model, let who = model.who else { return }
+        let said = model.tactics.first { $0.id == topic }?.label
+        speak(mine(ask: said, own: true)) { await Engine.chatSay(who, topic, "") }
     }
 
     private func knock(_ tactic: String) {
-        guard canSay else { return }
+        speak(nil) { await Engine.doorSay(tactic, "") }
+    }
+
+    private func cite(_ paper: String) {
+        guard let model, let who = model.who, canAsk else { return }
+        speak(mine(cite: model.papers.first { $0.id == paper }?.title)) {
+            _ = try? await Engine.actaCite(who, paper, app.lang)
+        }
+    }
+
+    private func mine(ask: String? = nil, own: Bool = false, cite: String? = nil) -> LineMessage {
+        LineMessage(id: "pending", me: true, ask: ask, heard: nil, own: own, cite: cite, lines: [], papers: [], word: nil, height: nil)
+    }
+
+    // MARK: Pace
+
+    /// Say something, then let the answer take its time.
+    private func speak(_ message: LineMessage?, _ act: @escaping () async -> Void) {
+        guard canSay, let before = model, let who = before.who else { return }
+        // Speaking over somebody who is still answering: they finish first.
+        settle()
         busy = true
+        pending = message
+        let started = Date.now
         Task {
-            await Engine.doorSay(tactic, "")
-            await load()
+            await act()
+            guard app.lineWho == nil || app.lineWho == who,
+                  let next = try? await Engine.line(who, app.lang),
+                  app.lineWho == nil || app.lineWho == who
+            else {
+                pending = nil
+                busy = false
+                await load()
+                return
+            }
+            let answers = next.messages == before.messages ? 0 : next.messages.reversed().prefix { !$0.me }.count
+            // A door already open has nothing of the player's to answer.
+            if answers > 0, answers < next.messages.count, message != nil || before.tactics.isEmpty == false {
+                hold = Hold(who: who, before: before, left: answers)
+                pacing = Task { await pace(who, Array(next.messages.suffix(answers)), since: started) }
+            }
+            pending = nil
+            model = next
             busy = false
         }
     }
 
-    private func cite(_ paper: String) {
-        guard let who = model?.who, canAsk else { return }
-        busy = true
-        Task {
-            _ = try? await Engine.actaCite(who, paper, app.lang)
-            await load()
-            busy = false
+    private func pace(_ who: String, _ answers: [LineMessage], since started: Date) async {
+        // Time the game spent understanding the sentence counts as reading it.
+        var spent = Date.now.timeIntervalSince(started)
+        for answer in answers {
+            let time = Pace.of(who, answer)
+            guard await rest(time.pause - spent) else { return }
+            spent = 0
+            hold?.dots = true
+            guard await rest(time.answering) else { return }
+            hold?.dots = false
+            hold?.left -= 1
         }
+        hold = nil
+    }
+
+    /// False when the wait was cut short.
+    private func rest(_ seconds: Double) async -> Bool {
+        if seconds > 0 { try? await Task.sleep(for: .seconds(seconds)) }
+        return !Task.isCancelled
+    }
+
+    /// Show everything that has been answered.
+    private func settle() {
+        pacing?.cancel()
+        pacing = nil
+        hold = nil
     }
 }

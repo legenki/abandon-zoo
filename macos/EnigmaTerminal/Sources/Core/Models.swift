@@ -147,6 +147,8 @@ struct LinePerson: Codable, Hashable, Identifiable {
     let askable: Bool
     /// The doorman: talked to, never questioned.
     let door: Bool
+    /// A client: written to about work, never questioned.
+    let chat: Bool
     let silent: Bool
     let unread: Int
     let height: Int?

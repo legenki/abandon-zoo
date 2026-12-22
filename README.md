@@ -98,7 +98,7 @@ open "dist/Enigma Terminal.app"
 The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
 fourteen pages, each with its own icon, the block clock in the toolbar, the wordlist and
 missing-word recovery in the inspector. Two pages are the Mac's own: the desk a session
-starts from, and the line where clients write and witnesses answer. Each new block brings
+starts from, and the line, where clients write and can be answered and witnesses take questions. Each new block brings
 one message (`macos/EnigmaTerminal/Bridge/`), and case folders open as words go in. But
 everything it plays by is the web build's own code: `tools/build_engine_bundle.mjs` links
 `docs/js` into one script that runs in JavaScriptCore, with timers, `fetch`, storage and

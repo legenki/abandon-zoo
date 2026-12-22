@@ -13,6 +13,7 @@ globalThis.localStorage = {
 };
 
 const scenes = await import('../macos/EnigmaTerminal/Bridge/scenes.js');
+const chat = await import('../macos/EnigmaTerminal/Bridge/chat.js');
 const { Play } = await import('../macos/EnigmaTerminal/Bridge/play.js');
 const { ProgressStore, CAMPAIGN_CASES, CLIENTS, caseById, pick } = await import(
   '../docs/js/core.js'
@@ -42,6 +43,7 @@ const walk = (node, path) => {
 };
 for (const name of ['ASIDES', 'TRAINEE', 'DOOR', 'RADIO'])
   walk(scenes[name], name);
+for (const name of ['TOPICS', 'CHAT']) walk(chat[name], name);
 const text = (value) => (Array.isArray(value) ? value.join('\n') : value);
 const blanks = (value) => (text(value).match(/\{\w+\}/g) || []).sort().join();
 for (const [path, bundle] of bundles) {
@@ -165,6 +167,64 @@ check(
     const [, answer] = play.line('abel', lang).messages.slice(-2);
     check(answer.lines.length === 2, `the refusal reads in ${lang}`);
   }
+}
+
+// ---- writing back to a client ------------------------------------------------
+
+{
+  const { FACES } = await import('../macos/EnigmaTerminal/Bridge/voices.js');
+  // Somebody who has just arrived: nothing of the save above.
+  const saved = [...storage];
+  storage.clear();
+  const fresh = new Play(new ProgressStore());
+  for (const who of Object.values(FACES)) {
+    fresh.state.beats.feed.push({ key: who, who, kind: 'city', read: true });
+    for (const topic of [...Object.keys(chat.TOPICS), 'other', 'other'])
+      fresh.chat(who, topic, topic === 'other' ? 'the moon' : '');
+  }
+  for (const lang of LANGS) {
+    const people = fresh.people(lang);
+    check(
+      people.length === 8 && people.every((p) => p.chat && !p.askable),
+      `${lang}: every client can be written to before the first Acta`,
+    );
+    for (const { id } of people) {
+      const { messages, tactics } = fresh.line(id, lang);
+      const mine = messages.filter((m) => m.me);
+      const last = messages.slice(-3).map((m) => m.lines[0]);
+      if (
+        mine.length !== 8 ||
+        tactics.length !== 6 ||
+        !messages.slice(-16).every((m) => (m.me ? m.ask : m.lines[0])) ||
+        last[0] === last[2] ||
+        /\{\w+\}/.test(JSON.stringify(messages))
+      )
+        check(false, `${lang}: ${id} answers`);
+    }
+    check(true, `${lang}: every client answers every message`);
+  }
+  fresh.chat('omar', 'other', phrase);
+  check(
+    ![...storage.values()].join().includes('sausage'),
+    'a phrase written to a client is not kept',
+  );
+  storage.clear();
+  for (const [key, value] of saved) storage.set(key, value);
+  check(
+    play.people('en').every((p) => !(p.chat && p.askable)),
+    'a witness is questioned, not chatted with',
+  );
+  for (const [said, topic] of [
+    ['Hi Federico!', 'hello'],
+    ['Do you have any work for me?', 'work'],
+    ['¿Cuánto pagan por esto?', 'pay'],
+    ['Come ti chiami?', 'you'],
+    ['Привет, есть работа?', 'work'],
+    ['Tell me the solution', 'help'],
+    ['Grazie mille', 'thanks'],
+    ['The moon is red', null],
+  ])
+    check(chat.topicOf(said) === topic, `${said} → ${topic}`);
 }
 
 // ---- a finding in a sentence -------------------------------------------------
