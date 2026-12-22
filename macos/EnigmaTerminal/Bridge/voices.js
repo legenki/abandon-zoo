@@ -69,11 +69,11 @@ export const PEOPLE = {
   },
   federico: {
     name: L(
-      'Federico Val',
-      'Федерико Валь',
-      'Federico Val',
-      'Federico Val',
-      'Federico Val',
+      'Federico Valdunar',
+      'Федерико Вальдунар',
+      'Federico Valdunar',
+      'Federico Valdunar',
+      'Federico Valdunar',
     ),
     quote: L(
       '…yes. That was to your last question.',
@@ -111,11 +111,11 @@ export const PEOPLE = {
   },
   soledad: {
     name: L(
-      'Soledad Arancibia',
-      'Соледад Арансибия',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
+      'Soledad Quisuar',
+      'Соледад Кисуар',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
     ),
     quote: L(
       'Only sediment hurries.',

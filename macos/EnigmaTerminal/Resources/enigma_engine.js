@@ -23859,11 +23859,11 @@ const PEOPLE = {
   },
   federico: {
     name: L(
-      'Federico Val',
-      'Федерико Валь',
-      'Federico Val',
-      'Federico Val',
-      'Federico Val',
+      'Federico Valdunar',
+      'Федерико Вальдунар',
+      'Federico Valdunar',
+      'Federico Valdunar',
+      'Federico Valdunar',
     ),
     quote: L(
       '…yes. That was to your last question.',
@@ -23901,11 +23901,11 @@ const PEOPLE = {
   },
   soledad: {
     name: L(
-      'Soledad Arancibia',
-      'Соледад Арансибия',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
-      'Soledad Arancibia',
+      'Soledad Quisuar',
+      'Соледад Кисуар',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
+      'Soledad Quisuar',
     ),
     quote: L(
       'Only sediment hurries.',
@@ -25711,9 +25711,9 @@ const CHAT = {
       '…è partito. Io mando sempre prima e mi accordo dopo. Alla fine si pareggia.',
     ),
     you: M(
-      '…fine, thank you. Ah. Who. Federico Val. I look after the cable and the cable is long.',
-      '…bien, gracias. Ah. Quién. Federico Val. Cuido el cable, y el cable es largo.',
-      '…bene, grazie. Ah. Chi. Federico Val. Mi occupo del cavo, e il cavo è lungo.',
+      '…fine, thank you. Ah. Who. Federico Valdunar. I look after the cable and the cable is long.',
+      '…bien, gracias. Ah. Quién. Federico Valdunar. Cuido el cable, y el cable es largo.',
+      '…bene, grazie. Ah. Chi. Federico Valdunar. Mi occupo del cavo, e il cavo è lungo.',
     ),
     help: M(
       '…I would help, but it would arrive after you had solved it. HINT in the terminal is closer.',
@@ -25858,9 +25858,9 @@ const CHAT = {
       'Paghiamo. Il sale si conserva, e i nostri conti pure.',
     ),
     you: M(
-      'Soledad Arancibia, geologist. I am the youngest thing for many kilometres.',
-      'Soledad Arancibia, geóloga. Soy lo más joven en muchos kilómetros.',
-      'Soledad Arancibia, geologa. Sono la cosa più giovane nel raggio di molti chilometri.',
+      'Soledad Quisuar, geologist. I am the youngest thing for many kilometres.',
+      'Soledad Quisuar, geóloga. Soy lo más joven en muchos kilómetros.',
+      'Soledad Quisuar, geologa. Sono la cosa più giovane nel raggio di molti chilometri.',
     ),
     help: M(
       'Stuck is a layer. There is another under it. HINT in the terminal will drill a little.',
