@@ -18,6 +18,8 @@ enum Snapshots {
             try? await Task.sleep(for: .seconds(5))
             if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "games" {
                 await runGames(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "bytes" {
+                await runBytes(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
                 await runScenes(app, dir)
             } else if scenario {
@@ -41,6 +43,41 @@ enum Snapshots {
             }
             // An open sheet would hold a polite quit back.
             exit(0)
+        }
+    }
+
+    /// A case made of bytes, typed into its field with real key events.
+    private static func runBytes(_ app: AppState, _ dir: String) async {
+        app.digest = nil
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.attachedSheet == nil }) else { return }
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+        await Engine.loadContracts()
+        func key(_ text: String, _ code: UInt16) async {
+            for type in [NSEvent.EventType.keyDown, .keyUp] {
+                if let event = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                                windowNumber: window.windowNumber, context: nil, characters: text,
+                                                charactersIgnoringModifiers: text, isARepeat: false, keyCode: code) { window.sendEvent(event) }
+            }
+            try? await Task.sleep(for: .seconds(0.08))
+        }
+        for (mode, lang) in [(DaylightMode.dark, "en"), (.light, "es"), (.light, "it")] {
+            app.daylight = mode
+            app.lang = lang
+            app.show(.cases, [.caseFile(9)])
+            _ = try? await Engine.useHint(9, lang)
+            try? await Task.sleep(for: .seconds(2.5))
+            capture("\(dir)/\(lang)-bytes.png")
+            guard lang == "en" else { continue }
+            for _ in 0..<16 {
+                await key("4", 21)
+                await key("8", 28)
+            }
+            capture("\(dir)/\(lang)-bytes-typed.png")
+            await key("\r", 36)
+            try? await Task.sleep(for: .seconds(1.5))
+            capture("\(dir)/\(lang)-bytes-filled.png")
+            print("bytes", (try? await Engine.openCase(9, lang))?.draft.filter { !$0.isEmpty }.count ?? 0, "words kept")
         }
     }
 

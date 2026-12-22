@@ -308,6 +308,7 @@ struct CaseDetail: Codable {
     let state: String
     let sigil: String
     let title: String
+    let kind: String
     let locked: [Int]?
     let brief: [String]
     let evidence: [String]
