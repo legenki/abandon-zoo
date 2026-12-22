@@ -164,10 +164,7 @@ const progress = new ProgressStore();
       view.feed.every((beat) => beat.name && beat.lines.every(Boolean)),
       `the feed reads in ${lang}`,
     );
-    check(
-      !/\{[a-z]+\}/.test(JSON.stringify(view)),
-      `no blanks in ${lang}`,
-    );
+    check(!/\{[a-z]+\}/.test(JSON.stringify(view)), `no blanks in ${lang}`);
   }
   progress.story.leveneFound = 'b';
   const later = play.block(1003, () => null);
