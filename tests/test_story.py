@@ -30,7 +30,7 @@ ACT_ONE, ACT_TWO = ACTS
 FIRST_PAPERS = [paper for paper in STORY["papers"] if paper["act"] == 1]
 ALL_FORMS = {form["id"] for act in ACTS for form in act["forms"]}
 CLIENTS = json.loads((ROOT / "data" / "clients.json").read_text(encoding="utf-8"))["clients"]
-ALL_LANGS = ("en", "ru", "es", "pt")
+ALL_LANGS = ("en", "ru", "es", "pt", "it")
 STORY_LANGS = ALL_LANGS
 
 
@@ -589,7 +589,7 @@ def test_every_word_a_witness_hands_out_gets_an_answer():
 
 
 def test_interface_text_does_not_give_away_the_informants_gender():
-    for lang, word in (("en", "SHE "), ("ru", "ОНА "), ("es", "ELLA "), ("pt", "ELA ")):
+    for lang, word in (("en", "SHE "), ("ru", "ОНА "), ("es", "ELLA "), ("pt", "ELA "), ("it", "LEI ")):
         assert word not in STORY["ui"]["actaDebt"][lang]
 
 
@@ -789,7 +789,7 @@ def test_the_story_never_calls_anyone_disappeared():
 def test_levene_says_the_word_only_once():
     """The running gag only pays off if he has not said it already."""
     for lang, words in (("en", ["money"]), ("ru", ["деньг"]), ("es", ["dinero", "plata"]),
-                        ("pt", ["dinheiro"])):
+                        ("pt", ["dinheiro"]), ("it", ["soldi", "denaro"])):
         lines = []
         for topic in STORY["witnesses"]["levene"]["topics"]:
             lines += topic["text"][lang]

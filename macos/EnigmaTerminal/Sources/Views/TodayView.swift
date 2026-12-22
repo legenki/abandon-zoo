@@ -12,7 +12,18 @@ struct TodayView: View {
             EmptyView()
         } content: {
             if let today {
+                if !app.recap.isEmpty { PreviouslyCard(events: app.recap) }
                 HeroCard(hero: today.hero)
+                if let radio = today.radio {
+                    WaterStrip {
+                        Image(systemName: "radio").font(.title3).foregroundStyle(.secondary)
+                    } text: {
+                        Text(app.chrome("radio")).font(.caption).foregroundStyle(.secondary)
+                        Text(radio).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    } action: {
+                        EmptyView()
+                    }
+                }
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: 16) {
                         moves(today).frame(minWidth: 420)
@@ -58,6 +69,27 @@ struct TodayView: View {
                     Button(app.chrome(daily.taken ? "openIt" : "take")) { app.openCase(daily.caseId) }
                         .buttonStyle(PillStyle())
                 }
+            }
+        }
+    }
+}
+
+/// What happened before a break: three lines, once.
+private struct PreviouslyCard: View {
+    let events: [PastEvent]
+    @EnvironmentObject private var app: AppState
+
+    var body: some View {
+        Card {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(text: app.chrome("previously"))
+                    ForEach(events) { event in
+                        Text(event.text).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Spacer(minLength: 8)
+                Button(app.chrome("gotIt")) { withAnimation { app.recap = [] } }.buttonStyle(PillStyle())
             }
         }
     }

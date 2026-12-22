@@ -109,7 +109,7 @@ const lightButtons = {
   dark: document.getElementById('light-night'),
 };
 
-// The strip sits outside the GUI, so it carries its own four languages. It was
+// The strip sits outside the GUI, so it carries its own five languages. It was
 // the last thing on the page still pinned to one.
 const LIGHT_WORDS = {
   en: {
@@ -125,6 +125,13 @@ const LIGHT_WORDS = {
     dark: 'НОЧЬ',
     daylight: 'Освещение',
     language: 'Язык',
+  },
+  it: {
+    live: 'LIVE',
+    light: 'GIORNO',
+    dark: 'NOTTE',
+    daylight: 'Luce',
+    language: 'Lingua',
   },
   es: {
     live: 'LIVE',

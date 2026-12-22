@@ -119,9 +119,23 @@ enum Engine {
         return try await get("actaFile", payload, payFavour, lang)
     }
     static func actaHint(_ lang: String) async throws -> ActaHints { try await get("actaHint", lang) }
-    static func actaAsk(_ who: String, _ word: String, _ lang: String) async throws -> [Notice] {
-        try await get("actaAsk", who, word, lang)
+    /// `said` is the sentence `word` was taken from; a nil word finds nothing.
+    static func actaAsk(_ who: String, _ word: String?, _ lang: String, said: String?) async throws -> [Notice] {
+        try await get("actaAsk", who, word ?? "", lang, said ?? "")
     }
+    static func hear(_ who: String, _ text: String, _ lang: String) async throws -> Heard {
+        try await get("hear", who, text, lang)
+    }
+    static func lineAside(_ who: String, _ said: String, _ kind: String) async { await run("lineAside", who, said, kind) }
+    /// The approach, when the words alone give it away.
+    static func doorHear(_ said: String) async -> String? { try? await get("doorHear", said) }
+    static func doorSay(_ tactic: String, _ said: String) async { await run("doorSay", tactic, said) }
+    static func actaRead(_ text: String, _ lang: String) async throws -> Finding { try await get("actaRead", text, lang) }
+    static func trainee(_ lang: String) async throws -> Trainee { try await get("trainee", lang) }
+    static func traineeRead(_ note: Int, _ idea: String?, _ lang: String) async throws -> Trainee {
+        try await get("traineeRead", note, idea ?? "", lang)
+    }
+    static func previously(_ lang: String) async throws -> [PastEvent] { try await get("previously", lang) }
     static func actaCite(_ who: String, _ paper: String, _ lang: String) async throws -> [Notice] {
         try await get("actaCite", who, paper, lang)
     }

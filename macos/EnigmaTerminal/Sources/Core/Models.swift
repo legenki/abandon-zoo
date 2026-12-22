@@ -128,6 +128,14 @@ struct Today: Codable {
     let daily: DailyCase?
     let feed: [Beat]
     let act: Int?
+    /// What the radio says tonight; nothing by day.
+    let radio: String?
+}
+
+/// Something that happened before a break, retold.
+struct PastEvent: Codable, Hashable, Identifiable {
+    let id: Int
+    let text: String
 }
 
 struct LinePerson: Codable, Hashable, Identifiable {
@@ -137,6 +145,8 @@ struct LinePerson: Codable, Hashable, Identifiable {
     let place: String?
     let preview: String
     let askable: Bool
+    /// The doorman: talked to, never questioned.
+    let door: Bool
     let silent: Bool
     let unread: Int
     let height: Int?
@@ -146,6 +156,10 @@ struct LineMessage: Codable, Hashable, Identifiable {
     let id: String
     let me: Bool
     let ask: String?
+    /// The word a sentence was taken for.
+    let heard: String?
+    /// Said in the player's own words.
+    let own: Bool
     let cite: String?
     let lines: [String]
     let papers: [PaperRef]
@@ -165,11 +179,27 @@ struct LinePaper: Codable, Hashable, Identifiable {
     let shown: Bool
 }
 
+/// A way to talk to the doorman. `label` is nil for "none of these".
+struct LineTactic: Codable, Hashable, Identifiable {
+    let id: String
+    let about: String
+    let label: String?
+}
+
+/// What a sentence could be about, and what spelling alone makes of it.
+struct Heard: Codable {
+    struct Choice: Codable { let word: String; let about: String }
+    let kind: String
+    let word: String?
+    let choices: [Choice]
+}
+
 struct LineModel: Codable {
     let open: Bool
     let people: [LinePerson]
     let who: String?
     let messages: [LineMessage]
+    let tactics: [LineTactic]
     let words: [LineWord]
     let papers: [LinePaper]
 }
@@ -670,6 +700,39 @@ struct ActaModel: Codable {
     let witnesses: ActaWitnesses
     let errands: ActaErrands
     let notes: [String]
+}
+
+/// Prose, on its way to being rows. `open` fields are still to be understood.
+struct Finding: Codable {
+    struct Option: Codable { let id: String; let about: String }
+    let rows: [FindingRow]
+    let employers: [Option]
+    let forms: [Option]
+}
+
+struct FindingRow: Codable {
+    let wallet: Int?
+    var employer: String
+    var form: String
+    let member: String
+    let year: String
+    let text: String
+    let open: [String]
+
+    var isEmpty: Bool { employer.isEmpty && form.isEmpty && member.isEmpty && year.isEmpty }
+}
+
+/// Nico, the notes left to misread, and the last thing he made of one.
+struct Trainee: Codable {
+    struct Note: Codable { let id: Int; let text: String }
+    struct Kind: Codable { let id: String; let about: String }
+    struct Said: Codable { let note: String; let lines: [String] }
+    let name: String
+    let intro: String
+    let status: String?
+    let notes: [Note]
+    let kinds: [Kind]
+    let said: Said?
 }
 
 struct ActaFileResult: Codable {

@@ -40,6 +40,26 @@ import {
   readBeats,
   unread,
 } from './beats.js';
+import {
+  ASIDES,
+  CALLED,
+  DOOR,
+  DRAWN_UP,
+  doorLines,
+  emptyDoor,
+  forTrainee,
+  GLOSS,
+  knock,
+  looksLikeSeed,
+  NAMES,
+  radio,
+  readFinding,
+  retell,
+  sameWord,
+  TRAINEE,
+  understand,
+  wantsSolution,
+} from './scenes.js';
 import { CITY, CLOSED, count, FACES, fill, PEOPLE, TEXT } from './voices.js';
 
 const KEY = 'enigma-terminal/mac/play/v1';
@@ -48,8 +68,24 @@ export const SLOTS = 12;
 const THREAD_LIMIT = 60;
 const KNOWN = new Set(WORDLIST);
 
+//: Spanish and Portuguese keys that an Italian sheet uses for something else.
+//: English terms of the trade: shown only while no plainer word was seen.
+const JARGON = new Set(['native', 'legacy', 'nested', 'txlog']);
+const FALSE_FRIENDS = new Set(['guarda', 'pago', 'parte', 'partes', 'par']);
+
 const object = (value) =>
   value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+
+function readDoor(value) {
+  const door = object(value);
+  return {
+    ...emptyDoor(),
+    score: Number.isInteger(door.score) ? door.score : 0,
+    used: object(door.used),
+    open: door.open === true,
+    shut: Number.isInteger(door.shut) ? door.shut : null,
+  };
+}
 
 function readState() {
   let saved = {};
@@ -80,15 +116,15 @@ function readState() {
       ? saved.words.filter((word) => STORY.word_labels[word])
       : [],
     last: Number.isInteger(saved.last) ? saved.last : null,
+    trainee: Array.isArray(saved.trainee)
+      ? saved.trainee.filter(
+          (item) =>
+            item && Number.isInteger(item.note) && TRAINEE.kinds[item.kind],
+        )
+      : [],
+    door: readDoor(saved.door),
   };
 }
-
-/** Whether two words are one word in different clothes; story.js's own rule. */
-const sameWord = (a, b) => {
-  let common = 0;
-  while (common < a.length && a[common] === b[common]) common += 1;
-  return common >= Math.max(4, Math.min(a.length, b.length) - 2);
-};
 
 export class Play {
   constructor(progress) {
@@ -342,7 +378,11 @@ export class Play {
    * on the line — whom to ask is still the player's to work out.
    */
   words(lang) {
-    if (!actaFiled(this.progress)) return [];
+    return this.vocabulary(lang).map((entry) => entry.word);
+  }
+
+  /** Every token on the sheets the player has opened, in their language. */
+  seen(lang) {
     const seen = new Set();
     for (const paper of papers(this.progress)) {
       if (isUnread(this.progress, paper)) continue;
@@ -354,31 +394,261 @@ export class Play {
         if (token.length > 2) seen.add(token);
       }
     }
-    const out = this.state.words.map((word) =>
-      String(pick(STORY.word_labels[word], lang)).toLowerCase(),
+    return seen;
+  }
+
+  /**
+   * How a topic can be put into words the player has met: the word to show and
+   * the other spellings seen. Null while they have met none of them.
+   */
+  spelling(topic, seen, lang) {
+    const learned = this.state.words.find((word) => topic.keys[0] === word);
+    if (learned) {
+      const word = String(pick(STORY.word_labels[learned], lang));
+      return { word: word.toLowerCase(), also: [] };
+    }
+    const inScript = (key) =>
+      /\p{Script=Cyrillic}/u.test(key) === (lang === 'ru');
+    const found = topic.keys.filter(
+      (key) =>
+        seen.has(key.toLowerCase()) &&
+        !(lang === 'it' && FALSE_FRIENDS.has(key)),
     );
-    const inScript = (key) => /\p{Script=Cyrillic}/u.test(key) === (lang === 'ru');
+    // The keys of every language share one list; Italian ones come last.
+    const italian = (key) =>
+      lang === 'it' && topic.keys.indexOf(key) >= topic.it_from;
+    const native =
+      (NAMES.has(topic.keys[0]) && found.find((key) => NAMES.has(key))) ||
+      found.find(italian) ||
+      found.find((key) => inScript(key) && !JARGON.has(key)) ||
+      found.find(inScript) ||
+      found[0];
+    if (!native) return null;
+    // Russian bends its nouns: `карандашом` on the sheet, `карандаш` here.
+    const plain =
+      lang === 'ru' && inScript(native)
+        ? topic.keys.find((key) => inScript(key) && sameWord(key, native)) ||
+          native
+        : native;
+    return {
+      word: plain.toLowerCase(),
+      also: found.filter((key) => key !== native),
+    };
+  }
+
+  /** The same words, with the other spellings already seen. */
+  vocabulary(lang) {
+    if (!actaFiled(this.progress)) return [];
+    const seen = this.seen(lang);
+    const out = this.state.words.map((word) => ({
+      word: String(pick(STORY.word_labels[word], lang)).toLowerCase(),
+      also: [],
+    }));
     for (const id of witnessIds()) {
       for (const topic of STORY.witnesses[id].topics) {
-        const found = topic.keys.filter((key) => seen.has(key.toLowerCase()));
-        const native = found.find(inScript) || found[0];
-        if (!native) continue;
-        // Russian bends its nouns: `карандашом` on the sheet, `карандаш` here.
-        const plain =
-          lang === 'ru' && inScript(native)
-            ? topic.keys.find(
-                (key) => inScript(key) && sameWord(key, native),
-              ) || native
-            : native;
-        out.push(plain.toLowerCase());
+        const entry = this.spelling(topic, seen, lang);
+        if (entry) out.push(entry);
       }
     }
     const kept = [];
-    for (const word of out) {
-      if (!kept.some((other) => other === word || sameWord(other, word)))
-        kept.push(word);
+    for (const entry of out) {
+      const twin = kept.find(
+        ({ word }) => word === entry.word || sameWord(word, entry.word),
+      );
+      if (twin) twin.also = [...new Set([...twin.also, ...entry.also])];
+      else kept.push(entry);
     }
     return kept;
+  }
+
+  /**
+   * What a sentence said to a witness is about. One word goes through as it
+   * always has. A longer one comes back as the topics it could be, each under a
+   * word the player has found; `word` is the best guess spelling alone allows.
+   */
+  hear(who, text, lang) {
+    const said = String(text ?? '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .slice(0, 280);
+    if (looksLikeSeed(said, (word) => KNOWN.has(word)))
+      return { kind: 'seed', word: null, choices: [] };
+    // A room nobody answers from: the sentence rings out, and that is all.
+    if (who === 'levene' && this.progress.story.leveneFound)
+      return { kind: 'choose', word: null, choices: [] };
+    const topics = STORY.witnesses[who]?.topics || [];
+    const own = topics.flatMap((topic, i) =>
+      topic.keys.map((key) => ({ word: key.toLowerCase(), topic: i })),
+    );
+    const owner = (word) =>
+      own.find((entry) => entry.word === word)?.topic ??
+      own.find((entry) => sameWord(entry.word, word))?.topic ??
+      null;
+    const low = said.toLowerCase();
+    if (!low.includes(' ') || own.some((entry) => entry.word === low))
+      return { kind: 'word', word: low, choices: [] };
+    const found = this.vocabulary(lang).map((entry) => ({
+      ...entry,
+      topic: owner(entry.word),
+    }));
+    const word = understand(said, { who, found, own });
+    // Naming a thing is asking about it, whatever else the sentence wants.
+    if (!word && wantsSolution(said))
+      return { kind: 'solution', word: null, choices: [] };
+    const seen = actaFiled(this.progress) ? this.seen(lang) : new Set();
+    const choices = [];
+    for (const [i, topic] of topics.entries()) {
+      const entry = this.spelling(topic, seen, lang);
+      if (!entry) continue;
+      // The word offered must lead back to this topic, not to a neighbour's.
+      const lead = [entry.word, ...entry.also].find((key) => owner(key) === i);
+      if (lead) choices.push({ word: lead, about: GLOSS[who][topic.keys[0]] });
+    }
+    return { kind: 'choose', word, choices };
+  }
+
+  /** Something said that nobody answers: kept, unless it was a phrase. */
+  aside(who, said, kind) {
+    this.state.threads[who] ||= [];
+    const thread = this.state.threads[who];
+    const height = chainTip();
+    const kept = kind === 'seed' ? '…' : String(said).trim().slice(0, 280);
+    thread.push({ me: true, word: null, said: kept, height });
+    thread.push({ ref: `aside.${kind}`, lines: null, papers: [], height });
+    this.trimThread(thread);
+    this.save();
+  }
+
+  trimThread(thread) {
+    if (thread.length > THREAD_LIMIT)
+      thread.splice(0, thread.length - THREAD_LIMIT);
+  }
+
+  // ---- a finding in a sentence ----------------------------------------------
+
+  /** Draft rows out of prose. `opened` are the lines of the book looked up. */
+  finding(text, lang, { wallets, forms, opened }) {
+    const heard = this.people(lang).filter((person) => person.client);
+    return readFinding(text, {
+      wallets,
+      clients: CLIENTS.map((client) => ({
+        id: client.slug,
+        names: [
+          pick(client.name, lang),
+          ...CALLED[client.slug].split(','),
+          ...heard
+            .filter((person) => FACES[client.slug] === person.id)
+            .map((person) => person.name.split(' ').pop()),
+        ],
+      })),
+      forms: forms.map((form) => ({
+        id: form.id,
+        names: [form.label, ...DRAWN_UP[form.id].split(',')],
+      })),
+      members: opened
+        .filter((number) => STORY.book[number]?.name)
+        .map((number) => ({ number, name: STORY.book[number].name })),
+    });
+  }
+
+  // ---- the trainee ----------------------------------------------------------
+
+  trainee(notes, lang) {
+    const done = new Set(this.state.trainee.map((item) => item.note));
+    const left = notes
+      .map((text, id) => ({ id, text }))
+      .filter(
+        ({ id, text }) =>
+          !done.has(id) && forTrainee(text, (word) => KNOWN.has(word)),
+      )
+      .slice(-12);
+    const last = this.state.trainee[this.state.trainee.length - 1];
+    return {
+      name: pick(TRAINEE.name, lang),
+      intro: pick(TRAINEE.intro, lang),
+      status: left.length
+        ? null
+        : pick(notes.length && last ? TRAINEE.done : TRAINEE.empty, lang),
+      notes: left,
+      kinds: Object.entries(TRAINEE.kinds).map(([id, kind]) => ({
+        id,
+        about: kind.about,
+      })),
+      said:
+        last && notes[last.note] !== undefined
+          ? {
+              note: notes[last.note],
+              lines: pick(TRAINEE.kinds[last.kind].line, lang),
+            }
+          : null,
+    };
+  }
+
+  /** Nico reads one. Without a model, the newest note and the next idea. */
+  misread(notes, note, kind, lang) {
+    const { notes: left, kinds } = this.trainee(notes, lang);
+    if (!left.length) return this.trainee(notes, lang);
+    const chosen = left.find((entry) => entry.id === note) || left.at(-1);
+    const idea = kinds.some((entry) => entry.id === kind)
+      ? kind
+      : kinds[this.state.trainee.length % kinds.length].id;
+    this.state.trainee.push({ note: chosen.id, kind: idea });
+    this.save();
+    return this.trainee(notes, lang);
+  }
+
+  // ---- the doorman ----------------------------------------------------------
+
+  doorman(tactic, said) {
+    this.state.threads.doorman ||= [];
+    const thread = this.state.threads.doorman;
+    const height = chainTip();
+    const chip = said ? null : tactic;
+    const kept = looksLikeSeed(said || '', (word) => KNOWN.has(word))
+      ? '…'
+      : String(said || '')
+          .trim()
+          .slice(0, 280);
+    // Once the roof is open there is nothing left to say, only the key.
+    if (said || !this.state.door.open)
+      thread.push({ me: true, word: null, said: kept, chip, height });
+    for (const ref of knock(this.state.door, tactic, height)) {
+      thread.push({ ref: `door.${ref}`, lines: null, papers: [], height });
+    }
+    this.trimThread(thread);
+    this.save();
+  }
+
+  // ---- previously, and the radio --------------------------------------------
+
+  previously(entries, lang) {
+    return retell(
+      entries,
+      {
+        caseName: (id) => {
+          const entry = caseById(id);
+          return entry ? pick(entry.codename, lang) : null;
+        },
+        person: (id) => (PEOPLE[id] ? pick(PEOPLE[id].name, lang) : null),
+        errand: (id) => {
+          const errand = STORY.errands.find((entry) => entry.id === id);
+          return errand ? pick(errand.label, lang) : null;
+        },
+      },
+      lang,
+    );
+  }
+
+  radio(lang, now = new Date()) {
+    return radio(
+      {
+        height: chainTip(),
+        cm: this.water().cm,
+        closed: this.progress.data.solved.size,
+        hour: now.getHours(),
+      },
+      lang,
+    );
   }
 
   /** Which story line an answer was, so that it can be read in any language. */
@@ -404,6 +674,11 @@ export class Play {
   }
 
   spoken(who, ref, lang) {
+    if (ref.startsWith('door.'))
+      return doorLines(ref.slice(5), lang, { cm: String(this.water().cm) });
+    if (ref === 'aside.seed') return pick(ASIDES.seed, lang);
+    if (ref === 'aside.solution')
+      return pick(ASIDES.solution[who] || ASIDES.solution.lalo, lang);
     const witness = STORY.witnesses[who];
     const [kind, i] = String(ref).split('.');
     const entry = {
@@ -419,12 +694,13 @@ export class Play {
   }
 
   /** Remember an exchange: what the player put to them, and what came back. */
-  exchange(who, { word = null, paper = null }, outcome, lang) {
+  exchange(who, { word = null, paper = null, said = null }, outcome, lang) {
     if (!Array.isArray(outcome.lines)) return;
     this.state.threads[who] ||= [];
     const thread = this.state.threads[who];
     const height = chainTip();
-    if (word || paper) thread.push({ me: true, word, paper, height });
+    if (word || paper || said)
+      thread.push({ me: true, word, paper, said, height });
     const ref = this.locate(who, outcome.lines, lang);
     thread.push({
       ref,
@@ -433,8 +709,7 @@ export class Play {
       word: outcome.word || null,
       height,
     });
-    if (thread.length > THREAD_LIMIT)
-      thread.splice(0, thread.length - THREAD_LIMIT);
+    this.trimThread(thread);
     this.learn(outcome.word);
     this.save();
   }
@@ -456,7 +731,7 @@ export class Play {
     const ids = open
       ? [...witnesses, ...[...heard].filter((id) => !witnesses.includes(id))]
       : [...heard];
-    return ids
+    const callers = ids
       .filter((id) => PEOPLE[id])
       .map((id) => {
         const slug = Object.keys(FACES).find((key) => FACES[key] === id);
@@ -473,18 +748,47 @@ export class Play {
             last?.lines?.[last.lines.length - 1] ||
             pick(PEOPLE[id].quote, lang),
           askable: open && witnesses.includes(id),
+          door: false,
           silent: id === 'levene' && Boolean(this.progress.story.leveneFound),
           unread: unread(this.state.beats, id),
           height: last?.height ?? waiting?.height ?? null,
         };
       });
+    return open ? [...callers, this.doorPerson(lang)] : callers;
+  }
+
+  doorPerson(lang) {
+    const messages = this.thread('doorman', lang);
+    const last = messages[messages.length - 1];
+    return {
+      id: 'doorman',
+      name: pick(DOOR.name, lang),
+      client: null,
+      place: pick(DOOR.place, lang),
+      preview:
+        messages.length > 1
+          ? last.lines[last.lines.length - 1]
+          : pick(DOOR.quote, lang),
+      askable: false,
+      door: true,
+      silent: false,
+      unread: 0,
+      height: last?.height ?? null,
+    };
   }
 
   thread(who, lang) {
     const said = (this.state.threads[who] || []).map((entry, i) => ({
       id: `t${i}`,
       me: Boolean(entry.me),
-      ask: entry.word && entry.me ? entry.word : null,
+      ask: entry.me
+        ? entry.said ||
+          entry.word ||
+          (entry.chip ? pick(DOOR.tactics[entry.chip]?.said, lang) : null)
+        : null,
+      // The word a sentence was taken for, shown so it can be put another way.
+      heard: entry.me && entry.said && entry.word ? entry.word : null,
+      own: Boolean(entry.me && (entry.said || entry.chip)),
       cite: entry.paper ? pick(paperById(entry.paper)?.title, lang) : null,
       lines: entry.me
         ? []
@@ -493,7 +797,9 @@ export class Play {
           : entry.lines || [],
       papers: this.paperRefs(entry.papers, lang),
       word:
-        entry.word && !entry.me ? pick(STORY.word_labels[entry.word], lang) : null,
+        entry.word && !entry.me
+          ? pick(STORY.word_labels[entry.word], lang)
+          : null,
       height: entry.height ?? null,
     }));
     const heard = this.state.beats.feed
@@ -502,16 +808,29 @@ export class Play {
         id: `b${beat.id}`,
         me: false,
         ask: null,
+        heard: null,
+        own: false,
         cite: null,
-        lines: [
-          ...this.beatLines(beat, lang),
-          ...this.letterLines(beat, lang),
-        ],
+        lines: [...this.beatLines(beat, lang), ...this.letterLines(beat, lang)],
         papers: this.paperRefs(beat.papers, lang),
         word: null,
         height: beat.height,
       }))
       .reverse();
+    if (who === 'doorman') {
+      said.unshift({
+        id: 'door',
+        me: false,
+        ask: null,
+        heard: null,
+        own: false,
+        cite: null,
+        lines: pick(DOOR.intro, lang),
+        papers: [],
+        word: null,
+        height: null,
+      });
+    }
     // Two histories, each in order; the chain says how they interleave.
     const out = [];
     while (said.length || heard.length) {
@@ -527,7 +846,9 @@ export class Play {
   asked(who) {
     const thread = this.state.threads[who] || [];
     return {
-      words: thread.filter((entry) => entry.me && entry.word).map((e) => e.word),
+      words: thread
+        .filter((entry) => entry.me && entry.word)
+        .map((e) => e.word),
       papers: thread
         .filter((entry) => entry.me && entry.paper)
         .map((e) => e.paper),
@@ -536,7 +857,8 @@ export class Play {
 
   line(who, lang) {
     const people = this.people(lang);
-    const person = people.find((entry) => entry.id === who) || people[0] || null;
+    const person =
+      people.find((entry) => entry.id === who) || people[0] || null;
     if (person && markRead(this.state.beats, person.id)) this.save();
     const asked = person ? this.asked(person.id) : { words: [], papers: [] };
     return {
@@ -545,6 +867,14 @@ export class Play {
         entry.id === person?.id ? { ...entry, unread: 0 } : entry,
       ),
       who: person?.id ?? null,
+      tactics:
+        person?.door && !this.state.door.open
+          ? Object.entries(DOOR.tactics).map(([id, tactic]) => ({
+              id,
+              about: tactic.about,
+              label: tactic.label ? pick(tactic.label, lang) : null,
+            }))
+          : [],
       messages: person ? this.thread(person.id, lang) : [],
       words: this.words(lang).map((word) => ({
         word,
@@ -808,6 +1138,7 @@ export class Play {
         .slice(0, 6)
         .map((beat) => this.beatView(beat, lang)),
       act: currentAct(this.progress)?.id ?? null,
+      radio: this.radio(lang),
     };
   }
 

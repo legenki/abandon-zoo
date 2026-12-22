@@ -71,9 +71,10 @@ import { WORDLIST_SHA256 } from './wordlist.js';
 //: The one warning in the game that must never fall back to a language the
 //: player does not read: it is what stands between them and a funded address.
 const REAL_WALLET = {
+  it: 'QUESTO È UN WALLET VERO. NON INVIARE FONDI: LA FRASE NON È SALVATA DA NESSUNA PARTE.',
   en: 'THIS IS A REAL WALLET. DO NOT FUND IT — THE PHRASE IS STORED NOWHERE.',
   ru: 'ЭТО НАСТОЯЩИЙ КОШЕЛЁК. НЕ КЛАДИ НА НЕГО ДЕНЬГИ — ФРАЗА НИГДЕ НЕ СОХРАНЯЕТСЯ.',
-  es: 'ESTA ES UNA CARTERA REAL. NO LE PONGAS FONDOS — LA FRASE NO SE GUARDA EN NINGÚN LADO.',
+  es: 'ESTA ES UNA BILLETERA REAL. NO LE PONGAS FONDOS — LA FRASE NO SE GUARDA EN NINGÚN LADO.',
   pt: 'ESTA É UMA CARTEIRA REAL. NÃO COLOQUE FUNDOS — A FRASE NÃO É GUARDADA EM LUGAR NENHUM.',
 };
 
@@ -120,7 +121,7 @@ const NET_LOGS = [
 const HELP = {
   en: [
     ['HELP', 'this list'],
-    ['LANG RU|EN|ES|PT', 'switch narrative language'],
+    ['LANG <code>', 'switch language; alone, it lists them'],
     ['CASES', 'list every case file and its state'],
     ['CLIENTS', 'the eight employers and their contract counts'],
     ['BOARD <client>', "list one employer's thirty-two contracts"],
@@ -170,7 +171,7 @@ const HELP = {
   ],
   ru: [
     ['HELP', 'этот список'],
-    ['LANG RU|EN|ES|PT', 'язык повествования'],
+    ['LANG <код>', 'язык повествования'],
     ['CASES', 'список дел и их состояние'],
     ['CLIENTS', 'восемь заказчиков и их счётчики'],
     ['BOARD <заказчик>', 'список из 32 контрактов одного заказчика'],
@@ -214,7 +215,7 @@ const HELP = {
   ],
   es: [
     ['HELP', 'esta lista'],
-    ['LANG RU|EN|ES|PT', 'cambiar idioma narrativo'],
+    ['LANG <código>', 'cambiar de idioma; solo, los muestra'],
     ['CASES', 'el escritorio: campaña más contratos tomados'],
     ['CLIENTS', 'los ocho empleadores y sus contratos'],
     ['BOARD <empleador>', 'los treinta y dos contratos de un empleador'],
@@ -224,14 +225,14 @@ const HELP = {
     ['HINT', 'gastar una pista en el caso activo'],
     ['BOOK <n|pág:línea|palabra>', 'una línea del libro de la Caja'],
     ['PAPERS [n]', 'los papeles mojados de tu carpeta'],
-    ['ACTA', 'escribir y presentar lo que crees que pasó'],
+    ['ACTA', 'escribir y presentar lo que creés que pasó'],
     [
       'ASK <quién> <palabra>',
       'preguntar a un testigo con una palabra de los papeles',
     ],
     ['CITE <quién> <n>', 'mostrar a un testigo un papel de tu carpeta'],
     ['SEND [recado|NOW]', 'enviar al mensajero; un recado a la vez'],
-    ['NOTE [texto]', 'guardar una línea para ti'],
+    ['NOTE [texto]', 'guardar una línea para vos'],
     ['WORD <1..2048>', 'leer una entrada de la lista BIP-39'],
     ['INDEX <palabra>', 'encontrar la posición de una palabra'],
     ['SEARCH <prefijo>', 'buscar palabras por prefijo'],
@@ -267,7 +268,7 @@ const HELP = {
   ],
   pt: [
     ['HELP', 'esta lista'],
-    ['LANG RU|EN|ES|PT', 'mudar idioma da narrativa'],
+    ['LANG <código>', 'mudar de idioma; sozinho, os mostra'],
     ['CASES', 'a mesa: campanha mais contratos pegos'],
     ['CLIENTS', 'os oito empregadores e seus contratos'],
     ['BOARD <empregador>', 'os trinta e dois contratos de um empregador'],
@@ -314,6 +315,65 @@ const HELP = {
     ['CLEAR', 'limpar tela'],
     ['RESET', 'apagar progresso salvo'],
     ['EXIT', 'fechar sessão'],
+  ],
+  it: [
+    ['HELP', 'questo elenco'],
+    ['LANG <codice>', 'cambia la lingua; da solo le elenca'],
+    ['CASES', 'la scrivania: la campagna più i contratti presi'],
+    ['CLIENTS', 'gli otto clienti e i loro contratti'],
+    ['BOARD <cliente>', 'i trentadue contratti di un cliente'],
+    ['DROP <id>', 'rimette in bacheca un contratto non risolto'],
+    ['OPEN <id>', 'apre un caso e lo rende attivo'],
+    ['BRIEF / EVIDENCE / CLUES', 'rilegge il caso attivo'],
+    ['HINT', 'spende un indizio sul caso attivo'],
+    ['BOOK <n|pag:riga|parola>', 'una riga del libro della Caja'],
+    ['PAPERS [n]', 'le carte bagnate nella tua cartella'],
+    ['ACTA', 'scrivi e deposita quello che pensi sia successo'],
+    ['ASK <chi> <parola>', 'interroga un testimone con una parola delle carte'],
+    ['CITE <chi> <n>', 'mostra a un testimone un foglio della cartella'],
+    [
+      'SEND [commissione|NOW]',
+      'manda il fattorino; una commissione alla volta',
+    ],
+    ['NOTE [testo]', 'conserva una riga per te'],
+    ['WORD <1..2048>', 'legge una voce della lista BIP-39'],
+    ['INDEX <parola>', 'trova la posizione di una parola nella lista'],
+    ['SEARCH <prefisso>', 'elenca le parole che cominciano così'],
+    ['ARCHIVE <testo>', 'ricerca nel testo dei casi'],
+    ['RANDOM [12..24]', 'genera una frase seed nuova da casualità sicura'],
+    [
+      'COMPLETE <frase ?>',
+      'trova la parola mancante di una frase (un ? la segna)',
+    ],
+    [
+      'NAMEFORGE <nome>',
+      'conia un sigillo: un indirizzo che comincia col tuo nome',
+    ],
+    ['ENTROPY <hex>', "ricostruisce la frase dall'entropia (32 caratteri hex)"],
+    [
+      'DECRYPT <12 parole>',
+      'verifica una frase seed e ne deriva gli indirizzi',
+    ],
+    ['DERIVE', 'ristampa la griglia di derivazione del seed caricato'],
+    ['SYNC_LEDGER [addr]', 'chiede un saldo alla rete Bitcoin reale'],
+    ['SWEEP', 'controlla insieme i tre indirizzi derivati'],
+    [
+      'TXLOG [addr] [ALL]',
+      'transazioni on-chain con le date; ALL ne mostra di più',
+    ],
+    ['PROVIDER [nome]', "sceglie l'explorer: blockstream|mempool|blockchain"],
+    ['EXPLORER', "apre l'indirizzo caricato in un block explorer"],
+    ['NETINFO', 'sonda tutti i nodi explorer e mostra la latenza'],
+    ['COPY', 'copia negli appunti gli indirizzi caricati'],
+    ['JOURNAL [strum.]', "il diario dell'indagine, dal più recente"],
+    ['RECALL <n>', 'ripete la voce n del diario'],
+    ['PIN <n>', 'fissa una voce perché PURGE la tenga'],
+    ['PURGE [all]', 'svuota il diario (le voci fissate restano, salvo "all")'],
+    ['STATUS', "stato dell'operatore e progressi"],
+    ['ABOUT', 'che cosa fa davvero questo programma'],
+    ['CLEAR', 'pulisce lo schermo'],
+    ['RESET', 'cancella i progressi salvati'],
+    ['EXIT', 'chiude la sessione'],
   ],
 };
 
@@ -372,15 +432,15 @@ const ABOUT = {
     '  * los saldos provienen de llamadas HTTP a exploradores de bloques',
     '    públicos.',
     '',
-    'Todo esto corre en tu navegador. Nada de lo que escribes sale de aquí, salvo',
+    'Todo esto corre en tu navegador. Nada de lo que escribís sale de aquí, salvo',
     'la consulta de dirección — y en ella no hay nada más que la dirección misma.',
     '',
     'Las respuestas de los ocho casos son vectores de prueba BIP-39 publicados.',
-    'Sus carteras son conocidas mundialmente, no contienen nada de valor y tienen',
+    'Sus billeteras son conocidas mundialmente, no contienen nada de valor y tienen',
     'años de historia real en la cadena, lo que las hace excelentes pruebas.',
     '',
-    'Este programa no tiene capacidad de piratear carteras y no está planeado:',
-    'deriva direcciones de frases que ya conoces y lee datos públicos. Nunca',
+    'Este programa no tiene capacidad de piratear billeteras y no está planeado:',
+    'deriva direcciones de frases que ya conocés y lee datos públicos. Nunca',
     'ingreses una frase semilla con fondos reales en ningún programa, incluido',
     'este.',
   ],
@@ -409,74 +469,107 @@ const ABOUT = {
     'públicos. Nunca digite uma frase semente que controla fundos reais em',
     'qualquer programa, este incluído.',
   ],
+  it: [
+    "ENIGMA TERMINAL — un'avventura investigativa giocata contro la rete reale.",
+    '',
+    'Sotto la storia, è tutto autentico:',
+    '  * le frasi sono verificate sulla lista ufficiale BIP-39 in inglese,',
+    "    compreso il checksum SHA-256 portato dall'ultima parola;",
+    '  * i seed vengono da PBKDF2-HMAC-SHA512 con 2048 iterazioni;',
+    '  * le chiavi sono derivate su secp256k1 tramite BIP-32 (percorsi',
+    '    BIP-44/49/84);',
+    '  * i saldi vengono da interrogazioni in tempo reale a explorer pubblici.',
+    '',
+    'Gira tutto nel tuo browser. Niente di ciò che scrivi viene inviato, tranne la',
+    "ricerca degli indirizzi, che contiene soltanto l'indirizzo.",
+    '',
+    'Le risposte degli otto casi sono vettori di prova BIP-39 pubblicati. I loro',
+    'wallet sono noti a tutto il mondo, non contengono niente che valga la pena',
+    'prendere e portano anni di vera storia on-chain: per questo sono buoni reperti.',
+    '',
+    'Questo programma non può forzare il wallet di nessuno: deriva indirizzi da',
+    'frasi che già conosci e legge dati pubblici. Non scrivere mai una frase seed',
+    'che controlla fondi veri in nessun programma, compreso questo.',
+  ],
 };
 
 const TEXT = {
   rootKeyTruncated: {
     en: '                  ^ both truncated on purpose: either one derives the whole wallet',
     ru: '                  ^ оба обрезаны намеренно: любой из них выводит весь кошелёк',
-    es: '                  ^ ambos truncados a propósito: cualquiera deriva toda la cartera',
+    es: '                  ^ ambos truncados a propósito: cualquiera deriva toda la billetera',
     pt: '                  ^ ambos truncados de propósito: qualquer um deriva a carteira toda',
+    it: '                  ^ troncati apposta tutti e due: ciascuno deriva il wallet intero',
   },
   noCase: {
     en: 'NO ACTIVE CASE. RUN: CASES, THEN OPEN <id>',
     ru: 'НЕТ АКТИВНОГО ДЕЛА. ВЫПОЛНИ: CASES, ЗАТЕМ OPEN <id>',
-    es: 'NO HAY CASO ACTIVO. EJECUTA: CASES, LUEGO OPEN <id>',
+    es: 'NO HAY CASO ACTIVO. EJECUTÁ: CASES, LUEGO OPEN <id>',
     pt: 'NENHUM CASO ATIVO. EXECUTE: CASES, DEPOIS OPEN <id>',
+    it: 'NESSUN CASO ATTIVO. ESEGUI: CASES, POI OPEN <id>',
   },
   noWallet: {
     en: 'NO SEED LOADED. RUN: DECRYPT <12 words>',
     ru: 'СИД НЕ ЗАГРУЖЕН. ВЫПОЛНИ: DECRYPT <12 слов>',
-    es: 'NO HAY SEMILLA CARGADA. EJECUTA: DECRYPT <12 palabras>',
+    es: 'NO HAY SEMILLA CARGADA. EJECUTÁ: DECRYPT <12 palabras>',
     pt: 'NENHUMA SEMENTE CARREGADA. EXECUTE: DECRYPT <12 palavras>',
+    it: 'NESSUN SEED CARICATO. ESEGUI: DECRYPT <12 parole>',
   },
   locked: {
     en: 'CASE LOCKED. REQUIRED CASES: {req}',
     ru: 'ДЕЛО ЗАБЛОКИРОВАНО. СНАЧАЛА ЗАКРОЙ ДЕЛА: {req}',
     es: 'CASO BLOQUEADO. CASOS REQUERIDOS: {req}',
     pt: 'CASO BLOQUEADO. CASOS NECESSÁRIOS: {req}',
+    it: 'CASO BLOCCATO. CASI RICHIESTI: {req}',
   },
   solved: {
     en: 'CASE {id} CLOSED — SEED MATCHES THE STORED FINGERPRINT',
     ru: 'ДЕЛО {id} ЗАКРЫТО — СИД СОВПАЛ С СОХРАНЁННЫМ ОТПЕЧАТКОМ',
     es: 'CASO {id} CERRADO — LA SEMILLA COINCIDE CON LA HUELLA',
     pt: 'CASO {id} FECHADO — A SEMENTE CORRESPONDE À IMPRESSÃO',
+    it: "CASO {id} CHIUSO — IL SEED CORRISPONDE ALL'IMPRONTA",
   },
   filedWith: {
     en: 'FILED WITH {client}.',
     ru: 'СДАНО ЗАКАЗЧИКУ: {client}.',
     es: 'ENTREGADO A {client}.',
     pt: 'ENTREGUE A {client}.',
+    it: 'CONSEGNATO A {client}.',
   },
   tookIt: {
     en: 'TAKEN INTO WORK',
     ru: 'ВЗЯТО В РАБОТУ',
     es: 'TOMADO EN TRABAJO',
     pt: 'PEGADO PARA TRABALHO',
+    it: 'PRESO IN CARICO',
   },
   notThisCase: {
     en: 'VALID MNEMONIC, BUT IT IS NOT THE KEY TO CASE {id}.',
     ru: 'МНЕМОНИКА ВАЛИДНА, НО ЭТО НЕ КЛЮЧ К ДЕЛУ {id}.',
     es: 'MNEMOTÉCNICA VÁLIDA, PERO NO ES LA CLAVE DEL CASO {id}.',
     pt: 'MNEMÔNICA VÁLIDA, MAS NÃO É A CHAVE DO CASO {id}.',
+    it: 'FRASE VALIDA, MA NON È LA CHIAVE DEL CASO {id}.',
   },
   wrongCase: {
     en: 'THIS SEED BELONGS TO CASE {id} ({name}).',
     ru: 'ЭТОТ СИД ОТНОСИТСЯ К ДЕЛУ {id} ({name}).',
     es: 'ESTA SEMILLA PERTENECE AL CASO {id} ({name}).',
     pt: 'ESTA SEMENTE PERTENCE AO CASO {id} ({name}).',
+    it: 'QUESTO SEED APPARTIENE AL CASO {id} ({name}).',
   },
   hintsDone: {
     en: 'NO HINTS LEFT ON THIS CASE.',
     ru: 'ПОДСКАЗКИ ПО ЭТОМУ ДЕЛУ ЗАКОНЧИЛИСЬ.',
     es: 'NO QUEDAN PISTAS EN ESTE CASO.',
     pt: 'NÃO RESTAM DICAS NESTE CASO.',
+    it: 'NON RESTANO INDIZI PER QUESTO CASO.',
   },
   allDone: {
     en: 'ALL EIGHT CASES CLOSED. ORACLE’S ARCHIVE IS FULLY RECOVERED.',
     ru: 'ВСЕ ВОСЕМЬ ДЕЛ ЗАКРЫТЫ. АРХИВ ORACLE ВОССТАНОВЛЕН ПОЛНОСТЬЮ.',
     es: 'LOS OCHO CASOS ESTÁN CERRADOS. EL ARCHIVO DE ORACLE FUE RECUPERADO TOTALMENTE.',
     pt: 'TODOS OS OITO CASOS ESTÃO FECHADOS. O ARQUIVO DE ORACLE ESTÁ TOTALMENTE RECUPERADO.',
+    it: "TUTTI E OTTO I CASI SONO CHIUSI. L'ARCHIVIO DI ORACLE È RECUPERATO PER INTERO.",
   },
 };
 
@@ -489,8 +582,10 @@ const clockOf = (at) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class Engine {
-  constructor(term, { lang = 'en', explorer = null } = {}) {
+  constructor(term, { lang = 'en', langs = LANGS, explorer = null } = {}) {
     this.term = term;
+    //: The Mac app offers fewer languages than the page does.
+    this.langs = langs;
     this.lang = lang;
     this.chain = new ChainClient();
     //: Only the opening uses it, and only once. Passed in rather than built
@@ -702,10 +797,10 @@ export class Engine {
 
   cmdLang(argument) {
     const choice = argument.trim().toLowerCase();
-    if (!LANGS.includes(choice)) {
-      const usage = LANGS.map((code) => `LANG ${code.toUpperCase()}`).join(
-        ' | ',
-      );
+    if (!this.langs.includes(choice)) {
+      const usage = this.langs
+        .map((code) => `LANG ${code.toUpperCase()}`)
+        .join(' | ');
       this.term.print(`[WARN] USAGE: ${usage}`, 'amber');
       return;
     }

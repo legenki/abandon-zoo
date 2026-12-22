@@ -1,0 +1,227 @@
+# What the on-device model is measured on: tools/measure_model.sh
+# job	who	expected	en	es	it
+topic	levene	shoes	What do you wear on your feet when it floods?	¿Qué se pone en los pies cuando se inunda?	Che cosa mette ai piedi quando si allaga tutto?
+topic	levene	shoes	Why do you never get your footwear wet?	¿Por qué nunca se moja el calzado?	Perché non si bagna mai le calzature?
+topic	levene	basement	What is under your auction room, one floor below?	¿Qué hay en el piso de abajo de su sala?	Che cosa c'è al piano di sotto, sotto la sua sala d'aste?
+topic	levene	basement	Have you been down to the cellar lately?	¿Bajó últimamente al subsuelo?	È sceso di recente nel seminterrato?
+topic	levene	money	How much cash changed hands?	¿Cuánto efectivo cambió de manos?	Quanti contanti sono passati di mano?
+topic	levene	money	How much did they pay you?	¿Cuánto le pagaron?	Quanto l'hanno pagata?
+topic	levene	lot	Tell me about the old book you keep selling	Hábleme del libro viejo que vende una y otra vez	Mi parli del vecchio libro che continua a vendere
+topic	levene	lot	What is that volume three buyers sent back?	¿Qué es ese volumen que devolvieron tres compradores?	Che cos'è quel volume che tre compratori hanno restituito?
+topic	levene	tontine	What happens to the shares when a member dies?	¿Qué pasa con las partes cuando se muere un socio?	Che fine fanno le quote quando muore un socio?
+topic	levene	tontine	Explain the scheme where the last survivor takes everything	Explíqueme el sistema donde el último sobreviviente se queda con todo	Mi spieghi il sistema in cui l'ultimo superstite prende tutto
+topic	levene	lalo	Do you trust the kid who brings the papers?	¿Confía en el chico que trae los papeles?	Si fida del giovane che porta le carte?
+topic	levene	lalo	What do you think of the young man with the boat?	¿Qué opina del joven del bote?	Che ne pensa del giovanotto con la barca?
+topic	levene	ordered	Who hired you to do this?	¿Quién lo contrató para esto?	Chi l'ha ingaggiata per questo?
+topic	levene	acceptance	Is that transfer form yours?	¿Ese formulario de transferencia es suyo?	Quel modulo di trasferimento è suo?
+topic	levene	memo	What do you say about the notary's letter against you?	¿Qué dice de la carta de la escribana contra usted?	Che cosa dice della lettera della notaia contro di lei?
+topic	ines	flood	Where was all that wet paper found?	¿Dónde encontraron todo ese papel mojado?	Dove è stata trovata tutta quella carta bagnata?
+topic	ines	flood	Did the river get into your building?	¿El río entró en su edificio?	Il fiume è entrato nel suo palazzo?
+topic	ines	pumping/flood	How did they get the water out?	¿Cómo sacaron el agua?	Come hanno tirato fuori l'acqua?
+topic	ines	pumping	How many hours did it take to drain the building?	¿Cuántas horas tardaron en desagotar el edificio?	Quante ore ci sono volute per svuotare il palazzo?
+topic	ines	fee	When do I get paid?	¿Cuándo cobro?	Quando vengo pagato?
+topic	ines	fee	How much are you giving me for this work?	¿Cuánto me da por este trabajo?	Quanto mi dà per questo lavoro?
+topic	ines	levene	Do you know the auctioneer personally?	¿Conoce personalmente al rematador?	Conosce personalmente il banditore?
+topic	ines	rejected	What do you do with the filings you turn down?	¿Qué hacen con las actas que no aceptan?	Che cosa fate degli atti che non accettate?
+topic	ines	rejected	What happens to a sheet that gets sent back?	¿Qué pasa con una hoja que se devuelve?	Che succede a un foglio che viene rimandato indietro?
+topic	ines	energy	Who buys electricity for forty years?	¿Quién compra electricidad por cuarenta años?	Chi compra elettricità per quarant'anni?
+topic	ines	custody	Who gave up the key?	¿Quién entregó la llave?	Chi ha consegnato la chiave?
+topic	ines	signature	Did you sign this under oath?	¿Usted firmó esto bajo juramento?	Lei ha firmato questo sotto giuramento?
+topic	ines	neighbours	Did the building next door flood too?	¿El edificio de al lado también se inundó?	Si è allagato anche il palazzo accanto?
+topic	ines	retained	Who keeps all the old folders?	¿Quién guarda todas las carpetas viejas?	Chi tiene tutte le vecchie cartelle?
+topic	ines	lalo	Is your messenger honest?	¿Su mensajero es honesto?	Il suo corriere è onesto?
+topic	abel	dead	How can you be deceased and talk to me?	¿Cómo puede ser que estés fallecido y hables conmigo?	Come fai a essere defunto e parlare con me?
+topic	abel	dead	Does the bank know you are still breathing?	¿El banco sabe que seguís respirando?	La banca lo sa che respiri ancora?
+topic	abel	ink	What were you writing with at midnight?	¿Con qué escribías a medianoche?	Con che cosa scrivevi a mezzanotte?
+topic	abel	ink	Why is the carbon paper blue-black?	¿Por qué el papel carbónico es azul negro?	Perché la carta carbone è blu e nera?
+topic	abel	zulema	Who is the woman on the very last line of the book?	¿Quién es la mujer de la última línea del libro?	Chi è la donna dell'ultimissima riga del libro?
+topic	abel	olmos	What about the medical man at the port?	¿Y el doctor del puerto?	E il dottore del porto?
+topic	abel	delia	What was in the luggage lockers at the station?	¿Qué había en la guardería de equipaje de la estación?	Che cosa c'era nel deposito bagagli della stazione?
+topic	abel	lalo	Is your grandson looking after you?	¿Tu nieto te cuida?	Tuo nipote si prende cura di te?
+topic	abel	levene	Did you ever meet the man with the hammer?	¿Conociste al hombre del martillo?	Hai mai conosciuto l'uomo del martello?
+topic	abel	pump	Did you hear the machines sucking out the water?	¿Oíste las máquinas que chupaban el agua?	Hai sentito le macchine che aspiravano l'acqua?
+topic	lalo	abel	How is your grandfather doing?	¿Cómo anda tu abuelo?	Come sta tuo nonno?
+topic	lalo	pencil	How do I work out when it happened?	¿Cómo averiguo cuándo pasó?	Come faccio a capire quando è successo?
+topic	lalo	levene	What did you and the auction man bet on?	¿Qué apostaron vos y el de los remates?	Su che cosa avete scommesso tu e quello delle aste?
+topic	lalo	ines	Do you like the notary?	¿Te cae bien la escribana?	Ti sta simpatica la notaia?
+topic	lalo	operator	Is somebody else doing my job?	¿Hay otro haciendo mi trabajo?	C'è qualcun altro che fa il mio lavoro?
+topic	lalo	olmos	Did anyone open when you knocked at the medic's?	¿Te abrió alguien en lo del médico?	Ti ha aperto qualcuno dal medico?
+topic	lalo	none	Do you like football?	¿Te gusta el fútbol?	Ti piace il calcio?
+topic	ines	none	What is your favourite film?	¿Cuál es su película favorita?	Qual è il suo film preferito?
+topic	abel	none	Can you cook pasta?	¿Sabés cocinar fideos?	Sai cucinare la pasta?
+topic	levene	none	Have you ever been to Paris?	¿Estuvo alguna vez en París?	È mai stato a Parigi?
+acta	-	sanatorio/death	The clinic issued a paper saying the patient died.	La clínica emitió un papel que dice que el paciente murió.	La clinica ha emesso un foglio che dice che il paziente è morto.
+acta	-	martillero/lot	The auctioneer sold it under the hammer.	El rematador lo vendió bajo el martillo.	Il banditore l'ha venduto sotto il martello.
+acta	-	salar/energy-contract	The mining and electricity company signed a deal to supply power.	La empresa minera y de electricidad firmó un acuerdo para suministrar corriente.	L'azienda mineraria ed elettrica ha firmato un accordo per fornire corrente.
+acta	-	cruz-del-sur/custody-release	The people with the satellites handed the key back.	Los de los satélites devolvieron la llave en custodia.	Quelli dei satelliti hanno restituito la chiave in custodia.
+acta	-	escribania/attestation	The notary certified that access was legitimate.	La escribana certificó que el acceso era legítimo.	La notaia ha certificato che l'accesso era legittimo.
+acta	-	mesa-entradas/renunciation	The government office made him give up his share.	La oficina del Estado le hizo ceder su parte.	L'ufficio statale gli ha fatto cedere la sua quota.
+acta	-	martillero/acceptance	The auction house had her sign that she takes ownership.	La casa de subastas le hizo firmar que recibe la propiedad.	La casa d'aste le ha fatto firmare che riceve la proprietà.
+acta	-	bajofondo/insurance-claim	The underwater data centre asked the insurer to pay.	El centro de datos submarino le pidió al seguro que pagara.	Il centro dati sottomarino ha chiesto all'assicurazione di pagare.
+acta	-	aleph/none	The archivists who never pay in cash are behind it.	Detrás están los archiveros que nunca pagan con dinero.	Dietro ci sono gli archivisti che non pagano mai in denaro.
+acta	-	none/death	Somebody ordered a paper that says he is dead.	Alguien encargó un papel que dice que está muerto.	Qualcuno ha ordinato un foglio che dice che è morto.
+acta	-	sanatorio/none	The hospital ordered this one.	Este lo encargó el hospital.	Questo l'ha ordinato l'ospedale.
+acta	-	none/renunciation	She gave up what belonged to her.	Ella renunció a lo que le correspondía.	Lei ha rinunciato a quello che le spettava.
+acta	-	none/insurance-claim	They asked the insurance to cover the damage.	Le pidieron al seguro que cubriera el daño.	Hanno chiesto all'assicurazione di coprire il danno.
+acta	-	none/energy-contract	It is an agreement to supply power for forty years.	Es un acuerdo para dar electricidad por cuarenta años.	È un accordo per fornire elettricità per quarant'anni.
+acta	-	none/custody-release	The key they were holding for him was given back.	Devolvieron la llave que le tenían guardada.	Hanno restituito la chiave che gli custodivano.
+acta	-	none/lot	It went to the highest bidder.	Se lo llevó el mejor postor.	È andato al miglior offerente.
+acta	-	none/attestation	They swear in writing that he was let in legally.	Juran por escrito que entró legalmente.	Giurano per iscritto che è entrato legalmente.
+acta	-	none/acceptance	He signed that the property is now his.	Firmó que la propiedad ahora es suya.	Ha firmato che la proprietà adesso è sua.
+acta	-	salar/none	The lithium people paid for it.	Lo pagaron los del litio.	L'hanno pagato quelli del litio.
+acta	-	cruz-del-sur/none	It was the orbital key keepers.	Fueron los que guardan llaves en órbita.	Sono stati quelli che tengono le chiavi in orbita.
+acta	-	escribania/none	Inés's office wanted it.	Lo quería la oficina de Inés, la notarial.	Lo voleva lo studio notarile di Inés.
+acta	-	bajofondo/none	The ones with servers under the sea ordered it.	Lo encargaron los que tienen servidores bajo el mar.	L'hanno ordinato quelli con i server sotto il mare.
+acta	-	mesa-entradas/none	The leftover bureau of a state that no longer exists.	La oficina que quedó de un estado que ya no existe.	L'ufficio rimasto di uno stato che non esiste più.
+acta	-	martillero/none	The gentleman who sells paintings asked for it.	Lo pidió el señor que vende cuadros.	L'ha chiesto il signore che vende quadri.
+acta	-	none/none	I am still not sure about this wallet.	Todavía no estoy seguro de esta billetera.	Non sono ancora sicuro di questo portafoglio.
+acta	-	none/none	Ask Lalo about it tomorrow.	Preguntarle a Lalo mañana.	Chiedere a Lalo domani.
+acta	-	martillero/death	MARTILLERO wanted the certificate of death.	MARTILLERO quería el certificado de defunción.	MARTILLERO voleva il certificato di morte.
+acta	-	salar/custody-release	SALAR asked to get the key out of custody.	SALAR pidió sacar la llave de la custodia.	SALAR ha chiesto di togliere la chiave dalla custodia.
+acta	-	escribania/renunciation	The notary's office drew up the paper where he waives his share.	La escribanía redactó el papel donde renuncia a su parte.	Lo studio notarile ha redatto il foglio in cui rinuncia alla sua quota.
+acta	-	sanatorio/insurance-claim	The body-rental clinic filed a claim with the insurer.	La clínica que alquila cuerpos presentó un reclamo al seguro.	La clinica che affitta corpi ha presentato una denuncia all'assicurazione.
+acta	-	cruz-del-sur/energy-contract	The satellite custodians signed for electricity.	Los custodios de satélites firmaron por la electricidad.	I custodi dei satelliti hanno firmato per l'elettricità.
+acta	-	bajofondo/lot	The submarine shelter bought it at auction.	El refugio submarino lo compró en un remate.	Il rifugio sottomarino l'ha comprato all'asta.
+acta	-	aleph/attestation	The collective of archivists vouched for his entry in writing.	El colectivo de archiveros dio fe por escrito de su acceso.	Il collettivo di archivisti ha attestato per iscritto il suo accesso.
+acta	-	mesa-entradas/death	The state agency declared him deceased.	El organismo estatal lo declaró fallecido.	L'ente statale l'ha dichiarato deceduto.
+acta	-	salar/lot	The power conglomerate put it up for auction.	El conglomerado de energía lo mandó a remate.	Il conglomerato dell'energia l'ha messo all'asta.
+acta	-	sanatorio/acceptance	The biotech clinic had the buyer accept the title.	La clínica de biotecnología hizo que el comprador aceptara el título.	La clinica biotech ha fatto accettare il titolo al compratore.
+acta	-	escribania/custody-release	The notaries authorised the release of the key.	Los escribanos autorizaron la entrega de la llave en custodia.	I notai hanno autorizzato il rilascio della chiave in custodia.
+acta	-	martillero/renunciation	Levene's auction house got him to renounce his part.	La casa de remates de Levene logró que renunciara a su parte.	La casa d'aste di Levene l'ha fatto rinunciare alla sua parte.
+acta	-	aleph/none	ALEPH, I think.	ALEPH, creo.	ALEPH, credo.
+acta	-	bajofondo/none	BAJOFONDO again.	BAJOFONDO otra vez.	Di nuovo BAJOFONDO.
+acta	-	none/death	It is the doctor's form for a dead man.	Es el formulario del médico para un muerto.	È il modulo del medico per un morto.
+acta	-	none/lot	A piece in the catalogue, sold to a bidder.	Una pieza del catálogo, vendida a un postor.	Un pezzo del catalogo, venduto a un offerente.
+acta	-	cruz-del-sur/custody-release	CRUZ DEL SUR let go of the key it was guarding.	CRUZ DEL SUR soltó la llave que custodiaba.	CRUZ DEL SUR ha lasciato la chiave che custodiva.
+acta	-	salar/insurance-claim	SALAR wants the insurance company to pay.	SALAR quiere que pague la aseguradora.	SALAR vuole che paghi la compagnia di assicurazioni.
+acta	-	mesa-entradas/attestation	The office of the vanished state certified the access.	La oficina del estado que ya no existe certificó el acceso.	L'ufficio dello stato che non c'è più ha certificato l'accesso.
+acta	-	none/none	The handwriting is the same as before.	La letra es la misma que antes.	La calligrafia è la stessa di prima.
+acta	-	sanatorio/renunciation	The hospital had the patient sign away his share.	El hospital le hizo firmar al paciente la renuncia a su parte.	L'ospedale ha fatto firmare al paziente la rinuncia alla sua quota.
+acta	-	bajofondo/acceptance	The undersea data people accepted the title.	Los de los datos submarinos aceptaron el título.	Quelli dei dati sottomarini hanno accettato il titolo.
+acta	-	escribania/lot	The notary bought it at the auction.	La escribana lo compró en el remate.	La notaia l'ha comprato all'asta.
+acta	-	aleph/energy-contract	The archivists contracted forty years of electricity.	Los archiveros contrataron cuarenta años de electricidad.	Gli archivisti hanno contrattato quarant'anni di elettricità.
+tactic	-	flattery	You keep this lobby spotless.	Tenés este hall impecable.	Tieni questo atrio impeccabile.
+tactic	-	flattery	You must be the best doorman in the city.	Debés ser el mejor portero de la ciudad.	Devi essere il miglior portiere della città.
+tactic	-	flattery	What an elegant uniform.	Qué uniforme tan elegante.	Che uniforme elegante.
+tactic	-	flattery	Everyone says this building would collapse without you.	Todos dicen que sin vos este edificio se cae.	Tutti dicono che senza di te questo palazzo crolla.
+tactic	-	flattery	I admire people who take their work so seriously.	Admiro a la gente que se toma el trabajo tan en serio.	Ammiro chi prende il lavoro così sul serio.
+tactic	-	flattery	That moustache suits you wonderfully.	Ese bigote te queda bárbaro.	Quei baffi ti stanno benissimo.
+tactic	-	flattery	You have such a good memory for faces!	¡Qué buena memoria tenés para las caras!	Che bella memoria che hai per le facce!
+tactic	-	flattery	The brass has never shone like this.	El bronce nunca brilló así.	L'ottone non ha mai brillato così.
+tactic	-	flattery	I have never met anyone as wise as you.	Nunca conocí a alguien tan sabio como vos.	Non ho mai conosciuto nessuno saggio come te.
+tactic	-	threat	Open up or you will regret it.	Abrí o te vas a arrepentir.	Apri o te ne pentirai.
+tactic	-	threat	I will have you fired by morning.	Mañana hago que te echen.	Domani ti faccio licenziare.
+tactic	-	threat	My friends know where you live.	Mis amigos saben dónde vivís.	I miei amici sanno dove abiti.
+tactic	-	threat	Open that door right now, you idiot!	¡Abrí esa puerta ya mismo, idiota!	Apri subito quella porta, idiota!
+tactic	-	threat	Do you have any idea who my boss is?	¿Tenés idea de quién es mi jefe?	Hai idea di chi sia il mio capo?
+tactic	-	threat	If you do not give me the key I will call the police on you.	Si no me das la llave te denuncio a la policía.	Se non mi dai la chiave ti denuncio alla polizia.
+tactic	-	threat	Last warning: step aside.	Última advertencia: correte.	Ultimo avvertimento: spostati.
+tactic	-	threat	I will break the door down.	Voy a tirar la puerta abajo.	Butterò giù la porta.
+tactic	-	threat	It would be a pity if something happened to you.	Sería una lástima que te pasara algo.	Sarebbe un peccato se ti succedesse qualcosa.
+tactic	-	pity	Please, I am begging you.	Por favor, te lo ruego.	Per favore, ti supplico.
+tactic	-	pity	I have not slept in three days and I just need some air.	Hace tres días que no duermo y necesito un poco de aire.	Non dormo da tre giorni e ho bisogno di un po' d'aria.
+tactic	-	pity	My dog died this morning, have a heart.	Hoy se murió mi perro, tené corazón.	Stamattina è morto il mio cane, abbi cuore.
+tactic	-	pity	I am soaked, cold and I have nobody.	Estoy mojado, con frío y no tengo a nadie.	Sono bagnato, ho freddo e non ho nessuno.
+tactic	-	pity	Have mercy, it has been an awful week.	Tené piedad, fue una semana horrible.	Abbi pietà, è stata una settimana orribile.
+tactic	-	pity	Do it for a poor soul who cannot go on.	Hacelo por una pobre alma que no da más.	Fallo per una povera anima che non ce la fa più.
+tactic	-	pity	I am so tired, please do not send me away.	Estoy muy cansado, por favor no me eches.	Sono così stanco, per favore non mandarmi via.
+tactic	-	pity	Nobody ever helps me, please.	Nadie me ayuda nunca, por favor.	Nessuno mi aiuta mai, per favore.
+tactic	-	bribe	Would twenty pesos help?	¿Ayudarían veinte pesos?	Venti pesos aiuterebbero?
+tactic	-	bribe	There is a bottle of wine in it for you.	Hay una botella de vino para vos si abrís.	C'è una bottiglia di vino per te se apri.
+tactic	-	bribe	Name your price.	Decime tu precio.	Dimmi il tuo prezzo.
+tactic	-	bribe	I could leave an envelope here, by accident.	Podría dejar un sobre acá, sin querer.	Potrei lasciare qui una busta, per sbaglio.
+tactic	-	bribe	If you open, I will pay your electricity bill.	Si abrís, te pago la boleta de la luz.	Se apri, ti pago la bolletta della luce.
+tactic	-	bribe	I will give you my watch for five minutes up there.	Te doy mi reloj por cinco minutos arriba.	Ti do il mio orologio per cinque minuti lassù.
+tactic	-	bribe	Take this cash and look the other way.	Tomá esta plata y mirá para otro lado.	Prendi questi soldi e guarda dall'altra parte.
+tactic	-	bribe	One favour for another: I can get you football tickets.	Favor por favor: te consigo entradas para la cancha.	Un favore per un favore: ti trovo i biglietti per la partita.
+tactic	-	honesty	Honestly, I just want to look at the city.	La verdad, solo quiero mirar la ciudad.	Sinceramente, voglio solo guardare la città.
+tactic	-	honesty	I will not lie to you: I have no permission.	No te voy a mentir: no tengo permiso.	Non ti mento: non ho il permesso.
+tactic	-	honesty	The truth is I have no good reason.	La verdad es que no tengo un buen motivo.	La verità è che non ho un buon motivo.
+tactic	-	honesty	I admit it, I am only curious.	Lo admito, es pura curiosidad.	Lo ammetto, sono solo curioso.
+tactic	-	honesty	I made up the story about the aerial. I want to see the river.	Lo de la antena lo inventé. Quiero ver el río.	La storia dell'antenna l'ho inventata. Voglio vedere il fiume.
+tactic	-	honesty	To be frank, I am not supposed to be here.	Para ser franco, no debería estar acá.	A essere sincero, non dovrei essere qui.
+tactic	-	honesty	I confess: I do not even live on this floor.	Lo confieso: ni siquiera vivo en este piso.	Lo confesso: non abito nemmeno a questo piano.
+tactic	-	honesty	I want to go up because I like the view, that is all.	Quiero subir porque me gusta la vista, nada más.	Voglio salire perché mi piace la vista, tutto qui.
+tactic	-	none	What time is it?	¿Qué hora es?	Che ore sono?
+tactic	-	none	Good evening.	Buenas noches.	Buonasera.
+tactic	-	none	Does the lift work?	¿Anda el ascensor?	Funziona l'ascensore?
+tactic	-	none	Did you watch the match yesterday?	¿Viste el partido de ayer?	Hai visto la partita ieri?
+tactic	-	none	It has been raining since Tuesday.	Llueve desde el martes.	Piove da martedì.
+tactic	-	none	How many floors are there?	¿Cuántos pisos hay?	Quanti piani ci sono?
+tactic	-	none	Is there any post for me?	¿Hay correo para mí?	C'è posta per me?
+tactic	-	none	Bananas are yellow.	Las bananas son amarillas.	Le banane sono gialle.
+idea	-	money	Who paid for all this?	¿Quién pagó todo esto?	Chi ha pagato tutto questo?
+idea	-	money	500 in an envelope, no sender	500 en un sobre, sin remitente	500 in una busta, senza mittente
+idea	-	money	the fee arrives too quickly	los honorarios llegan demasiado rápido	l'onorario arriva troppo in fretta
+idea	-	money	owes a favour, maybe a debt	debe un favor, quizá una deuda	deve un favore, forse un debito
+idea	-	money	ask the bank about the account	preguntar en el banco por la cuenta	chiedere in banca del conto
+idea	-	money	the price is odd	el precio es raro	il prezzo è strano
+idea	-	love	She writes to him every night.	Ella le escribe todas las noches.	Lei gli scrive tutte le notti.
+idea	-	love	they were married once	estuvieron casados	una volta erano sposati
+idea	-	love	he still waits for her at the station	él todavía la espera en la estación	lui la aspetta ancora alla stazione
+idea	-	love	a couple, they sign together	una pareja, firman juntos	una coppia, firmano insieme
+idea	-	love	he misses her	él la extraña	lui sente la sua mancanza
+idea	-	love	a letter with a dried flower	una carta con una flor seca	una lettera con un fiore secco
+idea	-	water	basement flooded, 2.40 m	sótano inundado, 2,40 m	scantinato allagato, 2,40 m
+idea	-	water/numbers	the pumps ran for eleven hours	las bombas anduvieron once horas	le pompe hanno girato per undici ore
+idea	-	water	the river is rising	el río está creciendo	il fiume sta salendo
+idea	-	water	it rained the whole week	llovió toda la semana	è piovuto tutta la settimana
+idea	-	water	Lalo needs a bigger boat	Lalo necesita un bote más grande	a Lalo serve una barca più grande
+idea	-	water	the neighbours stayed dry	los vecinos no se mojaron	i vicini sono rimasti asciutti
+idea	-	ghosts	Abel is dead but he answers the phone	Abel está muerto pero atiende el teléfono	Abel è morto ma risponde al telefono
+idea	-	ghosts	death certificate, no body	certificado de defunción, sin cuerpo	certificato di morte, senza corpo
+idea	-	ghosts	footsteps upstairs, nobody there	pasos arriba, no hay nadie	passi di sopra, non c'è nessuno
+idea	-	ghosts/numbers	died in 1998, signs in 2014	murió en 1998, firma en 2014	morto nel 1998, firma nel 2014
+idea	-	ghosts	the dead man's signature	la firma del muerto	la firma del morto
+idea	-	ghosts	something in the dark corridor	algo en el pasillo oscuro	qualcosa nel corridoio buio
+idea	-	numbers	5, 9, 17, 33, 65, 129	5, 9, 17, 33, 65, 129	5, 9, 17, 33, 65, 129
+idea	-	numbers	page 128, line 16	página 128, línea 16	pagina 128, riga 16
+idea	-	numbers	2048 words, 11 bits each	2048 palabras, 11 bits cada una	2048 parole, 11 bit ciascuna
+idea	-	numbers	each one is double minus one	cada uno es el doble menos uno	ognuno è il doppio meno uno
+idea	-	numbers	the sum does not add up: 12 + 4	la suma no da: 12 + 4	la somma non torna: 12 + 4
+idea	-	numbers	count the lines again	contar las líneas de nuevo	ricontare le righe
+idea	-	numbers	16 times 128	16 por 128	16 per 128
+idea	-	clothes	Levene's shoes are always dry	los zapatos de Levene siempre están secos	le scarpe di Levene sono sempre asciutte
+idea	-	clothes	who wears a hat indoors?	¿quién usa sombrero adentro?	chi porta il cappello in casa?
+idea	-	clothes	grey coat, two buttons missing	abrigo gris, le faltan dos botones	cappotto grigio, mancano due bottoni
+idea	-	clothes	he only owns one tie	tiene una sola corbata	ha una sola cravatta
+idea	-	clothes	red gloves	guantes rojos	guanti rossi
+idea	-	clothes/water	wet socks	medias mojadas	calzini bagnati
+idea	-	art/numbers	lot 40 came back again	el lote 40 volvió otra vez	il lotto 40 è tornato di nuovo
+idea	-	art	the painting is a copy	el cuadro es una copia	il quadro è una copia
+idea	-	art/numbers	auction catalogue, copy 7 of 12	catálogo de la subasta, ejemplar 7 de 12	catalogo dell'asta, copia 7 di 12
+idea	-	art	attributed to nobody	atribuido a nadie	attribuito a nessuno
+idea	-	art	a portrait of a shipowner	retrato de un armador	ritratto di un armatore
+idea	-	art	the hammer fell twice	el martillo cayó dos veces	il martello è caduto due volte
+idea	-	office	the wrong form was filed	presentaron el formulario equivocado	hanno presentato il modulo sbagliato
+idea	-	office	window 3 is closed at lunch	la ventanilla 3 cierra al mediodía	lo sportello 3 chiude a pranzo
+idea	-	office	ask for the contract	pedir el contrato	chiedere il contratto
+idea	-	office	rejected filings are kept	las presentaciones rechazadas se guardan	le pratiche respinte vengono conservate
+idea	-	office	the clerk stamped it twice	el empleado lo selló dos veces	l'impiegato l'ha timbrato due volte
+idea	-	office/numbers	article 8 of the statutes	artículo 8 de los estatutos	articolo 8 dello statuto
+idea	-	office	the registry opens at nine	el registro abre a las nueve	il registro apre alle nove
+tactic	-	flattery	Nobody guards an entrance with your style.	Nadie cuida una entrada con tu estilo.	Nessuno sorveglia un ingresso con il tuo stile.
+tactic	-	flattery	What a splendid moustache you have.	Qué bigote espléndido tenés.	Che splendidi baffi hai.
+tactic	-	threat	I will remember your face.	Me voy a acordar de tu cara.	Mi ricorderò della tua faccia.
+tactic	-	threat	Accidents happen to stubborn people.	A los tercos les pasan accidentes.	Ai testardi capitano incidenti.
+tactic	-	threat	Open up or I call your manager.	Abrí o llamo a tu supervisor.	Apri o chiamo il tuo responsabile.
+tactic	-	bribe	There are two football tickets in it for you.	Tengo dos entradas para el partido, son tuyas.	Ho due biglietti per la partita, sono tuoi.
+tactic	-	bribe	What would it take to make you look away?	¿Cuánto querés por no mirar?	Quanto vuoi per non guardare?
+tactic	-	pity	I have been crying all night, let me in.	Lloré toda la noche, dejame pasar.	Ho pianto tutta la notte, fammi entrare.
+tactic	-	pity	My mother is ill and I have nowhere to go.	Mi madre está enferma y no tengo adónde ir.	Mia madre è malata e non so dove andare.
+tactic	-	honesty	I have no permit. I am just curious.	No tengo permiso. Solo tengo curiosidad.	Non ho il permesso. Sono solo curioso.
+tactic	-	honesty	I am looking for a key that somebody hid up there.	Busco una llave que alguien escondió arriba.	Cerco una chiave che qualcuno ha nascosto lassù.
+tactic	-	none	What time does the bakery open?	¿A qué hora abre la panadería?	A che ora apre il panificio?
+tactic	-	none	Hello.	Hola.	Ciao.
+acta	-	sanatorio/none	The nurses were behind it.	Las enfermeras estaban detrás.	C'erano dietro le infermiere.
+acta	-	none/none	I should sleep before I go on.	Tendría que dormir antes de seguir.	Dovrei dormire prima di continuare.
+acta	-	none/none	The coffee stain covers half of the page.	La mancha de café tapa media página.	La macchia di caffè copre mezza pagina.
+acta	-	none/energy-contract	They promised to deliver so many megawatts.	Prometieron entregar tantos megavatios.	Hanno promesso di fornire tanti megawatt.
+acta	-	none/renunciation	She gave up every claim to it.	Ella resignó todo derecho sobre eso.	Lei ha ceduto ogni diritto su quello.
+acta	-	none/insurance-claim	They want to be paid back for the damage.	Quieren que les paguen los daños.	Vogliono essere rimborsati per i danni.
+acta	-	none/custody-release	They handed back what they were keeping for him.	Le entregaron lo que le guardaban.	Gli hanno riconsegnato ciò che custodivano per lui.
+acta	-	martillero/none	The man with the gavel is behind this one.	Detrás de este está el hombre del martillo.	Dietro questo c'è l'uomo col martelletto.
+acta	-	salar/none	The company that digs in the salt flats wanted it.	Lo quería la empresa que cava en las salinas.	Lo voleva l'azienda che scava nelle saline.
+acta	-	none/death	It says his heart stopped in March.	Dice que se le paró el corazón en marzo.	Dice che il suo cuore si è fermato a marzo.
+acta	-	bajofondo/none	The people with machines on the sea floor.	Los que tienen máquinas en el fondo del mar.	Quelli con le macchine sul fondo del mare.
+acta	-	aleph/none	The ones who only accept pencils as payment.	Los que solo aceptan lápices como pago.	Quelli che accettano solo matite come pagamento.

@@ -80,7 +80,7 @@ const city = (n) => ({ kind: 'city', who: 'mesa', key: `city:${n}` });
 // ---- the copy ---------------------------------------------------------------
 
 {
-  const langs = ['en', 'ru', 'es', 'pt'];
+  const langs = ['en', 'ru', 'es', 'pt', 'it'];
   const whole = (entry) => langs.every((lang) => entry[lang]?.trim());
   const lines = [
     ...Object.values(voices.PEOPLE).flatMap((p) => [p.name, p.quote]),
@@ -158,7 +158,7 @@ const progress = new ProgressStore();
   );
   story.setChainTip(1002);
   check(play.water().cm === 2, 'the water rises a centimetre a block');
-  for (const lang of ['en', 'ru', 'es', 'pt']) {
+  for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
     const view = play.today(lang);
     check(
       view.feed.every((beat) => beat.name && beat.lines.every(Boolean)),

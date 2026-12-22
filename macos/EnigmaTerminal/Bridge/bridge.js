@@ -26,7 +26,6 @@ import {
   fingerprint,
   LANG_ENDONYMS,
   LANG_NAMES,
-  LANGS,
   loadContracts,
   META,
   MnemonicError,
@@ -111,6 +110,10 @@ import {
 } from '../../../docs/js/story.js';
 import { unread } from './beats.js';
 import { face, Play, SLOTS } from './play.js';
+import { AWAY_MS, EMPLOYERS, FORMS, tacticOf } from './scenes.js';
+
+//: The web build speaks five; the Mac app is written and checked in three.
+const MAC_LANGS = ['en', 'es', 'it'];
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -215,7 +218,7 @@ function meta() {
     operator: META.operator,
     client: META.client,
     seal: META.seal,
-    langs: LANGS,
+    langs: MAC_LANGS,
     endonyms: LANG_ENDONYMS,
     names: LANG_NAMES,
   };
@@ -1683,17 +1686,86 @@ function actaHint(lang) {
   return actaHintsView(lang);
 }
 
-function actaAsk(who, word, lang) {
-  const outcome = ask(progress, who, word, { lang });
+/** What a sentence is about: see Play.hear. */
+function hear(who, text, lang) {
+  sync();
+  return play.hear(who, text, lang);
+}
+
+/** Turned away before anybody is asked: the solution, or a wallet phrase. */
+function lineAside(who, said, kind) {
+  play.aside(who, said, kind === 'seed' ? 'seed' : 'solution');
+  return true;
+}
+
+/** The doorman, told something; `tactic` is what it was taken for. */
+function doorSay(tactic, said) {
+  play.doorman(tactic, said);
+  emit('changed', { progress: true });
+  return true;
+}
+
+function actaRead(text, lang) {
+  sync();
+  const act = sheetAct(progress);
+  const opened = journal
+    .byTool('book')
+    .map((entry) => Number.parseInt(entry.title, 10))
+    .filter(Boolean);
+  const rows = play.finding(text, lang, {
+    opened,
+    wallets: act.wallets.map((id) => ({
+      id,
+      name: pick(caseById(id).codename, lang),
+    })),
+    forms: act.forms.map((entry) => ({
+      id: entry.id,
+      label: pick(entry.label, lang),
+    })),
+  });
+  return {
+    rows,
+    // What is left to choose from, for the fields a row has open.
+    employers: CLIENTS.map(({ slug }) => ({
+      id: slug,
+      about: EMPLOYERS[slug],
+    })),
+    forms: act.forms.map(({ id }) => ({ id, about: FORMS[id] || id })),
+  };
+}
+
+const trainee = (lang) => {
+  sync();
+  return play.trainee(notes(progress), lang);
+};
+
+const traineeRead = (note, kind, lang) =>
+  play.misread(notes(progress), note, kind, lang);
+
+//: Settled at launch: the first thing done today must not end the recap.
+const before = journal.all().slice();
+const wasAway = before.length > 0 && Date.now() - before[0].at >= AWAY_MS;
+
+/** What happened before a break. Fewer than three things is no story. */
+function previously(lang) {
+  const events = wasAway ? play.previously(before, lang) : [];
+  return events.length >= 3 ? events : [];
+}
+
+function actaAsk(who, word, lang, said = null) {
+  const outcome = ask(progress, who, word || '—', { lang });
   play.exchange(
     who,
-    { word: String(word || '').trim().toLowerCase() },
+    {
+      said: said || null,
+      word: word ? String(word).trim().toLowerCase() : null,
+    },
     outcome,
     lang,
   );
-  log('ask', `${who} — ${word}`, {
+  log('ask', `${who} — ${word || said}`, {
     status: outcome.status === 'answer' ? 'ok' : 'info',
-    payload: { who, word },
+    payload: word ? { who, word } : {},
   });
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
@@ -1799,7 +1871,11 @@ const sink = {
   },
 };
 
-const engine = new Engine(sink, { lang: 'en', explorer: clockExplorer });
+const engine = new Engine(sink, {
+  lang: 'en',
+  langs: MAC_LANGS,
+  explorer: clockExplorer,
+});
 let booted = false;
 
 async function termBoot(lang) {
@@ -1960,6 +2036,14 @@ const API = {
   actaBook,
   actaFile,
   actaHint,
+  hear,
+  lineAside,
+  doorHear: tacticOf,
+  doorSay,
+  actaRead,
+  trainee,
+  traineeRead,
+  previously,
   actaAsk,
   actaCite,
   actaSend,

@@ -20,7 +20,7 @@ import pytest
 from enigma_terminal import openings as op
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ("en", "es", "pt", "ru")
+LANGS = ("en", "es", "it", "pt", "ru")
 
 
 @pytest.fixture(scope="module")

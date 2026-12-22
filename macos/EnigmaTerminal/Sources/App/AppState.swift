@@ -72,7 +72,10 @@ final class AppState: ObservableObject {
         didSet {
             guard lang != oldValue else { return }
             UserDefaults.standard.set(lang, forKey: Self.langKey)
-            Task { await loadLexicon() }
+            Task {
+                await loadLexicon()
+                await retellRecap()
+            }
         }
     }
     @Published var daylight: DaylightMode {
@@ -121,15 +124,17 @@ final class AppState: ObservableObject {
     let rail = RailModel()
 
     private var ticker: AnyCancellable?
+    /// Three things from before a break, until the player has read them.
+    @Published var recap: [PastEvent] = []
     private var started = false
 
     init() {
         let defaults = UserDefaults.standard
         let preferred = Locale.preferredLanguages
             .map { String($0.prefix(2)).lowercased() }
-            .first { ["en", "ru", "es", "pt"].contains($0) } ?? "en"
+            .first { Panel.languages.contains($0) } ?? "en"
         let lang = defaults.string(forKey: Self.langKey) ?? preferred
-        self.lang = ["en", "ru", "es", "pt"].contains(lang) ? lang : "en"
+        self.lang = Panel.languages.contains(lang) ? lang : "en"
         let mode = DaylightMode(rawValue: defaults.string(forKey: Self.lightKey) ?? "live") ?? .live
         self.daylight = mode
         self.soundOn = defaults.string(forKey: Self.soundKey) != "off"
@@ -156,6 +161,8 @@ final class AppState: ObservableObject {
         await Engine.startClock()
         await Engine.loadContracts()
         await refreshDesk()
+        Wits.warm(lang)
+        recap = await Scenes.previously(lang)
         // LIVE walks the palette along the hour, as the web build does.
         ticker = Timer.publish(every: 30, on: .main, in: .common)
             .autoconnect()
@@ -169,6 +176,13 @@ final class AppState: ObservableObject {
         } catch {
             engineFailure = error.localizedDescription
         }
+    }
+
+    /// The same three things, in the language just chosen.
+    private func retellRecap() async {
+        let kept = Set(recap.map(\.id))
+        guard !kept.isEmpty, let events = try? await Engine.previously(lang) else { return }
+        recap = events.filter { kept.contains($0.id) }.reversed()
     }
 
     func refreshDesk() async {
@@ -205,7 +219,7 @@ final class AppState: ObservableObject {
             Task { await arrive(event) }
         case "changed":
             if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let next = object["lang"] as? String, next != lang, ["en", "ru", "es", "pt"].contains(next) {
+               let next = object["lang"] as? String, next != lang, Panel.languages.contains(next) {
                 lang = next
             }
             revision += 1

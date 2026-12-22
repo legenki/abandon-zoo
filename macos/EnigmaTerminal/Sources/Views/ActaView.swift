@@ -15,6 +15,11 @@ struct ActaView: View {
     @State private var errands: ActaErrands?
     @State private var noteText = ""
     @State private var notes: [String] = []
+    @State private var prose = ""
+    @State private var reading = false
+    @State private var proseNotice: Notice?
+    @State private var trainee: Trainee?
+    @State private var traineeBusy = false
 
     var body: some View {
         PanelPage {
@@ -40,6 +45,7 @@ struct ActaView: View {
         hints = next.hints
         errands = next.errands
         notes = next.notes
+        trainee = try? await Engine.trainee(app.lang)
         for row in next.rows where drafts[row.id] == nil { drafts[row.id] = row.saved }
     }
 
@@ -110,6 +116,7 @@ struct ActaView: View {
             SectionTitle(text: app.say("actaTitle"))
             HelpText(text: app.say("actaRule"))
             HelpText(text: app.say("actaLimit"))
+            proseCard(model)
             ForEach(model.rows) { row in
                 Card {
                     HStack(spacing: 10) {
@@ -135,6 +142,59 @@ struct ActaView: View {
             }
             if let filed { NoticeStack(notices: filed.notices) }
             if let hints { hintBox(hints) }
+        }
+    }
+
+    // MARK: A finding in a sentence
+
+    private func proseCard(_ model: ActaModel) -> some View {
+        Card {
+            Text(app.chrome("proseTitle")).font(.body.weight(.semibold))
+            HelpText(text: app.chrome("proseHelp"))
+            HStack(alignment: .bottom) {
+                TextField(app.chrome("proseField"), text: $prose, axis: .vertical)
+                    .lineLimit(1...4)
+                    .modifier(FieldStyle())
+                    .onSubmit { write(model) }
+                Button(app.chrome("proseWrite")) { write(model) }
+                    .disabled(reading || prose.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            if reading { ProgressView().controlSize(.small) }
+            if let proseNotice { NoticeView(notice: proseNotice) }
+        }
+    }
+
+    /// Rows are filled, never filed: that stays the player's to do.
+    private func write(_ model: ActaModel) {
+        let text = prose.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !reading else { return }
+        reading = true
+        proseNotice = nil
+        Task {
+            let rows = await Scenes.finding(text, app.lang).filter { !$0.isEmpty }
+            var written = false
+            var problem: String? = rows.isEmpty ? "proseNothing" : nil
+            for row in rows {
+                guard let id = row.wallet, let line = model.rows.first(where: { $0.id == id }) else {
+                    problem = "proseWallet"
+                    continue
+                }
+                guard line.closed else {
+                    problem = "proseClosed"
+                    continue
+                }
+                var draft = drafts[id] ?? .blank
+                if !row.employer.isEmpty { draft.employer = row.employer }
+                if !row.form.isEmpty { draft.form = row.form }
+                if !row.member.isEmpty { draft.member = row.member }
+                if !row.year.isEmpty { draft.year = row.year }
+                drafts[id] = draft
+                written = true
+            }
+            let lines = [written ? app.chrome("proseDone") : nil, problem.map { app.chrome($0) }].compactMap { $0 }
+            proseNotice = Notice(kind: problem == nil ? "ok" : "info", title: "", lines: lines)
+            if problem == nil { prose = "" }
+            reading = false
         }
     }
 
@@ -275,6 +335,46 @@ struct ActaView: View {
                     }
                 }
             }
+            traineeCard
+        }
+    }
+
+    /// Nico, who has read everything and understood none of it.
+    @ViewBuilder
+    private var traineeCard: some View {
+        if let trainee, !notes.isEmpty {
+            Card {
+                HStack(alignment: .top, spacing: 12) {
+                    Portrait(who: "trainee", name: trainee.name, size: 40)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(trainee.name).font(.body.weight(.semibold))
+                        if let said = trainee.said {
+                            Text("“\(said.note)”").font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                            ForEach(said.lines, id: \.self) { line in
+                                Text(line).font(.callout).fixedSize(horizontal: false, vertical: true)
+                            }
+                        } else {
+                            HelpText(text: trainee.intro)
+                        }
+                        if let status = trainee.status {
+                            HelpText(text: status)
+                        } else {
+                            Button(app.chrome("traineeGive")) { giveNote(trainee) }
+                                .controlSize(.small)
+                                .disabled(traineeBusy)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+    }
+
+    private func giveNote(_ desk: Trainee) {
+        traineeBusy = true
+        Task {
+            if let next = await Scenes.misread(desk, app.lang) { trainee = next }
+            traineeBusy = false
         }
     }
 
@@ -282,6 +382,9 @@ struct ActaView: View {
         let text = noteText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         noteText = ""
-        Task { notes = (try? await Engine.actaNote(text, app.lang)) ?? notes }
+        Task {
+            notes = (try? await Engine.actaNote(text, app.lang)) ?? notes
+            trainee = try? await Engine.trainee(app.lang)
+        }
     }
 }

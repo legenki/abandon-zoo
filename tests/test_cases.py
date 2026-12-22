@@ -12,7 +12,7 @@ from .answers import LEGACY_ADDRESSES, SOLUTIONS, UNRELATED_MNEMONIC
 #: All four the game ships. This read ("ru", "en") for a long time, so the
 #: completeness check below silently passed over every Spanish and Portuguese
 #: field it was written to guard.
-LANGUAGES = ("en", "es", "pt", "ru")
+LANGUAGES = ("en", "es", "it", "pt", "ru")
 TEXT_FIELDS = ("brief", "evidence", "clues", "hints", "epilogue")
 
 

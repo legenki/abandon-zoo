@@ -57,6 +57,41 @@ def test_one_block_brings_one_beat():
     assert "beats and play check passed" in done.stdout
 
 
+@needs_node
+def test_the_model_only_chooses_from_what_the_player_found():
+    """The Mac app's own scenes: tools/check_scenes.mjs."""
+    done = subprocess.run(
+        [NODE, "tools/check_scenes.mjs"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]
+    assert "scenes check passed" in done.stdout
+
+
+def test_the_model_never_hands_its_own_words_to_the_screen():
+    """Only Wits.swift talks to the model, and it answers with choices."""
+    sources = MACOS / "Sources"
+    importers = [
+        path.name for path in sources.rglob("*.swift")
+        if "import FoundationModels" in path.read_text(encoding="utf-8")
+    ]
+    assert importers == ["Wits.swift"]
+    wits = (sources / "Core" / "Wits.swift").read_text(encoding="utf-8")
+    assert "known.count == count ? known : nil" in wits, "answers must be checked against the choices"
+    assert "ids.contains($0)" in wits
+
+
+def test_the_example_finding_is_not_an_answer():
+    """It once named a real client, form and member from one of the sheets."""
+    panels = (MACOS / "Sources" / "Core" / "Panels.swift").read_text(encoding="utf-8")
+    line = next(row for row in panels.splitlines() if '"proseField":' in row)
+    story = (ROOT / "data" / "story.json").read_text(encoding="utf-8")
+    pages = re.findall(r"p\. (\d+:\d+)", line)
+    years = re.findall(r"\b\d{4}\b", line)
+    assert len(pages) == len(years) == 3
+    assert not [word for word in pages + years if re.search(rf"\b{word}\b", story)]
+
+
 def test_the_bundle_carries_no_browser_only_module():
     """The panels and the canvas need a DOM; JavaScriptCore has none."""
     text = ENGINE.read_text(encoding="utf-8")

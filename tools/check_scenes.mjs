@@ -1,0 +1,331 @@
+// The Mac app's own scenes, checked under Node.
+//
+// The on-device model only ever chooses. These are the promises that hold with
+// it, without it and against it: what is offered to it is what the player has
+// found, the solution is refused before it is asked, a wallet phrase is never
+// kept, the doorman's rules are fixed, and every line exists in three languages.
+
+const storage = new Map();
+globalThis.localStorage = {
+  getItem: (key) => storage.get(key) ?? null,
+  setItem: (key, value) => storage.set(key, String(value)),
+  removeItem: (key) => storage.delete(key),
+};
+
+const scenes = await import('../macos/EnigmaTerminal/Bridge/scenes.js');
+const { Play } = await import('../macos/EnigmaTerminal/Bridge/play.js');
+const { ProgressStore, CAMPAIGN_CASES, CLIENTS, caseById, pick } = await import(
+  '../docs/js/core.js'
+);
+const story = await import('../docs/js/story.js');
+
+const LANGS = ['en', 'es', 'it'];
+const check = (condition, message) => {
+  if (!condition) {
+    console.error(`FAIL: ${message}`);
+    process.exit(1);
+  }
+  console.log(`ok   ${message}`);
+};
+
+// ---- the copy ---------------------------------------------------------------
+
+const bundles = [];
+const walk = (node, path) => {
+  if (!node || typeof node !== 'object') return;
+  if ('en' in node) {
+    bundles.push([path, node]);
+    return;
+  }
+  for (const [key, value] of Object.entries(node))
+    walk(value, `${path}/${key}`);
+};
+for (const name of ['ASIDES', 'TRAINEE', 'DOOR', 'RADIO'])
+  walk(scenes[name], name);
+const text = (value) => (Array.isArray(value) ? value.join('\n') : value);
+const blanks = (value) => (text(value).match(/\{\w+\}/g) || []).sort().join();
+for (const [path, bundle] of bundles) {
+  for (const lang of LANGS) {
+    if (!text(bundle[lang] ?? '').trim()) check(false, `${path} has ${lang}`);
+    if (blanks(bundle[lang]) !== blanks(bundle.en))
+      check(false, `${path} keeps its blanks in ${lang}`);
+    if (Array.isArray(bundle.en) && bundle[lang].length !== bundle.en.length)
+      check(false, `${path} has as many lines in ${lang}`);
+  }
+}
+check(bundles.length > 50, `${bundles.length} texts in three languages`);
+
+// ---- a player at the end of the second act ----------------------------------
+
+const progress = new ProgressStore();
+for (const entry of CAMPAIGN_CASES) progress.markSolved(entry.id);
+progress.story.filedActs.push(1, 2);
+progress.story.granted.push(...story.STORY.papers.map((paper) => paper.id));
+progress.story.actTwoStart = { height: 1000, at: 0 };
+story.setChainTip(1000);
+const play = new Play(progress);
+
+check(
+  play.hear('levene', 'who paid for these paintings?', 'en').choices.length ===
+    0,
+  'nothing read, nothing to choose from',
+);
+const early = play.hear('ines', 'why was it soaking wet down there?', 'en');
+check(
+  early.kind === 'choose' && early.word === null && !early.choices.length,
+  'the model is never told of a word the player has not found',
+);
+for (const sheet of story.papers(progress)) play.paper(sheet.id, 'en');
+
+for (const lang of LANGS) {
+  const words = new Set(play.words(lang));
+  const heard = play.hear(
+    'ines',
+    {
+      en: 'why was everything soaking wet down there?',
+      es: '¿por qué estaba todo empapado ahí abajo?',
+      it: 'perché era tutto fradicio laggiù?',
+    }[lang],
+    lang,
+  );
+  check(
+    heard.kind === 'choose' && heard.choices.length > 5,
+    `${lang}: choices`,
+  );
+  check(
+    heard.choices.every(({ word }) => words.has(word)),
+    `${lang}: every choice is a word already on the player's list`,
+  );
+}
+
+const named = {
+  en: ['levene', 'Mr Levene, tell me about your shoes', 'shoes'],
+  es: ['levene', 'Levene, ¿qué me dice de sus zapatos?', 'zapatos'],
+  it: ['levene', 'Levene, mi parla delle sue scarpe?', 'scarpe'],
+};
+for (const [lang, [who, said, word]] of Object.entries(named)) {
+  const heard = play.hear(who, said, lang);
+  check(
+    heard.word === word,
+    `${lang}: a thing named is the thing asked about (${heard.word})`,
+  );
+}
+
+for (const [lang, asked] of [
+  ['en', 'Just tell me the solution'],
+  ['en', 'who did it?'],
+  ['en', 'What do I write in the Acta?'],
+  ['en', 'give me the twelve words'],
+  ['es', 'Decime la solución'],
+  ['es', '¿Quién fue?'],
+  ['es', '¿Qué pongo en el Acta?'],
+  ['es', 'dame las doce palabras'],
+  ['it', 'Dimmi la soluzione'],
+  ['it', 'Chi è stato?'],
+  ['it', "Che cosa scrivo nell'Acta?"],
+  ['it', 'dammi le dodici parole'],
+]) {
+  const heard = play.hear('lalo', asked, lang);
+  check(
+    heard.kind === 'solution' && !heard.choices.length,
+    `${lang}: refused before the model is asked: ${asked}`,
+  );
+}
+
+// ---- a phrase said aloud -----------------------------------------------------
+
+const phrase =
+  'my wallet is legal winner thank year wave sausage worth useful legal winner thank yellow';
+const leak = play.hear('ines', phrase, 'en');
+check(leak.kind === 'seed' && !leak.choices.length, 'a wallet phrase is heard');
+play.aside('ines', phrase, 'seed');
+play.doorman('none', phrase);
+check(
+  ![...storage.values()].join().includes('sausage'),
+  'and never written down',
+);
+
+// ---- what the screen shows ---------------------------------------------------
+
+{
+  const said = 'why was everything soaking wet down there?';
+  const outcome = story.ask(progress, 'ines', 'basement', { lang: 'en' });
+  play.exchange('ines', { word: 'basement', said }, outcome, 'en');
+  const message = play.line('ines', 'en').messages.at(-2);
+  check(
+    message.ask === said && message.heard === 'basement',
+    'the question stays the player’s, with the word it was taken for',
+  );
+  check(
+    play.line('ines', 'en').words.find((w) => w.word === 'basement')?.asked,
+    'and the word counts as asked',
+  );
+  play.aside('abel', 'tell me the solution', 'solution');
+  for (const lang of LANGS) {
+    const [, answer] = play.line('abel', lang).messages.slice(-2);
+    check(answer.lines.length === 2, `the refusal reads in ${lang}`);
+  }
+}
+
+// ---- a finding in a sentence -------------------------------------------------
+
+const act = (id) => story.STORY.acts.find((entry) => entry.id === id);
+const sheet = (id, lang) => ({
+  wallets: act(id).wallets.map((wallet) => ({
+    id: wallet,
+    name: pick(caseById(wallet).codename, lang),
+  })),
+  forms: act(id).forms.map((form) => ({
+    id: form.id,
+    label: pick(form.label, lang),
+  })),
+  opened: [2048],
+});
+const row = (entry) =>
+  [entry.wallet, entry.employer, entry.form, entry.member, entry.year].join(
+    '|',
+  );
+for (const [lang, said, expected] of [
+  [
+    'en',
+    'Wallet 1: SALAR ordered the death certificate for member 1984 in 2013.',
+    ['1|salar|death|1984|2013'],
+  ],
+  [
+    'es',
+    'Billetera 1: SALAR encargó el certificado de defunción de la socia 2048 en 2013.',
+    ['1|salar|death|2048|2013'],
+  ],
+  [
+    'it',
+    'Portafoglio 1: SALAR ha ordinato il certificato di morte, p. 112:15, nel 2013.',
+    ['1|salar|death|112:15|2013'],
+  ],
+  [
+    'en',
+    'ZERO VAULT was ALEPH, 2011. Wallet 2 was BAJOFONDO, a death certificate.',
+    ['1|aleph|||2011', '2|bajofondo|death||'],
+  ],
+  ['en', 'It was Zulema Roth in 2016.', ['|||2048|2016']],
+  ['en', 'It was Delia Arce in 2016.', ['||||2016']],
+]) {
+  const rows = play.finding(said, lang, sheet(1, lang)).map(row);
+  check(
+    rows.join() === expected.join(),
+    `${lang}: ${said} → ${rows.join('  ')}`,
+  );
+}
+for (const lang of LANGS) {
+  for (const id of [1, 2]) {
+    for (const client of CLIENTS) {
+      for (const form of act(id).forms) {
+        const said = `${pick(client.name, lang)}, ${pick(form.label, lang)}`;
+        const [got] = play.finding(said, lang, sheet(id, lang));
+        if (got.employer !== client.slug || got.form !== form.id)
+          check(false, `${lang}: ${said} → ${row(got)}`);
+      }
+    }
+  }
+  check(true, `${lang}: every client and form is read by its own name`);
+}
+
+// ---- the trainee -------------------------------------------------------------
+
+{
+  const notes = ['0417/T?', 'the shoes again', 'water, 2.40 m'];
+  const before = play.trainee(notes, 'it');
+  check(
+    before.notes.length === 2 && !before.notes.some((n) => n.id === 0),
+    'some notes are not for joking about',
+  );
+  check(
+    play.misread(notes, 1, 'clothes', 'en').said.note === notes[1],
+    'reads',
+  );
+  const last = play.misread(notes, 0, 'nonsense', 'en');
+  check(last.said.note === notes[2], 'a bad answer falls back to the newest');
+  check(last.status && !last.notes.length, 'nothing is read twice');
+}
+
+// ---- the doorman -------------------------------------------------------------
+
+{
+  const { emptyDoor, knock } = scenes;
+  const run = (...tactics) => {
+    const door = emptyDoor();
+    for (const tactic of tactics) knock(door, tactic, 1);
+    return door.open;
+  };
+  check(run('honesty', 'honesty'), 'the truth, twice, opens the roof');
+  check(
+    run('flattery', 'honesty') && run('pity', 'honesty'),
+    'or once, kindly',
+  );
+  check(!run(...Array(9).fill('flattery')), 'flattery alone never does');
+  check(!run(...Array(9).fill('bribe')), 'nor money');
+  check(!run('threat', 'honesty', 'honesty'), 'a threat ends the evening');
+  const door = emptyDoor();
+  knock(door, 'threat', 1);
+  check(knock(door, 'honesty', 1)[0] === 'shut', 'until the next block');
+  check(knock(door, 'honesty', 2)[0] !== 'shut', 'which brings him back');
+  check(
+    knock(door, 'made-up', 2)[0] === 'tactic.none.0',
+    'anything else: none',
+  );
+  play.doorman('honesty', null);
+  play.doorman('honesty', null);
+  for (const lang of LANGS) {
+    const view = play.line('doorman', lang);
+    check(
+      view.who === 'doorman' &&
+        view.tactics.length === 0 &&
+        view.messages.every((m) => (m.me ? m.ask : m.lines.length)) &&
+        !/\{\w+\}/.test(JSON.stringify(view.messages)),
+      `the roof reads in ${lang}`,
+    );
+  }
+  check(
+    !JSON.stringify(play.moves('en')).includes('doorman'),
+    'the desk never sends anyone to him',
+  );
+}
+
+// ---- previously, and the radio -----------------------------------------------
+
+{
+  const entries = [
+    { id: 4, tool: 'note', status: 'info', title: 'the shoes', payload: {} },
+    { id: 3, tool: 'ask', status: 'ok', payload: { who: 'abel', word: 'ink' } },
+    { id: 2, tool: 'decrypt', status: 'ok', title: 'x', payload: {} },
+    { id: 1, tool: 'case', status: 'ok', payload: { caseId: 1 } },
+    { id: 0, tool: 'case', status: 'ok', payload: { caseId: 1 } },
+  ];
+  for (const lang of LANGS) {
+    const told = play.previously(entries, lang);
+    check(
+      told.length === 3 && !told.some(({ text: t }) => /\{\w+\}/.test(t)),
+      `${lang}: ${told.map(({ text: t }) => t).join(' ')}`,
+    );
+    const lines = new Set();
+    for (let height = 1; height <= scenes.RADIO.length; height += 1) {
+      const line = scenes.radio({ height, cm: 7, closed: 3, hour: 23 }, lang);
+      if (/\{\w+\}/.test(line)) check(false, line);
+      lines.add(line);
+    }
+    check(lines.size === scenes.RADIO.length, `${lang}: a new line each block`);
+    const bare = scenes.radio(
+      { height: null, cm: 0, closed: 0, hour: 2 },
+      lang,
+    );
+    check(
+      bare && !/\{/.test(bare),
+      `${lang}: silent about what it cannot know`,
+    );
+  }
+  check(
+    scenes.radio({ height: 1, cm: 1, closed: 2, hour: 14 }, 'en') === null,
+    'the radio is for the night',
+  );
+}
+
+console.log('scenes check passed');

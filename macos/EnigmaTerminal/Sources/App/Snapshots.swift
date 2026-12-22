@@ -16,7 +16,9 @@ enum Snapshots {
         let scenario = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] != nil
         Task {
             try? await Task.sleep(for: .seconds(5))
-            if scenario {
+            if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
+                await runScenes(app, dir)
+            } else if scenario {
                 await runScenario(app, dir)
             } else {
                 if app.digest != nil {
@@ -115,6 +117,64 @@ enum Snapshots {
         app.open(.journal)
         try? await Task.sleep(for: .seconds(2.5))
         capture("\(dir)/s7-journal.png")
+    }
+
+    /// Sentences, in each of the Mac's languages, on a save that has filed an
+    /// Acta: what the model makes of them goes through the app's own code.
+    private static func runScenes(_ app: AppState, _ dir: String) async {
+        let said: [String: (ask: String, door: String, prose: String)] = [
+            "en": ("Where was all that wet paper found?", "Honestly, I just want to look at the city.",
+                   "Wallet 4: the auction house had her sign that she takes ownership, p. 128:16, 2015"),
+            "es": ("¿Dónde encontraron todo ese papel mojado?", "La verdad, solo quiero mirar la ciudad.",
+                   "Billetera 4: la casa de subastas le hizo firmar que recibe la propiedad, p. 128:16, 2015"),
+            "it": ("Dove è stata trovata tutta quella carta bagnata?", "Sinceramente, voglio solo guardare la città.",
+                   "Wallet 4: la casa d'aste le ha fatto firmare che riceve la proprietà, p. 128:16, 2015"),
+        ]
+        app.daylight = .light
+        for lang in Panel.languages {
+            guard let lines = said[lang] else { continue }
+            app.lang = lang
+            try? await Task.sleep(for: .seconds(1.5))
+            app.open(.desk)
+            try? await Task.sleep(for: .seconds(1.5))
+            capture("\(dir)/\(lang)-desk.png")
+            app.openLine("ines")
+            await Scenes.ask("ines", lines.ask, lang)
+            app.openLine("ines")
+            try? await Task.sleep(for: .seconds(2))
+            capture("\(dir)/\(lang)-line.png")
+            if let model = try? await Engine.line("doorman", lang) { await Scenes.say(lines.door, model.tactics, lang) }
+            app.openLine("doorman")
+            try? await Task.sleep(for: .seconds(2))
+            capture("\(dir)/\(lang)-door.png")
+            let rows = await Scenes.finding(lines.prose, lang)
+            print(lang, rows.map { "\($0.wallet ?? 0) \($0.employer) \($0.form) \($0.member) \($0.year)" })
+            _ = try? await Engine.actaNote(["en": "wet socks", "es": "medias mojadas", "it": "calzini bagnati"][lang] ?? "", lang)
+            if let desk = try? await Engine.trainee(lang), let next = await Scenes.misread(desk, lang) {
+                print(lang, next.said?.note ?? "-", next.said?.lines ?? [])
+            }
+            app.open(.acta)
+            try? await Task.sleep(for: .seconds(2))
+            // The desk of notes and Nico are at the foot of a long page.
+            let window = NSApp.windows.first { $0.isVisible && $0.contentView != nil }
+            let frame = window?.frame
+            window?.setContentSize(NSSize(width: 1240, height: 2200))
+            try? await Task.sleep(for: .seconds(1))
+            capture("\(dir)/\(lang)-acta.png")
+            if let page = window?.contentView.flatMap(tallest) {
+                page.documentView?.scroll(NSPoint(x: 0, y: page.documentView?.frame.height ?? 0))
+                try? await Task.sleep(for: .seconds(1))
+                capture("\(dir)/\(lang)-acta-foot.png")
+            }
+            if let frame { window?.setFrame(frame, display: true) }
+        }
+    }
+
+    /// The scroll view with the most to scroll: the page itself.
+    private static func tallest(in view: NSView) -> NSScrollView? {
+        let inside = view.subviews.compactMap(tallest)
+        let all = inside + [view as? NSScrollView].compactMap { $0 }
+        return all.max { ($0.documentView?.frame.height ?? 0) < ($1.documentView?.frame.height ?? 0) }
     }
 
     private static func capture(_ path: String, window: NSWindow? = nil) {

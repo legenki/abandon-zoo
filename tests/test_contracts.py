@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GRID_COLUMNS = 16
 
 #: Every language a generated contract must be written in.
-LANGS = ("en", "es", "pt", "ru")
+LANGS = ("en", "es", "it", "pt", "ru")
 
 
 @pytest.fixture(scope="module")
@@ -430,13 +430,13 @@ def test_no_gendered_form_is_left_blank(clients):
     """An empty form silently drops the adjective from every codename."""
     for client in clients:
         motifs = client["motifs"]
-        for key in ("es_forms", "pt_forms"):
+        for key in ("es_forms", "pt_forms", "it_forms"):
             forms = motifs["adjective"][key]
             assert len(forms) == len(motifs["adjective"]["en"]), f"{client['slug']}/{key}"
             for i, form in enumerate(forms):
                 assert form.get("m") and form.get("f"), \
                     f"{client['slug']} {key}[{i}] is blank: {form}"
-        for key in ("es_gender", "pt_gender"):
+        for key in ("es_gender", "pt_gender", "it_gender"):
             genders = motifs["noun"][key]
             assert len(genders) == len(motifs["noun"]["en"]), f"{client['slug']}/{key}"
             assert all(g in ("m", "f") for g in genders), \
@@ -447,7 +447,7 @@ def test_client_motifs_are_actually_translated(clients):
     """Gemini handed back a few noun lists unchanged; nobody noticed."""
     for client in clients:
         motifs = client["motifs"]
-        for lang in ("es", "pt"):
+        for lang in ("es", "it", "pt"):
             for part in ("adjective", "noun"):
                 same = sum(1 for a, b in zip(motifs[part][lang], motifs[part]["en"])
                            if a == b)

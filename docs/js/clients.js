@@ -8,19 +8,22 @@ export const CLIENTS = [
       "ru": "ESCRIBANÍA CERO",
       "en": "ESCRIBANÍA CERO",
       "es": "ESCRIBANÍA CERO",
-      "pt": "ESCRIBANÍA CERO"
+      "pt": "ESCRIBANÍA CERO",
+      "it": "ESCRIBANÍA CERO"
     },
     "kind": {
       "ru": "частное бюро криминалистики",
       "en": "private forensic bureau",
       "es": "oficina forense privada",
-      "pt": "agência de perícia privada"
+      "pt": "agência de perícia privada",
+      "it": "studio forense privato"
     },
     "district": {
       "ru": "Микросентро, La City",
       "en": "Microcentro, La City",
       "es": "Microcentro, La City",
-      "pt": "Microcentro, La City"
+      "pt": "Microcentro, La City",
+      "it": "Microcentro, La City"
     },
     "difficulty": [
       1,
@@ -54,13 +57,21 @@ export const CLIENTS = [
         "que nunca diz 'apreensão' — apenas 'restauração de acesso legal'.",
         "Eles pagam com cuidado, em dia e na taxa oficial. Este é o único cliente",
         "que lhe dirá a verdade sobre o que você encontrou."
+      ],
+      "it": [
+        "ESCRIBANÍA CERO non possiede nulla e non vuole possedere nulla. Trova.",
+        "Otto piani di server in un vicolo vicino a Reconquista, nemmeno una finestra, e un contratto",
+        "che non dice mai 'sequestro', solo 'ripristino del legittimo accesso'.",
+        "Pagano con cura, puntuali e al cambio ufficiale. È l'unico cliente",
+        "che ti dirà la verità su ciò che hai trovato."
       ]
     },
     "dialect": {
       "ru": "ESCRIBANÍA CERO думает энтропией. Их аналитики восстанавливают не слова, а байты, из которых слова выросли.",
       "en": "ESCRIBANÍA CERO thinks in entropy. Their analysts recover not words but the bytes the words grew from.",
       "es": "ESCRIBANÍA CERO piensa en entropía. Sus analistas no recuperan palabras, sino los bytes de los que nacieron esas palabras.",
-      "pt": "A ESCRIBANÍA CERO pensa em entropia. Seus analistas não recuperam palavras, mas os bytes dos quais as palavras brotaram."
+      "pt": "A ESCRIBANÍA CERO pensa em entropia. Seus analistas não recuperam palavras, mas os bytes dos quais as palavras brotaram.",
+      "it": "ESCRIBANÍA CERO pensa per entropia. I suoi analisti non recuperano parole, ma i byte da cui le parole sono cresciute."
     },
     "archetypes": [
       "entropy_pattern",
@@ -91,6 +102,12 @@ export const CLIENTS = [
         "CONTRATO",
         "AUDITORIA",
         "CICLO FECHADO"
+      ],
+      "it": [
+        "VERIFICA",
+        "CONTRATTO",
+        "REVISIONE",
+        "CIRCUITO CHIUSO"
       ]
     },
     "motifs": {
@@ -244,6 +261,50 @@ export const CLIENTS = [
           "DIRETO",
           "SECO",
           "SELADO"
+        ],
+        "it": [
+          "FREDDO",
+          "PULITO",
+          "CERTIFICATO",
+          "ZERO",
+          "SILENZIOSO",
+          "DIRETTO",
+          "ASCIUTTO",
+          "SIGILLATO"
+        ],
+        "it_forms": [
+          {
+            "m": "FREDDO",
+            "f": "FREDDA"
+          },
+          {
+            "m": "PULITO",
+            "f": "PULITA"
+          },
+          {
+            "m": "CERTIFICATO",
+            "f": "CERTIFICATA"
+          },
+          {
+            "m": "ZERO",
+            "f": "ZERO"
+          },
+          {
+            "m": "SILENZIOSO",
+            "f": "SILENZIOSA"
+          },
+          {
+            "m": "DIRETTO",
+            "f": "DIRETTA"
+          },
+          {
+            "m": "ASCIUTTO",
+            "f": "ASCIUTTA"
+          },
+          {
+            "m": "SIGILLATO",
+            "f": "SIGILLATA"
+          }
         ]
       },
       "noun": {
@@ -316,6 +377,26 @@ export const CLIENTS = [
           "m",
           "m",
           "m"
+        ],
+        "it": [
+          "PROTOCOLLO",
+          "REGISTRO",
+          "RESTO",
+          "BONIFICO",
+          "DEPOSITO",
+          "MANDATO",
+          "SALDO",
+          "INDICE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m"
         ]
       }
     },
@@ -343,13 +424,20 @@ export const CLIENTS = [
         "uma fita de auditoria de uma impressora matricial",
         "um memorando interno sem assinatura",
         "um despejo de memória de estação de trabalho"
+      ],
+      "it": [
+        "un estratto da un terminale di ESCRIBANÍA CERO",
+        "il nastro di controllo di una stampante ad aghi",
+        "un promemoria interno senza firma",
+        "il dump di memoria di una postazione"
       ]
     },
     "payoff": {
       "ru": "ESCRIBANÍA CERO переводит гонорар в течение часа и не задаёт вопросов о том, что ещё ты видел.",
       "en": "ESCRIBANÍA CERO wires the fee within the hour and asks nothing about what else you saw.",
       "es": "ESCRIBANÍA CERO transfiere los honorarios en menos de una hora y no pregunta nada sobre qué más viste.",
-      "pt": "A ESCRIBANÍA CERO transfere o pagamento dentro de uma hora e não faz perguntas sobre o que mais você viu."
+      "pt": "A ESCRIBANÍA CERO transfere o pagamento dentro de uma hora e não faz perguntas sobre o que mais você viu.",
+      "it": "ESCRIBANÍA CERO accredita l'onorario entro un'ora e non chiede che cos'altro hai visto."
     },
     "board_key": "meridian"
   },
@@ -360,19 +448,22 @@ export const CLIENTS = [
       "ru": "MARTILLERO",
       "en": "MARTILLERO",
       "es": "MARTILLERO",
-      "pt": "MARTILLERO"
+      "pt": "MARTILLERO",
+      "it": "MARTILLERO"
     },
     "kind": {
       "ru": "серый фонд, аукционный дом",
       "en": "grey fund, auction house",
       "es": "fondo gris, casa de subastas",
-      "pt": "fundo cinza, casa de leilões"
+      "pt": "fundo cinza, casa de leilões",
+      "it": "fondo grigio, casa d'aste"
     },
     "district": {
       "ru": "Реколета",
       "en": "Recoleta",
       "es": "Recoleta",
-      "pt": "Recoleta"
+      "pt": "Recoleta",
+      "it": "Recoleta"
     },
     "difficulty": [
       2,
@@ -406,13 +497,21 @@ export const CLIENTS = [
         "A papelada deles nunca diz 'dinheiro' — apenas 'lote', 'avaliação' e 'transferência de título',",
         "e o acerto é feito através de uma cueva perto da Florida, onde a taxa é sussurrada.",
         "Cada lote fecha a um preço com um número costurado nele. Os números importam mais do que a tela."
+      ],
+      "it": [
+        "MARTILLERO vende quadri che nessuno ha visto a persone che nessuno conosce.",
+        "Una sala su Quintana, ingresso dal cortile, catalogo stampato in dodici copie.",
+        "Le sue carte non dicono mai 'soldi': solo 'lotto', 'perizia' e 'trasferimento di titolo',",
+        "e i pagamenti passano da una cueva vicino a Florida dove il cambio si dice sottovoce.",
+        "Ogni lotto si chiude a un prezzo con un numero cucito dentro. Le cifre contano più della tela."
       ]
     },
     "dialect": {
       "ru": "MARTILLERO прячет слова в суммах. Смотри не на лот, а на последние цифры цены.",
       "en": "MARTILLERO hides words inside amounts. Never mind the lot — read the last digits of the price.",
-      "es": "EL MARTILLERO esconde palabras en los importes. Olvida el resto: lee los últimos dígitos del precio.",
-      "pt": "O MARTILLERO esconde palavras dentro de quantias. Esqueça o lote — leia os últimos dígitos do preço."
+      "es": "MARTILLERO esconde palabras en los importes. Olvidate del resto: leé los últimos dígitos del precio.",
+      "pt": "O MARTILLERO esconde palavras dentro de quantias. Esqueça o lote — leia os últimos dígitos do preço.",
+      "it": "MARTILLERO nasconde le parole negli importi. Lascia perdere il lotto: leggi le ultime cifre del prezzo."
     },
     "archetypes": [
       "ledger_amounts",
@@ -443,6 +542,12 @@ export const CLIENTS = [
         "LANCE",
         "O MARTELO",
         "VENDA PRIVADA"
+      ],
+      "it": [
+        "ANTEPRIMA",
+        "RILANCI",
+        "IL MARTELLO",
+        "VENDITA PRIVATA"
       ]
     },
     "motifs": {
@@ -596,6 +701,50 @@ export const CLIENTS = [
           "FORJADO",
           "DOURADO",
           "RETIRADO"
+        ],
+        "it": [
+          "TARDIVO",
+          "VELLUTATO",
+          "ANONIMO",
+          "CHIUSO",
+          "SERALE",
+          "FALSO",
+          "DORATO",
+          "RITIRATO"
+        ],
+        "it_forms": [
+          {
+            "m": "TARDIVO",
+            "f": "TARDIVA"
+          },
+          {
+            "m": "VELLUTATO",
+            "f": "VELLUTATA"
+          },
+          {
+            "m": "ANONIMO",
+            "f": "ANONIMA"
+          },
+          {
+            "m": "CHIUSO",
+            "f": "CHIUSA"
+          },
+          {
+            "m": "SERALE",
+            "f": "SERALE"
+          },
+          {
+            "m": "FALSO",
+            "f": "FALSA"
+          },
+          {
+            "m": "DORATO",
+            "f": "DORATA"
+          },
+          {
+            "m": "RITIRATO",
+            "f": "RITIRATA"
+          }
         ]
       },
       "noun": {
@@ -668,6 +817,26 @@ export const CLIENTS = [
           "f",
           "f",
           "f"
+        ],
+        "it": [
+          "LOTTO",
+          "MARTELLO",
+          "CATALOGO",
+          "PERIZIA",
+          "FIRMA",
+          "CORNICE",
+          "PEGNO",
+          "COMMISSIONE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "f",
+          "f",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -695,13 +864,20 @@ export const CLIENTS = [
         "um recibo de transferência de propriedade",
         "uma fatura escrita à mão",
         "uma lista de lotes retirados"
+      ],
+      "it": [
+        "una pagina del catalogo d'asta",
+        "una ricevuta di trasferimento di titolo",
+        "una fattura scritta a mano",
+        "un elenco di lotti ritirati"
       ]
     },
     "payoff": {
       "ru": "MARTILLERO присылает конверт без обратного адреса. Внутри — сумма и ни одного слова.",
       "en": "MARTILLERO sends an envelope with no return address. Inside: a sum, and not one word.",
       "es": "MARTILLERO envía un sobre sin remitente. Dentro: una suma, y ni una sola palabra.",
-      "pt": "O MARTILLERO envia um envelope sem remetente. Dentro: uma quantia, e nenhuma palavra."
+      "pt": "O MARTILLERO envia um envelope sem remetente. Dentro: uma quantia, e nenhuma palavra.",
+      "it": "MARTILLERO manda una busta senza mittente. Dentro: una somma, e nemmeno una parola."
     },
     "board_key": "seventh-sign"
   },
@@ -712,19 +888,22 @@ export const CLIENTS = [
       "ru": "BAJOFONDO",
       "en": "BAJOFONDO",
       "es": "BAJOFONDO",
-      "pt": "BAJOFONDO"
+      "pt": "BAJOFONDO",
+      "it": "BAJOFONDO"
     },
     "kind": {
       "ru": "подводные дата-убежища",
       "en": "subsea data havens",
       "es": "refugios de datos submarinos",
-      "pt": "refúgios de dados submarinos"
+      "pt": "refúgios de dados submarinos",
+      "it": "rifugi di dati sottomarini"
     },
     "district": {
       "ru": "Дарсена-Сур",
       "en": "Dársena Sur",
       "es": "Dársena Sur",
-      "pt": "Doca Sul"
+      "pt": "Doca Sul",
+      "it": "Dársena Sur"
     },
     "difficulty": [
       2,
@@ -758,13 +937,21 @@ export const CLIENTS = [
         "onde a plataforma continental finalmente despenca. Na cidade, eles mantêm um escritório em Dársena Sur e uma lancha.",
         "Cento e noventa metros de água são o melhor firewall já criado: nenhum mandado nada tão fundo.",
         "Tudo o que chega a uma plataforma é arquivado em uma grade de coordenadas. Palavras incluídas."
+      ],
+      "it": [
+        "BAJOFONDO ha comprato sette piattaforme dismesse e in ognuna ha affondato un data center.",
+        "Il Plata è troppo poco profondo per questo: le piattaforme stanno al largo di Mar del Plata,",
+        "dove la piattaforma continentale finalmente precipita. In città hanno un ufficio a Dársena Sur e una lancia.",
+        "Centonovanta metri d'acqua sono il miglior firewall mai inventato: nessun mandato nuota fin laggiù.",
+        "Tutto ciò che arriva su una piattaforma finisce in una griglia di coordinate. Parole comprese."
       ]
     },
     "dialect": {
       "ru": "BAJOFONDO раскладывает словарь по сетке: 128 рядов на 16 колонок. Слово — это точка на карте.",
       "en": "BAJOFONDO lays the wordlist on a grid: 128 rows by 16 columns. A word is a point on a chart.",
       "es": "BAJOFONDO despliega la lista de palabras en una cuadrícula: 128 filas por 16 columnas. Una palabra es un punto en el mapa.",
-      "pt": "BAJOFONDO dispõe a lista de palavras em uma grade: 128 linhas por 16 colunas. Uma palavra é um ponto em um gráfico."
+      "pt": "BAJOFONDO dispõe a lista de palavras em uma grade: 128 linhas por 16 colunas. Uma palavra é um ponto em um gráfico.",
+      "it": "BAJOFONDO dispone la lista su una griglia: 128 righe per 16 colonne. Una parola è un punto su una carta."
     },
     "archetypes": [
       "grid_coords",
@@ -795,6 +982,12 @@ export const CLIENTS = [
         "PRESSÃO",
         "ESCURIDÃO",
         "O CHÃO"
+      ],
+      "it": [
+        "DISCESA",
+        "PRESSIONE",
+        "BUIO",
+        "IL FONDO"
       ]
     },
     "motifs": {
@@ -948,6 +1141,50 @@ export const CLIENTS = [
           "ENFERRUJADO",
           "FRIO",
           "CEGO"
+        ],
+        "it": [
+          "SALATO",
+          "SOMMERSO",
+          "OVATTATO",
+          "ABISSALE",
+          "TEMPESTOSO",
+          "ARRUGGINITO",
+          "FREDDO",
+          "CIECO"
+        ],
+        "it_forms": [
+          {
+            "m": "SALATO",
+            "f": "SALATA"
+          },
+          {
+            "m": "SOMMERSO",
+            "f": "SOMMERSA"
+          },
+          {
+            "m": "OVATTATO",
+            "f": "OVATTATA"
+          },
+          {
+            "m": "ABISSALE",
+            "f": "ABISSALE"
+          },
+          {
+            "m": "TEMPESTOSO",
+            "f": "TEMPESTOSA"
+          },
+          {
+            "m": "ARRUGGINITO",
+            "f": "ARRUGGINITA"
+          },
+          {
+            "m": "FREDDO",
+            "f": "FREDDA"
+          },
+          {
+            "m": "CIECO",
+            "f": "CIECA"
+          }
         ]
       },
       "noun": {
@@ -1020,6 +1257,26 @@ export const CLIENTS = [
           "f",
           "m",
           "m"
+        ],
+        "it": [
+          "ORIZZONTE",
+          "CASSONE",
+          "ANCORA",
+          "STIVA",
+          "FARO",
+          "CHIGLIA",
+          "CANALE",
+          "ZAVORRA"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "f",
+          "f",
+          "m",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -1047,13 +1304,20 @@ export const CLIENTS = [
         "telemetria de um sensor no leito oceânico",
         "uma mensagem de rádio do convés",
         "um mapa de setor marcado a lápis"
+      ],
+      "it": [
+        "il registro di guardia di una piattaforma",
+        "la telemetria di un sensore sul fondale",
+        "un messaggio radio dal ponte",
+        "una carta di settore segnata a matita"
       ]
     },
     "payoff": {
       "ru": "BAJOFONDO платит с задержкой в один прилив и никогда не объясняет, почему именно так.",
       "en": "BAJOFONDO pays one tide late and never explains why that particular delay.",
       "es": "BAJOFONDO paga con una marea de retraso y nunca explica el porqué de esa demora en particular.",
-      "pt": "O BAJOFONDO paga com uma maré de atraso e nunca explica o porquê dessa demora em particular."
+      "pt": "O BAJOFONDO paga com uma maré de atraso e nunca explica o porquê dessa demora em particular.",
+      "it": "BAJOFONDO paga con una marea di ritardo e non spiega mai perché proprio quel ritardo."
     },
     "board_key": "deephold"
   },
@@ -1064,19 +1328,22 @@ export const CLIENTS = [
       "ru": "CRUZ DEL SUR",
       "en": "CRUZ DEL SUR",
       "es": "CRUZ DEL SUR",
-      "pt": "CRUZ DEL SUR"
+      "pt": "CRUZ DEL SUR",
+      "it": "CRUZ DEL SUR"
     },
     "kind": {
       "ru": "орбитальное хранение ключей",
       "en": "orbital key custody",
       "es": "custodia de llave orbital",
-      "pt": "custódia de chave orbital"
+      "pt": "custódia de chave orbital",
+      "it": "custodia orbitale di chiavi"
     },
     "district": {
       "ru": "Пасео Колон",
       "en": "Paseo Colón",
       "es": "Paseo Colón",
-      "pt": "Paseo Colón"
+      "pt": "Paseo Colón",
+      "it": "Paseo Colón"
     },
     "difficulty": [
       3,
@@ -1110,13 +1377,21 @@ export const CLIENTS = [
         "O produto real deles não é armazenamento, é latência. Uma requisição sobe por dois segundos e meio,",
         "e nesses segundos a maioria das más ideias morre de causas naturais.",
         "Tudo o que fazem, eles computam. Até os nomes deles saem da aritmética."
+      ],
+      "it": [
+        "CRUZ DEL SUR tiene le chiavi dove nessun tribunale arriva: quattrocento chilometri più in alto.",
+        "La stazione di terra sono quattro piani su Paseo Colón, antenne sul tetto, vetri oscurati.",
+        "Il loro vero prodotto non è la custodia ma la latenza. Una richiesta sale per due secondi e mezzo,",
+        "e in quei secondi la maggior parte delle cattive idee muore di morte naturale.",
+        "Tutto quello che fanno, lo calcolano. Anche i loro nomi escono dall'aritmetica."
       ]
     },
     "dialect": {
       "ru": "CRUZ DEL SUR диктует не слова, а номера — и никогда прямо. Индекс придётся вычислить.",
       "en": "CRUZ DEL SUR dictates numbers rather than words, and never plainly. The index has to be computed.",
       "es": "CRUZ DEL SUR dicta números en lugar de palabras, y nunca de forma directa. El índice debe ser calculado.",
-      "pt": "CRUZ DEL SUR dita números em vez de palavras, e nunca de forma clara. O índice precisa ser calculado."
+      "pt": "CRUZ DEL SUR dita números em vez de palavras, e nunca de forma clara. O índice precisa ser calculado.",
+      "it": "CRUZ DEL SUR detta numeri e non parole, e mai in chiaro. L'indice va calcolato."
     },
     "archetypes": [
       "index_math",
@@ -1147,6 +1422,12 @@ export const CLIENTS = [
         "APOGEU",
         "SOMBRA DA TERRA",
         "DESORBITA"
+      ],
+      "it": [
+        "IMMISSIONE",
+        "APOGEO",
+        "CONO D'OMBRA",
+        "RIENTRO"
       ]
     },
     "motifs": {
@@ -1300,6 +1581,50 @@ export const CLIENTS = [
           "GEOESTACIONÁRIO",
           "DERRUBADO",
           "LIMPO"
+        ],
+        "it": [
+          "ALTO",
+          "RITARDATO",
+          "RAREFATTO",
+          "SOLARE",
+          "OMBROSO",
+          "GEOSTAZIONARIO",
+          "ABBATTUTO",
+          "LIMPIDO"
+        ],
+        "it_forms": [
+          {
+            "m": "ALTO",
+            "f": "ALTA"
+          },
+          {
+            "m": "RITARDATO",
+            "f": "RITARDATA"
+          },
+          {
+            "m": "RAREFATTO",
+            "f": "RAREFATTA"
+          },
+          {
+            "m": "SOLARE",
+            "f": "SOLARE"
+          },
+          {
+            "m": "OMBROSO",
+            "f": "OMBROSA"
+          },
+          {
+            "m": "GEOSTAZIONARIO",
+            "f": "GEOSTAZIONARIA"
+          },
+          {
+            "m": "ABBATTUTO",
+            "f": "ABBATTUTA"
+          },
+          {
+            "m": "LIMPIDO",
+            "f": "LIMPIDA"
+          }
         ]
       },
       "noun": {
@@ -1372,6 +1697,26 @@ export const CLIENTS = [
           "m",
           "m",
           "m"
+        ],
+        "it": [
+          "APOGEO",
+          "ORBITA",
+          "TRANSITO",
+          "RADIOFARO",
+          "FINESTRA",
+          "VETTORE",
+          "PERIGEO",
+          "SEGNALE"
+        ],
+        "it_gender": [
+          "m",
+          "f",
+          "m",
+          "m",
+          "f",
+          "m",
+          "m",
+          "m"
         ]
       }
     },
@@ -1399,13 +1744,20 @@ export const CLIENTS = [
         "o trabalho de um balístico na margem de uma impressão",
         "um registro de estação terrestre",
         "uma imagem de bordo comprimida além do reconhecimento"
+      ],
+      "it": [
+        "un pacchetto di telemetria in ritardo di 2,5 s",
+        "i calcoli di un esperto di balistica a margine di un tabulato",
+        "il registro di una stazione di terra",
+        "un'immagine di bordo compressa fino a diventare irriconoscibile"
       ]
     },
     "payoff": {
       "ru": "CRUZ DEL SUR подтверждает приём через две с половиной секунды после того, как ты закрыл терминал.",
       "en": "CRUZ DEL SUR acknowledges two and a half seconds after you have already closed the terminal.",
-      "es": "CRUZ DEL SUR acusa recibo dos segundos y medio después de que ya has cerrado el terminal.",
-      "pt": "CRUZ DEL SUR reconhece dois segundos e meio depois de você já ter fechado o terminal."
+      "es": "CRUZ DEL SUR acusa recibo dos segundos y medio después de que ya cerraste la terminal.",
+      "pt": "CRUZ DEL SUR reconhece dois segundos e meio depois de você já ter fechado o terminal.",
+      "it": "CRUZ DEL SUR conferma due secondi e mezzo dopo che hai già chiuso il terminale."
     },
     "board_key": "vega-orbital"
   },
@@ -1416,19 +1768,22 @@ export const CLIENTS = [
       "ru": "SANATORIO NORTE",
       "en": "SANATORIO NORTE",
       "es": "SANATORIO NORTE",
-      "pt": "SANATORIO NORTE"
+      "pt": "SANATORIO NORTE",
+      "it": "SANATORIO NORTE"
     },
     "kind": {
       "ru": "биотех и клиники аренды тела",
       "en": "biotech and body-lease clinics",
       "es": "clínicas de biotecnología y alquiler de cuerpos",
-      "pt": "clínicas de biotecnologia e aluguel de corpos"
+      "pt": "clínicas de biotecnologia e aluguel de corpos",
+      "it": "cliniche di biotecnologia e affitto di corpi"
     },
     "district": {
       "ru": "Баррио-Норте",
       "en": "Barrio Norte",
       "es": "Barrio Norte",
-      "pt": "Barrio Norte"
+      "pt": "Barrio Norte",
+      "it": "Barrio Norte"
     },
     "difficulty": [
       3,
@@ -1462,13 +1817,21 @@ export const CLIENTS = [
         "Eles alugam fígados, córneas e vinte anos de vida, em parcelas, contra uma carteira.",
         "Se o cliente para de pagar, a chave torna-se deles. Se o cliente para de respirar, da mesma forma.",
         "O catálogo deles funciona como uma chave de espécie: cada item repousa exatamente em um ramo."
+      ],
+      "it": [
+        "SANATORIO NORTE ti parla con la voce di un'infermiera che ha già deciso.",
+        "Tre case di cura tra Pueyrredón e Santa Fe, marmo nell'atrio, fila dalle sette.",
+        "Danno in affitto fegati, cornee e vent'anni di vita, a rate, con un wallet in garanzia.",
+        "Se il cliente smette di pagare, la chiave diventa loro. Se il cliente smette di respirare, idem.",
+        "Il loro catalogo funziona come una chiave di classificazione: ogni voce sta su un ramo solo."
       ]
     },
     "dialect": {
       "ru": "SANATORIO NORTE описывает слово через его единственность: такая ветка в словаре одна.",
       "en": "SANATORIO NORTE describes a word by its uniqueness: only one branch in the list fits.",
       "es": "SANATORIO NORTE describe una palabra por su singularidad: solo una rama en la lista encaja.",
-      "pt": "SANATORIO NORTE descreve uma palavra por sua singularidade: apenas um ramo na lista se encaixa."
+      "pt": "SANATORIO NORTE descreve uma palavra por sua singularidade: apenas um ramo na lista se encaixa.",
+      "it": "SANATORIO NORTE descrive una parola con la sua unicità: nella lista va bene un ramo solo."
     },
     "archetypes": [
       "unique_prefix",
@@ -1499,6 +1862,12 @@ export const CLIENTS = [
         "HISTÓRICO",
         "CIRURGIA",
         "ALTA"
+      ],
+      "it": [
+        "RICOVERO",
+        "ANAMNESI",
+        "INTERVENTO",
+        "DIMISSIONE"
       ]
     },
     "motifs": {
@@ -1652,6 +2021,50 @@ export const CLIENTS = [
           "PÓSTUMO",
           "SUAVE",
           "PRÉ-PAGO"
+        ],
+        "it": [
+          "STERILE",
+          "CRONICO",
+          "DONATO",
+          "DIFFERITO",
+          "BIANCO",
+          "POSTUMO",
+          "MORBIDO",
+          "PREPAGATO"
+        ],
+        "it_forms": [
+          {
+            "m": "STERILE",
+            "f": "STERILE"
+          },
+          {
+            "m": "CRONICO",
+            "f": "CRONICA"
+          },
+          {
+            "m": "DONATO",
+            "f": "DONATA"
+          },
+          {
+            "m": "DIFFERITO",
+            "f": "DIFFERITA"
+          },
+          {
+            "m": "BIANCO",
+            "f": "BIANCA"
+          },
+          {
+            "m": "POSTUMO",
+            "f": "POSTUMA"
+          },
+          {
+            "m": "MORBIDO",
+            "f": "MORBIDA"
+          },
+          {
+            "m": "PREPAGATO",
+            "f": "PREPAGATA"
+          }
         ]
       },
       "noun": {
@@ -1724,6 +2137,26 @@ export const CLIENTS = [
           "m",
           "f",
           "m"
+        ],
+        "it": [
+          "REFERTO",
+          "SUTURA",
+          "CORSIA",
+          "DIAGNOSI",
+          "CONSENSO",
+          "POLSO",
+          "RICETTA",
+          "CAMPIONE"
+        ],
+        "it_gender": [
+          "m",
+          "f",
+          "f",
+          "f",
+          "m",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -1751,13 +2184,20 @@ export const CLIENTS = [
         "um termo de consentimento livre e esclarecido",
         "um relatório de monitoramento de leito",
         "um inventário dos pertences de um paciente"
+      ],
+      "it": [
+        "una pagina di una cartella clinica",
+        "un modulo di consenso informato",
+        "il tracciato di un monitor da letto",
+        "l'inventario degli effetti di un paziente"
       ]
     },
     "payoff": {
       "ru": "SANATORIO NORTE благодарит и предлагает тебе обследование. Бесплатно. В первый раз.",
       "en": "SANATORIO NORTE thanks you and offers a check-up. Free of charge. The first time.",
-      "es": "SANATORIO NORTE te da las gracias y te ofrece un chequeo. Sin coste alguno. La primera vez.",
-      "pt": "SANATORIO NORTE agradece e oferece um check-up. Por conta da casa. Só desta vez."
+      "es": "SANATORIO NORTE te da las gracias y te ofrece un chequeo. Sin costo. La primera vez.",
+      "pt": "SANATORIO NORTE agradece e oferece um check-up. Por conta da casa. Só desta vez.",
+      "it": "SANATORIO NORTE ti ringrazia e ti offre un controllo. Gratuito. La prima volta."
     },
     "board_key": "whitebone"
   },
@@ -1768,19 +2208,22 @@ export const CLIENTS = [
       "ru": "MESA DE ENTRADAS",
       "en": "MESA DE ENTRADAS",
       "es": "MESA DE ENTRADAS",
-      "pt": "MESA DE ENTRADAS"
+      "pt": "MESA DE ENTRADAS",
+      "it": "MESA DE ENTRADAS"
     },
     "kind": {
       "ru": "остаточное ведомство несуществующего государства",
       "en": "residual agency of a state that no longer exists",
       "es": "agencia residual de un estado que ya no existe",
-      "pt": "agência residual de um estado que já não existe"
+      "pt": "agência residual de um estado que já não existe",
+      "it": "ente residuo di uno stato che non esiste più"
     },
     "district": {
       "ru": "Бальванера",
       "en": "Balvanera",
       "es": "Balvanera",
-      "pt": "Balvanera"
+      "pt": "Balvanera",
+      "it": "Balvanera"
     },
     "difficulty": [
       3,
@@ -1814,13 +2257,21 @@ export const CLIENTS = [
         "MESA DE ENTRADAS continua carimbando, numerando o que chega e apagando o que não deve ser conhecido.",
         "Alguém paga os salários deles — alguém a quem chamam de 'o sucessor' e nunca pelo nome.",
         "Sempre falta algo nos documentos deles. Exatamente uma palavra. Isso não é desleixo, é método."
+      ],
+      "it": [
+        "Il dipartimento non esiste più da diciannove anni. Il dipartimento lavora ancora.",
+        "Primo piano sopra una merceria su Rincón, insegna tolta, numero della stanza rimasto.",
+        "MESA DE ENTRADAS continua a timbrare, a numerare le entrate e ad annerire ciò che non si deve sapere.",
+        "Qualcuno paga gli stipendi: qualcuno che chiamano 'il successore' e mai per nome.",
+        "Alle loro carte manca sempre qualcosa. Esattamente una parola. Non è trascuratezza, è metodo."
       ]
     },
     "dialect": {
       "ru": "MESA DE ENTRADAS выдаёт всё, кроме одного слова: оно вымарано. Ищи его контрольной суммой — COMPLETE.",
       "en": "MESA DE ENTRADAS releases everything but one word: that one is redacted. Recover it by checksum — COMPLETE.",
-      "es": "MESA DE ENTRADAS lo suelta todo menos una palabra: esa está censurada. Recupérala mediante la suma de comprobación — COMPLETADO.",
-      "pt": "A MESA DE ENTRADAS libera tudo, menos uma palavra: essa foi censurada. Recupere-a via checksum — CONCLUÍDO."
+      "es": "MESA DE ENTRADAS lo suelta todo menos una palabra: esa está censurada. Recuperala con la suma de comprobación: COMPLETE.",
+      "pt": "A MESA DE ENTRADAS libera tudo, menos uma palavra: essa foi censurada. Recupere-a via checksum — CONCLUÍDO.",
+      "it": "MESA DE ENTRADAS rilascia tutto tranne una parola: quella è oscurata. Recuperala con il checksum: COMPLETE."
     },
     "archetypes": [
       "redacted",
@@ -1851,6 +2302,12 @@ export const CLIENTS = [
         "APROVAÇÃO",
         "PASTA ESPECIAL",
         "BAIXA"
+      ],
+      "it": [
+        "ENTRATE",
+        "APPROVAZIONE",
+        "CARTELLA SPECIALE",
+        "STRALCIO"
       ]
     },
     "motifs": {
@@ -2004,6 +2461,50 @@ export const CLIENTS = [
           "PERDIDO",
           "AUTENTICADO",
           "EXCEDENTE"
+        ],
+        "it": [
+          "OSCURATO",
+          "ARCHIVIATO",
+          "RISERVATO",
+          "SCADUTO",
+          "TIMBRATO",
+          "PERDUTO",
+          "AUTENTICATO",
+          "SUPERFLUO"
+        ],
+        "it_forms": [
+          {
+            "m": "OSCURATO",
+            "f": "OSCURATA"
+          },
+          {
+            "m": "ARCHIVIATO",
+            "f": "ARCHIVIATA"
+          },
+          {
+            "m": "RISERVATO",
+            "f": "RISERVATA"
+          },
+          {
+            "m": "SCADUTO",
+            "f": "SCADUTA"
+          },
+          {
+            "m": "TIMBRATO",
+            "f": "TIMBRATA"
+          },
+          {
+            "m": "PERDUTO",
+            "f": "PERDUTA"
+          },
+          {
+            "m": "AUTENTICATO",
+            "f": "AUTENTICATA"
+          },
+          {
+            "m": "SUPERFLUO",
+            "f": "SUPERFLUA"
+          }
         ]
       },
       "noun": {
@@ -2076,6 +2577,26 @@ export const CLIENTS = [
           "f",
           "f",
           "f"
+        ],
+        "it": [
+          "FOGLIO",
+          "SIGILLO",
+          "INVENTARIO",
+          "CIRCOLARE",
+          "FASCICOLO",
+          "CLASSIFICA",
+          "VERBALE",
+          "FIRMA"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -2103,13 +2624,20 @@ export const CLIENTS = [
         "um inventário de arquivos arquivados",
         "um comunicado sem destinatário",
         "um formulário com o carimbo de um estado que deixou de existir"
+      ],
+      "it": [
+        "un foglio della cartella speciale con una riga annerita",
+        "un inventario di fascicoli archiviati",
+        "una circolare senza destinatario",
+        "un modulo con il timbro di uno stato finito"
       ]
     },
     "payoff": {
       "ru": "MESA DE ENTRADAS присылает уведомление о том, что твоё обращение рассмотрено. Гонорар придёт отдельным письмом. Через полгода.",
       "en": "MESA DE ENTRADAS sends notice that your request has been considered. The fee follows in a separate letter. In six months.",
-      "es": "MESA DE ENTRADAS notifica que su solicitud ha sido considerada. Los honorarios llegarán en una carta aparte. En seis meses.",
-      "pt": "A MESA DE ENTRADAS envia o aviso de que seu pedido foi analisado. A taxa segue em uma carta separada. Em seis meses."
+      "es": "MESA DE ENTRADAS notifica que tu solicitud ha sido considerada. Los honorarios llegarán en una carta aparte. En seis meses.",
+      "pt": "A MESA DE ENTRADAS envia o aviso de que seu pedido foi analisado. A taxa segue em uma carta separada. Em seis meses.",
+      "it": "MESA DE ENTRADAS comunica che la tua richiesta è stata esaminata. L'onorario seguirà con lettera separata. Tra sei mesi."
     },
     "board_key": "gost-9"
   },
@@ -2120,19 +2648,22 @@ export const CLIENTS = [
       "ru": "SALAR",
       "en": "SALAR",
       "es": "SALAR",
-      "pt": "SALAR"
+      "pt": "SALAR",
+      "it": "SALAR"
     },
     "kind": {
       "ru": "минеральный и энергетический конгломерат",
       "en": "mineral and energy conglomerate",
       "es": "conglomerado de minerales y energía",
-      "pt": "conglomerado de mineração e energia"
+      "pt": "conglomerado de mineração e energia",
+      "it": "conglomerato minerario ed energetico"
     },
     "district": {
       "ru": "Каталинас-Норте",
       "en": "Catalinas Norte",
       "es": "Catalinas Norte",
-      "pt": "Catalinas Norte"
+      "pt": "Catalinas Norte",
+      "it": "Catalinas Norte"
     },
     "difficulty": [
       4,
@@ -2161,7 +2692,7 @@ export const CLIENTS = [
         "Sus tajadas están en el noroeste, en Jujuy y Catamarca, a dos mil kilómetros de aquí.",
         "Piensan en décadas y hablan como si una persona fuera un breve episodio geológico.",
         "Cada uno de sus documentos es simétrico: un salar es un espejo del tamaño de una provincia,",
-        "y ellos hacen lo mismo con las palabras. Lee desde el extremo opuesto."
+        "y ellos hacen lo mismo con las palabras. Leé desde el extremo opuesto."
       ],
       "pt": [
         "O SALAR é dono da rede. Não a social — a elétrica, sem a qual nada funciona.",
@@ -2170,13 +2701,22 @@ export const CLIENTS = [
         "Eles pensam em décadas e falam como se uma pessoa fosse um breve episódio geológico.",
         "Cada documento deles é simétrico: um salar é um espelho do tamanho de uma província,",
         "e eles fazem o mesmo com as palavras. Leia a partir da extremidade oposta."
+      ],
+      "it": [
+        "SALAR possiede la rete. Non quella sociale: quella elettrica, senza la quale non funziona niente.",
+        "Una torre a Catalinas Norte, trentuno piani, l'ascensore che per tutti gli altri si ferma al ventotto.",
+        "I loro scavi sono nel nord-ovest, a Jujuy e Catamarca, a duemila chilometri da qui.",
+        "Pensano per decenni e parlano come se una persona fosse un breve episodio geologico.",
+        "Ogni loro documento è simmetrico: una salina è uno specchio grande come una provincia,",
+        "e con le parole fanno lo stesso. Leggi dal capo opposto."
       ]
     },
     "dialect": {
       "ru": "SALAR зеркалит словарь: слову с номером N отвечает слово с номером 2049 − N.",
       "en": "SALAR mirrors the wordlist: the word at N answers to the word at 2049 − N.",
       "es": "SALAR refleja la lista de palabras: la palabra en la posición N corresponde a la palabra en la posición 2049 − N.",
-      "pt": "SALAR espelha a lista de palavras: a palavra em N corresponde à palavra em 2049 − N."
+      "pt": "SALAR espelha a lista de palavras: a palavra em N corresponde à palavra em 2049 − N.",
+      "it": "SALAR mette la lista allo specchio: alla parola in posizione N risponde quella in posizione 2049 − N."
     },
     "archetypes": [
       "mirror_index",
@@ -2207,6 +2747,12 @@ export const CLIENTS = [
         "SOBRECARGA",
         "A VETA",
         "ATERRO"
+      ],
+      "it": [
+        "RILIEVO",
+        "STERILE",
+        "IL FILONE",
+        "RIEMPIMENTO"
       ]
     },
     "motifs": {
@@ -2360,6 +2906,50 @@ export const CLIENTS = [
           "EXAURIDO",
           "RÍGIDO",
           "EXTINTO"
+        ],
+        "it": [
+          "SPECULARE",
+          "STRATIFICATO",
+          "PROFONDO",
+          "ROVESCIATO",
+          "CRISTALLINO",
+          "ESAURITO",
+          "DURO",
+          "ESTINTO"
+        ],
+        "it_forms": [
+          {
+            "m": "SPECULARE",
+            "f": "SPECULARE"
+          },
+          {
+            "m": "STRATIFICATO",
+            "f": "STRATIFICATA"
+          },
+          {
+            "m": "PROFONDO",
+            "f": "PROFONDA"
+          },
+          {
+            "m": "ROVESCIATO",
+            "f": "ROVESCIATA"
+          },
+          {
+            "m": "CRISTALLINO",
+            "f": "CRISTALLINA"
+          },
+          {
+            "m": "ESAURITO",
+            "f": "ESAURITA"
+          },
+          {
+            "m": "DURO",
+            "f": "DURA"
+          },
+          {
+            "m": "ESTINTO",
+            "f": "ESTINTA"
+          }
         ]
       },
       "noun": {
@@ -2432,6 +3022,26 @@ export const CLIENTS = [
           "m",
           "f",
           "f"
+        ],
+        "it": [
+          "FILONE",
+          "STRATO",
+          "SCAVO",
+          "CAROTAGGIO",
+          "GALLERIA",
+          "DETRITO",
+          "SFACCETTATURA",
+          "FRONTE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -2459,13 +3069,20 @@ export const CLIENTS = [
         "um gráfico de carga de subestação",
         "um plano de agrimensor com notação espelhada",
         "uma escritura extinguindo uma operação"
+      ],
+      "it": [
+        "il registro di carotaggio di un pozzo esplorativo",
+        "il diagramma di carico di una sottostazione",
+        "la pianta di un topografo con annotazioni speculari",
+        "un atto di estinzione di una miniera"
       ]
     },
     "payoff": {
       "ru": "SALAR не благодарит. В следующем месяце счёт за электричество в твоём квартале оказывается чуть меньше.",
       "en": "SALAR does not thank you. Next month the power bill for your block comes in slightly lower.",
-      "es": "SALAR no te da las gracias. El mes que viene, la factura de la luz de tu bloque llega un poco más baja.",
-      "pt": "SALAR não te agradece. No mês que vem, a conta de luz do seu quarteirão vem um pouco mais baixa."
+      "es": "SALAR no te da las gracias. El mes que viene, la factura de la luz de tu cuadra llega un poco más baja.",
+      "pt": "SALAR não te agradece. No mês que vem, a conta de luz do seu quarteirão vem um pouco mais baixa.",
+      "it": "SALAR non ti ringrazia. Il mese prossimo la bolletta del tuo isolato è un po' più bassa."
     },
     "board_key": "mica"
   },
@@ -2476,19 +3093,22 @@ export const CLIENTS = [
       "ru": "ALEPH",
       "en": "ALEPH",
       "es": "ALEPH",
-      "pt": "ALEPH"
+      "pt": "ALEPH",
+      "it": "ALEPH"
     },
     "kind": {
       "ru": "коллектив архивистов, платит не деньгами",
       "en": "archivist collective, does not pay in money",
       "es": "colectivo de archiveros, no paga con dinero",
-      "pt": "coletivo de arquivistas, não paga em dinheiro"
+      "pt": "coletivo de arquivistas, não paga em dinheiro",
+      "it": "collettivo di archivisti, non paga in denaro"
     },
     "district": {
       "ru": "Сан-Тельмо, если верить слухам",
       "en": "San Telmo, if the rumours are true",
       "es": "San Telmo, si los rumores son ciertos",
-      "pt": "San Telmo, se os rumores forem verdadeiros"
+      "pt": "San Telmo, se os rumores forem verdadeiros",
+      "it": "San Telmo, se le voci sono vere"
     },
     "difficulty": [
       4,
@@ -2522,13 +3142,21 @@ export const CLIENTS = [
         "Não têm escritório, nem conta, nem existência legal. Têm doze mil espelhos e teimosia.",
         "Não pagam taxas. Entregam o que eles próprios encontraram: um nome, uma morada, uma data, o erro de outra pessoa.",
         "As suas pistas correm numa corrente: cada palavra agarra-se à sua vizinha na lista."
+      ],
+      "it": [
+        "ALEPH sostiene che un wallet dimenticato è una persona dimenticata, e si rifiuta di accettarlo.",
+        "Dicono che si incontrino la domenica su Defensa, tra i banchi di cartoline e vecchi cucchiai.",
+        "Non hanno un ufficio, né un conto, né esistenza legale. Hanno dodicimila mirror e molta ostinazione.",
+        "Non pagano onorari. Consegnano ciò che hanno trovato loro: un nome, un indirizzo, una data, l'errore di qualcun altro.",
+        "I loro indizi vanno a catena: ogni parola si tiene stretta alla vicina nella lista."
       ]
     },
     "dialect": {
       "ru": "ALEPH ведёт от слова к слову: каждое стоит рядом с известным в словаре BIP-39.",
       "en": "ALEPH leads word to word: each one stands beside a known word in the BIP-39 list.",
-      "es": "EL ALEPH guía palabra por palabra: cada una se sitúa junto a una palabra conocida en la lista BIP-39.",
-      "pt": "ALEPH leva palavra por palavra: cada uma se posiciona ao lado de uma palavra conhecida na lista BIP-39."
+      "es": "ALEPH guía palabra por palabra: cada una se sitúa junto a una palabra conocida en la lista BIP-39.",
+      "pt": "ALEPH leva palavra por palavra: cada uma se posiciona ao lado de uma palavra conhecida na lista BIP-39.",
+      "it": "ALEPH porta da una parola all'altra: ognuna sta accanto a una parola nota della lista BIP-39."
     },
     "archetypes": [
       "neighbour",
@@ -2559,6 +3187,12 @@ export const CLIENTS = [
         "RASTRO",
         "ESPELHO",
         "RESTITUIÇÃO"
+      ],
+      "it": [
+        "VOCE",
+        "TRACCIA",
+        "SPECCHIO",
+        "RESTITUZIONE"
       ]
     },
     "motifs": {
@@ -2712,6 +3346,50 @@ export const CLIENTS = [
           "ÚLTIMO",
           "VIVO",
           "DEVOLVIDO"
+        ],
+        "it": [
+          "DIMENTICATO",
+          "OSTINATO",
+          "APERTO",
+          "PRESTATO",
+          "RITROVATO",
+          "ULTIMO",
+          "VIVO",
+          "RESTITUITO"
+        ],
+        "it_forms": [
+          {
+            "m": "DIMENTICATO",
+            "f": "DIMENTICATA"
+          },
+          {
+            "m": "OSTINATO",
+            "f": "OSTINATA"
+          },
+          {
+            "m": "APERTO",
+            "f": "APERTA"
+          },
+          {
+            "m": "PRESTATO",
+            "f": "PRESTATA"
+          },
+          {
+            "m": "RITROVATO",
+            "f": "RITROVATA"
+          },
+          {
+            "m": "ULTIMO",
+            "f": "ULTIMA"
+          },
+          {
+            "m": "VIVO",
+            "f": "VIVA"
+          },
+          {
+            "m": "RESTITUITO",
+            "f": "RESTITUITA"
+          }
         ]
       },
       "noun": {
@@ -2784,6 +3462,26 @@ export const CLIENTS = [
           "m",
           "f",
           "f"
+        ],
+        "it": [
+          "TRACCIA",
+          "SPECCHIO",
+          "NOME",
+          "TESTIMONE",
+          "MEMORIA",
+          "NODO",
+          "COPIA",
+          "DEBITO"
+        ],
+        "it_gender": [
+          "f",
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -2811,13 +3509,20 @@ export const CLIENTS = [
         "uma carta de alguém que já morreu",
         "um fragmento de chat sem começo nem fim",
         "uma lista de nomes riscados um a um"
+      ],
+      "it": [
+        "la stampa di un mirror d'archivio",
+        "la lettera di qualcuno già morto",
+        "un frammento di chat senza inizio né fine",
+        "un elenco di nomi cancellati uno alla volta"
       ]
     },
     "payoff": {
       "ru": "ALEPH не переводит ничего. Через неделю кто-то незнакомый оплачивает твой счёт в баре.",
       "en": "ALEPH transfers nothing. A week later a stranger settles your bar tab.",
-      "es": "EL ALEPH no transfiere nada. Una semana después, un desconocido paga tu cuenta en el bar.",
-      "pt": "O ALEPH não transfere nada. Uma semana depois, um estranho paga a sua conta no bar."
+      "es": "ALEPH no transfiere nada. Una semana después, un desconocido paga tu cuenta en el bar.",
+      "pt": "O ALEPH não transfere nada. Uma semana depois, um estranho paga a sua conta no bar.",
+      "it": "ALEPH non trasferisce nulla. Una settimana dopo uno sconosciuto salda il tuo conto al bar."
     },
     "board_key": "last-archive"
   }

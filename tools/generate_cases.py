@@ -147,14 +147,14 @@ def clue_for(word: str, position: int, archetype: str, rng: random.Random,
     if archetype == "index_math":
         expression, value = arithmetic_for(index, rng)
         return (
-            {"ru": f"{n} слово № {expression}", "en": f"{n} word no. {expression}", "es": f"{n} palabra n.º {expression}", "pt": f"{n} palavra n.º {expression}"},
+            {"ru": f"{n} слово № {expression}", "en": f"{n} word no. {expression}", "es": f"{n} palabra n.º {expression}", "pt": f"{n} palavra n.º {expression}", "it": f"{n} parola n. {expression}"},
             {"kind": "index", "index": value, "word": word},
         )
 
     if archetype == "mirror_index":
         mirrored = 2049 - index
         return (
-            {"ru": f"{n} зеркало номера {mirrored}", "en": f"{n} the mirror of number {mirrored}", "es": f"{n} el espejo del número {mirrored}", "pt": f"{n} o espelho do número {mirrored}"},
+            {"ru": f"{n} зеркало номера {mirrored}", "en": f"{n} the mirror of number {mirrored}", "es": f"{n} el espejo del número {mirrored}", "pt": f"{n} o espelho do número {mirrored}", "it": f"{n} lo specchio del numero {mirrored}"},
             {"kind": "mirror", "mirror": mirrored, "word": word},
         )
 
@@ -164,7 +164,7 @@ def clue_for(word: str, position: int, archetype: str, rng: random.Random,
             {"ru": f"{n} ряд {row + 1}, колонка {column + 1}",
              "en": f"{n} row {row + 1}, column {column + 1}",
              "es": f"{n} fila {row + 1}, columna {column + 1}",
-             "pt": f"{n} linha {row + 1}, coluna {column + 1}"},
+             "pt": f"{n} linha {row + 1}, coluna {column + 1}", "it": f"{n} riga {row + 1}, colonna {column + 1}"},
             {"kind": "grid", "row": row + 1, "column": column + 1, "word": word},
         )
 
@@ -173,7 +173,7 @@ def clue_for(word: str, position: int, archetype: str, rng: random.Random,
             {"ru": f"{n} лот ушёл за 0.{index:08d} BTC",
              "en": f"{n} the lot closed at 0.{index:08d} BTC",
              "es": f"{n} el lote cerró en 0.{index:08d} BTC",
-             "pt": f"{n} o lote fechou em 0.{index:08d} BTC"},
+             "pt": f"{n} o lote fechou em 0.{index:08d} BTC", "it": f"{n} il lotto è stato chiuso a 0.{index:08d} BTC"},
             {"kind": "sats", "sats": index, "word": word},
         )
 
@@ -184,14 +184,14 @@ def clue_for(word: str, position: int, archetype: str, rng: random.Random,
                 {"ru": f"{n} единственная ветка на «{prefix}»",
                  "en": f"{n} the only branch under '{prefix}'",
                  "es": f"{n} la única rama bajo '{prefix}'",
-                 "pt": f"{n} o único ramo sob '{prefix}'"},
+                 "pt": f"{n} o único ramo sob '{prefix}'", "it": f"{n} l'unico ramo sotto '{prefix}'"},
                 {"kind": "prefix", "prefix": prefix, "word": word},
             )
         return (
             {"ru": f"{n} самая короткая ветка на «{prefix}»",
              "en": f"{n} the shortest branch under '{prefix}'",
              "es": f"{n} la rama más corta bajo '{prefix}'",
-             "pt": f"{n} o ramo mais curto sob '{prefix}'"},
+             "pt": f"{n} o ramo mais curto sob '{prefix}'", "it": f"{n} il ramo più corto sotto '{prefix}'"},
             {"kind": "prefix_shortest", "prefix": prefix, "word": word},
         )
 
@@ -199,10 +199,10 @@ def clue_for(word: str, position: int, archetype: str, rng: random.Random,
         # Point at a word by its neighbour in the list, never at itself.
         if index > 1 and (index == 2048 or rng.random() < 0.5):
             anchor, direction = word_at(index - 1), "after"
-            line = {"ru": f"{n} следующее за «{anchor}»", "en": f"{n} the one after '{anchor}'", "es": f"{n} el siguiente después de '{anchor}'", "pt": f"{n} o próximo depois de '{anchor}'"}
+            line = {"ru": f"{n} следующее за «{anchor}»", "en": f"{n} the one after '{anchor}'", "es": f"{n} el siguiente después de '{anchor}'", "pt": f"{n} o próximo depois de '{anchor}'", "it": f"{n} quella dopo '{anchor}'"}
         else:
             anchor, direction = word_at(index + 1), "before"
-            line = {"ru": f"{n} стоящее перед «{anchor}»", "en": f"{n} the one before '{anchor}'", "es": f"{n} el anterior a '{anchor}'", "pt": f"{n} o anterior a '{anchor}'"}
+            line = {"ru": f"{n} стоящее перед «{anchor}»", "en": f"{n} the one before '{anchor}'", "es": f"{n} el anterior a '{anchor}'", "pt": f"{n} o anterior a '{anchor}'", "it": f"{n} quella prima di '{anchor}'"}
         return line, {"kind": "neighbour", "anchor": anchor, "direction": direction, "word": word}
 
     raise ValueError(f"unknown archetype {archetype}")
@@ -218,14 +218,14 @@ def build_puzzle(mnemonic: str, archetype: str, rng: random.Random) -> tuple[lis
         shown = ["▓▓▓▓▓" if i == hidden else w for i, w in enumerate(words)]
         pattern = " ".join("?" if i == hidden else w for i, w in enumerate(words))
         lines = [
-            {"ru": "    " + " ".join(shown[:6]), "en": "    " + " ".join(shown[:6]), "es": "    " + " ".join(shown[:6]), "pt": "    " + " ".join(shown[:6])},
-            {"ru": "    " + " ".join(shown[6:]), "en": "    " + " ".join(shown[6:]), "es": "    " + " ".join(shown[6:]), "pt": "    " + " ".join(shown[6:])},
-            {"ru": "", "en": "", "es": "", "pt": ""},
+            {"ru": "    " + " ".join(shown[:6]), "en": "    " + " ".join(shown[:6]), "es": "    " + " ".join(shown[:6]), "pt": "    " + " ".join(shown[:6]), "it": "    " + " ".join(shown[:6])},
+            {"ru": "    " + " ".join(shown[6:]), "en": "    " + " ".join(shown[6:]), "es": "    " + " ".join(shown[6:]), "pt": "    " + " ".join(shown[6:]), "it": "    " + " ".join(shown[6:])},
+            {"ru": "", "en": "", "es": "", "pt": "", "it": ""},
             {"ru": f"Позиция {hidden + 1} вымарана. Восстанови её контрольной суммой:",
              "en": f"Position {hidden + 1} is redacted. Recover it by checksum:",
-             "es": f"La posición {hidden + 1} está censurada. Recupérala con la suma de comprobación:",
-             "pt": f"A posição {hidden + 1} está censurada. Recupere-a com a soma de verificação:"},
-            {"ru": f"COMPLETE {pattern}", "en": f"COMPLETE {pattern}", "es": f"COMPLETE {pattern}", "pt": f"COMPLETE {pattern}"},
+             "es": f"La posición {hidden + 1} está censurada. Recuperala con la suma de comprobación:",
+             "pt": f"A posição {hidden + 1} está censurada. Recupere-a com a soma de verificação:", "it": f"La posizione {hidden + 1} è oscurata. Recuperala con il checksum:"},
+            {"ru": f"COMPLETE {pattern}", "en": f"COMPLETE {pattern}", "es": f"COMPLETE {pattern}", "pt": f"COMPLETE {pattern}", "it": f"COMPLETE {pattern}"},
         ]
         return lines, [{"kind": "redacted", "pattern": pattern, "word": words[hidden],
                         "position": hidden}]
@@ -247,50 +247,58 @@ DIALECT_PRIMER = {
     "index_math": {
         "ru": "Каждая строка даёт номер слова в словаре BIP-39. Посчитай и загляни: WORD <n>.",
         "en": "Each line gives a word's number in the BIP-39 list. Do the sum, then look: WORD <n>.",
-        "es": "Cada línea da el número de una palabra en la lista BIP-39. Haz la suma y busca: WORD <n>.",
+        "es": "Cada línea da el número de una palabra en la lista BIP-39. Hacé la suma y buscá: WORD <n>.",
         "pt": "Cada linha dá o número de uma palavra na lista BIP-39. Faça a soma e busque: WORD <n>.",
+        "it": "Ogni riga dà il numero di una parola nella lista BIP-39. Fai il conto e cerca: WORD <n>.",
     },
     "mirror_index": {
         "ru": "Числа зеркальны: настоящий номер — это 2049 минус названный.",
         "en": "The numbers are mirrored: the real index is 2049 minus the one given.",
         "es": "Los números están en espejo: el índice real es 2049 menos el indicado.",
         "pt": "Os números estão espelhados: o índice real é 2049 menos o indicado.",
+        "it": "I numeri sono allo specchio: l'indice vero è 2049 meno quello indicato.",
     },
     "grid_coords": {
         "ru": "Словарь разложен по сетке 128 × 16. Номер слова = (ряд − 1) × 16 + колонка.",
         "en": "The list is laid out 128 × 16. A word's index is (row − 1) × 16 + column.",
         "es": "La lista está dispuesta en 128 × 16. El índice es (fila − 1) × 16 + columna.",
         "pt": "A lista está disposta em 128 × 16. O índice é (linha − 1) × 16 + coluna.",
+        "it": "La lista è disposta in 128 × 16. L'indice di una parola è (riga − 1) × 16 + colonna.",
     },
     "ledger_amounts": {
         "ru": "Цена лота — это сатоши, а сатоши — это номер слова. Ноль целых, восемь знаков.",
         "en": "A lot's price is satoshi, and the satoshi are the word's index. Zero point, eight digits.",
         "es": "El precio de un lote son satoshis, y los satoshis son el índice. Cero punto, ocho dígitos.",
         "pt": "O preço de um lote são satoshis, e os satoshis são o índice. Zero ponto, oito dígitos.",
+        "it": "Il prezzo di un lotto è in satoshi, e i satoshi sono l'indice della parola. Zero virgola, otto cifre.",
     },
     "unique_prefix": {
         "ru": "В словаре ровно одно слово начинается так. Проверь командой SEARCH <начало>.",
         "en": "Exactly one word in the list begins that way. Check it with SEARCH <prefix>.",
-        "es": "Exactamente una palabra en la lista comienza así. Compruébalo con SEARCH <prefix>.",
+        "es": "Exactamente una palabra en la lista comienza así. Comprobalo con SEARCH <prefix>.",
         "pt": "Exatamente uma palavra na lista começa assim. Verifique com SEARCH <prefix>.",
+        "it": "Nella lista esattamente una parola comincia così. Verifica con SEARCH <prefisso>.",
     },
     "neighbour": {
         "ru": "Каждое слово стоит вплотную к названному. INDEX <слово> даст номер соседа.",
         "en": "Each word sits right beside the one named. INDEX <word> gives the neighbour's number.",
         "es": "Cada palabra se ubica justo al lado de la nombrada. INDEX <word> da el número del vecino.",
         "pt": "Cada palavra fica bem ao lado da nomeada. INDEX <word> dá o número do vizinho.",
+        "it": "Ogni parola sta proprio accanto a quella nominata. INDEX <parola> dà il numero della vicina.",
     },
     "entropy_pattern": {
         "ru": "Здесь нет слов — есть шестнадцать байт. Собери их и скорми команде ENTROPY <hex>.",
         "en": "There are no words here, only sixteen bytes. Assemble them and feed ENTROPY <hex>.",
-        "es": "Aquí no hay palabras, solo dieciséis bytes. Ensámblalos y usa ENTROPY <hex>.",
+        "es": "Aquí no hay palabras, solo dieciséis bytes. Armalos y usá ENTROPY <hex>.",
         "pt": "Não há palavras aqui, apenas dezesseis bytes. Monte-os e use ENTROPY <hex>.",
+        "it": "Qui non ci sono parole, solo sedici byte. Componili e usa ENTROPY <hex>.",
     },
     "redacted": {
         "ru": "Фраза выдана целиком, кроме одного слова. Его вернёт контрольная сумма.",
         "en": "The phrase is released in full but for one word. The checksum will give it back.",
         "es": "La frase se entrega completa excepto por una palabra. La suma de comprobación la recuperará.",
         "pt": "A frase é entregue completa, exceto por uma palavra. A soma de verificação a recuperará.",
+        "it": "La frase viene rilasciata per intero, tranne una parola. La restituirà il checksum.",
     },
 }
 
@@ -300,24 +308,28 @@ ENTROPY_CLUES = {
         "en": "One byte repeated sixteen times: {hex2}, all the way along.",
         "es": "Un byte repetido dieciséis veces: {hex2}, hasta el final.",
         "pt": "Um byte repetido dezesseis vezes: {hex2}, até o fim.",
+        "it": "Un byte ripetuto sedici volte: {hex2}, fino in fondo.",
     },
     "alternate": {
         "ru": "Два байта, чередующиеся восемь раз: {a} и {b}.",
         "en": "Two bytes alternating eight times: {a} then {b}.",
         "es": "Dos bytes alternando ocho veces: {a} luego {b}.",
         "pt": "Dois bytes alternando oito vezes: {a} depois {b}.",
+        "it": "Due byte che si alternano otto volte: {a} e poi {b}.",
     },
     "ascend": {
         "ru": "Шестнадцать байт с шагом {step}, начиная с {start} (по модулю 256).",
         "en": "Sixteen bytes stepping by {step} from {start} (modulo 256).",
         "es": "Dieciséis bytes avanzando de a {step} desde {start} (módulo 256).",
         "pt": "Dezesseis bytes avançando de {step} em {step} desde {start} (módulo 256).",
+        "it": "Sedici byte che avanzano di {step} partendo da {start} (modulo 256).",
     },
     "ascii": {
         "ru": "Восемь букв «{token}», записанные в ASCII и повторённые дважды.",
         "en": "The eight letters '{token}' in ASCII, written out twice.",
         "es": "Las ocho letras '{token}' en ASCII, escritas dos veces.",
         "pt": "As oito letras '{token}' em ASCII, escritas duas vezes.",
+        "it": "Le otto lettere '{token}' in ASCII, scritte due volte.",
     },
 }
 
@@ -331,21 +343,22 @@ def entropy_clue_lines(spec: dict, entropy: bytes) -> list[dict]:
         "start": spec.get("start"),
         "token": spec.get("token"),
     }
-    return [{"ru": template["ru"].format(**fields), "en": template["en"].format(**fields), "es": template["es"].format(**fields), "pt": template["pt"].format(**fields)}]
+    return [{"ru": template["ru"].format(**fields), "en": template["en"].format(**fields), "es": template["es"].format(**fields), "pt": template["pt"].format(**fields), "it": template["it"].format(**fields)}]
 
 #: Every language the generated board is written in. English is the fallback
-#: elsewhere, but a contract must carry all four or the board is half-built.
-LANGS = ("ru", "en", "es", "pt")
+#: elsewhere, but a contract must carry all five or the board is half-built.
+LANGS = ("ru", "en", "es", "pt", "it")
 
-EXHIBIT = {"ru": "ВЕЩДОК: ", "en": "EXHIBIT: ", "es": "PRUEBA: ", "pt": "PROVA: "}
+EXHIBIT = {"ru": "ВЕЩДОК: ", "en": "EXHIBIT: ", "es": "PRUEBA: ", "pt": "PROVA: ", "it": "REPERTO: "}
 
-WORDS = {"ru": "Слова", "en": "Words", "es": "Palabras", "pt": "Palavras"}
+WORDS = {"ru": "Слова", "en": "Words", "es": "Palabras", "pt": "Palavras", "it": "Parole"}
 
 ENTROPY_OPENER = {
     "ru": "Энтропия начинается с ",
     "en": "The entropy begins with ",
     "es": "La entropía comienza con ",
     "pt": "A entropia começa com ",
+    "it": "L'entropia comincia con ",
 }
 
 
@@ -368,6 +381,11 @@ BRIEF = {
     "pt": [
         "Cliente: {client}. Distrito: {district}.",
         "Caso {act_index} de oito na fase '{act}'.",
+        "{hook}",
+    ],
+    "it": [
+        "Cliente: {client}. Quartiere: {district}.",
+        "Caso {act_index} di otto nella fase '{act}'.",
         "{hook}",
     ],
 }
@@ -406,19 +424,19 @@ HOOKS = {
         "The key travelled to Mar del Plata with a shipment and came back without its owner.",
     ],
     "es": [
-        "La cartera está registrada a nombre de alguien a quien nadie ha encontrado en {years} años.",
-        "Un contratista tenía la clave. Quebró, los papeles se hicieron pulpa, la cartera se quedó.",
+        "La billetera está registrada a nombre de alguien a quien nadie ha encontrado en {years} años.",
+        "Un contratista tenía la clave. Quebró, los papeles se hicieron pulpa, la billetera se quedó.",
         "El dueño murió, los herederos están en juicio y la frase reposa en una caja fuerte que nadie puede abrir.",
         "La cuenta está formalmente congelada. En la práctica no queda nadie para descongelarla.",
         "La frase se dividió entre tres personas. Dos están dispuestas a cooperar.",
-        "La cartera apareció en un inventario. El registro la cataloga como 'miscelánea'.",
+        "La billetera apareció en un inventario. El registro la cataloga como 'miscelánea'.",
         "La clave salió de la oficina el día del cierre. Junto con la máquina de café.",
-        "Esta cartera fue olvidada tan a fondo que una consulta fiscal tuvo que recordarla.",
+        "Esta billetera fue olvidada tan a fondo que una consulta fiscal tuvo que recordarla.",
         "La liquidación pasó por una cueva en Florida. Cerró la misma semana, clave incluida.",
         "La frase fue escrita en el reverso de un boleto de Subte. El boleto apareció; el reverso no.",
         "El dueño guardaba la clave en una caja en Reconquista. El banco se mudó hace {years} años.",
         "La sudestada inundó el sótano, y la única persona que conocía la frase se fue con el archivo.",
-        "Un arbolito en Florida tomó la cartera como garantía y no se le ha visto desde entonces.",
+        "Un arbolito en Florida tomó la billetera como garantía y no se le ha visto desde entonces.",
         "La clave viajó a Mar del Plata con un cargamento y regresó sin su dueño."
     ],
     "pt": [
@@ -437,6 +455,22 @@ HOOKS = {
         "Um arbolito na Florida pegou a carteira como garantia e não é visto desde então.",
         "A chave viajou para Mar del Plata com um carregamento e voltou sem seu dono."
     ],
+    "it": [
+        "Il wallet è intestato a qualcuno che nessuno trova da {years} anni.",
+        "La chiave l'aveva un appaltatore. È fallito, le carte sono finite al macero, il wallet è rimasto.",
+        "Il titolare è morto, gli eredi sono in causa, e la frase sta in una cassaforte che nessuno sa aprire.",
+        "Sulla carta il conto è congelato. In pratica non è rimasto nessuno che possa scongelarlo.",
+        "La frase è stata divisa fra tre persone. Due sono disposte a collaborare.",
+        "Il wallet è saltato fuori durante un inventario. Nell'elenco figura come 'varie'.",
+        "La chiave è uscita dall'ufficio il giorno della chiusura. Insieme alla macchina del caffè.",
+        "Questo wallet era stato dimenticato così bene che a ricordarlo a tutti è stato il fisco.",
+        "Il pagamento passava da una cueva vicino a Florida. La cueva ha chiuso quella settimana, chiave compresa.",
+        "La frase era scritta sul retro di un biglietto del Subte. Il biglietto è stato ritrovato; il retro no.",
+        "Il titolare teneva la chiave in una cassetta su Reconquista. La banca ha traslocato {years} anni fa.",
+        "La sudestada ha allagato la cantina, e l'unica persona che sapeva la frase se n'è andata con l'archivio.",
+        "Un arbolito di Florida ha preso il wallet in pegno e da allora nessuno l'ha più visto.",
+        "La chiave è partita per Mar del Plata con un carico ed è tornata senza il suo proprietario.",
+    ],
 }
 
 EPILOGUE = {
@@ -452,12 +486,17 @@ EPILOGUE = {
     ],
     "es": [
         "Clave recuperada. La dirección está limpia: ni una sola transacción la ha tocado —",
-        "nada entra, nada sale. Compruébalo tú mismo; SWEEP recorre las tres rutas.",
+        "nada entra, nada sale. Comprobalo vos mismo; SWEEP recorre las tres rutas.",
         "{payoff}",
     ],
     "pt": [
         "Chave recuperada. O endereço está limpo: nem uma única transação a tocou —",
         "nada entra, nada sai. Verifique você mesmo; SWEEP percorre as três rotas.",
+        "{payoff}",
+    ],
+    "it": [
+        "Chiave recuperata. L'indirizzo è pulito: non l'ha mai toccato nemmeno una transazione,",
+        "niente in entrata, niente in uscita. Guarda tu stesso: SWEEP percorre tutti e tre i percorsi.",
         "{payoff}",
     ],
 }
@@ -507,9 +546,10 @@ def make_case(client: dict, slot: int, case_id: int, deck: list) -> dict:
     ru_gender = nouns["ru_gender"][n_i]
     russian_adjective = adjectives["ru_forms"][a_i][ru_gender]
 
-    # Spanish and Portuguese agree too, and the noun leads: RESTO SECO.
+    # Spanish, Portuguese and Italian agree too, and the noun leads: RESTO SECO.
     es_adjective = adjectives["es_forms"][a_i][nouns["es_gender"][n_i]]
     pt_adjective = adjectives["pt_forms"][a_i][nouns["pt_gender"][n_i]]
+    it_adjective = adjectives["it_forms"][a_i][nouns["it_gender"][n_i]]
 
     low, high = client["difficulty"]
     difficulty = min(high, low + act * (high - low) // max(ACTS - 1, 1))
@@ -530,7 +570,7 @@ def make_case(client: dict, slot: int, case_id: int, deck: list) -> dict:
             "ru": f"{russian_adjective} {nouns['ru'][n_i]}",
             "en": f"{adjectives['en'][a_i]} {nouns['en'][n_i]}",
             "es": f"{nouns['es'][n_i]} {es_adjective}",
-            "pt": f"{nouns['pt'][n_i]} {pt_adjective}",
+            "pt": f"{nouns['pt'][n_i]} {pt_adjective}", "it": f"{nouns['it'][n_i]} {it_adjective}",
         },
         "requires": [case_id - 1] if act_index > 1 or act > 0 else [],
         "solution": {"archetype": archetype, "steps": steps},

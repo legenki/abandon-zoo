@@ -32,7 +32,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-LANGS = ("en", "ru", "es", "pt")
+LANGS = ("en", "ru", "es", "pt", "it")
 
 #: Short forms and synonyms. Every other command has to be in HELP.
 ALIASES = {"?", "LS", "ROLL", "FIND", "SYNC", "QUIT", "EVIDENCE", "CLUES", "LOG", "FORGE"}

@@ -31,7 +31,7 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Picker(app.chrome("language"), selection: $app.lang) {
-                ForEach(["en", "ru", "es", "pt"], id: \.self) { code in
+                ForEach(Panel.languages, id: \.self) { code in
                     Text(app.meta?.endonyms[code] ?? code.uppercased()).tag(code)
                 }
             }

@@ -616,7 +616,8 @@ const CAMPAIGN = {
       "ru": "СИМУЛЯТОР ЦИФРОВОГО ДЕТЕКТИВА // REAL NET BUILD",
       "en": "DIGITAL DETECTIVE SIMULATOR // REAL NET BUILD",
       "es": "SIMULADOR DE DETECTIVE DIGITAL // RED REAL",
-      "pt": "SIMULADOR DE DETETIVE DIGITAL // REDE REAL"
+      "pt": "SIMULADOR DE DETETIVE DIGITAL // REDE REAL",
+      "it": "SIMULATORE DI INDAGINE DIGITALE // EDIZIONE RETE REALE"
     },
     "version": "3.1.0",
     "operator": "NULLSEC",
@@ -630,7 +631,8 @@ const CAMPAIGN = {
         "ru": "НУЛЕВОЕ ХРАНИЛИЩЕ",
         "en": "ZERO VAULT",
         "es": "BÓVEDA CERO",
-        "pt": "COFRE ZERO"
+        "pt": "COFRE ZERO",
+        "it": "CAVEAU ZERO"
       },
       "difficulty": 1,
       "fingerprint": "c557eec878dfd852ba3f88087c4f350f09c55537ab5e549c3cd14320ec3cef38",
@@ -651,6 +653,10 @@ const CAMPAIGN = {
         "pt": [
           "ORACLE chamou a primeira carteira de seu 'cofre zero'.",
           "Seu caderno contém uma linha e nem uma única palavra completa."
+        ],
+        "it": [
+          "ORACLE chiamava il primo wallet il suo 'caveau zero'.",
+          "Nel suo taccuino c'è una riga sola e nemmeno una parola intera."
         ]
       },
       "evidence": {
@@ -685,6 +691,14 @@ const CAMPAIGN = {
           "   \"onze vezes, renuncie a tudo.\"",
           "FRAGMENTO #3 (mensagem de voz, 3 segundos):",
           "   \"...e a décima segunda palavra é apenas uma preposição. Sobre o que restou.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (nastro di stampante strappato):",
+          "   \"l'entropia è rumore. io sono partito dal silenzio.\"",
+          "FRAMMENTO #2 (pennarello sul vetro della sala server):",
+          "   \"undici volte, rinuncia a tutto.\"",
+          "FRAMMENTO #3 (messaggio vocale, 3 secondi):",
+          "   \"...e la dodicesima parola è solo una preposizione. Riguardo a ciò che resta.\""
         ]
       },
       "clues": {
@@ -701,7 +715,7 @@ const CAMPAIGN = {
           "Mechanic hint: the checksum will reject any wrong candidate."
         ],
         "es": [
-          "1-11. Palabra #1 de la lista BIP-39. Verifica con: WORD 1",
+          "1-11. Palabra #1 de la lista BIP-39. Verificá con: WORD 1",
           "12.   Una preposición de cinco letras situada junto a ella en la lista.",
           "",
           "Pista de mecánica: la suma de comprobación rechazará cualquier candidato incorrecto."
@@ -711,6 +725,12 @@ const CAMPAIGN = {
           "12.   Uma preposição de cinco letras ao lado dela na lista.",
           "",
           "Dica de mecânica: o checksum rejeitará qualquer candidato incorreto."
+        ],
+        "it": [
+          "1-11. Parola n. 1 della lista BIP-39. Verificá con: WORD 1",
+          "12.   Una preposizione inglese di cinque lettere, poco più in là nella lista.",
+          "",
+          "Suggerimento: il checksum respingerà ogni candidata sbagliata."
         ]
       },
       "hints": {
@@ -725,7 +745,7 @@ const CAMPAIGN = {
           "the twelfth word is: about."
         ],
         "es": [
-          "la entropía de esta billetera es de 128 bits cero. prueba ENTROPY 00000000000000000000000000000000",
+          "la entropía de esta billetera es de 128 bits cero. probá ENTROPY 00000000000000000000000000000000",
           "la primera palabra de la lista es abandon. se repite once veces.",
           "la duodécima palabra es: about."
         ],
@@ -733,6 +753,11 @@ const CAMPAIGN = {
           "a entropia desta carteira é de 128 bits zero. tente ENTROPY 00000000000000000000000000000000",
           "a primeira palavra da lista é abandon. ela se repete onze vezes.",
           "a décima segunda palavra é: about."
+        ],
+        "it": [
+          "l'entropia di questo wallet è di 128 bit a zero. prova ENTROPY 00000000000000000000000000000000",
+          "la prima parola della lista è abandon. si ripete undici volte.",
+          "la dodicesima parola è: about."
         ]
       },
       "epilogue": {
@@ -748,13 +773,18 @@ const CAMPAIGN = {
         ],
         "es": [
           "La bóveda está abierta. La dirección ha vivido en la red principal de Bitcoin desde noviembre de 2014",
-          "y contiene docenas de transacciones genuinas; ejecuta SYNC_LEDGER y compruébalo tú mismo.",
+          "y contiene docenas de transacciones genuinas; ejecutá SYNC_LEDGER y comprobalo vos mismo.",
           "El saldo es cero. ORACLE la vació mucho antes de que te sentaras frente a esta terminal."
         ],
         "pt": [
           "O cofre está aberto. O endereço vive na mainnet do Bitcoin desde novembro de 2014",
           "e carrega dezenas de transações genuínas — execute SYNC_LEDGER e veja por si mesmo.",
           "O saldo é zero. ORACLE o esvaziou muito antes de você se sentar neste terminal."
+        ],
+        "it": [
+          "Il caveau è aperto. L'indirizzo vive sulla mainnet di Bitcoin dal novembre 2014",
+          "e porta decine di transazioni autentiche: esegui SYNC_LEDGER e guarda tu.",
+          "Il saldo è zero. ORACLE l'ha svuotato molto prima che tu ti sedessi a questo terminale."
         ]
       }
     },
@@ -764,7 +794,8 @@ const CAMPAIGN = {
         "ru": "СЕМЬ-ЭФ",
         "en": "SEVEN-EFF",
         "es": "SIETE-EFF",
-        "pt": "SETE-EFF"
+        "pt": "SETE-EFF",
+        "it": "SETTE-EFFE"
       },
       "difficulty": 2,
       "fingerprint": "ecb0e7ba498c5920991f0b3483e91f7abafa9ecc6bd82a9a51494589592b1a8f",
@@ -785,6 +816,10 @@ const CAMPAIGN = {
         "pt": [
           "ORACLE mantinha a segunda carteira num laptop velho com um adesivo '7F'.",
           "Ele nunca anotou a seed — ele anotou a entropia. Dezesseis bytes, todos idênticos."
+        ],
+        "it": [
+          "ORACLE teneva il secondo wallet su un vecchio portatile con l'adesivo '7F'.",
+          "Non ha mai scritto il seed: ha scritto l'entropia. Sedici byte, tutti identici."
         ]
       },
       "evidence": {
@@ -807,10 +842,10 @@ const CAMPAIGN = {
         "es": [
           "FRAGMENTO #1 (pegatina en la tapa del portátil):",
           "   \"7F — dieciséis veces seguidas.\"",
-          "FRAGMENTO #2 (comentario de la fuente):",
+          "FRAGMENTO #2 (comentario en el código):",
           "   // el máximo que cabe en un byte con signo",
           "FRAGMENTO #3:",
-          "   \"dejé el bit de mayor peso desactivado. odio los números negativos.\""
+          "   \"dejé el bit de mayor peso desactivado. no me gustan los números negativos.\""
         ],
         "pt": [
           "FRAGMENTO #1 (adesivo na tampa do laptop):",
@@ -819,6 +854,14 @@ const CAMPAIGN = {
           "   // o máximo que cabe em um byte com sinal",
           "FRAGMENTO #3:",
           "   \"deixei o bit de sinal desligado. não gosto de números negativos.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (adesivo sul coperchio del portatile):",
+          "   \"7F — sedici volte di fila.\"",
+          "FRAMMENTO #2 (commento nel codice):",
+          "   // il massimo che entra in un byte con segno",
+          "FRAMMENTO #3:",
+          "   \"il bit alto l'ho lasciato spento. non mi piacciono i numeri negativi.\""
         ]
       },
       "clues": {
@@ -838,13 +881,19 @@ const CAMPAIGN = {
           "Entropía: un byte repetido dieciséis veces.",
           "El byte es el valor positivo más grande de un byte con signo (127).",
           "",
-          "Ensambla 32 caracteres hexadecimales e introdúcelos en: ENTROPY <hex>"
+          "Armá 32 caracteres hexadecimales y pasalos a: ENTROPY <hex>"
         ],
         "pt": [
           "Entropia: um byte repetido dezesseis vezes.",
           "O byte é o maior valor positivo de um byte com sinal (127).",
           "",
           "Monte 32 caracteres hexadecimais e envie-os para: ENTROPY <hex>"
+        ],
+        "it": [
+          "Entropia: un byte ripetuto sedici volte.",
+          "Il byte è il massimo valore positivo di un byte con segno (127).",
+          "",
+          "Componi 32 caratteri esadecimali e passali a: ENTROPY <hex>"
         ]
       },
       "hints": {
@@ -867,6 +916,11 @@ const CAMPAIGN = {
           "127 em hexadecimal é 0x7f.",
           "dezesseis bytes 0x7f em sequência te dão 32 caracteres.",
           "ENTROPY 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+        ],
+        "it": [
+          "127 in esadecimale è 0x7f.",
+          "sedici byte 0x7f di fila ti danno 32 caratteri.",
+          "ENTROPY 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
         ]
       },
       "epilogue": {
@@ -881,7 +935,7 @@ const CAMPAIGN = {
           "Identical bytes produce identical 11-bit groups."
         ],
         "es": [
-          "El portátil reveló su clave. Observa cómo las palabras se repiten en pares —",
+          "El portátil reveló su clave. Fijate cómo las palabras se repiten en pares —",
           "'legal winner thank' aparece dos veces. No es una coincidencia, es la estructura de entropía.",
           "Bytes idénticos producen grupos de 11 bits idénticos."
         ],
@@ -889,6 +943,11 @@ const CAMPAIGN = {
           "O laptop entregou sua chave. Note como as palavras se repetem em pares —",
           "'legal winner thank' aparece duas vezes. Isso não é coincidência, é a estrutura de entropia.",
           "Bytes idênticos produzem grupos de 11 bits idênticos."
+        ],
+        "it": [
+          "Il portatile ha ceduto la sua chiave. Nota come le parole si ripetono a gruppi:",
+          "'legal winner thank' compare due volte. Non è una coincidenza, è la struttura dell'entropia.",
+          "Byte identici fanno tornare gli stessi gruppi di 11 bit."
         ]
       }
     },
@@ -898,7 +957,8 @@ const CAMPAIGN = {
         "ru": "СТАРШИЙ БИТ",
         "en": "HIGH BIT",
         "es": "BIT ALTO",
-        "pt": "BIT ALTO"
+        "pt": "BIT ALTO",
+        "it": "BIT ALTO"
       },
       "difficulty": 2,
       "fingerprint": "3a64bcd9cea43c0aba67ba0bf2ddff8137a492bccbc672107fcbf7381086f698",
@@ -913,12 +973,16 @@ const CAMPAIGN = {
           "'Last time I kept the high bit down,' he wrote, 'now I raise only that one.'"
         ],
         "es": [
-          "La tercera cartera refleja la segunda. ORACLE invirtió su propia regla.",
+          "La tercera billetera refleja la segunda. ORACLE invirtió su propia regla.",
           "'La última vez mantuve el bit alto abajo', escribió, 'ahora solo levanto ese'."
         ],
         "pt": [
           "A terceira carteira espelha a segunda. ORACLE inverteu sua própria regra.",
           "'Da última vez mantive o bit alto baixo', ele escreveu, 'agora levanto apenas esse'."
+        ],
+        "it": [
+          "Il terzo wallet è lo specchio del secondo. ORACLE ha rovesciato la sua stessa regola.",
+          "'L'altra volta ho tenuto giù il bit alto', scrisse, 'adesso alzo soltanto quello.'"
         ]
       },
       "evidence": {
@@ -953,6 +1017,14 @@ const CAMPAIGN = {
           "   80 80 80 80 80 80 80 80 ...",
           "FRAGMENTO #3:",
           "   \"128. exatamente a metade de 256. exatamente o início da segunda metade.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (biglietto attaccato al monitor):",
+          "   \"un bit in cima, sette muti sotto.\"",
+          "FRAMMENTO #2 (dump di memoria, schema ripetuto):",
+          "   80 80 80 80 80 80 80 80 ...",
+          "FRAMMENTO #3:",
+          "   \"128. esattamente la metà di 256. esattamente l'inizio della seconda metà.\""
         ]
       },
       "clues": {
@@ -970,7 +1042,7 @@ const CAMPAIGN = {
         ],
         "es": [
           "El byte: 1000 0000 en binario.",
-          "Repítelo dieciséis veces y pásalo a ENTROPY.",
+          "Repetilo dieciséis veces y pasalo a ENTROPY.",
           "",
           "La primera palabra del resultado comienza con 'let'."
         ],
@@ -979,6 +1051,12 @@ const CAMPAIGN = {
           "Repita dezesseis vezes e passe para ENTROPY.",
           "",
           "A primeira palavra do resultado começa com 'let'."
+        ],
+        "it": [
+          "Il byte: 1000 0000 in binario.",
+          "Ripetilo sedici volte e passalo a ENTROPY.",
+          "",
+          "La prima parola del risultato comincia con 'let'."
         ]
       },
       "hints": {
@@ -994,12 +1072,17 @@ const CAMPAIGN = {
         ],
         "es": [
           "1000 0000 = 0x80.",
-          "necesitas dieciséis bytes: 80 repetido 16 veces.",
+          "necesitás dieciséis bytes: 80 repetido 16 veces.",
           "ENTROPY 80808080808080808080808080808080"
         ],
         "pt": [
           "1000 0000 = 0x80.",
           "você precisa de dezesseis bytes: 80 repetido 16 vezes.",
+          "ENTROPY 80808080808080808080808080808080"
+        ],
+        "it": [
+          "1000 0000 = 0x80.",
+          "ti servono sedici byte: 80 ripetuto 16 volte.",
           "ENTROPY 80808080808080808080808080808080"
         ]
       },
@@ -1019,6 +1102,10 @@ const CAMPAIGN = {
         "pt": [
           "Um novo nome aparece nos registros de ORACLE: 'O CURADOR'.",
           "Alguém pagava a ele para manter estas carteiras intocadas."
+        ],
+        "it": [
+          "Nei log di ORACLE compare un nome nuovo: 'IL CURATORE'.",
+          "Qualcuno lo pagava perché questi wallet restassero intatti."
         ]
       }
     },
@@ -1028,7 +1115,8 @@ const CAMPAIGN = {
         "ru": "ВСЕ ЕДИНИЦЫ",
         "en": "ALL ONES",
         "es": "TODO UNOS",
-        "pt": "TODOS UNS"
+        "pt": "TODOS UNS",
+        "it": "TUTTI UNO"
       },
       "difficulty": 2,
       "fingerprint": "3c0949435a7e4277fac2fbe27975cdd9f5b5abf94d282112eaf4cebbb8560984",
@@ -1049,6 +1137,10 @@ const CAMPAIGN = {
         "pt": [
           "ORACLE chamou a quarta carteira de 'o teto'.",
           "Entropia além da qual nada existe: todos os 128 bits elevados."
+        ],
+        "it": [
+          "ORACLE chiamava il quarto wallet 'il soffitto'.",
+          "L'entropia oltre la quale non esiste nulla: tutti i 128 bit alzati."
         ]
       },
       "evidence": {
@@ -1083,6 +1175,14 @@ const CAMPAIGN = {
           "   \"a primeira palavra é a última da lista. o animal em uma jaula.\"",
           "FRAGMENTO #3:",
           "   \"e a décima segunda palavra a lista escolheu por si só. eu discordei.\""
+        ],
+        "it": [
+          "FRAMMENTO #1 (graffito in un data center sotterraneo):",
+          "   \"MASSIMO. NEMMENO UNO ZERO.\"",
+          "FRAMMENTO #2 (una riga del suo diario):",
+          "   \"la prima parola è l'ultima della lista. gli animali in gabbia.\"",
+          "FRAMMENTO #3:",
+          "   \"e la dodicesima parola la lista l'ha scelta da sola. io non ero d'accordo.\""
         ]
       },
       "clues": {
@@ -1099,16 +1199,22 @@ const CAMPAIGN = {
           "Check yourself: WORD 2048 shows the last word of the list."
         ],
         "es": [
-          "Entropía: 128 bits, todo listo.",
+          "Entropía: 128 bits, todos en uno.",
           "En hexadecimal, eso es el carácter 'f' repetido 32 veces.",
           "",
-          "Compruébalo: WORD 2048 muestra la última palabra de la lista."
+          "Comprobalo: WORD 2048 muestra la última palabra de la lista."
         ],
         "pt": [
           "Entropia: 128 bits, tudo pronto.",
           "Em hexadecimal, isso é o caractere 'f' repetido 32 vezes.",
           "",
           "Verifique você mesmo: WORD 2048 mostra a última palavra da lista."
+        ],
+        "it": [
+          "Entropia: 128 bit, tutti a uno.",
+          "In esadecimale è il carattere 'f' ripetuto 32 volte.",
+          "",
+          "Controlla: WORD 2048 mostra l'ultima parola della lista."
         ]
       },
       "hints": {
@@ -1123,13 +1229,18 @@ const CAMPAIGN = {
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ],
         "es": [
-          "Todos los bits activos significan que cada nibble es igual a f.",
+          "Con todos los bits en uno, cada grupo de cuatro vale f.",
           "128 bits = 32 caracteres hexadecimales.",
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ],
         "pt": [
           "Todos os bits definidos significam que cada nibble é igual a f.",
           "128 bits = 32 caracteres hexadecimais.",
+          "ENTROPY ffffffffffffffffffffffffffffffff"
+        ],
+        "it": [
+          "Se tutti i bit sono a uno, ogni gruppo di quattro vale f.",
+          "128 bit = 32 caratteri esadecimali.",
           "ENTROPY ffffffffffffffffffffffffffffffff"
         ]
       },
@@ -1167,6 +1278,15 @@ const CAMPAIGN = {
           "Ponha ao lado da frase da primeira carteira.",
           "SWEEP: os endereços Native e Legacy dela se moveram, os dois.",
           "Ninguém neste arquivo fez esses movimentos. Aqui a cadeia só marca a hora."
+        ],
+        "it": [
+          "Il 'soffitto' è aperto. Undici volte l'ultima parola della lista,",
+          "e una dodicesima che la lista ha scelto da sola: 'wrong', sbagliato. Il diario non era d'accordo.",
+          "La somma sì.",
+          "Letta come righe del libro, questa frase è una persona e un guardiano notturno.",
+          "Mettila accanto alla frase del primo wallet.",
+          "SWEEP: i suoi indirizzi Native e Legacy si sono mossi tutti e due.",
+          "Nessuno in questo fascicolo ha fatto quei movimenti. Qui la catena dice soltanto l'ora."
         ]
       }
     },
@@ -1176,7 +1296,8 @@ const CAMPAIGN = {
         "ru": "ПРОТОКОЛ ОЗОН",
         "en": "OZONE PROTOCOL",
         "es": "PROTOCOLO OZONO",
-        "pt": "PROTOCOLO OZÔNIO"
+        "pt": "PROTOCOLO OZÔNIO",
+        "it": "PROTOCOLLO OZONO"
       },
       "difficulty": 3,
       "fingerprint": "d6da54d12db9eac818868b841c1c9cc7c39f5294c8620ad24b7715b7820febc0",
@@ -1193,7 +1314,7 @@ const CAMPAIGN = {
           "Line order is word order. Every word exists in the BIP-39 list."
         ],
         "es": [
-          "A partir de la quinta cartera, ORACLE dejó de confiar en los números.",
+          "A partir de la quinta billetera, ORACLE dejó de confiar en los números.",
           "Codificó cada palabra como una definición: doce líneas, doce palabras.",
           "El orden de las líneas es el orden de las palabras. Cada palabra existe en la lista BIP-39."
         ],
@@ -1201,6 +1322,11 @@ const CAMPAIGN = {
           "A partir da quinta carteira, o ORACLE parou de confiar em números.",
           "Ele codificou cada palavra como uma definição — doze linhas, doze palavras.",
           "A ordem das linhas é a ordem das palavras. Cada palavra existe na lista BIP-39."
+        ],
+        "it": [
+          "Dal quinto wallet in poi ORACLE smise di fidarsi dei numeri.",
+          "Cifrò ogni parola come una definizione: dodici righe, dodici parole.",
+          "L'ordine delle righe è l'ordine delle parole. Ogni parola è nella lista BIP-39, in inglese."
         ]
       },
       "evidence": {
@@ -1231,6 +1357,13 @@ const CAMPAIGN = {
           "   No rodapé: 'SEARCH é seu aliado, detetive'.",
           "",
           "O comando SEARCH <prefix> busca entradas na lista de palavras por prefixo."
+        ],
+        "it": [
+          "FRAMMENTO (pagina di taccuino intitolata 'PROTOCOLLO OZONO'):",
+          "   Dodici definizioni scritte a mano.",
+          "   In fondo: 'SEARCH è tuo amico, detective'.",
+          "",
+          "Il comando SEARCH <prefisso> cerca le parole della lista che cominciano così."
         ]
       },
       "clues": {
@@ -1268,7 +1401,7 @@ const CAMPAIGN = {
         ],
         "es": [
           " 1. o____  La capa que mantiene los rayos ultravioleta fuera.",
-          " 2. d____  Una herramienta que perfora un muro, y la disciplina de un soldado.",
+          " 2. d____  Una herramienta que perfora un muro, y en inglés, también la instrucción de un soldado.",
           " 3. g___  Agarrar con la mano, rápido y sin pedir permiso.",
           " 4. f____  Un hilo de vidrio donde la luz transporta dinero.",
           " 5. c______  Lo que cae al final de la función.",
@@ -1276,9 +1409,9 @@ const CAMPAIGN = {
           " 7. p______  El postre inglés donde dicen que está la prueba.",
           " 8. t____  La primera palabra de alguien educado tras un favor.",
           " 9. c_____  El viaje pausado de un barco, y un misil del mismo nombre.",
-          "10. e____  El mayor de una comunidad; también el arbusto cuyas bayas hacen vino.",
+          "10. e____  El mayor de una comunidad; en inglés, también el saúco.",
           "11. e____  El infinito puesto en pie.",
-          "12. p_____  Almuerzo sobre la hierba; jerga para 'un trabajo fácil'.",
+          "12. p_____  Almuerzo sobre la hierba; en inglés, también 'una pavada'.",
           "",
           "Junto a cada línea: la primera letra y el largo de la palabra. SEARCH <letra> lista las opciones."
         ],
@@ -1297,6 +1430,22 @@ const CAMPAIGN = {
           "12. p_____  Almoço na grama; gíria para 'um trabalho fácil'.",
           "",
           "Ao lado de cada linha: a primeira letra e o tamanho da palavra. SEARCH <letra> lista as opções."
+        ],
+        "it": [
+          " 1. o____  Lo strato che tiene fuori gli ultravioletti.",
+          " 2. d____  Attrezzo che buca un muro; in inglese, anche l'addestramento dei soldati.",
+          " 3. g___  Afferrare con la mano, in fretta e senza chiedere.",
+          " 4. f____  Un filo di vetro in cui la luce trasporta denaro.",
+          " 5. c______  Quello che cala alla fine dello spettacolo.",
+          " 6. g____  Eleganza nei movimenti e misericordia dall'alto, in una parola.",
+          " 7. p______  Il dolce inglese in cui, secondo il proverbio, sta la prova.",
+          " 8. t____  La prima parola di una persona educata dopo un favore.",
+          " 9. c_____  Il viaggio senza fretta di una nave; e un missile con lo stesso nome.",
+          "10. e____  Il più anziano di una comunità; in inglese, anche il sambuco.",
+          "11. e____  L'infinito in piedi.",
+          "12. p_____  Un pranzo sull'erba; in inglese, anche 'una cosa facile'.",
+          "",
+          "Accanto a ogni riga: l'iniziale della parola e la sua lunghezza. SEARCH <lettera> elenca le possibilità."
         ]
       },
       "hints": {
@@ -1319,6 +1468,11 @@ const CAMPAIGN = {
           "Primeiras três palavras: ozone, drill, grab.",
           "Linhas 4-8: fiber, curtain, grace, pudding, thank.",
           "Linhas 9-12: cruise, elder, eight, picnic."
+        ],
+        "it": [
+          "Prime tre parole: ozone, drill, grab.",
+          "Righe 4-8: fiber, curtain, grace, pudding, thank.",
+          "Righe 9-12: cruise, elder, eight, picnic."
         ]
       },
       "epilogue": {
@@ -1349,6 +1503,13 @@ const CAMPAIGN = {
           "Rode SWEEP e anote a altura: até ali, esta semente nunca se moveu.",
           "BOOK em cada palavra. Não há regra entre os números.",
           "Uma palavra daqui está em uma outra carteira."
+        ],
+        "it": [
+          "Le dodici definizioni cedono le loro parole. Nel taccuino ci sono l'indirizzo di un incontro",
+          "e una data già passata. ORACLE aspettava qualcuno. Qualcuno è arrivato in anticipo.",
+          "Esegui SWEEP e annota l'altezza: fino a lì, questo seed non si è mai mosso.",
+          "Fai BOOK di ogni parola. Tra i numeri non c'è nessuna regola.",
+          "Una di queste parole sta anche in un altro wallet."
         ]
       }
     },
@@ -1358,7 +1519,8 @@ const CAMPAIGN = {
         "ru": "ОТТОК",
         "en": "CHURN",
         "es": "MAQUINARIA",
-        "pt": "MOAGEM"
+        "pt": "MOAGEM",
+        "it": "CHURN"
       },
       "difficulty": 3,
       "fingerprint": "b2e71100d10bee74156b69806498a2e3d90e432160c2e266465ba669a220d50b",
@@ -1383,6 +1545,11 @@ const CAMPAIGN = {
           "A sexta carteira estava num armário de depósito da estação ferroviária.",
           "Dentro, o mesmo esquema: doze definições, nenhuma palavra clara.",
           "ORACLE assinou a página: 'para aqueles que partem'."
+        ],
+        "it": [
+          "Il sesto wallet era nella cassetta di sicurezza di una stazione ferroviaria.",
+          "Dentro, lo stesso schema: dodici definizioni, nemmeno una parola in chiaro.",
+          "ORACLE ha firmato la pagina: 'per quelli che se ne vanno'."
         ]
       },
       "evidence": {
@@ -1399,12 +1566,17 @@ const CAMPAIGN = {
         "es": [
           "FRAGMENTO (página de la caja n.º 1147):",
           "   Doce líneas escritas en una máquina de escribir mecánica.",
-          "   Al dorso: un horario de trenes con una palabra rodeada al final de la lista."
+          "   Al dorso: un horario de trenes con una palabra marcada con un círculo al final de la lista."
         ],
         "pt": [
           "FRAGMENTO (página da caixa nº 1147):",
           "   Doze linhas datilografadas em uma máquina de escrever mecânica.",
           "   No verso: um horário de trem com uma palavra circulada no final da lista."
+        ],
+        "it": [
+          "FRAMMENTO (pagina dalla cassetta n. 1147):",
+          "   Dodici righe battute con una macchina da scrivere meccanica.",
+          "   Sul retro: un orario dei treni con una parola cerchiata in fondo all'elenco."
         ]
       },
       "clues": {
@@ -1447,12 +1619,12 @@ const CAMPAIGN = {
           " 4. e______  La ciencia de la escasez; también la clase más barata en cabina.",
           " 5. s______  Un cuenco de hormigón donde la hinchada grita los sábados.",
           " 6. a____  Sin nadie más: así queda un nodo sin pares.",
-          " 7. c____  Batir mantequilla — y perder clientes en un informe.",
+          " 7. c____  Batir manteca — y perder clientes en un informe.",
           " 8. s____  Distancia dividida por tiempo.",
           " 9. u_____  Tal que el conjunto contiene exactamente uno.",
-          "10. p____  Un remiendo en los vaqueros — y en el núcleo del sistema.",
+          "10. p____  Un remiendo en los jeans — y en el núcleo del sistema.",
           "11. r_____  El papel en el escritorio del jefe que nadie lee hasta el final.",
-          "12. t____  Coches sobre raíles; también lo que le haces a una red neuronal.",
+          "12. t____  Vagones sobre rieles; en inglés, también lo que se le hace a una red neuronal.",
           "",
           "Junto a cada línea: la primera letra y el largo de la palabra. SEARCH <letra> lista las opciones."
         ],
@@ -1471,6 +1643,22 @@ const CAMPAIGN = {
           "12. t____  Carros sobre trilhos; também o que você faz com uma rede neural.",
           "",
           "Ao lado de cada linha: a primeira letra e o tamanho da palavra. SEARCH <letra> lista as opções."
+        ],
+        "it": [
+          " 1. c__  Il predatore domestico che ha scelto il divano.",
+          " 2. s____  Un sedile al parco giochi; e il jazz che fa ballare.",
+          " 3. f___  Stoffa in cima a un'asta; anche un indicatore che vale 0 o 1.",
+          " 4. e______  La scienza della scarsità; anche la classe più economica in aereo.",
+          " 5. s______  Una conca di cemento dove i tifosi urlano la domenica.",
+          " 6. a____  Senza nessun altro: come resta un nodo senza peer.",
+          " 7. c____  Sbattere la panna per farne burro; e perdere clienti in un rapporto.",
+          " 8. s____  Distanza diviso tempo.",
+          " 9. u_____  Tale che l'insieme ne contenga esattamente uno.",
+          "10. p____  Una toppa sui jeans; e sul kernel di un sistema.",
+          "11. r_____  La carta sulla scrivania del capo che nessuno legge fino in fondo.",
+          "12. t____  Vagoni su rotaie; in inglese, anche ciò che si fa a una rete neurale.",
+          "",
+          "Accanto a ogni riga: l'iniziale della parola e la sua lunghezza. SEARCH <lettera> elenca le possibilità."
         ]
       },
       "hints": {
@@ -1493,6 +1681,11 @@ const CAMPAIGN = {
           "Primeiros quatro: cat, swing, flag, economy.",
           "Linhas 5-8: stadium, alone, churn, speed.",
           "Linhas 9-12: unique, patch, report, train."
+        ],
+        "it": [
+          "Prime quattro: cat, swing, flag, economy.",
+          "Righe 5-8: stadium, alone, churn, speed.",
+          "Righe 9-12: unique, patch, report, train."
         ]
       },
       "epilogue": {
@@ -1523,6 +1716,13 @@ const CAMPAIGN = {
           "Alguém segue passando pequenas quantias por ali. Ninguém neste arquivo sabe quem.",
           "'Para os que partem.' Num relatório, churn é cliente indo embora.",
           "Num livro, é uma linha."
+        ],
+        "it": [
+          "La cassetta è vuota, il wallet no. L'indirizzo legacy è pulito, ma il ramo",
+          "Native SegWit porta trasferimenti autentici: esegui SWEEP per confrontare i tre percorsi.",
+          "Qualcuno continua a farci passare piccole somme. Nessuno in questo fascicolo sa chi.",
+          "'Per quelli che se ne vanno.' In un rapporto, churn sono i clienti che escono dalla porta.",
+          "In un libro, è una riga."
         ]
       }
     },
@@ -1532,7 +1732,8 @@ const CAMPAIGN = {
         "ru": "СОСУД",
         "en": "VESSEL",
         "es": "RECIPIENTE",
-        "pt": "RECIPIENTE"
+        "pt": "RECIPIENTE",
+        "it": "VASCELLO"
       },
       "difficulty": 4,
       "fingerprint": "b1bff22ae077ce1ae482e4dcb01c144ff8a44e97fbb3f3a5f62567f4ac19da7c",
@@ -1553,6 +1754,10 @@ const CAMPAIGN = {
         "pt": [
           "ORACLE escondeu a sétima carteira no diário de bordo do cargueiro 'Cassandra'.",
           "Doze definições escritas sobre os registros meteorológicos."
+        ],
+        "it": [
+          "ORACLE ha nascosto il settimo wallet nel giornale di bordo del mercantile 'Cassandra'.",
+          "Dodici definizioni scritte sopra le annotazioni del tempo."
         ]
       },
       "evidence": {
@@ -1564,17 +1769,22 @@ const CAMPAIGN = {
         "en": [
           "FRAGMENT (ship's log, a page torn out and glued back):",
           "   Twelve lines in someone else's handwriting.",
-          "   ORACLE's note above them: 'the first word means this ship and my blood at once'."
+          "   ORACLE's note above them: 'la primera palabra es a la vez este barco y mi sangre'."
         ],
         "es": [
           "FRAGMENTO (registro de la nave, una página arrancada y pegada de nuevo):",
           "   Doce líneas con la letra de alguien más.",
-          "   Nota de ORACLE sobre ellas: 'the first word means this ship and my blood at once'."
+          "   Nota de ORACLE sobre ellas: 'la primera palabra es a la vez este barco y mi sangre'."
         ],
         "pt": [
           "FRAGMENTO (diário de bordo, uma página arrancada e colada de volta):",
           "   Doze linhas na caligrafia de outra pessoa.",
-          "   Nota de ORACLE acima delas: 'the first word means this ship and my blood at once'."
+          "   Nota de ORACLE acima delas: 'la primera palabra es a la vez este barco y mi sangre'."
+        ],
+        "it": [
+          "FRAMMENTO (giornale di bordo, una pagina strappata e rincollata):",
+          "   Dodici righe nella scrittura di qualcun altro.",
+          "   Sopra, una nota di ORACLE: 'la prima parola è insieme questa nave e il mio sangue'."
         ]
       },
       "clues": {
@@ -1608,13 +1818,13 @@ const CAMPAIGN = {
         ],
         "es": [
           " 1. Un contenedor, un barco y una vena: una sola palabra en inglés.",
-          " 2. Peldaños que no se sostienen solos: te apoyas en ellos.",
-          " 3. Cambiar; a una letra de distancia de un altar.",
+          " 2. Peldaños que no se sostienen solos: hay que apoyarlos.",
+          " 3. Cambiar; en inglés, a una letra de un altar.",
           " 4. Lo que atrapa un try/except.",
           " 5. El nivel de poder que está por encima de los estados.",
           " 6. Hermano o hermana, en una sola palabra.",
           " 7. Una sala donde el texto finge ser una voz.",
-          " 8. Una habilidad registrada en un expediente personal.",
+          " 8. Una habilidad registrada en un legajo de personal.",
           " 9. Un reactor de fusión a ciento cincuenta millones de kilómetros.",
           "10. Arena que sobrevivió al fuego.",
           "11. La compuerta que decide hacia dónde va el flujo.",
@@ -1633,6 +1843,20 @@ const CAMPAIGN = {
           "10. Areia que sobreviveu ao fogo.",
           "11. O portão que decide para onde o fluxo vai.",
           "12. Mil palavras que cabem em um único arquivo."
+        ],
+        "it": [
+          " 1. Un recipiente, una nave e una vena: una sola parola inglese.",
+          " 2. I pioli che da soli non stanno in piedi: vanno appoggiati.",
+          " 3. Cambiare; in inglese, a una lettera da un altare.",
+          " 4. Quello che try/except cattura.",
+          " 5. Il livello di potere che sta sopra gli stati.",
+          " 6. Fratello o sorella, in una parola sola.",
+          " 7. Una stanza dove il testo finge di essere una voce.",
+          " 8. Una capacità annotata in un fascicolo del personale.",
+          " 9. Un reattore a fusione a centocinquanta milioni di chilometri.",
+          "10. Sabbia sopravvissuta al fuoco.",
+          "11. Il cancello che decide dove va il flusso.",
+          "12. Mille parole che entrano in un solo file."
         ]
       },
       "hints": {
@@ -1655,6 +1879,11 @@ const CAMPAIGN = {
           "Primeiros quatro: vessel, ladder, alter, error.",
           "Linhas 5-8: federal, sibling, chat, ability.",
           "Linhas 9-12: sun, glass, valve, picture."
+        ],
+        "it": [
+          "Prime quattro: vessel, ladder, alter, error.",
+          "Righe 5-8: federal, sibling, chat, ability.",
+          "Righe 9-12: sun, glass, valve, picture."
         ]
       },
       "epilogue": {
@@ -1670,13 +1899,18 @@ const CAMPAIGN = {
         ],
         "es": [
           "El 'Cassandra' se hundió el pasado marzo. Alguien sacó el registro antes de que el agua llegara al puente.",
-          "La dirección de legado de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
+          "La dirección Legacy de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
           "Solo queda una billetera. Y un nombre que ORACLE nunca escribió por completo."
         ],
         "pt": [
           "O 'Cassandra' afundou em março passado. Alguém levou o registro antes que a água chegasse à ponte.",
           "O endereço legado desta seed nunca foi tocado, mas seu caminho Nested SegWit registrou nove transações.",
           "Uma carteira permanece. E um nome que o ORACLE nunca escreveu por completo."
+        ],
+        "it": [
+          "Il 'Cassandra' è affondato lo scorso marzo. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
+          "L'indirizzo legacy di questo seed non è mai stato toccato, eppure il percorso Nested SegWit ha visto nove transazioni.",
+          "Resta un wallet. E un nome che ORACLE non ha mai scritto per intero."
         ]
       }
     },
@@ -1686,7 +1920,8 @@ const CAMPAIGN = {
         "ru": "ПОСЛЕДНЯЯ СХЕМА",
         "en": "LAST SCHEME",
         "es": "ÚLTIMO ESQUEMA",
-        "pt": "ÚLTIMO ESQUEMA"
+        "pt": "ÚLTIMO ESQUEMA",
+        "it": "ULTIMO SCHEMA"
       },
       "difficulty": 5,
       "fingerprint": "6d828debd306e21a02511899832f7ee5591de0693b2f2bd78967fb1e09bafdbb",
@@ -1713,13 +1948,18 @@ const CAMPAIGN = {
         ],
         "es": [
           "ORACLE no ocultó la octava billetera. La dejó a la vista, en una carta abierta dirigida a ESCRIBANÍA CERO.",
-          "'Si estás leyendo esto, detective, es que ya has abierto las siete anteriores.",
+          "'Si estás leyendo esto, detective, es que ya abriste las siete anteriores.",
           " Estas últimas doce palabras tratan sobre cómo empezó todo.'"
         ],
         "pt": [
           "ORACLE não escondeu a oitava carteira. Ele a deixou à vista — em uma carta aberta endereçada a ESCRIBANÍA CERO.",
           "'Se você está lendo isto, detetive, você já abriu as sete anteriores.",
           " Estas últimas doze palavras são sobre como tudo começou.'"
+        ],
+        "it": [
+          "ORACLE non ha nascosto l'ottavo wallet. L'ha lasciato in piena vista, in una lettera aperta indirizzata a ESCRIBANÍA CERO.",
+          "'Se stai leggendo questo, detective, hai già aperto i sette precedenti.",
+          " Queste ultime dodici parole parlano di come è cominciato tutto.'"
         ]
       },
       "evidence": {
@@ -1742,6 +1982,11 @@ const CAMPAIGN = {
           "FRAGMENTO (carta entregue por um mensageiro dois dias após a partida):",
           "   Doze linhas e uma assinatura: ORACLE.",
           "   No canto inferior direito, uma impressão digital que não consta em nenhum banco de dados."
+        ],
+        "it": [
+          "FRAMMENTO (lettera consegnata dal corriere due giorni dopo che se ne era andato):",
+          "   Dodici righe e una firma: ORACLE.",
+          "   Nell'angolo in basso a destra, un'impronta digitale che non corrisponde a nessuno in archivio."
         ]
       },
       "clues": {
@@ -1800,6 +2045,20 @@ const CAMPAIGN = {
           "10. Um acordo selado pelo medo, e não por uma assinatura.",
           "11. O operador SQL que une duas tabelas.",
           "12. Pegar com a promessa de devolver."
+        ],
+        "it": [
+          " 1. Un piano con un netto odore di truffa.",
+          " 2. Una macchia sulla camicia; in inglese, anche il posto di un appuntamento.",
+          " 3. Luce catturata nei sali d'argento.",
+          " 4. Un rettangolo che apre porte e conti.",
+          " 5. Il passeggero più rumoroso dell'aereo.",
+          " 6. Quella che non va da Maometto.",
+          " 7. Qualsiasi scatola con un firmware dentro.",
+          " 8. Un colpo di piede; e il comando che ti butta fuori da un canale.",
+          " 9. Una culla; in inglese, anche il supporto su cui riposa la cornetta.",
+          "10. Un accordo sigillato dalla paura e non da una firma.",
+          "11. L'operatore SQL che incolla due tabelle.",
+          "12. Prendere con la promessa di restituire."
         ]
       },
       "hints": {
@@ -1822,6 +2081,11 @@ const CAMPAIGN = {
           "Primeiros quatro: scheme, spot, photo, card.",
           "Linhas 5-8: baby, mountain, device, kick.",
           "Linhas 9-12: cradle, pact, join, borrow."
+        ],
+        "it": [
+          "Prime quattro: scheme, spot, photo, card.",
+          "Righe 5-8: baby, mountain, device, kick.",
+          "Righe 9-12: cradle, pact, join, borrow."
         ]
       },
       "epilogue": {
@@ -1849,8 +2113,8 @@ const CAMPAIGN = {
           "Ocho de ocho. El terminal permanece en silencio más tiempo de lo habitual, luego imprime:",
           "",
           "\"buscabas dinero y encontraste palabras. yo también empecé con dinero.",
-          " las veinticuatro direcciones son reales — compruébalas en cualquier explorador,",
-          " no te fíes de mi palabra. algunas tienen cientos de transacciones, otras",
+          " las veinticuatro direcciones son reales — comprobalas en cualquier explorador,",
+          " no me creas a mí. algunas tienen cientos de transacciones, otras",
           " nunca han visto una. y ninguna de ellas contiene nada. ese es el punto.\"",
           "",
           "                                                    — ORACLE"
@@ -1864,6 +2128,16 @@ const CAMPAIGN = {
           " nunca viram uma. e nenhum deles contém nada. esse é o ponto.\"",
           "",
           "                                                    — ORÁCULO"
+        ],
+        "it": [
+          "Otto su otto. Il terminale resta muto più a lungo del solito, poi stampa:",
+          "",
+          "\"cercavi soldi e hai trovato parole. anch'io ho cominciato dai soldi.",
+          " tutti e ventiquattro gli indirizzi sono veri: controllali in qualsiasi explorer,",
+          " non fidarti della mia parola. alcuni portano centinaia di transazioni, altri",
+          " non ne hanno mai vista una. e nessuno contiene niente. è questo il punto.\"",
+          "",
+          "                                                    — ORACLE"
         ]
       }
     }
@@ -1891,19 +2165,22 @@ const CLIENTS = [
       "ru": "ESCRIBANÍA CERO",
       "en": "ESCRIBANÍA CERO",
       "es": "ESCRIBANÍA CERO",
-      "pt": "ESCRIBANÍA CERO"
+      "pt": "ESCRIBANÍA CERO",
+      "it": "ESCRIBANÍA CERO"
     },
     "kind": {
       "ru": "частное бюро криминалистики",
       "en": "private forensic bureau",
       "es": "oficina forense privada",
-      "pt": "agência de perícia privada"
+      "pt": "agência de perícia privada",
+      "it": "studio forense privato"
     },
     "district": {
       "ru": "Микросентро, La City",
       "en": "Microcentro, La City",
       "es": "Microcentro, La City",
-      "pt": "Microcentro, La City"
+      "pt": "Microcentro, La City",
+      "it": "Microcentro, La City"
     },
     "difficulty": [
       1,
@@ -1937,13 +2214,21 @@ const CLIENTS = [
         "que nunca diz 'apreensão' — apenas 'restauração de acesso legal'.",
         "Eles pagam com cuidado, em dia e na taxa oficial. Este é o único cliente",
         "que lhe dirá a verdade sobre o que você encontrou."
+      ],
+      "it": [
+        "ESCRIBANÍA CERO non possiede nulla e non vuole possedere nulla. Trova.",
+        "Otto piani di server in un vicolo vicino a Reconquista, nemmeno una finestra, e un contratto",
+        "che non dice mai 'sequestro', solo 'ripristino del legittimo accesso'.",
+        "Pagano con cura, puntuali e al cambio ufficiale. È l'unico cliente",
+        "che ti dirà la verità su ciò che hai trovato."
       ]
     },
     "dialect": {
       "ru": "ESCRIBANÍA CERO думает энтропией. Их аналитики восстанавливают не слова, а байты, из которых слова выросли.",
       "en": "ESCRIBANÍA CERO thinks in entropy. Their analysts recover not words but the bytes the words grew from.",
       "es": "ESCRIBANÍA CERO piensa en entropía. Sus analistas no recuperan palabras, sino los bytes de los que nacieron esas palabras.",
-      "pt": "A ESCRIBANÍA CERO pensa em entropia. Seus analistas não recuperam palavras, mas os bytes dos quais as palavras brotaram."
+      "pt": "A ESCRIBANÍA CERO pensa em entropia. Seus analistas não recuperam palavras, mas os bytes dos quais as palavras brotaram.",
+      "it": "ESCRIBANÍA CERO pensa per entropia. I suoi analisti non recuperano parole, ma i byte da cui le parole sono cresciute."
     },
     "archetypes": [
       "entropy_pattern",
@@ -1974,6 +2259,12 @@ const CLIENTS = [
         "CONTRATO",
         "AUDITORIA",
         "CICLO FECHADO"
+      ],
+      "it": [
+        "VERIFICA",
+        "CONTRATTO",
+        "REVISIONE",
+        "CIRCUITO CHIUSO"
       ]
     },
     "motifs": {
@@ -2127,6 +2418,50 @@ const CLIENTS = [
           "DIRETO",
           "SECO",
           "SELADO"
+        ],
+        "it": [
+          "FREDDO",
+          "PULITO",
+          "CERTIFICATO",
+          "ZERO",
+          "SILENZIOSO",
+          "DIRETTO",
+          "ASCIUTTO",
+          "SIGILLATO"
+        ],
+        "it_forms": [
+          {
+            "m": "FREDDO",
+            "f": "FREDDA"
+          },
+          {
+            "m": "PULITO",
+            "f": "PULITA"
+          },
+          {
+            "m": "CERTIFICATO",
+            "f": "CERTIFICATA"
+          },
+          {
+            "m": "ZERO",
+            "f": "ZERO"
+          },
+          {
+            "m": "SILENZIOSO",
+            "f": "SILENZIOSA"
+          },
+          {
+            "m": "DIRETTO",
+            "f": "DIRETTA"
+          },
+          {
+            "m": "ASCIUTTO",
+            "f": "ASCIUTTA"
+          },
+          {
+            "m": "SIGILLATO",
+            "f": "SIGILLATA"
+          }
         ]
       },
       "noun": {
@@ -2199,6 +2534,26 @@ const CLIENTS = [
           "m",
           "m",
           "m"
+        ],
+        "it": [
+          "PROTOCOLLO",
+          "REGISTRO",
+          "RESTO",
+          "BONIFICO",
+          "DEPOSITO",
+          "MANDATO",
+          "SALDO",
+          "INDICE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m"
         ]
       }
     },
@@ -2226,13 +2581,20 @@ const CLIENTS = [
         "uma fita de auditoria de uma impressora matricial",
         "um memorando interno sem assinatura",
         "um despejo de memória de estação de trabalho"
+      ],
+      "it": [
+        "un estratto da un terminale di ESCRIBANÍA CERO",
+        "il nastro di controllo di una stampante ad aghi",
+        "un promemoria interno senza firma",
+        "il dump di memoria di una postazione"
       ]
     },
     "payoff": {
       "ru": "ESCRIBANÍA CERO переводит гонорар в течение часа и не задаёт вопросов о том, что ещё ты видел.",
       "en": "ESCRIBANÍA CERO wires the fee within the hour and asks nothing about what else you saw.",
       "es": "ESCRIBANÍA CERO transfiere los honorarios en menos de una hora y no pregunta nada sobre qué más viste.",
-      "pt": "A ESCRIBANÍA CERO transfere o pagamento dentro de uma hora e não faz perguntas sobre o que mais você viu."
+      "pt": "A ESCRIBANÍA CERO transfere o pagamento dentro de uma hora e não faz perguntas sobre o que mais você viu.",
+      "it": "ESCRIBANÍA CERO accredita l'onorario entro un'ora e non chiede che cos'altro hai visto."
     },
     "board_key": "meridian"
   },
@@ -2243,19 +2605,22 @@ const CLIENTS = [
       "ru": "MARTILLERO",
       "en": "MARTILLERO",
       "es": "MARTILLERO",
-      "pt": "MARTILLERO"
+      "pt": "MARTILLERO",
+      "it": "MARTILLERO"
     },
     "kind": {
       "ru": "серый фонд, аукционный дом",
       "en": "grey fund, auction house",
       "es": "fondo gris, casa de subastas",
-      "pt": "fundo cinza, casa de leilões"
+      "pt": "fundo cinza, casa de leilões",
+      "it": "fondo grigio, casa d'aste"
     },
     "district": {
       "ru": "Реколета",
       "en": "Recoleta",
       "es": "Recoleta",
-      "pt": "Recoleta"
+      "pt": "Recoleta",
+      "it": "Recoleta"
     },
     "difficulty": [
       2,
@@ -2289,13 +2654,21 @@ const CLIENTS = [
         "A papelada deles nunca diz 'dinheiro' — apenas 'lote', 'avaliação' e 'transferência de título',",
         "e o acerto é feito através de uma cueva perto da Florida, onde a taxa é sussurrada.",
         "Cada lote fecha a um preço com um número costurado nele. Os números importam mais do que a tela."
+      ],
+      "it": [
+        "MARTILLERO vende quadri che nessuno ha visto a persone che nessuno conosce.",
+        "Una sala su Quintana, ingresso dal cortile, catalogo stampato in dodici copie.",
+        "Le sue carte non dicono mai 'soldi': solo 'lotto', 'perizia' e 'trasferimento di titolo',",
+        "e i pagamenti passano da una cueva vicino a Florida dove il cambio si dice sottovoce.",
+        "Ogni lotto si chiude a un prezzo con un numero cucito dentro. Le cifre contano più della tela."
       ]
     },
     "dialect": {
       "ru": "MARTILLERO прячет слова в суммах. Смотри не на лот, а на последние цифры цены.",
       "en": "MARTILLERO hides words inside amounts. Never mind the lot — read the last digits of the price.",
-      "es": "EL MARTILLERO esconde palabras en los importes. Olvida el resto: lee los últimos dígitos del precio.",
-      "pt": "O MARTILLERO esconde palavras dentro de quantias. Esqueça o lote — leia os últimos dígitos do preço."
+      "es": "MARTILLERO esconde palabras en los importes. Olvidate del resto: leé los últimos dígitos del precio.",
+      "pt": "O MARTILLERO esconde palavras dentro de quantias. Esqueça o lote — leia os últimos dígitos do preço.",
+      "it": "MARTILLERO nasconde le parole negli importi. Lascia perdere il lotto: leggi le ultime cifre del prezzo."
     },
     "archetypes": [
       "ledger_amounts",
@@ -2326,6 +2699,12 @@ const CLIENTS = [
         "LANCE",
         "O MARTELO",
         "VENDA PRIVADA"
+      ],
+      "it": [
+        "ANTEPRIMA",
+        "RILANCI",
+        "IL MARTELLO",
+        "VENDITA PRIVATA"
       ]
     },
     "motifs": {
@@ -2479,6 +2858,50 @@ const CLIENTS = [
           "FORJADO",
           "DOURADO",
           "RETIRADO"
+        ],
+        "it": [
+          "TARDIVO",
+          "VELLUTATO",
+          "ANONIMO",
+          "CHIUSO",
+          "SERALE",
+          "FALSO",
+          "DORATO",
+          "RITIRATO"
+        ],
+        "it_forms": [
+          {
+            "m": "TARDIVO",
+            "f": "TARDIVA"
+          },
+          {
+            "m": "VELLUTATO",
+            "f": "VELLUTATA"
+          },
+          {
+            "m": "ANONIMO",
+            "f": "ANONIMA"
+          },
+          {
+            "m": "CHIUSO",
+            "f": "CHIUSA"
+          },
+          {
+            "m": "SERALE",
+            "f": "SERALE"
+          },
+          {
+            "m": "FALSO",
+            "f": "FALSA"
+          },
+          {
+            "m": "DORATO",
+            "f": "DORATA"
+          },
+          {
+            "m": "RITIRATO",
+            "f": "RITIRATA"
+          }
         ]
       },
       "noun": {
@@ -2551,6 +2974,26 @@ const CLIENTS = [
           "f",
           "f",
           "f"
+        ],
+        "it": [
+          "LOTTO",
+          "MARTELLO",
+          "CATALOGO",
+          "PERIZIA",
+          "FIRMA",
+          "CORNICE",
+          "PEGNO",
+          "COMMISSIONE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "f",
+          "f",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -2578,13 +3021,20 @@ const CLIENTS = [
         "um recibo de transferência de propriedade",
         "uma fatura escrita à mão",
         "uma lista de lotes retirados"
+      ],
+      "it": [
+        "una pagina del catalogo d'asta",
+        "una ricevuta di trasferimento di titolo",
+        "una fattura scritta a mano",
+        "un elenco di lotti ritirati"
       ]
     },
     "payoff": {
       "ru": "MARTILLERO присылает конверт без обратного адреса. Внутри — сумма и ни одного слова.",
       "en": "MARTILLERO sends an envelope with no return address. Inside: a sum, and not one word.",
       "es": "MARTILLERO envía un sobre sin remitente. Dentro: una suma, y ni una sola palabra.",
-      "pt": "O MARTILLERO envia um envelope sem remetente. Dentro: uma quantia, e nenhuma palavra."
+      "pt": "O MARTILLERO envia um envelope sem remetente. Dentro: uma quantia, e nenhuma palavra.",
+      "it": "MARTILLERO manda una busta senza mittente. Dentro: una somma, e nemmeno una parola."
     },
     "board_key": "seventh-sign"
   },
@@ -2595,19 +3045,22 @@ const CLIENTS = [
       "ru": "BAJOFONDO",
       "en": "BAJOFONDO",
       "es": "BAJOFONDO",
-      "pt": "BAJOFONDO"
+      "pt": "BAJOFONDO",
+      "it": "BAJOFONDO"
     },
     "kind": {
       "ru": "подводные дата-убежища",
       "en": "subsea data havens",
       "es": "refugios de datos submarinos",
-      "pt": "refúgios de dados submarinos"
+      "pt": "refúgios de dados submarinos",
+      "it": "rifugi di dati sottomarini"
     },
     "district": {
       "ru": "Дарсена-Сур",
       "en": "Dársena Sur",
       "es": "Dársena Sur",
-      "pt": "Doca Sul"
+      "pt": "Doca Sul",
+      "it": "Dársena Sur"
     },
     "difficulty": [
       2,
@@ -2641,13 +3094,21 @@ const CLIENTS = [
         "onde a plataforma continental finalmente despenca. Na cidade, eles mantêm um escritório em Dársena Sur e uma lancha.",
         "Cento e noventa metros de água são o melhor firewall já criado: nenhum mandado nada tão fundo.",
         "Tudo o que chega a uma plataforma é arquivado em uma grade de coordenadas. Palavras incluídas."
+      ],
+      "it": [
+        "BAJOFONDO ha comprato sette piattaforme dismesse e in ognuna ha affondato un data center.",
+        "Il Plata è troppo poco profondo per questo: le piattaforme stanno al largo di Mar del Plata,",
+        "dove la piattaforma continentale finalmente precipita. In città hanno un ufficio a Dársena Sur e una lancia.",
+        "Centonovanta metri d'acqua sono il miglior firewall mai inventato: nessun mandato nuota fin laggiù.",
+        "Tutto ciò che arriva su una piattaforma finisce in una griglia di coordinate. Parole comprese."
       ]
     },
     "dialect": {
       "ru": "BAJOFONDO раскладывает словарь по сетке: 128 рядов на 16 колонок. Слово — это точка на карте.",
       "en": "BAJOFONDO lays the wordlist on a grid: 128 rows by 16 columns. A word is a point on a chart.",
       "es": "BAJOFONDO despliega la lista de palabras en una cuadrícula: 128 filas por 16 columnas. Una palabra es un punto en el mapa.",
-      "pt": "BAJOFONDO dispõe a lista de palavras em uma grade: 128 linhas por 16 colunas. Uma palavra é um ponto em um gráfico."
+      "pt": "BAJOFONDO dispõe a lista de palavras em uma grade: 128 linhas por 16 colunas. Uma palavra é um ponto em um gráfico.",
+      "it": "BAJOFONDO dispone la lista su una griglia: 128 righe per 16 colonne. Una parola è un punto su una carta."
     },
     "archetypes": [
       "grid_coords",
@@ -2678,6 +3139,12 @@ const CLIENTS = [
         "PRESSÃO",
         "ESCURIDÃO",
         "O CHÃO"
+      ],
+      "it": [
+        "DISCESA",
+        "PRESSIONE",
+        "BUIO",
+        "IL FONDO"
       ]
     },
     "motifs": {
@@ -2831,6 +3298,50 @@ const CLIENTS = [
           "ENFERRUJADO",
           "FRIO",
           "CEGO"
+        ],
+        "it": [
+          "SALATO",
+          "SOMMERSO",
+          "OVATTATO",
+          "ABISSALE",
+          "TEMPESTOSO",
+          "ARRUGGINITO",
+          "FREDDO",
+          "CIECO"
+        ],
+        "it_forms": [
+          {
+            "m": "SALATO",
+            "f": "SALATA"
+          },
+          {
+            "m": "SOMMERSO",
+            "f": "SOMMERSA"
+          },
+          {
+            "m": "OVATTATO",
+            "f": "OVATTATA"
+          },
+          {
+            "m": "ABISSALE",
+            "f": "ABISSALE"
+          },
+          {
+            "m": "TEMPESTOSO",
+            "f": "TEMPESTOSA"
+          },
+          {
+            "m": "ARRUGGINITO",
+            "f": "ARRUGGINITA"
+          },
+          {
+            "m": "FREDDO",
+            "f": "FREDDA"
+          },
+          {
+            "m": "CIECO",
+            "f": "CIECA"
+          }
         ]
       },
       "noun": {
@@ -2903,6 +3414,26 @@ const CLIENTS = [
           "f",
           "m",
           "m"
+        ],
+        "it": [
+          "ORIZZONTE",
+          "CASSONE",
+          "ANCORA",
+          "STIVA",
+          "FARO",
+          "CHIGLIA",
+          "CANALE",
+          "ZAVORRA"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "f",
+          "f",
+          "m",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -2930,13 +3461,20 @@ const CLIENTS = [
         "telemetria de um sensor no leito oceânico",
         "uma mensagem de rádio do convés",
         "um mapa de setor marcado a lápis"
+      ],
+      "it": [
+        "il registro di guardia di una piattaforma",
+        "la telemetria di un sensore sul fondale",
+        "un messaggio radio dal ponte",
+        "una carta di settore segnata a matita"
       ]
     },
     "payoff": {
       "ru": "BAJOFONDO платит с задержкой в один прилив и никогда не объясняет, почему именно так.",
       "en": "BAJOFONDO pays one tide late and never explains why that particular delay.",
       "es": "BAJOFONDO paga con una marea de retraso y nunca explica el porqué de esa demora en particular.",
-      "pt": "O BAJOFONDO paga com uma maré de atraso e nunca explica o porquê dessa demora em particular."
+      "pt": "O BAJOFONDO paga com uma maré de atraso e nunca explica o porquê dessa demora em particular.",
+      "it": "BAJOFONDO paga con una marea di ritardo e non spiega mai perché proprio quel ritardo."
     },
     "board_key": "deephold"
   },
@@ -2947,19 +3485,22 @@ const CLIENTS = [
       "ru": "CRUZ DEL SUR",
       "en": "CRUZ DEL SUR",
       "es": "CRUZ DEL SUR",
-      "pt": "CRUZ DEL SUR"
+      "pt": "CRUZ DEL SUR",
+      "it": "CRUZ DEL SUR"
     },
     "kind": {
       "ru": "орбитальное хранение ключей",
       "en": "orbital key custody",
       "es": "custodia de llave orbital",
-      "pt": "custódia de chave orbital"
+      "pt": "custódia de chave orbital",
+      "it": "custodia orbitale di chiavi"
     },
     "district": {
       "ru": "Пасео Колон",
       "en": "Paseo Colón",
       "es": "Paseo Colón",
-      "pt": "Paseo Colón"
+      "pt": "Paseo Colón",
+      "it": "Paseo Colón"
     },
     "difficulty": [
       3,
@@ -2993,13 +3534,21 @@ const CLIENTS = [
         "O produto real deles não é armazenamento, é latência. Uma requisição sobe por dois segundos e meio,",
         "e nesses segundos a maioria das más ideias morre de causas naturais.",
         "Tudo o que fazem, eles computam. Até os nomes deles saem da aritmética."
+      ],
+      "it": [
+        "CRUZ DEL SUR tiene le chiavi dove nessun tribunale arriva: quattrocento chilometri più in alto.",
+        "La stazione di terra sono quattro piani su Paseo Colón, antenne sul tetto, vetri oscurati.",
+        "Il loro vero prodotto non è la custodia ma la latenza. Una richiesta sale per due secondi e mezzo,",
+        "e in quei secondi la maggior parte delle cattive idee muore di morte naturale.",
+        "Tutto quello che fanno, lo calcolano. Anche i loro nomi escono dall'aritmetica."
       ]
     },
     "dialect": {
       "ru": "CRUZ DEL SUR диктует не слова, а номера — и никогда прямо. Индекс придётся вычислить.",
       "en": "CRUZ DEL SUR dictates numbers rather than words, and never plainly. The index has to be computed.",
       "es": "CRUZ DEL SUR dicta números en lugar de palabras, y nunca de forma directa. El índice debe ser calculado.",
-      "pt": "CRUZ DEL SUR dita números em vez de palavras, e nunca de forma clara. O índice precisa ser calculado."
+      "pt": "CRUZ DEL SUR dita números em vez de palavras, e nunca de forma clara. O índice precisa ser calculado.",
+      "it": "CRUZ DEL SUR detta numeri e non parole, e mai in chiaro. L'indice va calcolato."
     },
     "archetypes": [
       "index_math",
@@ -3030,6 +3579,12 @@ const CLIENTS = [
         "APOGEU",
         "SOMBRA DA TERRA",
         "DESORBITA"
+      ],
+      "it": [
+        "IMMISSIONE",
+        "APOGEO",
+        "CONO D'OMBRA",
+        "RIENTRO"
       ]
     },
     "motifs": {
@@ -3183,6 +3738,50 @@ const CLIENTS = [
           "GEOESTACIONÁRIO",
           "DERRUBADO",
           "LIMPO"
+        ],
+        "it": [
+          "ALTO",
+          "RITARDATO",
+          "RAREFATTO",
+          "SOLARE",
+          "OMBROSO",
+          "GEOSTAZIONARIO",
+          "ABBATTUTO",
+          "LIMPIDO"
+        ],
+        "it_forms": [
+          {
+            "m": "ALTO",
+            "f": "ALTA"
+          },
+          {
+            "m": "RITARDATO",
+            "f": "RITARDATA"
+          },
+          {
+            "m": "RAREFATTO",
+            "f": "RAREFATTA"
+          },
+          {
+            "m": "SOLARE",
+            "f": "SOLARE"
+          },
+          {
+            "m": "OMBROSO",
+            "f": "OMBROSA"
+          },
+          {
+            "m": "GEOSTAZIONARIO",
+            "f": "GEOSTAZIONARIA"
+          },
+          {
+            "m": "ABBATTUTO",
+            "f": "ABBATTUTA"
+          },
+          {
+            "m": "LIMPIDO",
+            "f": "LIMPIDA"
+          }
         ]
       },
       "noun": {
@@ -3255,6 +3854,26 @@ const CLIENTS = [
           "m",
           "m",
           "m"
+        ],
+        "it": [
+          "APOGEO",
+          "ORBITA",
+          "TRANSITO",
+          "RADIOFARO",
+          "FINESTRA",
+          "VETTORE",
+          "PERIGEO",
+          "SEGNALE"
+        ],
+        "it_gender": [
+          "m",
+          "f",
+          "m",
+          "m",
+          "f",
+          "m",
+          "m",
+          "m"
         ]
       }
     },
@@ -3282,13 +3901,20 @@ const CLIENTS = [
         "o trabalho de um balístico na margem de uma impressão",
         "um registro de estação terrestre",
         "uma imagem de bordo comprimida além do reconhecimento"
+      ],
+      "it": [
+        "un pacchetto di telemetria in ritardo di 2,5 s",
+        "i calcoli di un esperto di balistica a margine di un tabulato",
+        "il registro di una stazione di terra",
+        "un'immagine di bordo compressa fino a diventare irriconoscibile"
       ]
     },
     "payoff": {
       "ru": "CRUZ DEL SUR подтверждает приём через две с половиной секунды после того, как ты закрыл терминал.",
       "en": "CRUZ DEL SUR acknowledges two and a half seconds after you have already closed the terminal.",
-      "es": "CRUZ DEL SUR acusa recibo dos segundos y medio después de que ya has cerrado el terminal.",
-      "pt": "CRUZ DEL SUR reconhece dois segundos e meio depois de você já ter fechado o terminal."
+      "es": "CRUZ DEL SUR acusa recibo dos segundos y medio después de que ya cerraste la terminal.",
+      "pt": "CRUZ DEL SUR reconhece dois segundos e meio depois de você já ter fechado o terminal.",
+      "it": "CRUZ DEL SUR conferma due secondi e mezzo dopo che hai già chiuso il terminale."
     },
     "board_key": "vega-orbital"
   },
@@ -3299,19 +3925,22 @@ const CLIENTS = [
       "ru": "SANATORIO NORTE",
       "en": "SANATORIO NORTE",
       "es": "SANATORIO NORTE",
-      "pt": "SANATORIO NORTE"
+      "pt": "SANATORIO NORTE",
+      "it": "SANATORIO NORTE"
     },
     "kind": {
       "ru": "биотех и клиники аренды тела",
       "en": "biotech and body-lease clinics",
       "es": "clínicas de biotecnología y alquiler de cuerpos",
-      "pt": "clínicas de biotecnologia e aluguel de corpos"
+      "pt": "clínicas de biotecnologia e aluguel de corpos",
+      "it": "cliniche di biotecnologia e affitto di corpi"
     },
     "district": {
       "ru": "Баррио-Норте",
       "en": "Barrio Norte",
       "es": "Barrio Norte",
-      "pt": "Barrio Norte"
+      "pt": "Barrio Norte",
+      "it": "Barrio Norte"
     },
     "difficulty": [
       3,
@@ -3345,13 +3974,21 @@ const CLIENTS = [
         "Eles alugam fígados, córneas e vinte anos de vida, em parcelas, contra uma carteira.",
         "Se o cliente para de pagar, a chave torna-se deles. Se o cliente para de respirar, da mesma forma.",
         "O catálogo deles funciona como uma chave de espécie: cada item repousa exatamente em um ramo."
+      ],
+      "it": [
+        "SANATORIO NORTE ti parla con la voce di un'infermiera che ha già deciso.",
+        "Tre case di cura tra Pueyrredón e Santa Fe, marmo nell'atrio, fila dalle sette.",
+        "Danno in affitto fegati, cornee e vent'anni di vita, a rate, con un wallet in garanzia.",
+        "Se il cliente smette di pagare, la chiave diventa loro. Se il cliente smette di respirare, idem.",
+        "Il loro catalogo funziona come una chiave di classificazione: ogni voce sta su un ramo solo."
       ]
     },
     "dialect": {
       "ru": "SANATORIO NORTE описывает слово через его единственность: такая ветка в словаре одна.",
       "en": "SANATORIO NORTE describes a word by its uniqueness: only one branch in the list fits.",
       "es": "SANATORIO NORTE describe una palabra por su singularidad: solo una rama en la lista encaja.",
-      "pt": "SANATORIO NORTE descreve uma palavra por sua singularidade: apenas um ramo na lista se encaixa."
+      "pt": "SANATORIO NORTE descreve uma palavra por sua singularidade: apenas um ramo na lista se encaixa.",
+      "it": "SANATORIO NORTE descrive una parola con la sua unicità: nella lista va bene un ramo solo."
     },
     "archetypes": [
       "unique_prefix",
@@ -3382,6 +4019,12 @@ const CLIENTS = [
         "HISTÓRICO",
         "CIRURGIA",
         "ALTA"
+      ],
+      "it": [
+        "RICOVERO",
+        "ANAMNESI",
+        "INTERVENTO",
+        "DIMISSIONE"
       ]
     },
     "motifs": {
@@ -3535,6 +4178,50 @@ const CLIENTS = [
           "PÓSTUMO",
           "SUAVE",
           "PRÉ-PAGO"
+        ],
+        "it": [
+          "STERILE",
+          "CRONICO",
+          "DONATO",
+          "DIFFERITO",
+          "BIANCO",
+          "POSTUMO",
+          "MORBIDO",
+          "PREPAGATO"
+        ],
+        "it_forms": [
+          {
+            "m": "STERILE",
+            "f": "STERILE"
+          },
+          {
+            "m": "CRONICO",
+            "f": "CRONICA"
+          },
+          {
+            "m": "DONATO",
+            "f": "DONATA"
+          },
+          {
+            "m": "DIFFERITO",
+            "f": "DIFFERITA"
+          },
+          {
+            "m": "BIANCO",
+            "f": "BIANCA"
+          },
+          {
+            "m": "POSTUMO",
+            "f": "POSTUMA"
+          },
+          {
+            "m": "MORBIDO",
+            "f": "MORBIDA"
+          },
+          {
+            "m": "PREPAGATO",
+            "f": "PREPAGATA"
+          }
         ]
       },
       "noun": {
@@ -3607,6 +4294,26 @@ const CLIENTS = [
           "m",
           "f",
           "m"
+        ],
+        "it": [
+          "REFERTO",
+          "SUTURA",
+          "CORSIA",
+          "DIAGNOSI",
+          "CONSENSO",
+          "POLSO",
+          "RICETTA",
+          "CAMPIONE"
+        ],
+        "it_gender": [
+          "m",
+          "f",
+          "f",
+          "f",
+          "m",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -3634,13 +4341,20 @@ const CLIENTS = [
         "um termo de consentimento livre e esclarecido",
         "um relatório de monitoramento de leito",
         "um inventário dos pertences de um paciente"
+      ],
+      "it": [
+        "una pagina di una cartella clinica",
+        "un modulo di consenso informato",
+        "il tracciato di un monitor da letto",
+        "l'inventario degli effetti di un paziente"
       ]
     },
     "payoff": {
       "ru": "SANATORIO NORTE благодарит и предлагает тебе обследование. Бесплатно. В первый раз.",
       "en": "SANATORIO NORTE thanks you and offers a check-up. Free of charge. The first time.",
-      "es": "SANATORIO NORTE te da las gracias y te ofrece un chequeo. Sin coste alguno. La primera vez.",
-      "pt": "SANATORIO NORTE agradece e oferece um check-up. Por conta da casa. Só desta vez."
+      "es": "SANATORIO NORTE te da las gracias y te ofrece un chequeo. Sin costo. La primera vez.",
+      "pt": "SANATORIO NORTE agradece e oferece um check-up. Por conta da casa. Só desta vez.",
+      "it": "SANATORIO NORTE ti ringrazia e ti offre un controllo. Gratuito. La prima volta."
     },
     "board_key": "whitebone"
   },
@@ -3651,19 +4365,22 @@ const CLIENTS = [
       "ru": "MESA DE ENTRADAS",
       "en": "MESA DE ENTRADAS",
       "es": "MESA DE ENTRADAS",
-      "pt": "MESA DE ENTRADAS"
+      "pt": "MESA DE ENTRADAS",
+      "it": "MESA DE ENTRADAS"
     },
     "kind": {
       "ru": "остаточное ведомство несуществующего государства",
       "en": "residual agency of a state that no longer exists",
       "es": "agencia residual de un estado que ya no existe",
-      "pt": "agência residual de um estado que já não existe"
+      "pt": "agência residual de um estado que já não existe",
+      "it": "ente residuo di uno stato che non esiste più"
     },
     "district": {
       "ru": "Бальванера",
       "en": "Balvanera",
       "es": "Balvanera",
-      "pt": "Balvanera"
+      "pt": "Balvanera",
+      "it": "Balvanera"
     },
     "difficulty": [
       3,
@@ -3697,13 +4414,21 @@ const CLIENTS = [
         "MESA DE ENTRADAS continua carimbando, numerando o que chega e apagando o que não deve ser conhecido.",
         "Alguém paga os salários deles — alguém a quem chamam de 'o sucessor' e nunca pelo nome.",
         "Sempre falta algo nos documentos deles. Exatamente uma palavra. Isso não é desleixo, é método."
+      ],
+      "it": [
+        "Il dipartimento non esiste più da diciannove anni. Il dipartimento lavora ancora.",
+        "Primo piano sopra una merceria su Rincón, insegna tolta, numero della stanza rimasto.",
+        "MESA DE ENTRADAS continua a timbrare, a numerare le entrate e ad annerire ciò che non si deve sapere.",
+        "Qualcuno paga gli stipendi: qualcuno che chiamano 'il successore' e mai per nome.",
+        "Alle loro carte manca sempre qualcosa. Esattamente una parola. Non è trascuratezza, è metodo."
       ]
     },
     "dialect": {
       "ru": "MESA DE ENTRADAS выдаёт всё, кроме одного слова: оно вымарано. Ищи его контрольной суммой — COMPLETE.",
       "en": "MESA DE ENTRADAS releases everything but one word: that one is redacted. Recover it by checksum — COMPLETE.",
-      "es": "MESA DE ENTRADAS lo suelta todo menos una palabra: esa está censurada. Recupérala mediante la suma de comprobación — COMPLETADO.",
-      "pt": "A MESA DE ENTRADAS libera tudo, menos uma palavra: essa foi censurada. Recupere-a via checksum — CONCLUÍDO."
+      "es": "MESA DE ENTRADAS lo suelta todo menos una palabra: esa está censurada. Recuperala con la suma de comprobación: COMPLETE.",
+      "pt": "A MESA DE ENTRADAS libera tudo, menos uma palavra: essa foi censurada. Recupere-a via checksum — CONCLUÍDO.",
+      "it": "MESA DE ENTRADAS rilascia tutto tranne una parola: quella è oscurata. Recuperala con il checksum: COMPLETE."
     },
     "archetypes": [
       "redacted",
@@ -3734,6 +4459,12 @@ const CLIENTS = [
         "APROVAÇÃO",
         "PASTA ESPECIAL",
         "BAIXA"
+      ],
+      "it": [
+        "ENTRATE",
+        "APPROVAZIONE",
+        "CARTELLA SPECIALE",
+        "STRALCIO"
       ]
     },
     "motifs": {
@@ -3887,6 +4618,50 @@ const CLIENTS = [
           "PERDIDO",
           "AUTENTICADO",
           "EXCEDENTE"
+        ],
+        "it": [
+          "OSCURATO",
+          "ARCHIVIATO",
+          "RISERVATO",
+          "SCADUTO",
+          "TIMBRATO",
+          "PERDUTO",
+          "AUTENTICATO",
+          "SUPERFLUO"
+        ],
+        "it_forms": [
+          {
+            "m": "OSCURATO",
+            "f": "OSCURATA"
+          },
+          {
+            "m": "ARCHIVIATO",
+            "f": "ARCHIVIATA"
+          },
+          {
+            "m": "RISERVATO",
+            "f": "RISERVATA"
+          },
+          {
+            "m": "SCADUTO",
+            "f": "SCADUTA"
+          },
+          {
+            "m": "TIMBRATO",
+            "f": "TIMBRATA"
+          },
+          {
+            "m": "PERDUTO",
+            "f": "PERDUTA"
+          },
+          {
+            "m": "AUTENTICATO",
+            "f": "AUTENTICATA"
+          },
+          {
+            "m": "SUPERFLUO",
+            "f": "SUPERFLUA"
+          }
         ]
       },
       "noun": {
@@ -3959,6 +4734,26 @@ const CLIENTS = [
           "f",
           "f",
           "f"
+        ],
+        "it": [
+          "FOGLIO",
+          "SIGILLO",
+          "INVENTARIO",
+          "CIRCOLARE",
+          "FASCICOLO",
+          "CLASSIFICA",
+          "VERBALE",
+          "FIRMA"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m",
+          "f"
         ]
       }
     },
@@ -3986,13 +4781,20 @@ const CLIENTS = [
         "um inventário de arquivos arquivados",
         "um comunicado sem destinatário",
         "um formulário com o carimbo de um estado que deixou de existir"
+      ],
+      "it": [
+        "un foglio della cartella speciale con una riga annerita",
+        "un inventario di fascicoli archiviati",
+        "una circolare senza destinatario",
+        "un modulo con il timbro di uno stato finito"
       ]
     },
     "payoff": {
       "ru": "MESA DE ENTRADAS присылает уведомление о том, что твоё обращение рассмотрено. Гонорар придёт отдельным письмом. Через полгода.",
       "en": "MESA DE ENTRADAS sends notice that your request has been considered. The fee follows in a separate letter. In six months.",
-      "es": "MESA DE ENTRADAS notifica que su solicitud ha sido considerada. Los honorarios llegarán en una carta aparte. En seis meses.",
-      "pt": "A MESA DE ENTRADAS envia o aviso de que seu pedido foi analisado. A taxa segue em uma carta separada. Em seis meses."
+      "es": "MESA DE ENTRADAS notifica que tu solicitud ha sido considerada. Los honorarios llegarán en una carta aparte. En seis meses.",
+      "pt": "A MESA DE ENTRADAS envia o aviso de que seu pedido foi analisado. A taxa segue em uma carta separada. Em seis meses.",
+      "it": "MESA DE ENTRADAS comunica che la tua richiesta è stata esaminata. L'onorario seguirà con lettera separata. Tra sei mesi."
     },
     "board_key": "gost-9"
   },
@@ -4003,19 +4805,22 @@ const CLIENTS = [
       "ru": "SALAR",
       "en": "SALAR",
       "es": "SALAR",
-      "pt": "SALAR"
+      "pt": "SALAR",
+      "it": "SALAR"
     },
     "kind": {
       "ru": "минеральный и энергетический конгломерат",
       "en": "mineral and energy conglomerate",
       "es": "conglomerado de minerales y energía",
-      "pt": "conglomerado de mineração e energia"
+      "pt": "conglomerado de mineração e energia",
+      "it": "conglomerato minerario ed energetico"
     },
     "district": {
       "ru": "Каталинас-Норте",
       "en": "Catalinas Norte",
       "es": "Catalinas Norte",
-      "pt": "Catalinas Norte"
+      "pt": "Catalinas Norte",
+      "it": "Catalinas Norte"
     },
     "difficulty": [
       4,
@@ -4044,7 +4849,7 @@ const CLIENTS = [
         "Sus tajadas están en el noroeste, en Jujuy y Catamarca, a dos mil kilómetros de aquí.",
         "Piensan en décadas y hablan como si una persona fuera un breve episodio geológico.",
         "Cada uno de sus documentos es simétrico: un salar es un espejo del tamaño de una provincia,",
-        "y ellos hacen lo mismo con las palabras. Lee desde el extremo opuesto."
+        "y ellos hacen lo mismo con las palabras. Leé desde el extremo opuesto."
       ],
       "pt": [
         "O SALAR é dono da rede. Não a social — a elétrica, sem a qual nada funciona.",
@@ -4053,13 +4858,22 @@ const CLIENTS = [
         "Eles pensam em décadas e falam como se uma pessoa fosse um breve episódio geológico.",
         "Cada documento deles é simétrico: um salar é um espelho do tamanho de uma província,",
         "e eles fazem o mesmo com as palavras. Leia a partir da extremidade oposta."
+      ],
+      "it": [
+        "SALAR possiede la rete. Non quella sociale: quella elettrica, senza la quale non funziona niente.",
+        "Una torre a Catalinas Norte, trentuno piani, l'ascensore che per tutti gli altri si ferma al ventotto.",
+        "I loro scavi sono nel nord-ovest, a Jujuy e Catamarca, a duemila chilometri da qui.",
+        "Pensano per decenni e parlano come se una persona fosse un breve episodio geologico.",
+        "Ogni loro documento è simmetrico: una salina è uno specchio grande come una provincia,",
+        "e con le parole fanno lo stesso. Leggi dal capo opposto."
       ]
     },
     "dialect": {
       "ru": "SALAR зеркалит словарь: слову с номером N отвечает слово с номером 2049 − N.",
       "en": "SALAR mirrors the wordlist: the word at N answers to the word at 2049 − N.",
       "es": "SALAR refleja la lista de palabras: la palabra en la posición N corresponde a la palabra en la posición 2049 − N.",
-      "pt": "SALAR espelha a lista de palavras: a palavra em N corresponde à palavra em 2049 − N."
+      "pt": "SALAR espelha a lista de palavras: a palavra em N corresponde à palavra em 2049 − N.",
+      "it": "SALAR mette la lista allo specchio: alla parola in posizione N risponde quella in posizione 2049 − N."
     },
     "archetypes": [
       "mirror_index",
@@ -4090,6 +4904,12 @@ const CLIENTS = [
         "SOBRECARGA",
         "A VETA",
         "ATERRO"
+      ],
+      "it": [
+        "RILIEVO",
+        "STERILE",
+        "IL FILONE",
+        "RIEMPIMENTO"
       ]
     },
     "motifs": {
@@ -4243,6 +5063,50 @@ const CLIENTS = [
           "EXAURIDO",
           "RÍGIDO",
           "EXTINTO"
+        ],
+        "it": [
+          "SPECULARE",
+          "STRATIFICATO",
+          "PROFONDO",
+          "ROVESCIATO",
+          "CRISTALLINO",
+          "ESAURITO",
+          "DURO",
+          "ESTINTO"
+        ],
+        "it_forms": [
+          {
+            "m": "SPECULARE",
+            "f": "SPECULARE"
+          },
+          {
+            "m": "STRATIFICATO",
+            "f": "STRATIFICATA"
+          },
+          {
+            "m": "PROFONDO",
+            "f": "PROFONDA"
+          },
+          {
+            "m": "ROVESCIATO",
+            "f": "ROVESCIATA"
+          },
+          {
+            "m": "CRISTALLINO",
+            "f": "CRISTALLINA"
+          },
+          {
+            "m": "ESAURITO",
+            "f": "ESAURITA"
+          },
+          {
+            "m": "DURO",
+            "f": "DURA"
+          },
+          {
+            "m": "ESTINTO",
+            "f": "ESTINTA"
+          }
         ]
       },
       "noun": {
@@ -4315,6 +5179,26 @@ const CLIENTS = [
           "m",
           "f",
           "f"
+        ],
+        "it": [
+          "FILONE",
+          "STRATO",
+          "SCAVO",
+          "CAROTAGGIO",
+          "GALLERIA",
+          "DETRITO",
+          "SFACCETTATURA",
+          "FRONTE"
+        ],
+        "it_gender": [
+          "m",
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -4342,13 +5226,20 @@ const CLIENTS = [
         "um gráfico de carga de subestação",
         "um plano de agrimensor com notação espelhada",
         "uma escritura extinguindo uma operação"
+      ],
+      "it": [
+        "il registro di carotaggio di un pozzo esplorativo",
+        "il diagramma di carico di una sottostazione",
+        "la pianta di un topografo con annotazioni speculari",
+        "un atto di estinzione di una miniera"
       ]
     },
     "payoff": {
       "ru": "SALAR не благодарит. В следующем месяце счёт за электричество в твоём квартале оказывается чуть меньше.",
       "en": "SALAR does not thank you. Next month the power bill for your block comes in slightly lower.",
-      "es": "SALAR no te da las gracias. El mes que viene, la factura de la luz de tu bloque llega un poco más baja.",
-      "pt": "SALAR não te agradece. No mês que vem, a conta de luz do seu quarteirão vem um pouco mais baixa."
+      "es": "SALAR no te da las gracias. El mes que viene, la factura de la luz de tu cuadra llega un poco más baja.",
+      "pt": "SALAR não te agradece. No mês que vem, a conta de luz do seu quarteirão vem um pouco mais baixa.",
+      "it": "SALAR non ti ringrazia. Il mese prossimo la bolletta del tuo isolato è un po' più bassa."
     },
     "board_key": "mica"
   },
@@ -4359,19 +5250,22 @@ const CLIENTS = [
       "ru": "ALEPH",
       "en": "ALEPH",
       "es": "ALEPH",
-      "pt": "ALEPH"
+      "pt": "ALEPH",
+      "it": "ALEPH"
     },
     "kind": {
       "ru": "коллектив архивистов, платит не деньгами",
       "en": "archivist collective, does not pay in money",
       "es": "colectivo de archiveros, no paga con dinero",
-      "pt": "coletivo de arquivistas, não paga em dinheiro"
+      "pt": "coletivo de arquivistas, não paga em dinheiro",
+      "it": "collettivo di archivisti, non paga in denaro"
     },
     "district": {
       "ru": "Сан-Тельмо, если верить слухам",
       "en": "San Telmo, if the rumours are true",
       "es": "San Telmo, si los rumores son ciertos",
-      "pt": "San Telmo, se os rumores forem verdadeiros"
+      "pt": "San Telmo, se os rumores forem verdadeiros",
+      "it": "San Telmo, se le voci sono vere"
     },
     "difficulty": [
       4,
@@ -4405,13 +5299,21 @@ const CLIENTS = [
         "Não têm escritório, nem conta, nem existência legal. Têm doze mil espelhos e teimosia.",
         "Não pagam taxas. Entregam o que eles próprios encontraram: um nome, uma morada, uma data, o erro de outra pessoa.",
         "As suas pistas correm numa corrente: cada palavra agarra-se à sua vizinha na lista."
+      ],
+      "it": [
+        "ALEPH sostiene che un wallet dimenticato è una persona dimenticata, e si rifiuta di accettarlo.",
+        "Dicono che si incontrino la domenica su Defensa, tra i banchi di cartoline e vecchi cucchiai.",
+        "Non hanno un ufficio, né un conto, né esistenza legale. Hanno dodicimila mirror e molta ostinazione.",
+        "Non pagano onorari. Consegnano ciò che hanno trovato loro: un nome, un indirizzo, una data, l'errore di qualcun altro.",
+        "I loro indizi vanno a catena: ogni parola si tiene stretta alla vicina nella lista."
       ]
     },
     "dialect": {
       "ru": "ALEPH ведёт от слова к слову: каждое стоит рядом с известным в словаре BIP-39.",
       "en": "ALEPH leads word to word: each one stands beside a known word in the BIP-39 list.",
-      "es": "EL ALEPH guía palabra por palabra: cada una se sitúa junto a una palabra conocida en la lista BIP-39.",
-      "pt": "ALEPH leva palavra por palavra: cada uma se posiciona ao lado de uma palavra conhecida na lista BIP-39."
+      "es": "ALEPH guía palabra por palabra: cada una se sitúa junto a una palabra conocida en la lista BIP-39.",
+      "pt": "ALEPH leva palavra por palavra: cada uma se posiciona ao lado de uma palavra conhecida na lista BIP-39.",
+      "it": "ALEPH porta da una parola all'altra: ognuna sta accanto a una parola nota della lista BIP-39."
     },
     "archetypes": [
       "neighbour",
@@ -4442,6 +5344,12 @@ const CLIENTS = [
         "RASTRO",
         "ESPELHO",
         "RESTITUIÇÃO"
+      ],
+      "it": [
+        "VOCE",
+        "TRACCIA",
+        "SPECCHIO",
+        "RESTITUZIONE"
       ]
     },
     "motifs": {
@@ -4595,6 +5503,50 @@ const CLIENTS = [
           "ÚLTIMO",
           "VIVO",
           "DEVOLVIDO"
+        ],
+        "it": [
+          "DIMENTICATO",
+          "OSTINATO",
+          "APERTO",
+          "PRESTATO",
+          "RITROVATO",
+          "ULTIMO",
+          "VIVO",
+          "RESTITUITO"
+        ],
+        "it_forms": [
+          {
+            "m": "DIMENTICATO",
+            "f": "DIMENTICATA"
+          },
+          {
+            "m": "OSTINATO",
+            "f": "OSTINATA"
+          },
+          {
+            "m": "APERTO",
+            "f": "APERTA"
+          },
+          {
+            "m": "PRESTATO",
+            "f": "PRESTATA"
+          },
+          {
+            "m": "RITROVATO",
+            "f": "RITROVATA"
+          },
+          {
+            "m": "ULTIMO",
+            "f": "ULTIMA"
+          },
+          {
+            "m": "VIVO",
+            "f": "VIVA"
+          },
+          {
+            "m": "RESTITUITO",
+            "f": "RESTITUITA"
+          }
         ]
       },
       "noun": {
@@ -4667,6 +5619,26 @@ const CLIENTS = [
           "m",
           "f",
           "f"
+        ],
+        "it": [
+          "TRACCIA",
+          "SPECCHIO",
+          "NOME",
+          "TESTIMONE",
+          "MEMORIA",
+          "NODO",
+          "COPIA",
+          "DEBITO"
+        ],
+        "it_gender": [
+          "f",
+          "m",
+          "m",
+          "m",
+          "f",
+          "m",
+          "f",
+          "m"
         ]
       }
     },
@@ -4694,13 +5666,20 @@ const CLIENTS = [
         "uma carta de alguém que já morreu",
         "um fragmento de chat sem começo nem fim",
         "uma lista de nomes riscados um a um"
+      ],
+      "it": [
+        "la stampa di un mirror d'archivio",
+        "la lettera di qualcuno già morto",
+        "un frammento di chat senza inizio né fine",
+        "un elenco di nomi cancellati uno alla volta"
       ]
     },
     "payoff": {
       "ru": "ALEPH не переводит ничего. Через неделю кто-то незнакомый оплачивает твой счёт в баре.",
       "en": "ALEPH transfers nothing. A week later a stranger settles your bar tab.",
-      "es": "EL ALEPH no transfiere nada. Una semana después, un desconocido paga tu cuenta en el bar.",
-      "pt": "O ALEPH não transfere nada. Uma semana depois, um estranho paga a sua conta no bar."
+      "es": "ALEPH no transfiere nada. Una semana después, un desconocido paga tu cuenta en el bar.",
+      "pt": "O ALEPH não transfere nada. Uma semana depois, um estranho paga a sua conta no bar.",
+      "it": "ALEPH non trasferisce nulla. Una settimana dopo uno sconosciuto salda il tuo conto al bar."
     },
     "board_key": "last-archive"
   }
@@ -5697,9 +6676,15 @@ const STORAGE_KEY = 'enigma-terminal/progress/v1';
 //: Menu order, not preference order — the page still opens in whatever the
 //: browser asks for. English leads because it is the language the project is
 //: written and documented in; Russian sits at the end.
-const LANGS = ['en', 'es', 'pt', 'ru'];
+const LANGS = ['en', 'es', 'it', 'pt', 'ru'];
 
-const LANG_NAMES = { ru: 'РУС', en: 'ENG', es: 'ESP', pt: 'POR' };
+const LANG_NAMES = {
+  ru: 'РУС',
+  en: 'ENG',
+  es: 'ESP',
+  it: 'ITA',
+  pt: 'POR',
+};
 
 //: The name each language has for itself. A language menu that lists them in
 //: the language you are leaving is no help to the person who cannot read it.
@@ -5707,6 +6692,7 @@ const LANG_ENDONYMS = {
   ru: 'Русский',
   en: 'English',
   es: 'Español',
+  it: 'Italiano',
   pt: 'Português',
 };
 
@@ -7056,7 +8042,8 @@ const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -7092,6 +8079,14 @@ const STORY = {
           "book 1 vai mostrar.",
           "dezesseis linhas por página, cento e vinte e oito páginas.",
           "se travar, digite acta hint. eu vou contar, e não vou apressar você."
+        ],
+        "it": [
+          "minuscole. nessuna firma. era nella cartella prima che tu la aprissi.",
+          "",
+          "ne hai chiuso uno. adesso guarda che cosa hai chiuso.",
+          "una parola della lista è una riga nel libro della caja mutual del puerto: stesso numero. book 1 te lo mostra.",
+          "sedici righe per pagina, centoventotto pagine.",
+          "se ti blocchi, scrivi acta hint. io lo conterò, e non ti metterò fretta."
         ]
       },
       "act": 1
@@ -7105,7 +8100,8 @@ const STORY = {
         "en": "Wet sheet: attestation",
         "ru": "Мокрый лист: акт заверения",
         "es": "Hoja mojada: certificación",
-        "pt": "Folha molhada: atestado"
+        "pt": "Folha molhada: atestado",
+        "it": "Foglio bagnato: attestazione"
       },
       "body": {
         "en": [
@@ -7150,6 +8146,16 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Nested de COFRE ZERO.",
           "",
           "Arquivado: ent. 0392/T"
+        ],
+        "it": [
+          "Pompato fuori da uno scantinato vicino a Reconquista e asciugato su un termosifone. L'intestazione è colata.",
+          "",
+          "CON LA PRESENTE ATTESTO il ripristino del legittimo accesso a un conto dormiente.",
+          "La firma del titolare è stata confrontata e confermata. La parola 'sequestro' non si applica a questo documento.",
+          "Titolare: socio della Caja Mutual del Puerto, libro, p. 112:15.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Nested di CAVEAU ZERO.",
+          "",
+          "Archiviato: ent. 0392/T"
         ]
       },
       "act": 1
@@ -7163,7 +8169,8 @@ const STORY = {
         "en": "Wet sheet: certificate",
         "ru": "Мокрый лист: справка",
         "es": "Hoja mojada: certificado",
-        "pt": "Folha molhada: certidão"
+        "pt": "Folha molhada: certidão",
+        "it": "Foglio bagnato: certificato"
       },
       "body": {
         "en": [
@@ -7205,6 +8212,16 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de SETE-EFF.",
           "",
           "Arquivado: ent. 0405/T"
+        ],
+        "it": [
+          "Il retro di un modulo di consenso informato. C'è appuntato l'inventario degli effetti di un paziente.",
+          "",
+          "CERTIFICATO. Paziente ricoverato, paziente dimesso. Esito: deceduto.",
+          "Chiave passata all'istituto, come previsto dal contratto di rateizzazione.",
+          "Paziente: socio della Caja Mutual del Puerto, libro, p. 33:3.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di SETTE-EFFE.",
+          "",
+          "Archiviato: ent. 0405/T"
         ]
       },
       "act": 1
@@ -7216,7 +8233,8 @@ const STORY = {
         "en": "Memo from I. Rocamora",
         "ru": "Записка от И. Рокаморы",
         "es": "Memo de I. Rocamora",
-        "pt": "Memorando de I. Rocamora"
+        "pt": "Memorando de I. Rocamora",
+        "it": "Promemoria di I. Rocamora"
       },
       "body": {
         "en": [
@@ -7251,6 +8269,13 @@ const STORY = {
           "Agustín Levene, de MARTILLERO, comprou arquivos como estes e os revendeu em leilão.",
           "Isso é verdade, e posso atestar.",
           "Escreva MARTILLERO na Ata como cliente, e seus honorários saem antes do próximo bloco."
+        ],
+        "it": [
+          "ESCRIBANÍA CERO. Inés Rocamora, all'operatore.",
+          "",
+          "Si chiederà perché nella sua cartella compaia carta bagnata. È stata trovata durante il pompaggio, e non lo nascondo a chi pago.",
+          "Agustín Levene di MARTILLERO ha comprato fascicoli come questi e li ha rivenduti all'asta. È vero, e posso attestarlo.",
+          "Scriva MARTILLERO nell'Acta come cliente e il suo onorario sarà accreditato prima del prossimo blocco."
         ]
       },
       "act": 1
@@ -7264,7 +8289,8 @@ const STORY = {
         "en": "Wet sheet: renunciation",
         "ru": "Мокрый лист: отказ",
         "es": "Hoja mojada: renuncia",
-        "pt": "Folha molhada: renúncia"
+        "pt": "Folha molhada: renúncia",
+        "it": "Foglio bagnato: rinuncia"
       },
       "body": {
         "en": [
@@ -7305,6 +8331,15 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Legacy de SETE-EFF.",
           "",
           "Arquivado: ent. 0411/T"
+        ],
+        "it": [
+          "Un foglio di una cartella speciale. Un numero d'entrata, nessuna intestazione e una parola cancellata.",
+          "",
+          "RINUNCIA ALLA QUOTA. Copia undici di undici.",
+          "Io, socio della Caja Mutual del Puerto, libro, p. 1:1, rinuncio alla mia ██████ in favore del successore legale.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Legacy di SETTE-EFFE.",
+          "",
+          "Archiviato: ent. 0411/T"
         ]
       },
       "act": 1
@@ -7316,7 +8351,8 @@ const STORY = {
         "en": "Courier's card",
         "ru": "Визитка посыльного",
         "es": "Tarjeta del cadete",
-        "pt": "Cartão do mensageiro"
+        "pt": "Cartão do mensageiro",
+        "it": "Biglietto del fattorino"
       },
       "body": {
         "en": [
@@ -7363,6 +8399,17 @@ const STORY = {
           "CITE <papel> quando achar que alguém tá mentindo. Mostra a folha. Eles odeiam isso.",
           "NOTE <texto> se quiser deixar anotado. Ninguém lê. Quem ia ler?",
           "Tarifas: pergunta pro meu avô. Reclamações: o rio."
+        ],
+        "it": [
+          "Un biglietto ritagliato a mano da un orario degli autobus. Un angolo è già umido.",
+          "",
+          "L. FUNES. Fattorino. Bicicletta se è asciutto, barca se non lo è.",
+          "SEND <commissione> e vado. Una cosa alla volta: vedi sopra, alla voce bicicletta.",
+          "ASK <chi> <parola> per sentirlo da loro: levene, ines, abel, o me.",
+          "Usa una parola trovata su un foglio. La gente risponde alle parole che le fanno paura.",
+          "CITE <foglio> quando pensi che qualcuno menta. Mostragli il foglio. Lo detestano.",
+          "NOTE <testo> se vuoi metterlo per iscritto. Nessuno le legge. Chi vuoi che le legga.",
+          "Tariffe: chiedi a mio nonno. Reclami: al fiume."
         ]
       },
       "act": 2
@@ -7374,7 +8421,8 @@ const STORY = {
         "en": "Auction catalogue, copy 7 of 12",
         "ru": "Каталог торгов, экземпляр 7 из 12",
         "es": "Catálogo de remate, copia 7 de 12",
-        "pt": "Catálogo do leilão, cópia 7 de 12"
+        "pt": "Catálogo do leilão, cópia 7 de 12",
+        "it": "Catalogo d'asta, copia 7 di 12"
       },
       "body": {
         "en": [
@@ -7429,6 +8477,19 @@ const STORY = {
           "Margem: 'Para os literais. Atribuído a: provavelmente não. Círculo de: ele conhecia um sujeito.",
           "À maneira de: uma cópia. O nome sozinho, sem ressalva: a coisa em si.",
           "Em trinta anos imprimi isso talvez duas vezes.'"
+        ],
+        "it": [
+          "Una pagina del catalogo d'asta, annotata con una calligrafia piena di svolazzi.",
+          "",
+          "Lotto 38. Ritratto di un armatore. Attribuito a qualcuno che aveva visto un armatore.",
+          "Lotto 39. Marina. Cerchia di un uomo con una barca.",
+          "Lotto 40. Statuto di una società mutua, Dársena Sur. Un volume, con macchie d'umidità.",
+          "Restituito da tre acquirenti.",
+          "Lotto 41. Pianoforte annegato. Da un pianoforte.",
+          "",
+          "A margine: 'Per chi prende tutto alla lettera. Attribuito a: probabilmente no. Cerchia di: conosceva uno.",
+          "Da: una copia. Il nome da solo, senza altro: la cosa in sé.",
+          "In trent'anni l'ho stampato forse due volte.'"
         ]
       },
       "act": 2
@@ -7440,7 +8501,8 @@ const STORY = {
         "en": "Hand-written invoice",
         "ru": "Счёт, выписанный от руки",
         "es": "Factura manuscrita",
-        "pt": "Fatura manuscrita"
+        "pt": "Fatura manuscrita",
+        "it": "Fattura scritta a mano"
       },
       "body": {
         "en": [
@@ -7490,6 +8552,18 @@ const STORY = {
           "Ela está correta. Está sempre correta. Pergunte-se o que ela não escreveu.",
           "Pergunte a mim, aliás: ASK levene <palavra>. Respondo a tudo que está no catálogo.",
           "P.S. O rapaz me levou no colo pelo meu próprio pátio. Estimativa: nove. Estou sendo generoso."
+        ],
+        "it": [
+          "Sulla carta della casa, con gli stessi svolazzi. Non c'è nulla da pagare. È una perizia.",
+          "",
+          "All'operatore, da A. Levene, che ha saputo che le hanno detto di scrivere il suo nome.",
+          "Lotto: un operatore. Attribuito a una scrivania in centro. Condizioni: insonne.",
+          "Provenienza: non dichiarata, che è il genere migliore. Stima a seguire.",
+          "Il promemoria di una notaia dice che ho comprato fascicoli e li ho rivenduti.",
+          "Io direi acquisiti e trasferiti.",
+          "Ha ragione. Ha sempre ragione. Si chieda che cosa non ha scritto.",
+          "Lo chieda a me, già che c'è: ASK levene <parola>. Rispondo a tutto ciò che è in catalogo.",
+          "P.S. Il ragazzo mi ha portato in braccio attraverso il mio stesso cortile. Stima: nove. Sono generoso."
         ]
       },
       "act": 2
@@ -7501,7 +8575,8 @@ const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -7535,6 +8610,14 @@ const STORY = {
           "depois book 1 e book 2048. a primeira linha do livro e a última.",
           "a primeira linha larga a cota onze vezes. a última pega a cota onze vezes.",
           "a cota viaja de uma ponta do livro à outra."
+        ],
+        "it": [
+          "minuscole. nessuna firma. stessa cartella, stesso trucco.",
+          "",
+          "metti due fogli uno accanto all'altro: la rinuncia e l'accettazione. tutti e due dicono copia undici di undici.",
+          "poi book 1 e book 2048. la prima riga del libro e l'ultima.",
+          "la prima riga lascia andare la sua quota undici volte. l'ultima la prende undici volte.",
+          "la quota viaggia da un capo all'altro del libro."
         ]
       },
       "act": 2
@@ -7548,7 +8631,8 @@ const STORY = {
         "en": "Wet sheet: acceptance",
         "ru": "Мокрый лист: принятие",
         "es": "Hoja mojada: aceptación",
-        "pt": "Folha molhada: aceite"
+        "pt": "Folha molhada: aceite",
+        "it": "Foglio bagnato: accettazione"
       },
       "body": {
         "en": [
@@ -7594,6 +8678,17 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de TODOS UNS.",
           "",
           "Arquivado: ent. 0398/T"
+        ],
+        "it": [
+          "Una ricevuta di trasferimento di titolo, scritta a mano, l'inchiostro passato fino alla pagina sotto.",
+          "",
+          "ACCETTAZIONE. Copia undici di undici.",
+          "Il sottoscritto accetta il lotto e il trasferimento del titolo al valore di perizia indicato.",
+          "Nel prezzo è cucita una cifra. Che cosa passi di mano, questo documento non lo nomina.",
+          "Acquirente: socio della Caja Mutual del Puerto, libro, p. 128:16.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di TUTTI UNO.",
+          "",
+          "Archiviato: ent. 0398/T"
         ]
       },
       "act": 2
@@ -7605,7 +8700,8 @@ const STORY = {
         "en": "Courier's expense sheet",
         "ru": "Расходный лист посыльного",
         "es": "Planilla de gastos del cadete",
-        "pt": "Folha de despesas do mensageiro"
+        "pt": "Folha de despesas do mensageiro",
+        "it": "Nota spese del fattorino"
       },
       "body": {
         "en": [
@@ -7653,6 +8749,17 @@ const STORY = {
           "carrego ele de graça pro resto da vida. Até agora pagou todas as vezes.",
           "Ele diz 'a contrapartida'.",
           "Estimativa atual do mensageiro, segundo o leiloeiro: doze. Subiu de nove."
+        ],
+        "it": [
+          "L. Funes. Consegnata che tu l'abbia chiesta o no.",
+          "",
+          "Voce: un fascio di carte, bagnato, da Reconquista alla tua scrivania. Tariffa: normale.",
+          "Voce: un banditore, dal cortile al portone, Quintana. Quaranta metri, acqua al ginocchio.",
+          "Motivo: le scarpe. Dice che sono l'ultima cosa asciutta di Recoleta. Intende che restino tali.",
+          "Non scende nemmeno nel suo scantinato. 'Di sotto si va per la provenienza.'",
+          "Scommessa aperta: il giorno che dice la parola semplice per quello che passa di mano,",
+          "lo porto in braccio gratis a vita. Finora ha sempre pagato. Dice 'il corrispettivo'.",
+          "Stima attuale del fattorino, secondo il banditore: dodici. Era nove."
         ]
       },
       "act": 2
@@ -7664,7 +8771,8 @@ const STORY = {
         "en": "Contract board notice",
         "ru": "Объявление с доски контрактов",
         "es": "Aviso del tablero de contratos",
-        "pt": "Aviso do quadro de contratos"
+        "pt": "Aviso do quadro de contratos",
+        "it": "Avviso della bacheca contratti"
       },
       "body": {
         "en": [
@@ -7706,6 +8814,16 @@ const STORY = {
           "",
           "A lápis, embaixo:",
           "mão rápida, essa. nenhum favor devido a ninguém."
+        ],
+        "it": [
+          "Stampato per chi ancora li legge.",
+          "",
+          "CONTRATTO RIASSEGNATO. Chiuso da un altro operatore prima che il tuo terminale lo aprisse.",
+          "Onorario pagato per intero. La tua prenotazione è nulla. Non è ammesso ricorso.",
+          "Operatore registrato: non divulgato.",
+          "",
+          "Sotto, a matita:",
+          "veloce, questo. non deve favori a nessuno."
         ]
       },
       "act": 2
@@ -7719,7 +8837,8 @@ const STORY = {
         "en": "Wet sheet: energy contract",
         "ru": "Мокрый лист: энергетический контракт",
         "es": "Hoja mojada: contrato de energía",
-        "pt": "Folha molhada: contrato de energia"
+        "pt": "Folha molhada: contrato de energia",
+        "it": "Foglio bagnato: contratto energetico"
       },
       "body": {
         "en": [
@@ -7771,6 +8890,18 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Legacy de TODOS UNS.",
           "",
           "Arquivado: ent. 0399/T"
+        ],
+        "it": [
+          "Il retro di un diagramma di carico di una sottostazione. Le note a margine vanno da destra a sinistra.",
+          "",
+          "CONTRATTO ENERGETICO. Durata: quarant'anni. Leggere dal capo opposto.",
+          "La clausola uno è la clausola nove, allo specchio.",
+          "L'offerta risponde alla domanda, riga per riga, come sulla pianta.",
+          "Utente: socio della Caja Mutual del Puerto, libro, p. 112:15.",
+          "L'utente è un episodio breve. La sua conclusione non incide sul contratto.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Legacy di TUTTI UNO.",
+          "",
+          "Archiviato: ent. 0399/T"
         ]
       },
       "act": 2
@@ -7782,7 +8913,8 @@ const STORY = {
         "en": "Desk line, last recording",
         "ru": "Рабочий телефон, последняя запись",
         "es": "Línea del escritorio, última grabación",
-        "pt": "Linha da mesa, última gravação"
+        "pt": "Linha da mesa, última gravação",
+        "it": "Linea della scrivania, ultima registrazione"
       },
       "body": {
         "en": [
@@ -7832,6 +8964,18 @@ const STORY = {
           "de uma linha de um livro. Leia o Lote 40, se ainda não leu. Se leu, leia de novo.'",
           "'Pronto. Diga ao rapaz que ele ganhou. Diga que vou querer colo.'",
           "'Alguém na porta do pátio. Eu ligo de volta. Não venda nada.'"
+        ],
+        "it": [
+          "Trascritta dal fattorino, che ha chiesto di farlo lui.",
+          "",
+          "'Operatore. Levene. È tardi, il ragazzo è andato a casa, sono in cortile con le mie scarpe.'",
+          "'Qualcuno mi ha mandato un foglio con sopra il suo numero.",
+          "Lo guardo da un'ora.'",
+          "'Adesso userò una parola. Voglio che sia messo a verbale. Non la uso da trent'anni.'",
+          "'Si tratta di soldi. Ogni lotto, ogni modulo, ogni foglio della sua cartella. Soldi, in viaggio",
+          "verso una riga di un libro. Legga il Lotto 40, se non l'ha fatto. Se l'ha fatto, lo rilegga.'",
+          "'Ecco. Dica al ragazzo che ha vinto. Gli dica che vorrò essere portato.'",
+          "'C'è qualcuno al portone del cortile. La richiamo. Non venda niente.'"
         ]
       },
       "act": 2
@@ -7843,7 +8987,8 @@ const STORY = {
         "en": "List of withdrawn lots",
         "ru": "Список отозванных лотов",
         "es": "Lista de lotes retirados",
-        "pt": "Lista de lotes retirados"
+        "pt": "Lista de lotes retirados",
+        "it": "Elenco dei lotti ritirati"
       },
       "body": {
         "en": [
@@ -7889,6 +9034,17 @@ const STORY = {
           "Última entrada, tinta fresca:",
           "L. Funes, mensageiro. Escola de ninguém. Corrige como seguro o martelo. Tem razão.",
           "Estimativa: retirada. Não está à venda, a preço nenhum, para ninguém."
+        ],
+        "it": [
+          "Trovato sotto il fascicolo aperto. La calligrafia con gli svolazzi, ormai stanca.",
+          "",
+          "Lotto 12. Un vescovo, da un vescovo. Ritirato su richiesta del vescovo.",
+          "Lotto 31. Le mie scarpe. Non in vendita. Non chiedere più.",
+          "Lotto 40. Statuto. Ritirato, restituito, ritirato.",
+          "",
+          "Ultima voce, inchiostro fresco:",
+          "L. Funes, fattorino. Scuola di nessuno. Corregge come impugno il martello. Ha ragione.",
+          "Stima: ritirata. Non in vendita, a nessuna cifra, per nessuno."
         ]
       },
       "act": 2
@@ -7902,7 +9058,8 @@ const STORY = {
         "en": "Wet sheet: custody release",
         "ru": "Мокрый лист: выдача из хранения",
         "es": "Hoja mojada: liberación de custodia",
-        "pt": "Folha molhada: liberação de custódia"
+        "pt": "Folha molhada: liberação de custódia",
+        "it": "Foglio bagnato: svincolo della custodia"
       },
       "body": {
         "en": [
@@ -7955,6 +9112,18 @@ const STORY = {
           "Data, a lápis: o dia do primeiro movimento no endereço Native de MOAGEM.",
           "",
           "Arquivado: ent. 0413/T"
+        ],
+        "it": [
+          "Il registro di una stazione di terra. Un esperto di balistica ha fatto i conti a margine del tabulato.",
+          "",
+          "SVINCOLO DELLA CUSTODIA. La chiave viene riportata a terra su richiesta del titolare.",
+          "Richiesta inviata. Confermata due secondi e mezzo dopo. Nessuna obiezione è sopravvissuta al ritardo.",
+          "Nessuna pretesa verso il custode. Nessuna assicurazione è coinvolta.",
+          "Titolare: socio della Caja Mutual del Puerto, libro, p. 21:7.",
+          "A margine: le pagine prima di questa, per sedici, più la riga. Qui si calcola tutto.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di CHURN.",
+          "",
+          "Archiviato: ent. 0413/T"
         ]
       },
       "act": 2
@@ -7966,7 +9135,8 @@ const STORY = {
         "en": "Unsigned note",
         "ru": "Записка без подписи",
         "es": "Nota sin firma",
-        "pt": "Bilhete sem assinatura"
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
       },
       "body": {
         "en": [
@@ -8002,6 +9172,13 @@ const STORY = {
           "a carteira 6 também não: 287, 1761, 706, 562.",
           "quem escolheu as primeiras gostava de números.",
           "outra pessoa escolheu a quinta frase e a sexta."
+        ],
+        "it": [
+          "minuscole. nessuna firma.",
+          "",
+          "book ti dà il numero di qualsiasi parola. nel wallet 3 i numeri seguono una regola: 5, 9, 17, 33, 65, 129.",
+          "il wallet 5 non ha regola: 1269, 536, 811, 686. nemmeno il wallet 6: 287, 1761, 706, 562.",
+          "chi ha scelto i primi amava i numeri. la quinta frase e la sesta le ha scelte qualcun altro."
         ]
       },
       "act": 2
@@ -8013,7 +9190,8 @@ const STORY = {
         "en": "Courier's expense sheet",
         "ru": "Расходный лист посыльного",
         "es": "Planilla de gastos del cadete",
-        "pt": "Folha de despesas do mensageiro"
+        "pt": "Folha de despesas do mensageiro",
+        "it": "Nota spese del fattorino"
       },
       "body": {
         "en": [
@@ -8048,6 +9226,14 @@ const STORY = {
           "Item: um leiloeiro, do pátio até o furgão, Quintana. Quarenta metros, água no joelho.",
           "Sapatos: transportados à parte.",
           "Cobrança: nenhuma. Aposta liquidada."
+        ],
+        "it": [
+          "L. Funes. Nemmeno questa l'ha chiesta nessuno.",
+          "",
+          "Voce: un fascio di carte, bagnato, da Reconquista alla tua scrivania. Tariffa: normale.",
+          "Voce: un banditore, dal cortile al furgone, Quintana. Quaranta metri, acqua al ginocchio.",
+          "Scarpe: portate a parte.",
+          "Tariffa: nessuna. Scommessa saldata."
         ]
       },
       "act": 2
@@ -8059,7 +9245,8 @@ const STORY = {
         "en": "Lot 40: statutes of the Caja",
         "ru": "Лот 40: устав Caja",
         "es": "Lote 40: estatutos de la Caja",
-        "pt": "Lote 40: estatuto da Caja"
+        "pt": "Lote 40: estatuto da Caja",
+        "it": "Lotto 40: statuto della Caja"
       },
       "body": {
         "en": [
@@ -8113,6 +9300,19 @@ const STORY = {
           "",
           "Margem, em letra floreada: 'Uma tontina. Instrumento muito antigo. O último vivo ganha.",
           "Já vendi coisa pior. Não muitas vezes.'"
+        ],
+        "it": [
+          "Un volume, con macchie d'umidità. Tre acquirenti lo hanno letto e rimandato indietro.",
+          "",
+          "STATUTO DELLA CAJA MUTUAL DEL PUERTO. Un libro di 128 pagine, 16 righe per pagina.",
+          "Art. 3. Ogni socio versa finché è in vita. Nessun socio preleva prima della ripartizione.",
+          "Art. 7. La quota del socio che muore o rinuncia non passa ai suoi eredi.",
+          "Passa in parti uguali ai soci ancora in vita.",
+          "Art. 8. Un socio è in vita finché non è certificato il contrario.",
+          "Art. 11. Quando nel libro resta una sola riga, quella riga prende tutto.",
+          "",
+          "A margine, con gli svolazzi: 'Una tontina. Strumento antichissimo. L'ultimo vivo vince.",
+          "Ho venduto di peggio. Non spesso.'"
         ]
       },
       "act": 2
@@ -8124,7 +9324,8 @@ const STORY = {
         "en": "Carbon of page 128",
         "ru": "Копирка страницы 128",
         "es": "Carbónico de la página 128",
-        "pt": "Carbono da página 128"
+        "pt": "Carbono da página 128",
+        "it": "Copia carbone della pagina 128"
       },
       "body": {
         "en": [
@@ -8166,6 +9367,16 @@ const STORY = {
           "Linha 16: nada. Não está em branco por acaso. Pautada e vazia.",
           "",
           "O seu exemplar do livro tem um nome nessa linha."
+        ],
+        "it": [
+          "Copia carbone dell'ultima pagina del libro. C'è sopra il cerchio di una tazza di tè.",
+          "",
+          "In alto a matita, nello stampatello di un guardiano: PRESA A MEZZANOTTE PER I REVISORI.",
+          "Riga 6: Funes, Abel. Guardiano notturno.",
+          "Righe da 7 a 15: ci sono tutte, tutte nello stesso blu-nero stanco.",
+          "Riga 16: niente. Non bianca per caso. Rigata, e vuota.",
+          "",
+          "La tua copia del libro ha un nome su quella riga."
         ]
       },
       "act": 2
@@ -8177,7 +9388,8 @@ const STORY = {
         "en": "Pumping log, Reconquista",
         "ru": "Журнал откачки, Реконкиста",
         "es": "Parte de bombeo, Reconquista",
-        "pt": "Registro de bombeamento, Reconquista"
+        "pt": "Registro de bombeamento, Reconquista",
+        "it": "Registro di pompaggio, Reconquista"
       },
       "body": {
         "en": [
@@ -8219,6 +9431,16 @@ const STORY = {
           "Porão do outro lado da viela, mesma equipe, mesma hora: 0,30 m.",
           "Bombeado: onze horas. Sedimento: leve. Papel: nenhum recuperável, salvo o listado.",
           "Observação do encarregado: nenhuma."
+        ],
+        "it": [
+          "Foglio della ditta, tenuto a penna biro, preciso al centimetro.",
+          "",
+          "Il nostro scantinato, prima lettura: 2,40 m.",
+          "Edificio a nord, stessa squadra, stessa ora: 0,30 m.",
+          "Edificio a sud, stessa squadra, stessa ora: 0,35 m.",
+          "Scantinato oltre il vicolo, stessa squadra, stessa ora: 0,30 m.",
+          "Pompaggio: undici ore. Sedimenti: scarsi. Carta: nessuna recuperabile, salvo quella in elenco.",
+          "Osservazioni del caposquadra: nessuna."
         ]
       },
       "act": 2
@@ -8230,7 +9452,8 @@ const STORY = {
         "en": "Copied off a door, Dársena Sur",
         "ru": "Списано с двери, Дарсена-Сур",
         "es": "Copiado de una puerta, Dársena Sur",
-        "pt": "Copiado de uma porta, Dársena Sur"
+        "pt": "Copiado de uma porta, Dársena Sur",
+        "it": "Copiato da una porta, Dársena Sur"
       },
       "body": {
         "en": [
@@ -8268,6 +9491,15 @@ const STORY = {
           "Farmácia a duas ruas dali: um recibo em nome de R. Olmos, este mês, pago em moedas.",
           "Vizinho: 'Morto? Ele consertou meu joelho no inverno. Não conta pra ele que eu falei.'",
           "Bati dez minutos. Ninguém veio. Dava pra sentir a chaleira quente pela parede."
+        ],
+        "it": [
+          "Scrittura di Lalo, sul retro di un biglietto dell'autobus. Ha disegnato la porta, male.",
+          "",
+          "Biglietto sulla porta: 'R. Olmos. Visite sospese. Torno quando torno.'",
+          "Cassetta della posta: vuota. Qualcuno la svuota.",
+          "Farmacia a due strade da lì: uno scontrino a nome R. Olmos, di questo mese, pagato in monete.",
+          "La vicina: 'Morto? Quest'inverno mi ha rimesso a posto il ginocchio. Non gli dica che gliel'ho detto.'",
+          "Ho bussato per dieci minuti. Non è venuto nessuno. Il bollitore, dentro, era caldo attraverso il muro."
         ]
       },
       "act": 2
@@ -8279,7 +9511,8 @@ const STORY = {
         "en": "Page of the incoming register",
         "ru": "Страница журнала входящих",
         "es": "Página del registro de entradas",
-        "pt": "Página do livro de entradas"
+        "pt": "Página do livro de entradas",
+        "it": "Pagina del registro delle entrate"
       },
       "body": {
         "en": [
@@ -8318,6 +9551,15 @@ const STORY = {
           "O resultado não afeta a guarda. Todas as apresentações são guardadas, com suas linhas,",
           "sob os nomes que mencionam, para consulta pelas partes interessadas.",
           "As partes interessadas não são listadas."
+        ],
+        "it": [
+          "Una pagina, asciutta, timbrata. La cosa più ordinata che tu abbia visto questo mese.",
+          "",
+          "Ogni pratica riceve un numero d'entrata al momento della consegna.",
+          "Esito: ACCETTATA o RESPINTA, annotato nella colonna di destra.",
+          "L'esito non incide sulla conservazione. Tutte le pratiche vengono conservate, con le loro righe,",
+          "sotto i nomi che menzionano, a disposizione delle parti interessate.",
+          "Le parti interessate non sono elencate."
         ]
       },
       "act": 2
@@ -8330,13 +9572,15 @@ const STORY = {
         "en": "stevedore, founding member",
         "ru": "стивидор, член-основатель",
         "es": "estibador, socio fundador",
-        "pt": "estivador, sócio fundador"
+        "pt": "estivador, sócio fundador",
+        "it": "scaricatore di porto, socio fondatore"
       },
       "note": {
         "en": "Died 1998.",
         "ru": "Умер в 1998 году.",
         "es": "Murió en 1998.",
-        "pt": "Morreu em 1998."
+        "pt": "Morreu em 1998.",
+        "it": "Morto nel 1998."
       }
     },
     "4": {
@@ -8345,13 +9589,15 @@ const STORY = {
         "en": "cashier",
         "ru": "кассир",
         "es": "cajera",
-        "pt": "caixa"
+        "pt": "caixa",
+        "it": "cassiera"
       },
       "note": {
         "en": "Left the Caja in 1999, share paid out.",
         "ru": "Вышла из Caja в 1999 году, доля выплачена.",
         "es": "Se fue de la Caja en 1999, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1999, cota paga."
+        "pt": "Saiu da Caja em 1999, cota paga.",
+        "it": "Uscita dalla Caja nel 1999, quota liquidata."
       }
     },
     "5": {
@@ -8360,13 +9606,15 @@ const STORY = {
         "en": "engine driver",
         "ru": "машинист",
         "es": "maquinista",
-        "pt": "maquinista"
+        "pt": "maquinista",
+        "it": "macchinista"
       },
       "note": {
         "en": "Died 2011.",
         "ru": "Умер в 2011 году.",
         "es": "Murió en 2011.",
-        "pt": "Morreu em 2011."
+        "pt": "Morreu em 2011.",
+        "it": "Morto nel 2011."
       }
     },
     "9": {
@@ -8375,13 +9623,15 @@ const STORY = {
         "en": "seamstress, sail loft",
         "ru": "швея, парусная мастерская",
         "es": "costurera, taller de velas",
-        "pt": "costureira, velaria"
+        "pt": "costureira, velaria",
+        "it": "cucitrice, veleria"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "17": {
@@ -8390,13 +9640,15 @@ const STORY = {
         "en": "ship's carpenter",
         "ru": "судовой плотник",
         "es": "carpintero de ribera",
-        "pt": "carpinteiro naval"
+        "pt": "carpinteiro naval",
+        "it": "maestro d'ascia"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "33": {
@@ -8405,13 +9657,15 @@ const STORY = {
         "en": "the board's legal clerk",
         "ru": "юрист правления",
         "es": "auxiliar legal de la comisión directiva",
-        "pt": "escrevente jurídica da diretoria"
+        "pt": "escrevente jurídica da diretoria",
+        "it": "addetta legale del consiglio"
       },
       "note": {
         "en": "Left the Caja in 2000.",
         "ru": "Вышла из Caja в 2000 году.",
         "es": "Se fue de la Caja en 2000.",
-        "pt": "Saiu da Caja em 2000."
+        "pt": "Saiu da Caja em 2000.",
+        "it": "Uscita dalla Caja nel 2000."
       }
     },
     "65": {
@@ -8420,13 +9674,15 @@ const STORY = {
         "en": "tally clerk",
         "ru": "счётчик грузов",
         "es": "apuntador",
-        "pt": "conferente de carga"
+        "pt": "conferente de carga",
+        "it": "spuntatore di carico"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "129": {
@@ -8435,13 +9691,15 @@ const STORY = {
         "en": "tugboat hand",
         "ru": "матрос на буксире",
         "es": "marinero de remolcador",
-        "pt": "marinheiro de rebocador"
+        "pt": "marinheiro de rebocador",
+        "it": "marinaio di rimorchiatore"
       },
       "note": {
         "en": "Died 2019.",
         "ru": "Умер в 2019 году.",
         "es": "Murió en 2019.",
-        "pt": "Morreu em 2019."
+        "pt": "Morreu em 2019.",
+        "it": "Morto nel 2019."
       }
     },
     "258": {
@@ -8450,13 +9708,15 @@ const STORY = {
         "en": "crane operator",
         "ru": "крановщица",
         "es": "guinchera",
-        "pt": "operadora de guindaste"
+        "pt": "operadora de guindaste",
+        "it": "gruista"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "515": {
@@ -8465,13 +9725,15 @@ const STORY = {
         "en": "port medic",
         "ru": "портовый фельдшер",
         "es": "médico del puerto",
-        "pt": "médico do porto"
+        "pt": "médico do porto",
+        "it": "infermiere del porto"
       },
       "note": {
         "en": "Contributions stop in 2001. Pencilled later: seen alive, Dársena Sur, 2024.",
         "ru": "Взносы обрываются в 2001 году. Позже карандашом: видели живым, Дарсена-Сур, 2024.",
         "es": "Los aportes se cortan en 2001. A lápiz, más tarde: visto vivo, Dársena Sur, 2024.",
-        "pt": "Contribuições param em 2001. Depois, a lápis: visto vivo, Dársena Sur, 2024."
+        "pt": "Contribuições param em 2001. Depois, a lápis: visto vivo, Dársena Sur, 2024.",
+        "it": "I versamenti si fermano nel 2001. Aggiunto a matita: visto vivo, Dársena Sur, 2024."
       }
     },
     "1020": {
@@ -8480,13 +9742,15 @@ const STORY = {
         "en": "secretary to the board",
         "ru": "секретарь правления",
         "es": "secretario de la comisión directiva",
-        "pt": "secretário da diretoria"
+        "pt": "secretário da diretoria",
+        "it": "segretario del consiglio"
       },
       "note": {
         "en": "Died 2015.",
         "ru": "Умер в 2015 году.",
         "es": "Murió en 2015.",
-        "pt": "Morreu em 2015."
+        "pt": "Morreu em 2015.",
+        "it": "Morto nel 2015."
       }
     },
     "1029": {
@@ -8494,14 +9758,16 @@ const STORY = {
       "trade": {
         "en": "port postwoman",
         "ru": "почтальон порта",
-        "es": "cartera del puerto",
-        "pt": "carteira do correio do porto"
+        "es": "billetera del puerto",
+        "pt": "carteira do correio do porto",
+        "it": "postina del porto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1534": {
@@ -8510,13 +9776,15 @@ const STORY = {
         "en": "dock cook",
         "ru": "повар в доках",
         "es": "cocinero del muelle",
-        "pt": "cozinheiro das docas"
+        "pt": "cozinheiro das docas",
+        "it": "cuoco di banchina"
       },
       "note": {
         "en": "Died 2008.",
         "ru": "Умер в 2008 году.",
         "es": "Murió en 2008.",
-        "pt": "Morreu em 2008."
+        "pt": "Morreu em 2008.",
+        "it": "Morto nel 2008."
       }
     },
     "1791": {
@@ -8525,13 +9793,15 @@ const STORY = {
         "en": "treasurer",
         "ru": "казначей",
         "es": "tesorero",
-        "pt": "tesoureiro"
+        "pt": "tesoureiro",
+        "it": "tesoriere"
       },
       "note": {
         "en": "Died December 2001, in the port. Remarks struck out.",
         "ru": "Умер в декабре 2001 года, в порту. Примечания вымараны.",
         "es": "Murió en diciembre de 2001, en el puerto. Observaciones tachadas.",
-        "pt": "Morreu em dezembro de 2001, no porto. Observações riscadas."
+        "pt": "Morreu em dezembro de 2001, no porto. Observações riscadas.",
+        "it": "Morto nel dicembre 2001, nel porto. Osservazioni cancellate."
       }
     },
     "1920": {
@@ -8540,13 +9810,15 @@ const STORY = {
         "en": "net mender",
         "ru": "починка сетей",
         "es": "remendadora de redes",
-        "pt": "remendeira de redes"
+        "pt": "remendeira de redes",
+        "it": "rammendatrice di reti"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1984": {
@@ -8555,13 +9827,15 @@ const STORY = {
         "en": "diver",
         "ru": "водолаз",
         "es": "buzo",
-        "pt": "mergulhador"
+        "pt": "mergulhador",
+        "it": "palombaro"
       },
       "note": {
         "en": "Died 2003.",
         "ru": "Умер в 2003 году.",
         "es": "Murió en 2003.",
-        "pt": "Morreu em 2003."
+        "pt": "Morreu em 2003.",
+        "it": "Morto nel 2003."
       }
     },
     "2016": {
@@ -8570,13 +9844,15 @@ const STORY = {
         "en": "harbour pilot",
         "ru": "портовый лоцман",
         "es": "práctico del puerto",
-        "pt": "prático do porto"
+        "pt": "prático do porto",
+        "it": "pilota del porto"
       },
       "note": {
         "en": "Left the Caja in 1997.",
         "ru": "Вышел из Caja в 1997 году.",
         "es": "Se fue de la Caja en 1997.",
-        "pt": "Saiu da Caja em 1997."
+        "pt": "Saiu da Caja em 1997.",
+        "it": "Uscito dalla Caja nel 1997."
       }
     },
     "2032": {
@@ -8585,13 +9861,15 @@ const STORY = {
         "en": "warehouse keeper",
         "ru": "кладовщица",
         "es": "encargada de depósito",
-        "pt": "almoxarife"
+        "pt": "almoxarife",
+        "it": "magazziniera"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2040": {
@@ -8600,13 +9878,15 @@ const STORY = {
         "en": "boilerman",
         "ru": "кочегар",
         "es": "foguista",
-        "pt": "foguista"
+        "pt": "foguista",
+        "it": "caldaista"
       },
       "note": {
         "en": "Died 2020.",
         "ru": "Умер в 2020 году.",
         "es": "Murió en 2020.",
-        "pt": "Morreu em 2020."
+        "pt": "Morreu em 2020.",
+        "it": "Morto nel 2020."
       }
     },
     "2041": {
@@ -8615,13 +9895,15 @@ const STORY = {
         "en": "ticket clerk, ferry",
         "ru": "кассир парома",
         "es": "boletera del ferry",
-        "pt": "bilheteira de balsa"
+        "pt": "bilheteira de balsa",
+        "it": "bigliettaia del traghetto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2038": {
@@ -8630,13 +9912,15 @@ const STORY = {
         "en": "night watchman",
         "ru": "ночной сторож",
         "es": "sereno",
-        "pt": "vigia noturno"
+        "pt": "vigia noturno",
+        "it": "guardiano notturno"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "2048": {
@@ -8645,13 +9929,15 @@ const STORY = {
         "en": "the last member entered",
         "ru": "последний член в книге",
         "es": "última socia inscripta",
-        "pt": "a última sócia inscrita"
+        "pt": "a última sócia inscrita",
+        "it": "l'ultima riga iscritta"
       },
       "note": {
         "en": "Entered in November 2001, three weeks before the end.",
         "ru": "Внесена в ноябре 2001 года, за три недели до конца.",
         "es": "Inscripta en noviembre de 2001, tres semanas antes del final.",
-        "pt": "Inscrita em novembro de 2001, três semanas antes do fim."
+        "pt": "Inscrita em novembro de 2001, três semanas antes do fim.",
+        "it": "Iscrizione del novembre 2001, tre settimane prima della fine."
       }
     },
     "56": {
@@ -8660,13 +9946,15 @@ const STORY = {
         "en": "buoy tender",
         "ru": "смотритель буёв",
         "es": "encargada de boyas",
-        "pt": "encarregada das boias"
+        "pt": "encarregada das boias",
+        "it": "addetta alle boe"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "287": {
@@ -8675,13 +9963,15 @@ const STORY = {
         "en": "ratcatcher, grain sheds",
         "ru": "крысоловка, зерновые склады",
         "es": "cazadora de ratas, galpones de granos",
-        "pt": "caçadora de ratos, silos de grãos"
+        "pt": "caçadora de ratos, silos de grãos",
+        "it": "derattizzatrice, silos del grano"
       },
       "note": {
         "en": "Contributions stop in 2001. Claimed eleven cats as dependants. Allowed four.",
         "ru": "Взносы обрываются в 2001 году. Заявила иждивенцами одиннадцать кошек. Признали четырёх.",
         "es": "Los aportes se cortan en 2001. Declaró once gatos a cargo. Le aceptaron cuatro.",
-        "pt": "Contribuições param em 2001. Declarou onze gatos como dependentes. Aceitaram quatro."
+        "pt": "Contribuições param em 2001. Declarou onze gatos como dependentes. Aceitaram quatro.",
+        "it": "I versamenti si fermano nel 2001. Dichiarò undici gatti a carico. Gliene riconobbero quattro."
       }
     },
     "327": {
@@ -8690,13 +9980,15 @@ const STORY = {
         "en": "left-luggage keeper, Retiro",
         "ru": "хранительница камеры, Ретиро",
         "es": "encargada de guardaequipajes, Retiro",
-        "pt": "encarregada do guarda-volumes, Retiro"
+        "pt": "encarregada do guarda-volumes, Retiro",
+        "it": "custode del deposito bagagli, Retiro"
       },
       "note": {
         "en": "Contributions stop in 2001. Forty years of other people's keys. Not one lost.",
         "ru": "Взносы обрываются в 2001 году. Сорок лет чужих ключей. Ни один не потерян.",
         "es": "Los aportes se cortan en 2001. Cuarenta años de llaves ajenas. Ni una perdida.",
-        "pt": "Contribuições param em 2001. Quarenta anos de chaves alheias. Nenhuma perdida."
+        "pt": "Contribuições param em 2001. Quarenta anos de chaves alheias. Nenhuma perdida.",
+        "it": "I versamenti si fermano nel 2001. Quarant'anni di chiavi altrui. Mai persa una."
       }
     },
     "422": {
@@ -8705,13 +9997,15 @@ const STORY = {
         "en": "ferry purser",
         "ru": "судовой казначей, паром",
         "es": "comisario de a bordo, ferry",
-        "pt": "comissário de balsa"
+        "pt": "comissário de balsa",
+        "it": "commissario di bordo, traghetto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "434": {
@@ -8720,13 +10014,15 @@ const STORY = {
         "en": "stage hand, seamen's club",
         "ru": "рабочая сцены, клуб моряков",
         "es": "tramoyista, club de marineros",
-        "pt": "contrarregra, clube dos marítimos"
+        "pt": "contrarregra, clube dos marítimos",
+        "it": "macchinista di scena, circolo dei marinai"
       },
       "note": {
         "en": "Left the Caja in 1996, share paid out.",
         "ru": "Вышла из Caja в 1996 году, доля выплачена.",
         "es": "Se fue de la Caja en 1996, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1996, cota paga."
+        "pt": "Saiu da Caja em 1996, cota paga.",
+        "it": "Uscita dalla Caja nel 1996, quota liquidata."
       }
     },
     "536": {
@@ -8735,13 +10031,15 @@ const STORY = {
         "en": "bosun",
         "ru": "боцман",
         "es": "contramaestre",
-        "pt": "contramestre"
+        "pt": "contramestre",
+        "it": "nostromo"
       },
       "note": {
         "en": "Died 2007.",
         "ru": "Умер в 2007 году.",
         "es": "Murió en 2007.",
-        "pt": "Morreu em 2007."
+        "pt": "Morreu em 2007.",
+        "it": "Morto nel 2007."
       }
     },
     "562": {
@@ -8750,13 +10048,15 @@ const STORY = {
         "en": "third-class steward",
         "ru": "стюард третьего класса",
         "es": "camarero de tercera",
-        "pt": "comissário da terceira classe"
+        "pt": "comissário da terceira classe",
+        "it": "cameriere di terza classe"
       },
       "note": {
         "en": "Died 2012.",
         "ru": "Умер в 2012 году.",
         "es": "Murió en 2012.",
-        "pt": "Morreu em 2012."
+        "pt": "Morreu em 2012.",
+        "it": "Morto nel 2012."
       }
     },
     "568": {
@@ -8765,13 +10065,15 @@ const STORY = {
         "en": "stowage clerk",
         "ru": "учётчица погрузки",
         "es": "empleada de estiba",
-        "pt": "conferente de estiva"
+        "pt": "conferente de estiva",
+        "it": "addetta allo stivaggio"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco.",
         "ru": "Взносы обрываются в 2001 году. Должна А. Фунесу в труко.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco."
       }
     },
     "571": {
@@ -8780,13 +10082,15 @@ const STORY = {
         "en": "members' delegate",
         "ru": "делегат от членов",
         "es": "delegado de los socios",
-        "pt": "delegado dos sócios"
+        "pt": "delegado dos sócios",
+        "it": "delegato dei soci"
       },
       "note": {
         "en": "Died 2009.",
         "ru": "Умер в 2009 году.",
         "es": "Murió en 2009.",
-        "pt": "Morreu em 2009."
+        "pt": "Morreu em 2009.",
+        "it": "Morto nel 2009."
       }
     },
     "686": {
@@ -8795,13 +10099,15 @@ const STORY = {
         "en": "ropewalk hand",
         "ru": "канатчица",
         "es": "obrera de cordelería",
-        "pt": "cordoeira"
+        "pt": "cordoeira",
+        "it": "operaia della corderia"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "706": {
@@ -8810,13 +10116,15 @@ const STORY = {
         "en": "signal station",
         "ru": "сигнальная станция",
         "es": "estación de señales",
-        "pt": "estação de sinais"
+        "pt": "estação de sinais",
+        "it": "stazione semaforica"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "811": {
@@ -8825,13 +10133,15 @@ const STORY = {
         "en": "grab-crane operator",
         "ru": "машинист грейфера",
         "es": "guinchero de almeja",
-        "pt": "operador de guindaste de garra"
+        "pt": "operador de guindaste de garra",
+        "it": "gruista di benna"
       },
       "note": {
         "en": "Died 2014.",
         "ru": "Умер в 2014 году.",
         "es": "Murió en 2014.",
-        "pt": "Morreu em 2014."
+        "pt": "Morreu em 2014.",
+        "it": "Morto nel 2014."
       }
     },
     "812": {
@@ -8840,13 +10150,15 @@ const STORY = {
         "en": "seamen's chaplain",
         "ru": "капеллан моряков",
         "es": "capellán de marineros",
-        "pt": "capelão dos marítimos"
+        "pt": "capelão dos marítimos",
+        "it": "cappellano dei marinai"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco. Says he will pray about it.",
         "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко. Обещает за это помолиться.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco. Dice que va a rezar por eso.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Diz que vai rezar por isso."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Diz que vai rezar por isso.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco. Dice che ci pregherà sopra."
       }
     },
     "1269": {
@@ -8855,13 +10167,15 @@ const STORY = {
         "en": "ship's radio operator",
         "ru": "судовой радист",
         "es": "radiooperadora de a bordo",
-        "pt": "radiotelegrafista de bordo"
+        "pt": "radiotelegrafista de bordo",
+        "it": "radiotelegrafista di bordo"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1287": {
@@ -8870,13 +10184,15 @@ const STORY = {
         "en": "sailmaker's mate",
         "ru": "помощник парусного мастера",
         "es": "ayudante de velero",
-        "pt": "ajudante de veleiro"
+        "pt": "ajudante de veleiro",
+        "it": "aiuto velaio"
       },
       "note": {
         "en": "Contributions stop in 2001. Owes A. Funes at truco. Offered to pay in trousers.",
         "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко. Предлагал отдать штанами.",
         "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco. Ofreció pagar en pantalones.",
-        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Ofereceu pagar em calças."
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Ofereceu pagar em calças.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco. Ha offerto di pagare in pantaloni."
       }
     },
     "1314": {
@@ -8885,13 +10201,15 @@ const STORY = {
         "en": "secretary, annual outing",
         "ru": "секретарь ежегодной прогулки",
         "es": "secretario, paseo anual",
-        "pt": "secretário do passeio anual"
+        "pt": "secretário do passeio anual",
+        "it": "segretario, gita annuale"
       },
       "note": {
         "en": "Outing cancelled 1989. Contributions stop in 2001. Still holds the float.",
         "ru": "Прогулка отменена в 1989 году. Взносы обрываются в 2001 году. Касса до сих пор у него.",
         "es": "Paseo suspendido en 1989. Los aportes se cortan en 2001. Todavía tiene la caja chica.",
-        "pt": "Passeio cancelado em 1989. Contribuições param em 2001. Ainda está com o caixa."
+        "pt": "Passeio cancelado em 1989. Contribuições param em 2001. Ainda está com o caixa.",
+        "it": "Gita annullata nel 1989. I versamenti si fermano nel 2001. Ha ancora il fondo cassa."
       }
     },
     "1386": {
@@ -8900,13 +10218,15 @@ const STORY = {
         "en": "canteen cook",
         "ru": "повар в столовой",
         "es": "cocinera de cantina",
-        "pt": "cozinheira da cantina"
+        "pt": "cozinheira da cantina",
+        "it": "cuoca della mensa"
       },
       "note": {
         "en": "Died 2017. The board minuted her flan twice.",
         "ru": "Умерла в 2017 году. Её флан дважды внесён в протокол правления.",
         "es": "Murió en 2017. La comisión dejó constancia de su flan dos veces.",
-        "pt": "Morreu em 2017. A diretoria lançou o flan dela em ata duas vezes."
+        "pt": "Morreu em 2017. A diretoria lançou o flan dela em ata duas vezes.",
+        "it": "Morta nel 2017. Il consiglio mise a verbale il suo flan due volte."
       }
     },
     "1464": {
@@ -8915,13 +10235,15 @@ const STORY = {
         "en": "copy typist, harbour office",
         "ru": "машинистка, портовая контора",
         "es": "dactilógrafa, oficina del puerto",
-        "pt": "datilógrafa, capitania do porto"
+        "pt": "datilógrafa, capitania do porto",
+        "it": "dattilografa, ufficio del porto"
       },
       "note": {
         "en": "Left the Caja in 2000, share paid out.",
         "ru": "Вышла из Caja в 2000 году, доля выплачена.",
         "es": "Se fue de la Caja en 2000, con la parte cobrada.",
-        "pt": "Saiu da Caja em 2000, cota paga."
+        "pt": "Saiu da Caja em 2000, cota paga.",
+        "it": "Uscita dalla Caja nel 2000, quota liquidata."
       }
     },
     "1673": {
@@ -8930,13 +10252,15 @@ const STORY = {
         "en": "tug engineer",
         "ru": "механик на буксире",
         "es": "maquinista de remolcador",
-        "pt": "maquinista de rebocador"
+        "pt": "maquinista de rebocador",
+        "it": "motorista di rimorchiatore"
       },
       "note": {
         "en": "Died 2006.",
         "ru": "Умер в 2006 году.",
         "es": "Murió en 2006.",
-        "pt": "Morreu em 2006."
+        "pt": "Morreu em 2006.",
+        "it": "Morto nel 2006."
       }
     },
     "1696": {
@@ -8945,13 +10269,15 @@ const STORY = {
         "en": "groundsman, port workers' club",
         "ru": "смотритель поля, клуб портовых",
         "es": "cuidador de cancha, club portuario",
-        "pt": "zelador do campo, clube dos portuários"
+        "pt": "zelador do campo, clube dos portuários",
+        "it": "custode del campo, circolo dei portuali"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1761": {
@@ -8960,13 +10286,15 @@ const STORY = {
         "en": "crane signalman",
         "ru": "сигнальщик при кране",
         "es": "señalero de grúa",
-        "pt": "sinaleiro de guindaste"
+        "pt": "sinaleiro de guindaste",
+        "it": "segnalatore di gru"
       },
       "note": {
         "en": "Left the Caja in 1998, share paid out.",
         "ru": "Вышел из Caja в 1998 году, доля выплачена.",
         "es": "Se fue de la Caja en 1998, con la parte cobrada.",
-        "pt": "Saiu da Caja em 1998, cota paga."
+        "pt": "Saiu da Caja em 1998, cota paga.",
+        "it": "Uscito dalla Caja nel 1998, quota liquidata."
       }
     },
     "1849": {
@@ -8975,13 +10303,15 @@ const STORY = {
         "en": "port railway shunter",
         "ru": "сцепщик портовой дороги",
         "es": "cambista del ferrocarril del puerto",
-        "pt": "manobreiro da ferrovia do porto"
+        "pt": "manobreiro da ferrovia do porto",
+        "it": "manovratore, ferrovia del porto"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     },
     "1901": {
@@ -8990,13 +10320,15 @@ const STORY = {
         "en": "hull sign painter",
         "ru": "художница по бортам",
         "es": "rotulista de cascos",
-        "pt": "pintora de cascos"
+        "pt": "pintora de cascos",
+        "it": "pittrice di scritte sugli scafi"
       },
       "note": {
         "en": "Contributions stop in 2001.",
         "ru": "Взносы обрываются в 2001 году.",
         "es": "Los aportes se cortan en 2001.",
-        "pt": "Contribuições param em 2001."
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
       }
     }
   },
@@ -9005,505 +10337,589 @@ const STORY = {
       "en": "Type CASES to see the desk, OPEN 1 to start, HELP for every command.",
       "ru": "CASES покажет дела, OPEN 1 начнёт первое, HELP выведет все команды.",
       "es": "CASES muestra los casos, OPEN 1 empieza el primero, HELP lista todos los comandos.",
-      "pt": "CASES mostra os casos, OPEN 1 começa o primeiro, HELP lista todos os comandos."
+      "pt": "CASES mostra os casos, OPEN 1 começa o primeiro, HELP lista todos os comandos.",
+      "it": "Scrivi CASES per vedere la scrivania, OPEN 1 per cominciare, HELP per tutti i comandi."
     },
     "filing": {
       "en": "OPINION No. {n} · BLOCK {height} · OPERATOR {operator}",
       "ru": "ЗАКЛЮЧЕНИЕ № {n} · БЛОК {height} · ОПЕРАТОР {operator}",
       "es": "DICTAMEN N.º {n} · BLOQUE {height} · OPERADOR {operator}",
-      "pt": "PARECER N.º {n} · BLOCO {height} · OPERADOR {operator}"
+      "pt": "PARECER N.º {n} · BLOCO {height} · OPERADOR {operator}",
+      "it": "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}"
     },
     "filedBy": {
       "en": "Filed: in. {n}/T",
       "ru": "Подшито: вх. {n}/Т",
       "es": "Archivado: ent. {n}/T",
-      "pt": "Arquivado: ent. {n}/T"
+      "pt": "Arquivado: ent. {n}/T",
+      "it": "Archiviato: ent. {n}/T"
     },
     "newPaper": {
       "en": "NEW IN YOUR FOLDER: {title}. RUN PAPERS.",
       "ru": "В ПАПКЕ НОВОЕ: {title}. КОМАНДА PAPERS.",
-      "es": "NUEVO EN TU CARPETA: {title}. USA PAPERS.",
-      "pt": "NOVO NA SUA PASTA: {title}. USE PAPERS."
+      "es": "NUEVO EN TU CARPETA: {title}. USÁ PAPERS.",
+      "pt": "NOVO NA SUA PASTA: {title}. USE PAPERS.",
+      "it": "NUOVO NELLA TUA CARTELLA: {title}. ESEGUI PAPERS."
     },
     "papersTitle": {
       "en": "YOUR FOLDER",
       "ru": "ВАША ПАПКА",
       "es": "TU CARPETA",
-      "pt": "SUA PASTA"
+      "pt": "SUA PASTA",
+      "it": "LA TUA CARTELLA"
     },
     "papersEmpty": {
       "en": "THE FOLDER IS EMPTY. CLOSE A CASE.",
       "ru": "ПАПКА ПУСТА. ЗАКРОЙТЕ ДЕЛО.",
-      "es": "LA CARPETA ESTÁ VACÍA. CIERRA UN CASO.",
-      "pt": "A PASTA ESTÁ VAZIA. FECHE UM CASO."
+      "es": "LA CARPETA ESTÁ VACÍA. CERRÁ UN CASO.",
+      "pt": "A PASTA ESTÁ VAZIA. FECHE UM CASO.",
+      "it": "LA CARTELLA È VUOTA. CHIUDI UN CASO."
     },
     "papersUsage": {
       "en": "PAPERS <n> READS ONE. PAPERS NEW READS WHATEVER YOU HAVE NOT SEEN. * MARKS UNREAD.",
       "ru": "PAPERS <n> ОТКРОЕТ ЛИСТ. PAPERS NEW ОТКРОЕТ ВСЁ НЕПРОЧИТАННОЕ. * ОТМЕЧАЕТ НОВЫЕ.",
       "es": "PAPERS <n> ABRE UNO. PAPERS NEW ABRE LO NO LEÍDO. * MARCA LOS NUEVOS.",
-      "pt": "PAPERS <n> ABRE UM. PAPERS NEW ABRE O NÃO LIDO. * MARCA OS NOVOS."
+      "pt": "PAPERS <n> ABRE UM. PAPERS NEW ABRE O NÃO LIDO. * MARCA OS NOVOS.",
+      "it": "PAPERS <n> NE LEGGE UNO. PAPERS NEW LEGGE TUTTO CIÒ CHE NON HAI VISTO. * SEGNA I NON LETTI."
     },
     "paperMissing": {
       "en": "NO PAPER {n} IN THE FOLDER.",
       "ru": "В ПАПКЕ НЕТ ЛИСТА {n}.",
       "es": "NO HAY PAPEL {n} EN LA CARPETA.",
-      "pt": "NÃO HÁ PAPEL {n} NA PASTA."
+      "pt": "NÃO HÁ PAPEL {n} NA PASTA.",
+      "it": "NESSUN FOGLIO {n} NELLA CARTELLA."
     },
     "bookUsage": {
       "en": "USAGE: BOOK <number> | <page>:<line> | <word>",
       "ru": "ФОРМАТ: BOOK <номер> | <страница>:<строка> | <слово>",
       "es": "USO: BOOK <número> | <página>:<línea> | <palabra>",
-      "pt": "USO: BOOK <número> | <página>:<linha> | <palavra>"
+      "pt": "USO: BOOK <número> | <página>:<linha> | <palavra>",
+      "it": "USO: BOOK <numero> | <pagina>:<riga> | <parola>"
     },
     "bookMissing": {
       "en": "THE BOOK HAS NO SUCH LINE: {query}",
       "ru": "В КНИГЕ НЕТ ТАКОЙ СТРОКИ: {query}",
       "es": "EL LIBRO NO TIENE ESA LÍNEA: {query}",
-      "pt": "O LIVRO NÃO TEM ESSA LINHA: {query}"
+      "pt": "O LIVRO NÃO TEM ESSA LINHA: {query}",
+      "it": "IL LIBRO NON HA QUESTA RIGA: {query}"
     },
     "bookFlooded": {
       "en": "The page got wet. This line cannot be read.",
       "ru": "Страница намокла. Эту строку не прочитать.",
       "es": "La página se mojó. Esta línea no se puede leer.",
-      "pt": "A página molhou. Esta linha não pode ser lida."
+      "pt": "A página molhou. Esta linha não pode ser lida.",
+      "it": "La pagina si è bagnata. Questa riga non si legge."
     },
     "bookLabel": {
       "en": "CAJA MUTUAL DEL PUERTO · MEMBER {number} · p. {page}:{line} · {word}",
       "ru": "CAJA MUTUAL DEL PUERTO · ЧЛЕН {number} · стр. {page}:{line} · {word}",
       "es": "CAJA MUTUAL DEL PUERTO · SOCIO {number} · p. {page}:{line} · {word}",
-      "pt": "CAJA MUTUAL DEL PUERTO · SÓCIO {number} · p. {page}:{line} · {word}"
+      "pt": "CAJA MUTUAL DEL PUERTO · SÓCIO {number} · p. {page}:{line} · {word}",
+      "it": "CAJA MUTUAL DEL PUERTO · SOCIO {number} · p. {page}:{line} · {word}"
     },
     "actaTitle": {
       "en": "THE ACTA // WHO ORDERED WHAT, IN WHOSE NAME, AND WHEN",
       "ru": "АКТ // КТО ЧТО ЗАКАЗАЛ, НА ЧЬЁ ИМЯ И КОГДА",
       "es": "EL ACTA // QUIÉN ENCARGÓ QUÉ, A NOMBRE DE QUIÉN Y CUÁNDO",
-      "pt": "A ATA // QUEM ENCOMENDOU O QUÊ, EM NOME DE QUEM E QUANDO"
+      "pt": "A ATA // QUEM ENCOMENDOU O QUÊ, EM NOME DE QUEM E QUANDO",
+      "it": "L'ACTA // CHI HA ORDINATO COSA, A NOME DI CHI, E QUANDO"
     },
     "actaRowOpen": {
       "en": "not written",
       "ru": "не заполнено",
       "es": "sin escribir",
-      "pt": "não escrito"
+      "pt": "não escrito",
+      "it": "non scritta"
     },
     "actaUsage": {
       "en": "ACTA <wallet> <client> <form> <member: number, page:line or word> <year> · ACTA FILE · ACTA HINT",
       "ru": "ACTA <кошелёк> <заказчик> <форма> <член: номер, стр:строка или слово> <год> · ACTA FILE · ACTA HINT",
-      "es": "ACTA <cartera> <cliente> <forma> <socio: número, pág:línea o palabra> <año> · ACTA FILE · ACTA HINT",
-      "pt": "ACTA <carteira> <cliente> <forma> <sócio: número, pág:linha ou palavra> <ano> · ACTA FILE · ACTA HINT"
+      "es": "ACTA <billetera> <cliente> <forma> <socio: número, pág:línea o palabra> <año> · ACTA FILE · ACTA HINT",
+      "pt": "ACTA <carteira> <cliente> <forma> <sócio: número, pág:linha ou palavra> <ano> · ACTA FILE · ACTA HINT",
+      "it": "ACTA <wallet> <cliente> <modulo> <socio: numero, pagina:riga o parola> <anno> · ACTA FILE · ACTA HINT"
     },
     "actaForms": {
       "en": "FORMS: {forms}",
       "ru": "ФОРМЫ: {forms}",
       "es": "FORMAS: {forms}",
-      "pt": "FORMAS: {forms}"
+      "pt": "FORMAS: {forms}",
+      "it": "MODULI: {forms}"
     },
     "actaDebt": {
       "en": "FAVOURS OWED: {debt}. THE THIRD COMES DUE: A WORD GOES MISSING FROM EVERY PAPER YOU HOLD, UNTIL THE COURIER BRINGS CLEAN COPIES.",
       "ru": "ДОЛГ ЗА ПОДСКАЗКИ: {debt}. ТРЕТИЙ ДОЛГ ПРИДЁТСЯ ОПЛАТИТЬ: ИЗ КАЖДОГО ВАШЕГО ЛИСТА ПРОПАДЁТ СЛОВО, ПОКА ПОСЫЛЬНЫЙ НЕ ПРИВЕЗЁТ ЧИСТЫЕ КОПИИ.",
       "es": "FAVORES DEBIDOS: {debt}. EL TERCERO SE COBRA: FALTARÁ UNA PALABRA EN CADA PAPEL, HASTA QUE EL CADETE TRAIGA COPIAS LIMPIAS.",
-      "pt": "FAVORES DEVIDOS: {debt}. O TERCEIRO É COBRADO: FALTARÁ UMA PALAVRA EM CADA PAPEL, ATÉ O MENSAGEIRO TRAZER CÓPIAS LIMPAS."
+      "pt": "FAVORES DEVIDOS: {debt}. O TERCEIRO É COBRADO: FALTARÁ UMA PALAVRA EM CADA PAPEL, ATÉ O MENSAGEIRO TRAZER CÓPIAS LIMPAS.",
+      "it": "FAVORI DOVUTI: {debt}. AL TERZO SI PAGA: DA OGNI FOGLIO CHE HAI SPARISCE UNA PAROLA, FINCHÉ IL FATTORINO NON PORTA COPIE PULITE."
     },
     "actaSaved": {
       "en": "ROW {wallet} WRITTEN, NOT CHECKED. ACTA FILE WHEN ALL ROWS ARE DONE.",
       "ru": "СТРОКА {wallet} ЗАПИСАНА, НО НЕ ПРОВЕРЕНА. КОГДА ГОТОВЫ ВСЕ СТРОКИ: ACTA FILE.",
       "es": "FILA {wallet} ESCRITA, SIN COMPROBAR. ACTA FILE CUANDO ESTÉN TODAS.",
-      "pt": "LINHA {wallet} ESCRITA, SEM VERIFICAR. ACTA FILE QUANDO TODAS ESTIVEREM PRONTAS."
+      "pt": "LINHA {wallet} ESCRITA, SEM VERIFICAR. ACTA FILE QUANDO TODAS ESTIVEREM PRONTAS.",
+      "it": "RIGA {wallet} SCRITTA, NON VERIFICATA. ACTA FILE QUANDO TUTTE LE RIGHE SONO PRONTE."
     },
     "actaClosedFirst": {
       "en": "CLOSE THAT WALLET'S CASE FIRST.",
       "ru": "СНАЧАЛА ЗАКРОЙТЕ ДЕЛО ЭТОГО КОШЕЛЬКА.",
-      "es": "PRIMERO CIERRA EL CASO DE ESA CARTERA.",
-      "pt": "PRIMEIRO FECHE O CASO DESSA CARTEIRA."
+      "es": "PRIMERO CERRÁ EL CASO DE ESA BILLETERA.",
+      "pt": "PRIMEIRO FECHE O CASO DESSA CARTEIRA.",
+      "it": "PRIMA CHIUDI IL CASO DI QUEL WALLET."
     },
     "actaInvalid": {
       "en": "THAT {field} IS NOT ON FILE: {value}",
       "ru": "ТАКОГО ЗНАЧЕНИЯ НЕТ ({field}): {value}",
       "es": "ESE VALOR NO CONSTA ({field}): {value}",
-      "pt": "ESSE VALOR NÃO CONSTA ({field}): {value}"
+      "pt": "ESSE VALOR NÃO CONSTA ({field}): {value}",
+      "it": "CAMPO {field} NON IN ARCHIVIO: {value}"
     },
     "actaIncomplete": {
       "en": "THE ACTA NEEDS ALL THREE WALLETS CLOSED AND ALL THREE ROWS WRITTEN.",
       "ru": "ДЛЯ ПОДАЧИ НУЖНЫ ТРИ ЗАКРЫТЫХ КОШЕЛЬКА И ТРИ ЗАПОЛНЕННЫЕ СТРОКИ.",
-      "es": "EL ACTA NECESITA LAS TRES CARTERAS CERRADAS Y LAS TRES FILAS ESCRITAS.",
-      "pt": "A ATA PRECISA DAS TRÊS CARTEIRAS FECHADAS E DAS TRÊS LINHAS ESCRITAS."
+      "es": "EL ACTA NECESITA LAS TRES BILLETERAS CERRADAS Y LAS TRES FILAS ESCRITAS.",
+      "pt": "A ATA PRECISA DAS TRÊS CARTEIRAS FECHADAS E DAS TRÊS LINHAS ESCRITAS.",
+      "it": "L'ACTA RICHIEDE TUTTI E TRE I WALLET CHIUSI E TUTTE E TRE LE RIGHE SCRITTE."
     },
     "actaRejected": {
       "en": "REJECTED. AT LEAST ONE ROW IS WRONG. TRIES LEFT THIS BLOCK: {left}",
       "ru": "ОТКЛОНЕНО. КАК МИНИМУМ ОДНА СТРОКА НЕВЕРНА. ПОПЫТОК В ЭТОМ БЛОКЕ: {left}",
       "es": "RECHAZADA. AL MENOS UNA FILA ES INCORRECTA. INTENTOS EN ESTE BLOQUE: {left}",
-      "pt": "REJEITADA. PELO MENOS UMA LINHA ESTÁ ERRADA. TENTATIVAS NESTE BLOCO: {left}"
+      "pt": "REJEITADA. PELO MENOS UMA LINHA ESTÁ ERRADA. TENTATIVAS NESTE BLOCO: {left}",
+      "it": "RESPINTA. ALMENO UNA RIGA È SBAGLIATA. TENTATIVI RIMASTI IN QUESTO BLOCCO: {left}"
     },
     "actaWait": {
       "en": "THE REGISTRY IS CLOSED UNTIL THE NEXT BLOCK. ACTA FILE NOW COSTS ONE FAVOUR.",
       "ru": "КАНЦЕЛЯРИЯ ЗАКРЫТА ДО СЛЕДУЮЩЕГО БЛОКА. ACTA FILE NOW СТОИТ ОДНОГО ДОЛГА.",
       "es": "EL REGISTRO ESTÁ CERRADO HASTA EL PRÓXIMO BLOQUE. ACTA FILE NOW CUESTA UN FAVOR.",
-      "pt": "O REGISTRO ESTÁ FECHADO ATÉ O PRÓXIMO BLOCO. ACTA FILE NOW CUSTA UM FAVOR."
+      "pt": "O REGISTRO ESTÁ FECHADO ATÉ O PRÓXIMO BLOCO. ACTA FILE NOW CUSTA UM FAVOR.",
+      "it": "IL REGISTRO È CHIUSO FINO AL PROSSIMO BLOCCO. ACTA FILE NOW COSTA UN FAVORE."
     },
     "actaAccepted": {
       "en": "ACCEPTED.",
       "ru": "ACCEPTED. АКТ ПРИНЯТ.",
       "es": "ACCEPTED. ACTA ADMITIDA.",
-      "pt": "ACCEPTED. ATA ACEITA."
+      "pt": "ACCEPTED. ATA ACEITA.",
+      "it": "ACCETTATA."
     },
     "actaAlready": {
       "en": "THE ACTA IS ALREADY ON FILE.",
       "ru": "АКТ УЖЕ ПОДШИТ.",
       "es": "EL ACTA YA ESTÁ ARCHIVADA.",
-      "pt": "A ATA JÁ ESTÁ ARQUIVADA."
+      "pt": "A ATA JÁ ESTÁ ARQUIVADA.",
+      "it": "L'ACTA È GIÀ DEPOSITATA."
     },
     "actaNoHints": {
       "en": "NOTHING MORE FROM THAT QUARTER.",
       "ru": "С ЭТОЙ СТОРОНЫ БОЛЬШЕ НИЧЕГО.",
       "es": "NADA MÁS DE ESE LADO.",
-      "pt": "NADA MAIS DAQUELE LADO."
+      "pt": "NADA MAIS DAQUELE LADO.",
+      "it": "DA QUELLA PARTE NON ARRIVA ALTRO."
     },
     "actaFile": {
       "en": "File the Acta",
       "ru": "Подать Акт",
       "es": "Presentar el Acta",
-      "pt": "Apresentar a Ata"
+      "pt": "Apresentar a Ata",
+      "it": "Deposita l'Acta"
     },
     "actaPay": {
       "en": "File now (one favour)",
       "ru": "Подать сейчас (один долг)",
       "es": "Presentar ahora (un favor)",
-      "pt": "Apresentar agora (um favor)"
+      "pt": "Apresentar agora (um favor)",
+      "it": "Deposita ora (un favore)"
     },
     "actaHintButton": {
       "en": "Ask the informant",
       "ru": "Спросить информатора",
       "es": "Preguntar a quien escribe",
-      "pt": "Perguntar a quem escreve"
+      "pt": "Perguntar a quem escreve",
+      "it": "Chiedi all'informatore"
     },
     "actaClient": {
       "en": "client",
       "ru": "заказчик",
       "es": "cliente",
-      "pt": "cliente"
+      "pt": "cliente",
+      "it": "cliente"
     },
     "actaForm": {
       "en": "form",
       "ru": "форма",
       "es": "forma",
-      "pt": "forma"
+      "pt": "forma",
+      "it": "modulo"
     },
     "actaMember": {
       "en": "member no.",
       "ru": "№ члена",
       "es": "n.º de socio",
-      "pt": "n.º de sócio"
+      "pt": "n.º de sócio",
+      "it": "n. di socio"
     },
     "actaYear": {
       "en": "year",
       "ru": "год",
       "es": "año",
-      "pt": "ano"
+      "pt": "ano",
+      "it": "anno"
     },
     "actaWallet": {
       "en": "Wallet {id}",
       "ru": "Кошелёк {id}",
-      "es": "Cartera {id}",
-      "pt": "Carteira {id}"
+      "es": "Billetera {id}",
+      "pt": "Carteira {id}",
+      "it": "Wallet {id}"
     },
     "actaNotClosed": {
       "en": "case not closed",
       "ru": "дело не закрыто",
       "es": "caso sin cerrar",
-      "pt": "caso não fechado"
+      "pt": "caso não fechado",
+      "it": "caso non chiuso"
     },
     "bookLookupLabel": {
       "en": "The book of the Caja",
       "ru": "Книга Caja",
       "es": "El libro de la Caja",
-      "pt": "O livro da Caja"
+      "pt": "O livro da Caja",
+      "it": "Il libro della Caja"
     },
     "bookPlaceholder": {
       "en": "number, page:line or word",
       "ru": "номер, страница:строка или слово",
       "es": "número, página:línea o palabra",
-      "pt": "número, página:linha ou palavra"
+      "pt": "número, página:linha ou palavra",
+      "it": "numero, pagina:riga o parola"
     },
     "bookLookupButton": {
       "en": "Open the line",
       "ru": "Открыть строку",
       "es": "Abrir la línea",
-      "pt": "Abrir a linha"
+      "pt": "Abrir a linha",
+      "it": "Apri la riga"
     },
     "actaRule": {
       "en": "A ROW BELONGS TO THE WALLET WHOSE PHRASE HOLDS THE MEMBER'S WORD. A PAPER'S DATE MAY POINT AT ANOTHER WALLET.",
       "ru": "СТРОКА ОТНОСИТСЯ К КОШЕЛЬКУ, В ЧЬЕЙ ФРАЗЕ ЕСТЬ СЛОВО ЧЛЕНА. ДАТА НА ЛИСТЕ МОЖЕТ ССЫЛАТЬСЯ НА ДРУГОЙ КОШЕЛЁК.",
-      "es": "UNA FILA PERTENECE A LA CARTERA CUYA FRASE CONTIENE LA PALABRA DEL SOCIO. LA FECHA PUEDE SEÑALAR OTRA CARTERA.",
-      "pt": "UMA LINHA PERTENCE À CARTEIRA CUJA FRASE CONTÉM A PALAVRA DO SÓCIO. A DATA PODE APONTAR OUTRA CARTEIRA."
+      "es": "UNA FILA PERTENECE A LA BILLETERA CUYA FRASE CONTIENE LA PALABRA DEL SOCIO. LA FECHA PUEDE SEÑALAR OTRA BILLETERA.",
+      "pt": "UMA LINHA PERTENCE À CARTEIRA CUJA FRASE CONTÉM A PALAVRA DO SÓCIO. A DATA PODE APONTAR OUTRA CARTEIRA.",
+      "it": "UNA RIGA APPARTIENE AL WALLET LA CUI FRASE CONTIENE LA PAROLA DEL SOCIO. LA DATA DI UN FOGLIO PUÒ INDICARE UN ALTRO WALLET."
     },
     "actaLimit": {
       "en": "THE REGISTRY JUDGES ALL ROWS TOGETHER, TWICE A BLOCK. A BLOCK IS ABOUT 10 MINUTES.",
       "ru": "КАНЦЕЛЯРИЯ ОЦЕНИВАЕТ ВСЕ СТРОКИ РАЗОМ, ДВА РАЗА ЗА БЛОК. БЛОК ДЛИТСЯ ОКОЛО 10 МИНУТ.",
       "es": "EL REGISTRO JUZGA TODAS LAS FILAS JUNTAS, DOS VECES POR BLOQUE. UN BLOQUE DURA UNOS 10 MINUTOS.",
-      "pt": "O REGISTRO JULGA TODAS AS LINHAS JUNTAS, DUAS VEZES POR BLOCO. UM BLOCO DURA CERCA DE 10 MINUTOS."
+      "pt": "O REGISTRO JULGA TODAS AS LINHAS JUNTAS, DUAS VEZES POR BLOCO. UM BLOCO DURA CERCA DE 10 MINUTOS.",
+      "it": "IL REGISTRO GIUDICA TUTTE LE RIGHE INSIEME, DUE VOLTE PER BLOCCO. UN BLOCCO DURA CIRCA 10 MINUTI."
     },
     "actaReady": {
       "en": "THESE WALLETS ARE ALL CLOSED. THE ACTA IS WAITING: RUN ACTA.",
       "ru": "ЭТИ КОШЕЛЬКИ ЗАКРЫТЫ. АКТ ЖДЁТ: КОМАНДА ACTA.",
-      "es": "ESTAS CARTERAS ESTÁN CERRADAS. EL ACTA ESPERA: USA ACTA.",
-      "pt": "ESTAS CARTEIRAS ESTÃO FECHADAS. A ATA ESPERA: USE ACTA."
+      "es": "ESTAS BILLETERAS ESTÁN CERRADAS. EL ACTA ESPERA: USÁ ACTA.",
+      "pt": "ESTAS CARTEIRAS ESTÃO FECHADAS. A ATA ESPERA: USE ACTA.",
+      "it": "QUESTI WALLET SONO TUTTI CHIUSI. L'ACTA TI ASPETTA: ESEGUI ACTA."
     },
     "txlogWhole": {
       "en": "{count} TX(s), NEWEST FIRST. THIS IS THE WHOLE HISTORY: THE LAST LINE IS THE FIRST MOVEMENT.",
       "ru": "ТРАНЗАКЦИЙ: {count}, НОВЫЕ СВЕРХУ. ЭТО ВСЯ ИСТОРИЯ: ПОСЛЕДНЯЯ СТРОКА — ПЕРВОЕ ДВИЖЕНИЕ.",
       "es": "{count} TX, LAS NUEVAS PRIMERO. ES TODA LA HISTORIA: LA ÚLTIMA LÍNEA ES EL PRIMER MOVIMIENTO.",
-      "pt": "{count} TX, AS NOVAS PRIMEIRO. É TODA A HISTÓRIA: A ÚLTIMA LINHA É O PRIMEIRO MOVIMENTO."
+      "pt": "{count} TX, AS NOVAS PRIMEIRO. É TODA A HISTÓRIA: A ÚLTIMA LINHA É O PRIMEIRO MOVIMENTO.",
+      "it": "{count} TX, DALLA PIÙ RECENTE. QUESTA È TUTTA LA STORIA: L'ULTIMA RIGA È IL PRIMO MOVIMENTO."
     },
     "txlogPartial": {
       "en": "{count} TX(s), NEWEST FIRST. THE FIRST MOVEMENT MAY BE OLDER THAN THIS LIST; THE EXPLORER PANEL PAGES FURTHER.",
       "ru": "ТРАНЗАКЦИЙ: {count}, НОВЫЕ СВЕРХУ. БОЛЕЕ РАННИЕ ДВИЖЕНИЯ МОГУТ БЫТЬ СТАРШЕ ЭТОГО СПИСКА; ПАНЕЛЬ ЭКСПЛОРЕРА ЛИСТАЕТ ИХ.",
       "es": "{count} TX, LAS NUEVAS PRIMERO. PUEDE HABER MOVIMIENTOS ANTERIORES; EL EXPLORADOR LOS PAGINA.",
-      "pt": "{count} TX, AS NOVAS PRIMEIRO. PODE HAVER MOVIMENTOS ANTERIORES; O EXPLORADOR OS PAGINA."
+      "pt": "{count} TX, AS NOVAS PRIMEIRO. PODE HAVER MOVIMENTOS ANTERIORES; O EXPLORADOR OS PAGINA.",
+      "it": "{count} TX, DALLA PIÙ RECENTE. IL PRIMO MOVIMENTO PUÒ ESSERE PIÙ VECCHIO DI QUESTO ELENCO; IL PANNELLO EXPLORER VA PIÙ INDIETRO."
     },
     "actEnd": {
       "en": "THE SECOND ACT ENDS HERE. THE NEXT ONE IS NOT WRITTEN YET.",
       "ru": "ЗДЕСЬ ВТОРОЙ АКТ ЗАКАНЧИВАЕТСЯ. СЛЕДУЮЩИЙ ЕЩЁ НЕ НАПИСАН.",
       "es": "AQUÍ TERMINA EL SEGUNDO ACTO. EL SIGUIENTE AÚN NO ESTÁ ESCRITO.",
-      "pt": "AQUI TERMINA O SEGUNDO ATO. O PRÓXIMO AINDA NÃO FOI ESCRITO."
+      "pt": "AQUI TERMINA O SEGUNDO ATO. O PRÓXIMO AINDA NÃO FOI ESCRITO.",
+      "it": "IL SECONDO ATTO FINISCE QUI. IL PROSSIMO NON È ANCORA SCRITTO."
     },
     "askUsage": {
       "en": "USAGE: ASK <who> <word>  ·  WHO: {who}",
       "ru": "ФОРМАТ: ASK <кто> <слово>  ·  КТО: {who}",
       "es": "USO: ASK <quién> <palabra>  ·  QUIÉN: {who}",
-      "pt": "USO: ASK <quem> <palavra>  ·  QUEM: {who}"
+      "pt": "USO: ASK <quem> <palavra>  ·  QUEM: {who}",
+      "it": "USO: ASK <chi> <parola>  ·  CHI: {who}"
     },
     "askClosed": {
       "en": "NOBODY TO ASK YET. FILE THE ACTA FIRST.",
       "ru": "СПРАШИВАТЬ ПОКА НЕКОГО. СНАЧАЛА ПОДАЙТЕ АКТ.",
-      "es": "AÚN NO HAY A QUIÉN PREGUNTAR. PRESENTA EL ACTA.",
-      "pt": "AINDA NÃO HÁ A QUEM PERGUNTAR. APRESENTE A ATA."
+      "es": "AÚN NO HAY A QUIÉN PREGUNTAR. PRESENTÁ EL ACTA.",
+      "pt": "AINDA NÃO HÁ A QUEM PERGUNTAR. APRESENTE A ATA.",
+      "it": "ANCORA NESSUNO A CUI CHIEDERE. PRIMA DEPOSITA L'ACTA."
     },
     "askUnknown": {
       "en": "NO WITNESS CALLED {who}.",
       "ru": "НЕТ СВИДЕТЕЛЯ {who}.",
       "es": "NO HAY TESTIGO LLAMADO {who}.",
-      "pt": "NÃO HÁ TESTEMUNHA CHAMADA {who}."
+      "pt": "NÃO HÁ TESTEMUNHA CHAMADA {who}.",
+      "it": "NESSUN TESTIMONE DI NOME {who}."
     },
     "newWord": {
       "en": "NEW WORD TO ASK ABOUT: {word}",
       "ru": "НОВОЕ СЛОВО ДЛЯ ВОПРОСА: {word}",
       "es": "NUEVA PALABRA PARA PREGUNTAR: {word}",
-      "pt": "NOVA PALAVRA PARA PERGUNTAR: {word}"
+      "pt": "NOVA PALAVRA PARA PERGUNTAR: {word}",
+      "it": "NUOVA PAROLA SU CUI CHIEDERE: {word}"
     },
     "citeUsage": {
       "en": "USAGE: CITE <who> <paper number>. CITE <who> ASKS WHAT THEY WOULD ANSWER TO.",
       "ru": "ФОРМАТ: CITE <кто> <номер листа>. CITE <кто> СПРОСИТ, НА ЧТО СВИДЕТЕЛЬ ОТВЕТИТ.",
       "es": "USO: CITE <quién> <número de papel>. CITE <quién> PREGUNTA A QUÉ RESPONDERÍA.",
-      "pt": "USO: CITE <quem> <número do papel>. CITE <quem> PERGUNTA A QUE RESPONDERIA."
+      "pt": "USO: CITE <quem> <número do papel>. CITE <quem> PERGUNTA A QUE RESPONDERIA.",
+      "it": "USO: CITE <chi> <numero del foglio>. CITE <chi> CHIEDE A CHE COSA RISPONDEREBBE."
     },
     "citeNothing": {
       "en": "{who} READS IT AND HANDS IT BACK.",
       "ru": "{who}: ЧИТАЕТ И ВОЗВРАЩАЕТ.",
       "es": "{who} LO LEE Y LO DEVUELVE.",
-      "pt": "{who} LÊ E DEVOLVE."
+      "pt": "{who} LÊ E DEVOLVE.",
+      "it": "{who} LO LEGGE E LO RESTITUISCE."
     },
     "sendTitle": {
       "en": "ERRANDS // ONE AT A TIME",
       "ru": "ПОРУЧЕНИЯ // ПО ОДНОМУ ЗА РАЗ",
       "es": "RECADOS // UNO A LA VEZ",
-      "pt": "RECADOS // UM DE CADA VEZ"
+      "pt": "RECADOS // UM DE CADA VEZ",
+      "it": "COMMISSIONI // UNA ALLA VOLTA"
     },
     "sendUsage": {
       "en": "SEND <errand> · SEND NOW brings him back at once: one favour, and the sluice it opens raises the water by {blocks} blocks",
       "ru": "SEND <поручение> · SEND NOW вернёт его сразу: один долг, а открытый шлюз поднимет воду на блоков: {blocks}",
       "es": "SEND <recado> · SEND NOW lo trae de inmediato: un favor, y la esclusa que abre sube el agua {blocks} bloques",
-      "pt": "SEND <recado> · SEND NOW o traz de imediato: um favor, e a eclusa que abre sobe a água {blocks} blocos"
+      "pt": "SEND <recado> · SEND NOW o traz de imediato: um favor, e a eclusa que abre sobe a água {blocks} blocos",
+      "it": "SEND <commissione> · SEND NOW lo richiama subito: un favore, e la chiusa che apre alza l'acqua di {blocks} blocchi"
     },
     "sendBusy": {
       "en": "LALO IS OUT: {label}. BACK IN ABOUT {blocks} BLOCK(S). SEND NOW COSTS A FAVOUR AND RAISES THE WATER.",
       "ru": "ЛАЛО В ПУТИ: {label}. ВЕРНЁТСЯ ПРИМЕРНО ЧЕРЕЗ БЛОКОВ: {blocks}. SEND NOW СТОИТ ДОЛГА И ПОДНИМАЕТ ВОДУ.",
       "es": "LALO ESTÁ FUERA: {label}. VUELVE EN UNOS {blocks} BLOQUES. SEND NOW CUESTA UN FAVOR Y SUBE EL AGUA.",
-      "pt": "LALO ESTÁ FORA: {label}. VOLTA EM CERCA DE {blocks} BLOCOS. SEND NOW CUSTA UM FAVOR E SOBE A ÁGUA."
+      "pt": "LALO ESTÁ FORA: {label}. VOLTA EM CERCA DE {blocks} BLOCOS. SEND NOW CUSTA UM FAVOR E SOBE A ÁGUA.",
+      "it": "LALO È FUORI: {label}. DI RITORNO TRA CIRCA {blocks} BLOCCO/I. SEND NOW COSTA UN FAVORE E ALZA L'ACQUA."
     },
     "sendIdle": {
       "en": "LALO IS NOT OUT.",
       "ru": "ЛАЛО НИКУДА НЕ УЕХАЛ.",
       "es": "LALO NO ESTÁ FUERA.",
-      "pt": "LALO NÃO ESTÁ FORA."
+      "pt": "LALO NÃO ESTÁ FORA.",
+      "it": "LALO NON È FUORI."
     },
     "sendUnknown": {
       "en": "NO SUCH ERRAND: {id}",
       "ru": "НЕТ ТАКОГО ПОРУЧЕНИЯ: {id}",
       "es": "NO EXISTE ESE RECADO: {id}",
-      "pt": "ESSE RECADO NÃO EXISTE: {id}"
+      "pt": "ESSE RECADO NÃO EXISTE: {id}",
+      "it": "NESSUNA COMMISSIONE CON QUESTO NOME: {id}"
     },
     "sendDone": {
       "en": "ALREADY DONE: {label}",
       "ru": "УЖЕ СДЕЛАНО: {label}",
       "es": "YA HECHO: {label}",
-      "pt": "JÁ FEITO: {label}"
+      "pt": "JÁ FEITO: {label}",
+      "it": "GIÀ FATTA: {label}"
     },
     "sendFlooded": {
       "en": "THE WATER GOT THERE FIRST: {label}",
       "ru": "ВОДА УСПЕЛА РАНЬШЕ: {label}",
       "es": "EL AGUA LLEGÓ ANTES: {label}",
-      "pt": "A ÁGUA CHEGOU ANTES: {label}"
+      "pt": "A ÁGUA CHEGOU ANTES: {label}",
+      "it": "L'ACQUA È ARRIVATA PRIMA: {label}"
     },
     "sendBack": {
       "en": "LALO IS BACK.",
       "ru": "ЛАЛО ВЕРНУЛСЯ.",
-      "es": "LALO HA VUELTO.",
-      "pt": "LALO VOLTOU."
+      "es": "LALO VOLVIÓ.",
+      "pt": "LALO VOLTOU.",
+      "it": "LALO È TORNATO."
     },
     "statusOpen": {
       "en": "open",
       "ru": "доступно",
       "es": "disponible",
-      "pt": "disponível"
+      "pt": "disponível",
+      "it": "aperta"
     },
     "statusDone": {
       "en": "done",
       "ru": "сделано",
       "es": "hecho",
-      "pt": "feito"
+      "pt": "feito",
+      "it": "fatta"
     },
     "statusFlooded": {
       "en": "flooded",
       "ru": "затоплено",
       "es": "inundado",
-      "pt": "inundado"
+      "pt": "inundado",
+      "it": "allagata"
     },
     "statusOut": {
       "en": "Lalo is out",
       "ru": "Лало в пути",
       "es": "Lalo fuera",
-      "pt": "Lalo fora"
+      "pt": "Lalo fora",
+      "it": "Lalo è fuori"
     },
     "noteUsage": {
       "en": "NOTE <text> KEEPS A LINE. NOTE ALONE LISTS THEM.",
       "ru": "NOTE <текст> ЗАПИШЕТ СТРОКУ. NOTE БЕЗ ТЕКСТА ПОКАЖЕТ ВСЕ.",
       "es": "NOTE <texto> GUARDA UNA LÍNEA. NOTE SOLO LAS LISTA.",
-      "pt": "NOTE <texto> GUARDA UMA LINHA. NOTE SOZINHO AS LISTA."
+      "pt": "NOTE <texto> GUARDA UMA LINHA. NOTE SOZINHO AS LISTA.",
+      "it": "NOTE <testo> CONSERVA UNA RIGA. NOTE DA SOLO LE ELENCA."
     },
     "noteSaved": {
       "en": "NOTED. {count} IN ALL.",
       "ru": "ЗАПИСАНО. ВСЕГО: {count}.",
       "es": "ANOTADO. {count} EN TOTAL.",
-      "pt": "ANOTADO. {count} NO TOTAL."
+      "pt": "ANOTADO. {count} NO TOTAL.",
+      "it": "ANNOTATO. {count} IN TUTTO."
     },
     "noteEmpty": {
       "en": "NO NOTES.",
       "ru": "ЗАМЕТОК НЕТ.",
       "es": "SIN NOTAS.",
-      "pt": "SEM NOTAS."
+      "pt": "SEM NOTAS.",
+      "it": "NESSUNA NOTA."
     },
     "panelWitness": {
       "en": "Ask a witness",
       "ru": "Спросить свидетеля",
       "es": "Preguntar a un testigo",
-      "pt": "Perguntar a uma testemunha"
+      "pt": "Perguntar a uma testemunha",
+      "it": "Interroga un testimone"
     },
     "panelWord": {
       "en": "a word from the papers",
       "ru": "слово с листа",
       "es": "una palabra de los papeles",
-      "pt": "uma palavra dos papéis"
+      "pt": "uma palavra dos papéis",
+      "it": "una parola delle carte"
     },
     "panelAsk": {
       "en": "Ask",
       "ru": "Спросить",
       "es": "Preguntar",
-      "pt": "Perguntar"
+      "pt": "Perguntar",
+      "it": "Chiedi"
     },
     "panelCite": {
       "en": "Show this paper",
       "ru": "Показать этот лист",
       "es": "Mostrar este papel",
-      "pt": "Mostrar este papel"
+      "pt": "Mostrar este papel",
+      "it": "Mostra questo foglio"
     },
     "panelErrands": {
       "en": "Errands",
       "ru": "Поручения",
       "es": "Recados",
-      "pt": "Recados"
+      "pt": "Recados",
+      "it": "Commissioni"
     },
     "panelSend": {
       "en": "Send Lalo",
       "ru": "Послать Лало",
       "es": "Enviar a Lalo",
-      "pt": "Enviar Lalo"
+      "pt": "Enviar Lalo",
+      "it": "Manda Lalo"
     },
     "panelCheck": {
       "en": "Is he back?",
       "ru": "Он вернулся?",
-      "es": "¿Ha vuelto?",
-      "pt": "Ele voltou?"
+      "es": "¿Volvió?",
+      "pt": "Ele voltou?",
+      "it": "È tornato?"
     },
     "panelPayNow": {
       "en": "Bring him back now (one favour, and the water rises)",
       "ru": "Вернуть сейчас (один долг, и вода поднимется)",
       "es": "Traerlo ahora (un favor, y sube el agua)",
-      "pt": "Trazê-lo agora (um favor, e a água sobe)"
+      "pt": "Trazê-lo agora (um favor, e a água sobe)",
+      "it": "Richiamalo subito (un favore, e l'acqua sale)"
     },
     "panelNotes": {
       "en": "Notes",
       "ru": "Заметки",
       "es": "Notas",
-      "pt": "Notas"
+      "pt": "Notas",
+      "it": "Note"
     },
     "panelNote": {
       "en": "a line for yourself",
       "ru": "строка для себя",
-      "es": "una línea para ti",
-      "pt": "uma linha para você"
+      "es": "una línea para vos",
+      "pt": "uma linha para você",
+      "it": "una riga per te"
     },
     "panelSave": {
       "en": "Keep",
       "ru": "Сохранить",
       "es": "Guardar",
-      "pt": "Guardar"
+      "pt": "Guardar",
+      "it": "Conserva"
     },
     "actaNeedsStatute": {
       "en": "THE REGISTRY WILL NOT TAKE THIS ACTA WITHOUT THE CAJA'S STATUTE. IT IS LOT 40: ASK LEVENE LOT, OR SEND STATUTE.",
       "ru": "КАНЦЕЛЯРИЯ НЕ ПРИМЕТ ЭТОТ АКТ БЕЗ УСТАВА CAJA. ЭТО ЛОТ 40: ASK LEVENE ЛОТ ИЛИ SEND STATUTE.",
       "es": "EL REGISTRO NO ADMITE ESTA ACTA SIN LOS ESTATUTOS DE LA CAJA. ES EL LOTE 40: ASK LEVENE LOT O SEND STATUTE.",
-      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. É O LOTE 40: ASK LEVENE LOT OU SEND STATUTE."
+      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. É O LOTE 40: ASK LEVENE LOT OU SEND STATUTE.",
+      "it": "IL REGISTRO NON ACCETTA QUESTA ACTA SENZA LO STATUTO DELLA CAJA. È IL LOTTO 40: ASK LEVENE LOTTO, O SEND STATUTE."
     },
     "reactionsHead": {
       "en": "COPIES WENT TO EVERY CLIENT YOU NAMED, RIGHT OR WRONG. THEIR REPLIES ARE NOT A VERDICT:",
       "ru": "КОПИИ УШЛИ ВСЕМ НАЗВАННЫМ ЗАКАЗЧИКАМ, ВЕРНО ИХ НАЗВАЛИ ИЛИ НЕТ. ИХ ОТВЕТЫ НЕ ВЕРДИКТ:",
       "es": "LAS COPIAS FUERON A CADA CLIENTE NOMBRADO, CON RAZÓN O SIN ELLA. SUS RESPUESTAS NO SON UN VEREDICTO:",
-      "pt": "AS CÓPIAS FORAM A CADA CLIENTE NOMEADO, COM RAZÃO OU NÃO. AS RESPOSTAS NÃO SÃO UM VEREDITO:"
+      "pt": "AS CÓPIAS FORAM A CADA CLIENTE NOMEADO, COM RAZÃO OU NÃO. AS RESPOSTAS NÃO SÃO UM VEREDITO:",
+      "it": "SONO PARTITE COPIE PER OGNI CLIENTE CHE HAI NOMINATO, A RAGIONE O A TORTO. LE LORO RISPOSTE NON SONO UN VERDETTO:"
     },
     "leveneRings": {
       "en": "THE TELEPHONE. LEVENE, ASKING WHETHER YOU HAVE A MOMENT. ASK LEVENE <WORD FROM A PAPER>.",
       "ru": "ТЕЛЕФОН. ЛЕВЕНЕ СПРАШИВАЕТ, ЕСТЬ ЛИ У ВАС МИНУТА. ASK LEVENE <СЛОВО С ЛИСТА>.",
-      "es": "EL TELÉFONO. LEVENE PREGUNTA SI TIENES UN MINUTO. ASK LEVENE <PALABRA DE UN PAPEL>.",
-      "pt": "O TELEFONE. LEVENE PERGUNTA SE VOCÊ TEM UM MINUTO. ASK LEVENE <PALAVRA DE UM PAPEL>."
+      "es": "EL TELÉFONO. LEVENE PREGUNTA SI TENÉS UN MINUTO. ASK LEVENE <PALABRA DE UN PAPEL>.",
+      "pt": "O TELEFONE. LEVENE PERGUNTA SE VOCÊ TEM UM MINUTO. ASK LEVENE <PALAVRA DE UM PAPEL>.",
+      "it": "IL TELEFONO. LEVENE, CHE CHIEDE SE HAI UN MOMENTO. ASK LEVENE <PAROLA DI UN FOGLIO>."
     },
     "papersNone": {
       "en": "NOTHING NEW IN THE FOLDER.",
       "ru": "В ПАПКЕ НИЧЕГО НОВОГО.",
       "es": "NADA NUEVO EN LA CARPETA.",
-      "pt": "NADA DE NOVO NA PASTA."
+      "pt": "NADA DE NOVO NA PASTA.",
+      "it": "NIENTE DI NUOVO NELLA CARTELLA."
     },
     "knewIt": {
       "en": "lower case, no signature: you closed a wallet without opening its case. so you already knew what was on that list. and you signed anyway. i wondered who would.",
       "ru": "строчные буквы, без подписи: ты закрыл кошелёк, не открывая его дела. значит, ты уже знал, что есть в этом списке. и всё равно подписал. мне было интересно, кто так сделает.",
-      "es": "minúsculas, sin firma: cerraste una cartera sin abrir su caso. entonces ya sabías lo que hay en esa lista. y firmaste igual. me preguntaba quién lo haría.",
-      "pt": "minúsculas, sem assinatura: você fechou uma carteira sem abrir o caso. então já sabia o que há nessa lista. e assinou mesmo assim. eu me perguntava quem faria isso."
+      "es": "minúsculas, sin firma: cerraste una billetera sin abrir su caso. entonces ya sabías lo que hay en esa lista. y firmaste igual. me preguntaba quién lo haría.",
+      "pt": "minúsculas, sem assinatura: você fechou uma carteira sem abrir o caso. então já sabia o que há nessa lista. e assinou mesmo assim. eu me perguntava quem faria isso.",
+      "it": "minuscole, nessuna firma: hai chiuso un wallet senza aprirne il caso. quindi sapevi già che cosa c'era in quella lista. e hai firmato lo stesso. mi chiedevo chi l'avrebbe fatto."
     },
     "rushCost": {
       "en": "THEY OPENED A SLUICE TO LET THE BOAT THROUGH. THE WATER WENT DOWNSTREAM.",
       "ru": "РАДИ ЛОДКИ ОТКРЫЛИ ШЛЮЗ. ВОДА УШЛА ВНИЗ ПО ТЕЧЕНИЮ.",
       "es": "ABRIERON UNA ESCLUSA PARA DEJAR PASAR EL BOTE. EL AGUA BAJÓ RÍO ABAJO.",
-      "pt": "ABRIRAM UMA ECLUSA PARA A BARCA PASSAR. A ÁGUA DESCEU O RIO."
+      "pt": "ABRIRAM UMA ECLUSA PARA A BARCA PASSAR. A ÁGUA DESCEU O RIO.",
+      "it": "HANNO APERTO UNA CHIUSA PER FAR PASSARE LA BARCA. L'ACQUA È ANDATA A VALLE."
     },
     "floodLeft": {
       "en": "the water reaches it in about {blocks} block(s), and then this errand is lost",
       "ru": "вода дойдёт примерно через блоков: {blocks}, и тогда это поручение пропадёт",
       "es": "el agua llega en unos {blocks} bloques, y entonces este recado se pierde",
-      "pt": "a água chega em cerca de {blocks} blocos, e então este recado se perde"
+      "pt": "a água chega em cerca de {blocks} blocos, e então este recado se perde",
+      "it": "l'acqua ci arriva tra circa {blocks} blocco/i, e allora questa commissione è persa"
     },
     "actaNeedsStatuteDead": {
       "en": "THE REGISTRY WILL NOT TAKE THIS ACTA WITHOUT THE CAJA'S STATUTE. LEVENE CANNOT HAND IT OVER NOW: SEND STATUTE.",
       "ru": "КАНЦЕЛЯРИЯ НЕ ПРИМЕТ ЭТОТ АКТ БЕЗ УСТАВА CAJA. ЛЕВЕНЕ ЕГО УЖЕ НЕ ОТДАСТ: SEND STATUTE.",
       "es": "EL REGISTRO NO ADMITE ESTA ACTA SIN LOS ESTATUTOS DE LA CAJA. LEVENE YA NO PUEDE DARLOS: SEND STATUTE.",
-      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. LEVENE JÁ NÃO PODE ENTREGÁ-LO: SEND STATUTE."
+      "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. LEVENE JÁ NÃO PODE ENTREGÁ-LO: SEND STATUTE.",
+      "it": "IL REGISTRO NON ACCETTA QUESTA ACTA SENZA LO STATUTO DELLA CAJA. LEVENE NON PUÒ PIÙ CONSEGNARLO: SEND STATUTE."
     }
   },
   "acts": [
@@ -9522,7 +10938,8 @@ const STORY = {
             "en": "renunciation of a share",
             "ru": "отказ от доли",
             "es": "renuncia a una parte",
-            "pt": "renúncia de cota"
+            "pt": "renúncia de cota",
+            "it": "rinuncia a una quota"
           }
         },
         {
@@ -9531,7 +10948,8 @@ const STORY = {
             "en": "attestation of access",
             "ru": "заверение доступа",
             "es": "certificación de acceso",
-            "pt": "atestado de acesso"
+            "pt": "atestado de acesso",
+            "it": "attestazione di accesso"
           }
         },
         {
@@ -9540,7 +10958,8 @@ const STORY = {
             "en": "death certificate",
             "ru": "справка о смерти",
             "es": "certificado de defunción",
-            "pt": "certidão de óbito"
+            "pt": "certidão de óbito",
+            "it": "certificato di morte"
           }
         },
         {
@@ -9549,7 +10968,8 @@ const STORY = {
             "en": "auction lot",
             "ru": "лот на торгах",
             "es": "lote de remate",
-            "pt": "lote de leilão"
+            "pt": "lote de leilão",
+            "it": "lotto d'asta"
           }
         }
       ],
@@ -9572,6 +10992,9 @@ const STORY = {
               "os papéis são assinados com pessoas, não com carteiras.",
               "book <página>:<linha> abre uma linha. procure a palavra dessa linha nas suas frases.",
               "quando achar a frase, você tem a linha da ata."
+            ],
+            "it": [
+              "le carte sono firmate con le persone, non con i wallet. book <pagina>:<riga> apre una riga. cerca la parola di quella riga nelle tue frasi. quando ne hai una, hai la riga dell'acta."
             ]
           }
         },
@@ -9591,6 +11014,9 @@ const STORY = {
             "pt": [
               "cada cliente tem sua letra. board <cliente> mostra o credo.",
               "compare o palavreado de cada folha com ele."
+            ],
+            "it": [
+              "ogni cliente ha la sua mano. board <cliente> ti mostra il suo credo. mettici accanto il linguaggio di ogni foglio."
             ]
           }
         },
@@ -9612,6 +11038,9 @@ const STORY = {
               "a data a lápis não está no papel. está na cadeia.",
               "txlog <endereço> all lista cada movimento com a data. o primeiro fica embaixo.",
               "você só precisa do ano."
+            ],
+            "it": [
+              "la data a matita non è sulla carta. è sulla catena. txlog <indirizzo> all elenca ogni movimento con la sua data. il primo è in fondo. ti serve solo l'anno."
             ]
           }
         }
@@ -9763,6 +11192,16 @@ const STORY = {
           "minúsculas, sem assinatura:",
           "bom. agora leia a carteira 3 pelos números: 5, 9, 17, 33, 65, 129.",
           "cada um é o anterior dobrado, tirando um. quem escolhe assim gosta de números."
+        ],
+        "it": [
+          "Tre fogli, tre righe del libro.",
+          "Il socio 1 è morto nel 1998, e ventitré anni dopo ha rinunciato alla sua quota per l'undicesima volta.",
+          "Il socio 1791 è morto nel dicembre 2001, e nel 2018 la sua firma è stata confrontata e confermata.",
+          "Il socio 515 è morto sulla carta dal 2022. Qualcuno l'ha visto vivo nel 2024.",
+          "Nessuno dei tre ha firmato niente. Tu sì: la tua perizia è agli atti sotto ognuno di questi wallet.",
+          "",
+          "minuscole, nessuna firma:",
+          "bene. adesso leggi il wallet 3 per numeri: 5, 9, 17, 33, 65, 129. ognuno è il precedente raddoppiato, meno uno. chi sceglie così ama i numeri."
         ]
       },
       "id": 1
@@ -9783,7 +11222,8 @@ const STORY = {
             "en": "acceptance of title",
             "ru": "принятие права",
             "es": "aceptación de título",
-            "pt": "aceite de título"
+            "pt": "aceite de título",
+            "it": "accettazione del titolo"
           }
         },
         {
@@ -9792,7 +11232,8 @@ const STORY = {
             "en": "energy contract",
             "ru": "энергетический контракт",
             "es": "contrato de energía",
-            "pt": "contrato de energia"
+            "pt": "contrato de energia",
+            "it": "contratto energetico"
           }
         },
         {
@@ -9801,7 +11242,8 @@ const STORY = {
             "en": "custody release",
             "ru": "выдача из хранения",
             "es": "liberación de custodia",
-            "pt": "liberação de custódia"
+            "pt": "liberação de custódia",
+            "it": "svincolo della custodia"
           }
         },
         {
@@ -9810,7 +11252,8 @@ const STORY = {
             "en": "auction lot",
             "ru": "лот на торгах",
             "es": "lote de remate",
-            "pt": "lote de leilão"
+            "pt": "lote de leilão",
+            "it": "lotto d'asta"
           }
         },
         {
@@ -9819,7 +11262,8 @@ const STORY = {
             "en": "insurance claim",
             "ru": "страховое требование",
             "es": "reclamo de seguro",
-            "pt": "aviso de sinistro"
+            "pt": "aviso de sinistro",
+            "it": "denuncia di sinistro"
           }
         }
       ],
@@ -9846,6 +11290,11 @@ const STORY = {
               "abra a primeira linha do livro e a última, e conte quantas vezes cada uma assina.",
               "ponha as duas frases lado a lado. uma folha é assinada por uma linha, a linha é uma palavra,",
               "e a palavra está em uma frase que você já tem."
+            ],
+            "it": [
+              "apri la prima riga del libro e l'ultima, e conta quante volte firma ciascuna.",
+              "metti le due frasi una accanto all'altra. un foglio è firmato da una riga, la riga è una parola,",
+              "e la parola è in una frase che hai già."
             ]
           }
         },
@@ -9875,6 +11324,12 @@ const STORY = {
               "ele morreu muito antes daquele contrato. o livro não discute.",
               "ache a letra como antes, board <cliente>. uma fala em lotes e avaliações. uma lê do fim.",
               "uma conta o atraso de um sinal."
+            ],
+            "it": [
+              "una parola sta in due frasi. una sola. book thank.",
+              "lui è morto molto prima di quel contratto. il libro non discute.",
+              "trova la mano come prima, board <cliente>. uno parla per lotti e perizie. uno legge dal fondo.",
+              "uno conta il ritardo di un segnale."
             ]
           }
         },
@@ -9902,6 +11357,11 @@ const STORY = {
               "duas folhas são datadas pela carteira todos uns: uma pelo endereço native, outra pelo legacy.",
               "a terceira é datada pela moagem. txlog <endereço> all, e o primeiro movimento fica embaixo.",
               "você só precisa do ano."
+            ],
+            "it": [
+              "due fogli sono datati dal wallet tutti uno: uno dal suo indirizzo native, uno dal suo legacy.",
+              "il terzo è datato da churn. txlog <indirizzo> all, e il primo movimento è in fondo.",
+              "ti serve solo l'anno."
             ]
           }
         }
@@ -10121,6 +11581,29 @@ const STORY = {
           "ninguém precisava das suas mãos para aquelas carteiras. precisavam do seu juramento.",
           "pergunte quem contrata uma testemunha honesta na semana em que o papel se afoga.",
           "a sétima já está paga. foi paga antes de contratarem você."
+        ],
+        "it": [
+          "Altri tre fogli, altre tre righe del libro.",
+          "Il socio 2048 ha accettato un trasferimento di titolo nel 2019, per l'undicesima volta.",
+          "Il socio 1 sta lasciando andare, undici volte di fila. Un libro, due capi.",
+          "Il socio 1791 è morto nel dicembre 2001, e nel 2019 ha stipulato quarant'anni di elettricità.",
+          "Il socio 327 ha custodito chiavi altrui per quarant'anni.",
+          "Nel 2023 la sua è stata svincolata, su richiesta.",
+          "Hai firmato sotto tutto questo. Un uomo che vendeva carta è morto, con il tuo numero nel fascicolo.",
+          "",
+          "Lalo entra senza sacchetto del pane. Ha un solo foglio stampato, e lo tiene per i bordi.",
+          "'Terminale della facoltà. Cercavo un'altra cosa.'",
+          "Una pagina pubblica dello standard: i vettori di prova con cui chi fa wallet si controlla.",
+          "Quella lista è pubblica dal 2013. Può leggerla chiunque.",
+          "Tutte e otto le tue frasi sono lì.",
+          "'Hai giurato di averle tirate fuori dalle carte di un morto', dice Lalo. Non finisce la frase.",
+          "",
+          "minuscole, nessuna firma:",
+          "cercalo da te. cerca il nome dello standard e le parole test vectors.",
+          "leggi soltanto. non scrivere mai una frase in una pagina che te la chiede.",
+          "a nessuno servivano le tue mani per quei wallet. serviva il tuo giuramento.",
+          "chiediti chi assume un testimone onesto nella settimana in cui la carta affoga.",
+          "il settimo è già pagato. era pagato prima che assumessero te."
         ]
       },
       "requires_paper": "statute"
@@ -10198,6 +11681,22 @@ const STORY = {
       "'E um homem na Quintana diz que mandaram você escrever o nome dele.'",
       "'Ele não tá bravo. Só pediu pra eu descobrir que grafia você vai usar.'",
       "A porta bate atrás dele. Ele fecha porta do jeito que bate."
+    ],
+    "it": [
+      "ACCETTATA è ancora sullo schermo quando qualcuno prende la porta a calci due volte.",
+      "È il suo modo di bussare: ha le mani piene.",
+      "Un sacchetto del pane atterra sulla scrivania. Dentro, un altro sacchetto del pane. Dentro quello, carta.",
+      "'Non alzarti. Ti bagni e basta, e poi siamo in due.'",
+      "'Lalo Funes. Ventidue. Fattorino. Qualcuno ha pagato un mese in anticipo senza lasciare il nome,",
+      "perché d'ora in poi la carta bagnata qualcuno deve portarla. Da sola non cammina. Ho controllato.'",
+      "'Hai fatto tre righe. Il libro ne ha duemilaquarantotto. Io ho una bicicletta.'",
+      "'Mio nonno ti saluta. C'è anche lui, nel libro.",
+      "È anche morto, legalmente, da un martedì.'",
+      "'Sta bene. È in cucina. Ogni mese faccio la fila in banca per dimostrare il contrario.'",
+      "Posa una busta sopra i sacchetti con due dita, come se potesse mordere.",
+      "'E un signore di Quintana dice che ti hanno detto di scrivere il suo nome.'",
+      "'Non è arrabbiato. Mi ha chiesto di scoprire come lo scrivi.'",
+      "La porta sbatte alle sue spalle. Le porte le chiude come le bussa."
     ]
   },
   "witnesses": {
@@ -10206,7 +11705,8 @@ const STORY = {
         "en": "Agustín Levene",
         "ru": "Агустин Левене",
         "es": "Agustín Levene",
-        "pt": "Agustín Levene"
+        "pt": "Agustín Levene",
+        "it": "Agustín Levene"
       },
       "intro": {
         "en": [
@@ -10227,6 +11727,10 @@ const STORY = {
           "Recoleta. Atende no primeiro toque, como se já estivesse com o fone na mão.",
           "'Levene. Pergunte com palavras que o senhor já viu, operador.",
           "Pergunta sem procedência eu devolvo.'"
+        ],
+        "it": [
+          "Recoleta. Risponde al primo squillo, come se avesse già la cornetta in mano.",
+          "'Levene. Chieda con parole che ha visto, operatore. Le domande senza provenienza le rimando indietro.'"
         ]
       },
       "fallback": [
@@ -10243,6 +11747,9 @@ const STORY = {
           ],
           "pt": [
             "Sem procedência, essa palavra. Traga algo de uma folha: um lote, uma linha, um formulário."
+          ],
+          "it": [
+            "Quella parola non ha provenienza. Mi porti qualcosa da un foglio: un lotto, una riga, un modulo."
           ]
         },
         {
@@ -10259,6 +11766,9 @@ const STORY = {
           ],
           "pt": [
             "Atribuída ao senhor, e duvido. Tente o catálogo, o memorando ou meus sapatos. Todos tentam."
+          ],
+          "it": [
+            "Attribuita a lei, e ne dubito. Provi il catalogo, il promemoria, o le mie scarpe. Lo fanno tutti."
           ]
         },
         {
@@ -10273,6 +11783,9 @@ const STORY = {
           ],
           "pt": [
             "Não avalio o que não vi. De que folha é isso? Leia para mim a palavra."
+          ],
+          "it": [
+            "Non stimo ciò che non ho visto. Da quale foglio viene? Mi legga la parola che c'è scritta."
           ]
         }
       ],
@@ -10289,6 +11802,9 @@ const STORY = {
           ],
           "pt": [
             "A linha toca numa sala alagada. Ninguém atende."
+          ],
+          "it": [
+            "La linea squilla in una stanza allagata. Non risponde nessuno."
           ]
         },
         {
@@ -10303,6 +11819,9 @@ const STORY = {
           ],
           "pt": [
             "A gravação da casa: 'Agustín Levene lamenta. Deixe sua estimativa após o sinal.'"
+          ],
+          "it": [
+            "La registrazione della casa: 'Agustín Levene è spiacente. Lasci una stima dopo il segnale.'"
           ]
         },
         {
@@ -10320,6 +11839,10 @@ const STORY = {
           "pt": [
             "Toca por muito tempo. Alguém pagou a conta adiantado.",
             "Vai tocar até pararem."
+          ],
+          "it": [
+            "Squilla a lungo. Qualcuno ha pagato la bolletta in anticipo.",
+            "Squillerà finché non smetteranno."
           ]
         }
       ],
@@ -10347,7 +11870,12 @@ const STORY = {
             "leilao",
             "leilões",
             "leiloes",
-            "leiloeiro"
+            "leiloeiro",
+            "asta",
+            "aste",
+            "cortile",
+            "quadri",
+            "banditore"
           ],
           "text": {
             "en": [
@@ -10369,8 +11897,14 @@ const STORY = {
               "Uma sala, um pátio, doze catálogos. Vendo pinturas que ninguém viu",
               "para gente que ninguém conhece. É o último ofício honesto da cidade:",
               "todo mundo sabe exatamente o que não está levando."
+            ],
+            "it": [
+              "Una sala, un cortile, dodici cataloghi. Vendo quadri che nessuno ha visto",
+              "a persone che nessuno conosce. È l'ultimo mestiere onesto della città:",
+              "tutti sanno esattamente che cosa non stanno ricevendo."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -10392,7 +11926,10 @@ const STORY = {
             "verbos",
             "memorando",
             "tabeliã",
-            "tabelia"
+            "tabelia",
+            "promemoria",
+            "notaia",
+            "verbi"
           ],
           "text": {
             "en": [
@@ -10410,8 +11947,13 @@ const STORY = {
             "pt": [
               "Inés Rocamora. Escola da verdade. Só pinta o que está lá e deixa o resto de fora.",
               "Disse ao senhor que comprei e vendi. Comprei e vendi. Repare nos verbos que ela não usou."
+            ],
+            "it": [
+              "Inés Rocamora. Scuola della verità. Dipinge solo quello che c'è e tralascia il resto.",
+              "Le ha detto che ho comprato e venduto. È vero. Guardi i verbi che non ha usato."
             ]
-          }
+          },
+          "it_from": 19
         },
         {
           "keys": [
@@ -10432,7 +11974,12 @@ const STORY = {
             "catalogo",
             "catálogos",
             "catalogos",
-            "tomo"
+            "tomo",
+            "lotto",
+            "lotti",
+            "statuto",
+            "cataloghi",
+            "volume"
           ],
           "text": {
             "en": [
@@ -10450,9 +11997,14 @@ const STORY = {
             "pt": [
               "Lote 40. Vendi três vezes e ele sempre volta para casa. Eles leem, o senhor entende.",
               "Leve. Sob aprovação. Não, não me agradeça, já avaliei o seu agradecimento."
+            ],
+            "it": [
+              "Lotto 40. L'ho venduto tre volte e continua a tornare a casa. Lo leggono, capisce.",
+              "Lo prenda. In visione. No, non mi ringrazi, i suoi ringraziamenti li ho già stimati."
             ]
           },
-          "gives": "statute"
+          "gives": "statute",
+          "it_from": 18
         },
         {
           "keys": [
@@ -10468,7 +12020,10 @@ const STORY = {
             "artículos",
             "articulos",
             "artigo",
-            "art"
+            "art",
+            "strumento",
+            "articolo",
+            "articoli"
           ],
           "text": {
             "en": [
@@ -10490,8 +12045,14 @@ const STORY = {
               "Um instrumento antigo. Paga-se, sobrevive-se.",
               "Como forma, admiro: um só licitante, sem preço mínimo.",
               "Depois li o Artigo 8. Fui me sentar no pátio um pouco. De sapatos."
+            ],
+            "it": [
+              "Uno strumento antico. Si versa, si sopravvive agli altri.",
+              "Come forma la ammiro: resta un solo offerente, senza prezzo di riserva.",
+              "Poi ho letto l'articolo 8. Sono andato a sedermi un po' in cortile. Con le mie scarpe."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -10508,7 +12069,10 @@ const STORY = {
             "espelho",
             "espelhos",
             "espelhada",
-            "espelhado"
+            "espelhado",
+            "specchio",
+            "coppia",
+            "accoppiata"
           ],
           "text": {
             "en": [
@@ -10529,8 +12093,14 @@ const STORY = {
               "O senhor já pôs lado a lado? A primeira linha larga onze vezes.",
               "A última pega onze vezes.",
               "No meu ofício isso é um par casado, e cobramos o dobro."
+            ],
+            "it": [
+              "Li ha messi uno accanto all'altro? La prima riga lascia andare undici volte.",
+              "L'ultima riga prende undici volte.",
+              "Nel mio mestiere si chiama coppia, e si fa pagare il doppio."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -10548,7 +12118,11 @@ const STORY = {
             "copia",
             "copias",
             "renúncia",
-            "renúncias"
+            "renúncias",
+            "rinuncia",
+            "rinunce",
+            "rinunciare",
+            "copie"
           ],
           "text": {
             "en": [
@@ -10566,8 +12140,13 @@ const STORY = {
             "pt": [
               "Cópia onze de onze, de um homem que morreu no século passado. Já cataloguei",
               "coisas menos convincentes. Nunca de alguém tão determinado."
+            ],
+            "it": [
+              "Copia undici di undici, da un uomo morto nel secolo scorso. Ho catalogato",
+              "cose meno convincenti. Mai di qualcuno così ostinato."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -10603,7 +12182,15 @@ const STORY = {
             "avaliação",
             "avaliacao",
             "avaliações",
-            "avaliacoes"
+            "avaliacoes",
+            "accettazione",
+            "titolo",
+            "titoli",
+            "ricevuta",
+            "trasferimento",
+            "perizia",
+            "modulo",
+            "moduli"
           ],
           "text": {
             "en": [
@@ -10621,8 +12208,13 @@ const STORY = {
             "pt": [
               "O palavreado é meu. O formulário é da casa. Imprimo doze e não perco nenhum.",
               "Sim, já transferi título nele. Se havia lote é questão de atribuição."
+            ],
+            "it": [
+              "Quelle parole sono mie. Il modulo è della casa. Ne stampo dodici e non ne perdo nessuno.",
+              "Sì, con quello ho trasferito un titolo. Se ci fosse un lotto, è questione di attribuzione."
             ]
-          }
+          },
+          "it_from": 33
         },
         {
           "keys": [
@@ -10646,7 +12238,14 @@ const STORY = {
             "contrapartida",
             "soma",
             "preço",
-            "preco"
+            "preco",
+            "soldi",
+            "denaro",
+            "corrispettivo",
+            "somma",
+            "cifre",
+            "prezzo",
+            "scommessa"
           ],
           "text": {
             "en": [
@@ -10664,8 +12263,13 @@ const STORY = {
             "pt": [
               "A contrapartida. A soma. A cifra. A avaliação lançada. Tenho onze palavras para isso",
               "e as uso em rodízio. O rapaz acha que vai ganhar aquela aposta. Tem ouvido de moço."
+            ],
+            "it": [
+              "Il corrispettivo. La somma. La cifra. Il valore di perizia indicato. Ho undici parole",
+              "e le uso a rotazione. Il ragazzo crede che vincerà quella scommessa. Ha l'orecchio dei giovani."
             ]
-          }
+          },
+          "it_from": 21
         },
         {
           "keys": [
@@ -10677,7 +12281,9 @@ const STORY = {
             "calzado",
             "31",
             "sapato",
-            "sapatos"
+            "sapatos",
+            "scarpe",
+            "scarpa"
           ],
           "text": {
             "en": [
@@ -10697,8 +12303,13 @@ const STORY = {
               "Sangue de boi, forma feita à mão, mais velhos que o mensageiro.",
               "Sem ressalva: são a coisa em si.",
               "Há uma enchente nesta cidade. Pode levar o resto da Recoleta. Estes, não."
+            ],
+            "it": [
+              "Bordeaux, montate a mano, più vecchie del fattorino. Nessuna attribuzione: sono la cosa in sé.",
+              "In questa città c'è un'alluvione. Può prendersi il resto di Recoleta. Queste no."
             ]
-          }
+          },
+          "it_from": 9
         },
         {
           "keys": [
@@ -10723,7 +12334,14 @@ const STORY = {
             "poroes",
             "embaixo",
             "escada",
-            "procedência"
+            "procedência",
+            "scantinato",
+            "scantinati",
+            "cantina",
+            "sotto",
+            "scala",
+            "scale",
+            "provenienza"
           ],
           "text": {
             "en": [
@@ -10744,8 +12362,14 @@ const STORY = {
               "Lá embaixo é para a procedência. As coisas descem para adquirir um passado.",
               "Não piso naquela escada há anos. Tenho um homem para isso. Tinha um homem.",
               "Agora tenho água."
+            ],
+            "it": [
+              "Di sotto si va per la provenienza. Le cose scendono laggiù per procurarsi un passato.",
+              "Non metto piede su quella scala da anni. Ho un uomo apposta. Avevo un uomo.",
+              "Adesso ho l'acqua."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -10765,7 +12389,11 @@ const STORY = {
             "martillo",
             "mensageiro",
             "rapaz",
-            "martelo"
+            "martelo",
+            "fattorino",
+            "ragazzo",
+            "stima",
+            "martello"
           ],
           "text": {
             "en": [
@@ -10784,8 +12412,13 @@ const STORY = {
             "pt": [
               "Estimativa: em alta. Lê tábuas de maré por prazer e me disse que seguro o martelo errado,",
               "como alavanca. Perdi trinta anos de força no pulso. Ele tem razão. Não conte a ele."
+            ],
+            "it": [
+              "Stima: in rialzo. Legge le tavole delle maree per piacere e mi ha detto che impugno male il martello,",
+              "come leva. Ho sprecato trent'anni di forza nel polso. Ha ragione. Non glielo dica."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -10808,7 +12441,14 @@ const STORY = {
             "reatribuído",
             "reatribuido",
             "quadro",
-            "board"
+            "board",
+            "operatore",
+            "operatori",
+            "contratto",
+            "contratti",
+            "riassegnato",
+            "bacheca",
+            "rivale"
           ],
           "text": {
             "en": [
@@ -10826,8 +12466,13 @@ const STORY = {
             "pt": [
               "O senhor é o segundo operador a me perguntar isso nesta semana. Essa outra mão paga adiantado",
               "e não ri. Sem nome. Mas consegui uma estimativa: alta."
+            ],
+            "it": [
+              "È il secondo operatore che me lo chiede questa settimana. L'altro paga in anticipo",
+              "e non ride. Niente nome. Una stima l'ho avuta: alta."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -10856,7 +12501,12 @@ const STORY = {
             "datas",
             "datado",
             "movimento",
-            "movimentos"
+            "movimentos",
+            "matita",
+            "datato",
+            "movimenti",
+            "indirizzo",
+            "monete"
           ],
           "text": {
             "en": [
@@ -10881,8 +12531,15 @@ const STORY = {
               "Ninguém consegue antedatar as moedas de um estranho.",
               "Assim, todo mentiroso desta cidade agora diz a verdade sobre a hora. TXLOG.",
               "O mais antigo fica embaixo."
+            ],
+            "it": [
+              "Datato a matita, con un movimento su un indirizzo. Elegante.",
+              "Nessuno può retrodatare le monete di uno sconosciuto.",
+              "Così ogni bugiardo di questa città adesso dice la verità sull'ora. TXLOG.",
+              "Il più vecchio è in fondo."
             ]
-          }
+          },
+          "it_from": 26
         },
         {
           "keys": [
@@ -10903,7 +12560,13 @@ const STORY = {
             "encomendar",
             "encomenda",
             "encomendado",
-            "encomendada"
+            "encomendada",
+            "ordinato",
+            "ordinata",
+            "ordine",
+            "ordini",
+            "clienti",
+            "committente"
           ],
           "text": {
             "en": [
@@ -10921,8 +12584,13 @@ const STORY = {
             "pt": [
               "Encomendou? Eu disse o que vendi. Nunca me disseram para que servia.",
               "É assim que se conserva um martelo. Ninguém explica o prego."
+            ],
+            "it": [
+              "Ordinato? Le ho detto che cosa ho venduto. Nessuno mi ha mai detto a che cosa servisse.",
+              "È così che si tiene un martello. Nessuno gli spiega il chiodo."
             ]
-          }
+          },
+          "it_from": 18
         }
       ],
       "cite_nudge": {
@@ -10942,6 +12610,10 @@ const STORY = {
         "pt": [
           "Belo papel. Não é lote meu, e não avalio o que não é meu.",
           "Mostre algo da minha quadra: um aceite, uma renúncia, ou o que aquela tabeliã escreveu de mim."
+        ],
+        "it": [
+          "Bella carta. Non è un mio lotto, e non stimo ciò che non è mio.",
+          "Mi mostri qualcosa passato sotto il mio martello: un'accettazione, una rinuncia, o quello che ha scritto di me quella notaia."
         ]
       }
     },
@@ -10950,7 +12622,8 @@ const STORY = {
         "en": "Inés Rocamora",
         "ru": "Инес Рокамора",
         "es": "Inés Rocamora",
-        "pt": "Inés Rocamora"
+        "pt": "Inés Rocamora",
+        "it": "Inés Rocamora"
       },
       "intro": {
         "en": [
@@ -10972,6 +12645,11 @@ const STORY = {
           "Reconquista, oitavo andar. Atende no segundo toque, exatamente.",
           "'Direi ao senhor o que posso atestar. Verá que é muito, e é um limite.'",
           "'Comece pelo que está no papel: meu memorando, o bombeamento, seus honorários.'"
+        ],
+        "it": [
+          "Reconquista, ottavo piano. Risponde al secondo squillo, esatto.",
+          "'Le dirò ciò che posso attestare. Scoprirà che è molto, e che è un limite.'",
+          "'Cominci da ciò che è scritto: il mio promemoria, il pompaggio, il suo onorario.'"
         ]
       },
       "fallback": [
@@ -10990,6 +12668,10 @@ const STORY = {
           "pt": [
             "Posso atestar o que vi. Isso eu não vi.",
             "Pergunte sobre o memorando, o porão, os honorários."
+          ],
+          "it": [
+            "Posso attestare ciò che ho visto. Questo non l'ho visto.",
+            "Chieda del promemoria, dello scantinato, dell'onorario."
           ]
         },
         {
@@ -11004,6 +12686,9 @@ const STORY = {
           ],
           "pt": [
             "Essa não é uma palavra a que eu possa responder sob juramento. Dê-me uma de uma folha."
+          ],
+          "it": [
+            "Non è una parola a cui possa rispondere sotto giuramento. Me ne dia una presa da un foglio."
           ]
         },
         {
@@ -11018,6 +12703,9 @@ const STORY = {
           ],
           "pt": [
             "O senhor está me pedindo que adivinhe. Não adivinho. Ponha no papel e eu leio."
+          ],
+          "it": [
+            "Mi sta chiedendo di tirare a indovinare. Non lo faccio. Lo metta per iscritto e lo leggerò."
           ]
         }
       ],
@@ -11032,7 +12720,8 @@ const STORY = {
             "memorándum",
             "memorandum",
             "nota",
-            "memorando"
+            "memorando",
+            "promemoria"
           ],
           "text": {
             "en": [
@@ -11050,8 +12739,13 @@ const STORY = {
             "pt": [
               "Cada frase ali era verdadeira quando a escrevi.",
               "Ele comprava e vendia. Seus honorários teriam saído. Releia, se o senhor quiser."
+            ],
+            "it": [
+              "Ogni frase era vera quando l'ho scritta.",
+              "Ha comprato e ha venduto. Il suo onorario sarebbe stato accreditato. Lo rilegga, se vuole."
             ]
-          }
+          },
+          "it_from": 9
         },
         {
           "keys": [
@@ -11062,7 +12756,9 @@ const STORY = {
             "agustin",
             "muerto",
             "muerte",
-            "leiloeiro"
+            "leiloeiro",
+            "morto",
+            "morte"
           ],
           "text": {
             "en": [
@@ -11076,6 +12772,9 @@ const STORY = {
             ],
             "pt": [
               "Ele compra e vende. Isso está atestado."
+            ],
+            "it": [
+              "Compra e vende. Questo è attestato."
             ]
           },
           "after_found": {
@@ -11094,8 +12793,13 @@ const STORY = {
             "pt": [
               "Ele está morto. Li a certidão, e ela está exata.",
               "Não sei quem o matou."
+            ],
+            "it": [
+              "È morto. Ho letto il certificato, ed è esatto.",
+              "Non so chi l'abbia ucciso."
             ]
-          }
+          },
+          "it_from": 8
         },
         {
           "keys": [
@@ -11123,7 +12827,14 @@ const STORY = {
             "porão",
             "porao",
             "água",
-            "enchente"
+            "enchente",
+            "scantinato",
+            "scantinati",
+            "alluvione",
+            "allagamento",
+            "acqua",
+            "protocollo",
+            "carta"
           ],
           "text": {
             "en": [
@@ -11141,8 +12852,13 @@ const STORY = {
             "pt": [
               "O porão recebeu água na noite da sudestada. O protocolo em papel estava nele.",
               "Já não existe. Esses são os fatos que posso atestar."
+            ],
+            "it": [
+              "Lo scantinato si è allagato la notte della sudestada. Il protocollo cartaceo era lì.",
+              "Non c'è più. Questi sono i fatti che posso attestare."
             ]
-          }
+          },
+          "it_from": 25
         },
         {
           "keys": [
@@ -11160,7 +12876,12 @@ const STORY = {
             "partes",
             "bombeamento",
             "bombeado",
-            "registro"
+            "registro",
+            "pompaggio",
+            "pompa",
+            "pompe",
+            "pompato",
+            "bagnato"
           ],
           "text": {
             "en": [
@@ -11174,9 +12895,13 @@ const STORY = {
             ],
             "pt": [
               "O senhor pode ver o registro. Está exato. Pedi que fosse mantido com exatidão."
+            ],
+            "it": [
+              "Può vedere il registro. È esatto. Ho chiesto che fosse tenuto con esattezza."
             ]
           },
-          "gives": "pump-log"
+          "gives": "pump-log",
+          "it_from": 15
         },
         {
           "keys": [
@@ -11206,7 +12931,17 @@ const STORY = {
             "apresentação",
             "apresentacao",
             "apresentações",
-            "apresentacoes"
+            "apresentacoes",
+            "respinta",
+            "respinte",
+            "respinto",
+            "respinti",
+            "rifiutata",
+            "entrata",
+            "entrate",
+            "pratica",
+            "pratiche",
+            "conservazione"
           ],
           "text": {
             "en": [
@@ -11224,9 +12959,14 @@ const STORY = {
             "pt": [
               "Apresentações rejeitadas são guardadas. Todas. Isso está impresso, e ninguém lê.",
               "O senhor pode ver o livro de entradas."
+            ],
+            "it": [
+              "Le pratiche respinte vengono conservate. Tutte. È stampato, e nessuno lo legge.",
+              "Può vedere il registro delle entrate."
             ]
           },
-          "gives": "incoming-register"
+          "gives": "incoming-register",
+          "it_from": 27
         },
         {
           "keys": [
@@ -11242,7 +12982,11 @@ const STORY = {
             "mentiras",
             "mensageiro",
             "chapéu",
-            "chapeu"
+            "chapeu",
+            "fattorino",
+            "cappello",
+            "bugia",
+            "bugie"
           ],
           "text": {
             "en": [
@@ -11260,8 +13004,13 @@ const STORY = {
             "pt": [
               "Ele já me fez onze perguntas feitas para me pegar numa mentira.",
               "Perguntou se eu gostava do chapéu dele. Eu disse que era um chapéu."
+            ],
+            "it": [
+              "Mi ha fatto undici domande pensate per cogliermi in una bugia.",
+              "Mi ha chiesto se mi piacesse il suo cappello. Gli ho detto che era un cappello."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -11279,7 +13028,13 @@ const STORY = {
             "opuesto",
             "contrato",
             "extremidade",
-            "oposta"
+            "oposta",
+            "energetico",
+            "elettricità",
+            "elettricita",
+            "utente",
+            "capo",
+            "opposto"
           ],
           "text": {
             "en": [
@@ -11297,8 +13052,13 @@ const STORY = {
             "pt": [
               "Esse palavreado não é nosso. Não escrevemos a partir da extremidade oposta.",
               "Vi uma torre que escreve assim."
+            ],
+            "it": [
+              "Quelle parole non sono nostre. Noi non scriviamo dal capo opposto.",
+              "Ho visto una torre che lo fa."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -11322,7 +13082,12 @@ const STORY = {
             "liberação",
             "liberacao",
             "chave",
-            "chaves"
+            "chaves",
+            "svincolo",
+            "chiave",
+            "chiavi",
+            "titolare",
+            "esperto"
           ],
           "text": {
             "en": [
@@ -11343,8 +13108,14 @@ const STORY = {
               "Uma liberação exige uma só coisa: o parecer de um perito",
               "de que o titular controla a frase em arquivo.",
               "É aí que o senhor entra. É aí que o senhor entrou."
+            ],
+            "it": [
+              "Per uno svincolo serve una cosa sola: la perizia di un esperto che attesti",
+              "che il titolare controlla la frase agli atti.",
+              "È lì che entra in gioco lei. È lì che è entrato in gioco."
             ]
-          }
+          },
+          "it_from": 21
         },
         {
           "keys": [
@@ -11364,7 +13135,11 @@ const STORY = {
             "honorário",
             "honorários",
             "taxa",
-            "pagamento"
+            "pagamento",
+            "onorario",
+            "ufficiale",
+            "tariffa",
+            "ricevuta"
           ],
           "text": {
             "en": [
@@ -11381,8 +13156,13 @@ const STORY = {
             "pt": [
               "Foram pagos. Serão pagos. Na taxa oficial, em dia.",
               "Isso posso atestar sem ler."
+            ],
+            "it": [
+              "È stato accreditato. Sarà accreditato. Al cambio ufficiale, puntuale.",
+              "Questo posso attestarlo senza leggere."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -11405,7 +13185,13 @@ const STORY = {
             "pareceres",
             "assinatura",
             "assinaturas",
-            "perito"
+            "perito",
+            "perizia",
+            "perizie",
+            "firme",
+            "dichiarazione",
+            "giurata",
+            "giuramento"
           ],
           "text": {
             "en": [
@@ -11426,8 +13212,14 @@ const STORY = {
               "Um parecer é uma declaração juramentada de que uma frase foi recuperada",
               "dos papéis do falecido,",
               "por trabalho honesto. O senhor fez trabalho honesto. Eu o vi fazê-lo."
+            ],
+            "it": [
+              "Una perizia è una dichiarazione giurata che una frase è stata recuperata dalle carte",
+              "del defunto,",
+              "con un lavoro onesto. Il suo lavoro è stato onesto. L'ho vista lavorare."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -11450,7 +13242,13 @@ const STORY = {
             "contratou",
             "contratado",
             "histórico",
-            "historico"
+            "historico",
+            "operatore",
+            "operatori",
+            "incaricata",
+            "incarico",
+            "assunto",
+            "precedenti"
           ],
           "text": {
             "en": [
@@ -11472,8 +13270,14 @@ const STORY = {
               "Contratei o senhor porque os pareceres precisam ser assinados de novo",
               "e o senhor não tem histórico com este arquivo.",
               "O senhor perguntou por quê. Isso é uma resposta."
+            ],
+            "it": [
+              "L'ho incaricata perché le perizie vanno firmate di nuovo e lei non ha precedenti",
+              "con questo fascicolo.",
+              "Ha chiesto perché. Questa è una risposta."
             ]
-          }
+          },
+          "it_from": 20
         },
         {
           "keys": [
@@ -11492,7 +13296,11 @@ const STORY = {
             "artículos",
             "articulos",
             "lot",
-            "lote"
+            "lote",
+            "statuto",
+            "articolo",
+            "articoli",
+            "lotto"
           ],
           "text": {
             "en": [
@@ -11506,8 +13314,12 @@ const STORY = {
             ],
             "pt": [
               "Sim. Li. Já atestei documentos sob ele. É o que faz uma tabeliã."
+            ],
+            "it": [
+              "Sì. L'ho letto. Ho attestato documenti in base a quello. È ciò che fa un notaio."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -11524,7 +13336,13 @@ const STORY = {
             "correta",
             "certo",
             "verdadeira",
-            "verdadeiro"
+            "verdadeiro",
+            "corretta",
+            "corretto",
+            "risposta",
+            "verità",
+            "verita",
+            "vero"
           ],
           "text": {
             "en": [
@@ -11540,8 +13358,12 @@ const STORY = {
             "pt": [
               "O nome dele era a resposta correta para aquelas três linhas?",
               "O senhor me perguntou diretamente. Não."
+            ],
+            "it": [
+              "Il suo nome era la risposta corretta per quelle tre righe? Me lo chiede direttamente. No."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -11562,7 +13384,13 @@ const STORY = {
             "guardado",
             "guarda",
             "pasta",
-            "pastas"
+            "pastas",
+            "conservate",
+            "conservata",
+            "conservati",
+            "conservare",
+            "cartella",
+            "cartelle"
           ],
           "text": {
             "en": [
@@ -11583,8 +13411,14 @@ const STORY = {
               "Vão para as mesmas pastas que as demais.",
               "Quem tem acesso às pastas pode lê-las",
               "e levá-las aonde quiser. O senhor deve presumir que alguém o faz."
+            ],
+            "it": [
+              "Finiscono nelle stesse cartelle di tutte le altre.",
+              "Chiunque abbia accesso alle cartelle può leggerle,",
+              "e portarle dove vuole. Dia per scontato che qualcuno lo faccia."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -11611,7 +13445,15 @@ const STORY = {
             "vizinho",
             "vizinhas",
             "vizinha",
-            "nível"
+            "nível",
+            "vicini",
+            "vicino",
+            "vicina",
+            "vicine",
+            "valvola",
+            "valvole",
+            "livello",
+            "centimetri"
           ],
           "text": {
             "en": [
@@ -11633,8 +13475,14 @@ const STORY = {
               "Os vizinhos mediram trinta centímetros. Nós medimos dois metros e quarenta.",
               "A água busca o próprio nível, operador. Isso é física, e física eu posso atestar.",
               "De quem era a mão em qual válvula não é frase que direi por este telefone."
+            ],
+            "it": [
+              "I vicini hanno misurato trenta centimetri. Noi due metri e quaranta.",
+              "L'acqua trova da sé il proprio livello, operatore. È fisica, e la fisica posso attestarla.",
+              "Di chi fosse la mano su quale valvola non è una frase che dirò a questo telefono."
             ]
-          }
+          },
+          "it_from": 24
         }
       ],
       "cite_nudge": {
@@ -11659,6 +13507,11 @@ const STORY = {
           "Mostre-me o que eu mesma escrevi, ou os números do meu porão,",
           "ou a regra do registro sobre apresentações rejeitadas.",
           "Para os dois últimos, o senhor terá de mandar o mensageiro. SEND pump-log, SEND register."
+        ],
+        "it": [
+          "Su quel foglio oggi non attesterò nulla.",
+          "Mi mostri ciò che ho scritto io, o le cifre del mio scantinato, o la regola del registro sulle pratiche respinte.",
+          "Per gli ultimi due dovrà mandare il fattorino: SEND pump-log, SEND register."
         ]
       }
     },
@@ -11667,7 +13520,8 @@ const STORY = {
         "en": "Abel Funes",
         "ru": "Абель Фунес",
         "es": "Abel Funes",
-        "pt": "Abel Funes"
+        "pt": "Abel Funes",
+        "it": "Abel Funes"
       },
       "intro": {
         "en": [
@@ -11687,6 +13541,10 @@ const STORY = {
           "Barracas, uma cozinha, uma chaleira. O menino segura o telefone. Há uma longa pausa.",
           "'Hein? Fala alto. Não, você não, o menino. Você eu ouvi.",
           "Linha 2038. Falecido. O que você quer?'"
+        ],
+        "it": [
+          "Barracas, una cucina, un bollitore. Il ragazzo tiene su il telefono. C'è una lunga pausa.",
+          "'Eh? Parla forte. No, non tu, il ragazzo. A te ti sento. Riga 2038. Deceduto. Che vuoi?'"
         ]
       },
       "fallback": [
@@ -11702,6 +13560,9 @@ const STORY = {
           ],
           "pt": [
             "Hein? Desse lado sou surdo. Diz um nome do livro. Desses eu ouço."
+          ],
+          "it": [
+            "Eh? Da quella parte sono sordo. Dimmi un nome del libro. Quelli li sento."
           ]
         },
         {
@@ -11721,6 +13582,10 @@ const STORY = {
           "pt": [
             "Quarenta anos de noites e ninguém me perguntou isso. Pergunta da tinta. Pergunta dos mortos.",
             "Esses eu conheço."
+          ],
+          "it": [
+            "Quarant'anni di notti e questo non me l'ha mai chiesto nessuno. Chiedi dell'inchiostro. Chiedi dei morti.",
+            "Li conosco."
           ]
         },
         {
@@ -11738,6 +13603,10 @@ const STORY = {
           "pt": [
             "A chaleira está no fogo. Com a chaleira não te ouço. Não está no fogo.",
             "Tenta uma palavra de uma das suas folhas."
+          ],
+          "it": [
+            "Il bollitore è sul fuoco. Col bollitore non ti sento. Non è sul fuoco.",
+            "Prova con una parola di uno dei tuoi fogli."
           ]
         },
         {
@@ -11752,6 +13621,9 @@ const STORY = {
           ],
           "pt": [
             "Isso é acima de um vigia. Abaixo de um vigia só tem o chão. Pergunta do chão."
+          ],
+          "it": [
+            "Questo sta sopra a un guardiano. Sotto a un guardiano c'è solo il pavimento. Chiedimi del pavimento."
           ]
         }
       ],
@@ -11773,7 +13645,11 @@ const STORY = {
             "linea",
             "errado",
             "vigia",
-            "noturno"
+            "noturno",
+            "guardiano",
+            "guardiani",
+            "sbagliato",
+            "sbagliata"
           ],
           "text": {
             "en": [
@@ -11792,8 +13668,13 @@ const STORY = {
             "pt": [
               "Linha 2038. A palavra é wrong. Errado. Pode rir. O menino riu aos seis anos e não parou mais.",
               "Posto por último numa frase pra fechar a conta dos outros. História de vigia noturno."
+            ],
+            "it": [
+              "Riga 2038. La parola è wrong, sbagliato. Dai. Il ragazzo ha riso a sei anni e non ha più smesso.",
+              "Messo ultimo in una frase per far tornare i conti di un altro. Storia di un guardiano notturno."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -11831,7 +13712,15 @@ const STORY = {
             "certidão",
             "certidao",
             "viva",
-            "gás"
+            "gás",
+            "morti",
+            "deceduto",
+            "certificato",
+            "certificati",
+            "banca",
+            "bolletta",
+            "martedì",
+            "martedi"
           ],
           "text": {
             "en": [
@@ -11860,8 +13749,16 @@ const STORY = {
               "Paguei. Ninguém vai dizer que morri devendo.",
               "O menino pega fila no banco com a minha fe de vida.",
               "Minha assinatura nunca bate. Coisa terrível, a idade."
+            ],
+            "it": [
+              "Sono morto da un martedì.",
+              "L'ho saputo dalla compagnia del gas: condoglianze e ultima bolletta.",
+              "L'ho pagata. Nessuno dirà che sono morto con dei debiti.",
+              "Il ragazzo fa la fila in banca con la mia fe de vida, il certificato che sono vivo.",
+              "La mia firma continua a non corrispondere. Brutta cosa, l'età."
             ]
-          }
+          },
+          "it_from": 35
         },
         {
           "keys": [
@@ -11893,7 +13790,14 @@ const STORY = {
             "cópia",
             "copia",
             "meia-noite",
-            "meianoite"
+            "meianoite",
+            "inchiostro",
+            "notte",
+            "notti",
+            "carbone",
+            "mezzanotte",
+            "sottobicchiere",
+            "revisori"
           ],
           "text": {
             "en": [
@@ -11912,9 +13816,14 @@ const STORY = {
               "A noite em que entrou a última linha? Eu estava dormindo.",
               "Está no meu relatório. Escrevi adiantado.",
               "Tem um carbono dessa página em algum lugar. Dá um bom porta-copo. Manda o menino buscar."
+            ],
+            "it": [
+              "La notte che hanno scritto l'ultima riga? Dormivo. È nel mio rapporto. L'ho scritto in anticipo.",
+              "C'è una copia carbone di quella pagina, da qualche parte. È un ottimo sottobicchiere. Fattela portare dal ragazzo."
             ]
           },
-          "gives": "page-128"
+          "gives": "page-128",
+          "it_from": 29
         },
         {
           "keys": [
@@ -11935,7 +13844,8 @@ const STORY = {
             "dama",
             "final",
             "sócia",
-            "socia"
+            "socia",
+            "signora"
           ],
           "text": {
             "en": [
@@ -11958,8 +13868,14 @@ const STORY = {
               "Um porto inteiro de nomes e termina em uma linha, como música que alguém cortou.",
               "Ela está no livro. Três semanas antes do fim, diz lá, e eu não discuto com livro.",
               "Eu estava na porta. É tudo que um vigia sabe de uma dama. Pergunta da tinta."
+            ],
+            "it": [
+              "Un porto intero di nomi, e finisce su una riga sola, come una canzone che qualcuno ha tagliato a metà.",
+              "Lei nel libro c'è. Tre settimane prima della fine, dice, e io con un libro non discuto.",
+              "Io ero alla porta. Di una signora, un guardiano sa solo questo. Chiedimi dell'inchiostro."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -11978,7 +13894,12 @@ const STORY = {
             "luz",
             "obrigado",
             "tesoureiro",
-            "eletricidade"
+            "eletricidade",
+            "grazie",
+            "tesoriere",
+            "elettricità",
+            "elettricita",
+            "luce"
           ],
           "text": {
             "en": [
@@ -12003,8 +13924,14 @@ const STORY = {
               "A palavra dele é thank.",
               "Obrigado, ninguém disse. Depois falaram bastante dele, quase sempre no papel.",
               "Ele assinou por eletricidade? Com o quê? Lia com a luz da escada. A minha luz."
+            ],
+            "it": [
+              "Héctor teneva i conti della Caja, e non ho mai visto nessun altro farli tornare. La sua parola è thank, grazie.",
+              "Non gliel'ha detto nessuno. Dopo, di lui ne hanno dette tante, quasi tutte per iscritto.",
+              "Ha firmato per l'elettricità? Con che cosa? Leggeva alla luce delle scale. La mia luce."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -12025,7 +13952,9 @@ const STORY = {
             "doutor",
             "baralho",
             "cartão",
-            "cartao"
+            "cartao",
+            "infermiere",
+            "cartolina"
           ],
           "text": {
             "en": [
@@ -12055,8 +13984,15 @@ const STORY = {
               "Ramiro me deve uma partida. No inverno passado chegou um cartão sem remetente,",
               "com uma mão perdedora desenhada. Morto não perde no baralho, só para.",
               "Não vá procurar. O menino foi."
+            ],
+            "it": [
+              "Mezzo libro mi deve partite di truco, ed è un registro migliore del loro.",
+              "Un uomo che ti deve ancora qualcosa e ancora litiga è vivo, qualunque cosa dica il timbro.",
+              "Ramiro mi deve una partita. L'inverno scorso è arrivata una cartolina senza mittente, con disegnata",
+              "una mano perdente. I morti a carte non perdono, smettono e basta. Non andarlo a cercare. Il ragazzo ci è andato."
             ]
-          }
+          },
+          "it_from": 18
         },
         {
           "keys": [
@@ -12082,7 +14018,12 @@ const STORY = {
             "guarda-volumes",
             "volumes",
             "chave",
-            "chaves"
+            "chaves",
+            "bagagli",
+            "deposito",
+            "chiave",
+            "chiavi",
+            "stazione"
           ],
           "text": {
             "en": [
@@ -12100,8 +14041,13 @@ const STORY = {
             "pt": [
               "Delia guardou chaves dos outros na estação por quarenta anos.",
               "Preferia comer uma a liberar. Quem assinou aquela folha nunca conheceu a Delia."
+            ],
+            "it": [
+              "Delia ha custodito le chiavi degli altri alla stazione per quarant'anni.",
+              "Prima di svincolarne una se la sarebbe mangiata. Chi ha firmato quel foglio non l'ha mai conosciuta."
             ]
-          }
+          },
+          "it_from": 23
         },
         {
           "keys": [
@@ -12119,7 +14065,11 @@ const STORY = {
             "chiste",
             "rosa",
             "lamas",
-            "piada"
+            "piada",
+            "statuto",
+            "barzelletta",
+            "articolo",
+            "articoli"
           ],
           "text": {
             "en": [
@@ -12141,8 +14091,14 @@ const STORY = {
               "Li quando assinei. Tudo. Vigia noturno, a gente tinha tempo.",
               "A gente achava graça. Você sobrevive a Rosa Lamas, fica com a parte dela de coisa nenhuma.",
               "Era uma piada que você pagava todo mês. Era uma boa piada."
+            ],
+            "it": [
+              "L'ho letto quando l'ho firmato. Tutto. Guardiano notturno, il tempo ce l'avevamo.",
+              "Ci faceva ridere. Se sopravvivi a Rosa Lamas, ti prendi la sua parte di niente.",
+              "Era una barzelletta che pagavi ogni mese. Era una bella barzelletta."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -12161,7 +14117,12 @@ const STORY = {
             "menino",
             "neto",
             "mensageiro",
-            "chaleira"
+            "chaleira",
+            "ragazzo",
+            "nipote",
+            "fattorino",
+            "idraulica",
+            "bollitore"
           ],
           "text": {
             "en": [
@@ -12179,8 +14140,13 @@ const STORY = {
             "pt": [
               "Reprovou duas vezes em hidráulica e corrige a minha chaleira. Ele tem razão sobre a chaleira.",
               "Conta pra ele e eu nego. Estou morto. Não me intimam."
+            ],
+            "it": [
+              "L'hanno bocciato due volte in idraulica e mi corregge il bollitore. Sul bollitore ha ragione.",
+              "Diglielo e io nego tutto. Sono morto. Non possono chiamarmi a testimoniare."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -12197,7 +14163,10 @@ const STORY = {
             "silla",
             "leiloeiro",
             "cadeira",
-            "garrafa"
+            "garrafa",
+            "banditore",
+            "bottiglia",
+            "sedia"
           ],
           "text": {
             "en": [
@@ -12216,6 +14185,10 @@ const STORY = {
             "pt": [
               "O leiloeiro veio quando eu morri. O único que veio. Trouxe uma garrafa e avaliou minha cadeira.",
               "É uma boa cadeira. Ele disse. Atribuída a uma cadeira, disse."
+            ],
+            "it": [
+              "Il banditore è venuto quando sono morto. L'unico. Ha portato una bottiglia e ha stimato la mia sedia.",
+              "È una buona sedia. L'ha detto lui. Attribuita a una sedia, ha detto."
             ]
           },
           "after_found": {
@@ -12234,8 +14207,13 @@ const STORY = {
             "pt": [
               "Ele veio quando eu morri. Não teve enterro. Veio assim mesmo, com uma garrafa.",
               "Pra ele vai ter. Eu cuido disso. Morto tem tempo."
+            ],
+            "it": [
+              "È venuto quando sono morto. Il funerale non c'era. È venuto lo stesso, con una bottiglia.",
+              "Per lui ci sarà. Ci penso io. Ai morti il tempo non manca."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -12267,7 +14245,18 @@ const STORY = {
             "água",
             "enchente",
             "porão",
-            "porao"
+            "porao",
+            "pompa",
+            "pompe",
+            "pompaggio",
+            "vicini",
+            "vicino",
+            "acqua",
+            "scantinato",
+            "scantinati",
+            "cantina",
+            "messa",
+            "alluvione"
           ],
           "text": {
             "en": [
@@ -12286,8 +14275,13 @@ const STORY = {
             "pt": [
               "Quarenta anos vigiei água neste porto. Ela sobe uma rua toda de uma vez,",
               "todo porão na mesma hora, como gente indo à missa. Pergunta pro menino. Ele reprovou no exame."
+            ],
+            "it": [
+              "Quarant'anni ho guardato l'acqua in questo porto. Sale per una strada tutta insieme,",
+              "ogni cantina alla stessa ora, come la gente a messa. Chiedi al ragazzo. L'esame l'ha fallito."
             ]
-          }
+          },
+          "it_from": 29
         },
         {
           "keys": [
@@ -12304,7 +14298,10 @@ const STORY = {
             "renunciar",
             "tranvía",
             "tranvia",
-            "renúncia"
+            "renúncia",
+            "rinuncia",
+            "rinunciare",
+            "tram"
           ],
           "text": {
             "en": [
@@ -12325,8 +14322,14 @@ const STORY = {
               "Aurelio Cané, morto em noventa e oito, e ainda renunciando.",
               "Nunca cedeu lugar no bonde",
               "enquanto vivo. Onze vezes, é? Ia fazer pedirem doze."
+            ],
+            "it": [
+              "Aurelio Cané, morto nel novantotto, e ancora rinuncia.",
+              "Da vivo non ha mai ceduto un posto",
+              "sul tram. Undici volte, eh? Lui si sarebbe fatto pregare la dodicesima."
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -12345,7 +14348,12 @@ const STORY = {
             "lampada",
             "luminária",
             "luminaria",
-            "abajur"
+            "abajur",
+            "lampade",
+            "luce",
+            "accesa",
+            "stufa",
+            "chi"
           ],
           "text": {
             "en": [
@@ -12363,8 +14371,13 @@ const STORY = {
             "pt": [
               "Uma lâmpada. Uma cadeira puxada. Um mata-borrão que foi pro fogão na manhã seguinte.",
               "Eu dou horas. Não dou gente. Pergunta quem e vai ver que fiquei surdo."
+            ],
+            "it": [
+              "Una lampada. Una sedia accostata. Una carta assorbente finita nella stufa la mattina dopo.",
+              "Io dico le ore. Non dico le persone. Chiedimi chi e scoprirai che sono diventato sordo."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -12380,7 +14393,12 @@ const STORY = {
             "assinatura",
             "assinaturas",
             "fe de vida",
-            "vida"
+            "vida",
+            "firme",
+            "mano",
+            "calligrafia",
+            "vita",
+            "firmare"
           ],
           "text": {
             "en": [
@@ -12398,8 +14416,13 @@ const STORY = {
             "pt": [
               "É uma boa assinatura. Tenho faz sessenta anos. O banco já viu cem vezes.",
               "Você leu o Artigo 8. Faz a conta. E não fala nada na frente do menino."
+            ],
+            "it": [
+              "È una buona firma. Ce l'ho da sessant'anni. La banca l'ha vista cento volte.",
+              "L'articolo 8 l'hai letto. Arrivaci da te. E davanti al ragazzo non dici niente."
             ]
-          }
+          },
+          "it_from": 13
         }
       ],
       "cite_nudge": {
@@ -12419,6 +14442,10 @@ const STORY = {
         "pt": [
           "Sou vigia noturno, não tabelião. Isso não me diz nada.",
           "Mostra alguma coisa daquela noite, dos artigos, ou de um homem que os papéis dizem que morreu."
+        ],
+        "it": [
+          "Sono un guardiano notturno, non un notaio. Quello non mi dice niente.",
+          "Mostrami qualcosa su quella notte, sugli articoli, o su un uomo che le carte danno per morto."
         ]
       }
     },
@@ -12427,7 +14454,8 @@ const STORY = {
         "en": "Lalo Funes",
         "ru": "Лало Фунес",
         "es": "Lalo Funes",
-        "pt": "Lalo Funes"
+        "pt": "Lalo Funes",
+        "it": "Lalo Funes"
       },
       "intro": {
         "en": [
@@ -12445,6 +14473,10 @@ const STORY = {
         "pt": [
           "Ele está na escada, ou na porta, ou no telefone, debaixo de um toldo.",
           "'Pergunta. Eu carrego papel, não leio. Mentira, leio tudo, o caminho é longo.'"
+        ],
+        "it": [
+          "È sulle scale, o sulla porta, o al telefono da sotto una tenda.",
+          "'Chiedi. Io la carta la porto, non la leggo. È una bugia, la leggo tutta, la strada è lunga.'"
         ]
       },
       "fallback": [
@@ -12463,6 +14495,10 @@ const STORY = {
           "pt": [
             "Isso não tá em nenhuma folha que eu trouxe. Me dá uma palavra de uma folha,",
             "ou manda um SEND que eu acho uma."
+          ],
+          "it": [
+            "Non era su nessun foglio che ho portato. Dammi una parola di un foglio,",
+            "o mandami da qualche parte con SEND e ne trovo una."
           ]
         },
         {
@@ -12477,6 +14513,9 @@ const STORY = {
           ],
           "pt": [
             "Isso é com o meu avô, e ele vai fingir que não ouviu. ASK abel. Grita."
+          ],
+          "it": [
+            "Per quello ti serve mio nonno, e farà finta di non sentire. ASK abel. Urla."
           ]
         },
         {
@@ -12491,6 +14530,9 @@ const STORY = {
           ],
           "pt": [
             "Nem ideia. Reprovei duas vezes em hidráulica, leva isso em conta. Pergunta algo com nome."
+          ],
+          "it": [
+            "Non ne ho idea. Mi hanno bocciato due volte in idraulica, regolati. Chiedimi una cosa con un nome sopra."
           ]
         }
       ],
@@ -12511,7 +14553,10 @@ const STORY = {
             "hidraulica",
             "bici",
             "bicicleta",
-            "mensageiro"
+            "mensageiro",
+            "fattorino",
+            "idraulica",
+            "bicicletta"
           ],
           "text": {
             "en": [
@@ -12530,8 +14575,13 @@ const STORY = {
               "Vinte e dois. Terceiro ano de hidráulica, segunda tentativa.",
               "Numa enchente, que meus professores",
               "chamam de oportunidade pedagógica e minha bicicleta chama de outra coisa."
+            ],
+            "it": [
+              "Ventidue. Terzo anno di idraulica, secondo tentativo. Durante un'alluvione, che i miei professori",
+              "chiamano un'occasione didattica e la mia bicicletta chiama in un altro modo."
             ]
-          }
+          },
+          "it_from": 15
         },
         {
           "keys": [
@@ -12556,7 +14606,11 @@ const STORY = {
             "vovo",
             "cozinha",
             "fe de vida",
-            "assinatura"
+            "assinatura",
+            "nonno",
+            "cucina",
+            "banca",
+            "fila"
           ],
           "text": {
             "en": [
@@ -12583,8 +14637,15 @@ const STORY = {
               "eu pego fila, o banco diz que a assinatura não confere.",
               "Ele assina feito quem tá sendo perseguido.",
               "Falei pra ele treinar. Ele diz que tá velho demais pra aprender o próprio nome."
+            ],
+            "it": [
+              "L'hanno certificato anni fa. Da allora, ogni mese, una fe de vida:",
+              "lui firma che è vivo,",
+              "io faccio la fila, la banca dice che la firma non corrisponde. Firma come uno che scappa.",
+              "Gli ho detto di esercitarsi. Dice che è troppo vecchio per imparare il suo nome."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -12617,7 +14678,13 @@ const STORY = {
             "aposta",
             "apostas",
             "sanduíche",
-            "sanduiche"
+            "sanduiche",
+            "scarpe",
+            "scarpa",
+            "banditore",
+            "scommessa",
+            "panino",
+            "stima"
           ],
           "text": {
             "en": [
@@ -12642,6 +14709,12 @@ const STORY = {
               "Perguntei quanto custa um sanduíche. Ele disse: 'Por quanto um sanduíche é transferido.'",
               "É gente boa.",
               "Não conta pra ele. Ia querer atribuição."
+            ],
+            "it": [
+              "Mi ha stimato nove. Poi dodici. La parola non la dice. Le ho provate tutte.",
+              "Gli ho chiesto quanto costa un panino. Ha detto: 'A quanto viene trasferito un panino.'",
+              "È un brav'uomo.",
+              "Non dirglielo. La vorrebbe attribuita."
             ]
           },
           "after_found": {
@@ -12660,8 +14733,13 @@ const STORY = {
             "pt": [
               "Doze. Foi a última que vi. Achei que chegava a quinze até a Páscoa.",
               "Pergunta outra coisa."
+            ],
+            "it": [
+              "Dodici. È l'ultima che ho visto. Pensavo di arrivare a quindici per Pasqua.",
+              "Chiedimi altro."
             ]
-          }
+          },
+          "it_from": 30
         },
         {
           "keys": [
@@ -12678,7 +14756,11 @@ const STORY = {
             "mentiras",
             "sombrero",
             "chapéu",
-            "chapeu"
+            "chapeu",
+            "notaia",
+            "bugia",
+            "bugie",
+            "cappello"
           ],
           "text": {
             "en": [
@@ -12696,8 +14778,13 @@ const STORY = {
             "pt": [
               "Mantenho a conta das mentiras que peguei ela contando. Onze perguntas até agora.",
               "Segue zero. Perguntei se tava chovendo. Ela disse: 'Estava, quando olhei pela última vez.'"
+            ],
+            "it": [
+              "Tengo il conto delle bugie in cui l'ho colta. Undici domande finora.",
+              "Siamo ancora a zero. Le ho chiesto se pioveva. Ha detto: 'Pioveva l'ultima volta che ho guardato.'"
             ]
-          }
+          },
+          "it_from": 14
         },
         {
           "keys": [
@@ -12725,7 +14812,10 @@ const STORY = {
             "lápis",
             "lapis",
             "data",
-            "datas"
+            "datas",
+            "matita",
+            "anno",
+            "indirizzo"
           ],
           "text": {
             "en": [
@@ -12746,8 +14836,14 @@ const STORY = {
               "A data não tá no papel. Esse é o truque todo.",
               "TXLOG <endereço> ALL, o mais antigo embaixo.",
               "Quem escreve isso vê as horas pelos estranhos. Eu faço igual, com ônibus."
+            ],
+            "it": [
+              "La data non è sulla carta. Il trucco è tutto lì.",
+              "TXLOG <indirizzo> ALL, il più vecchio in fondo.",
+              "Chi scrive questi fogli legge l'ora dagli sconosciuti. Io faccio lo stesso con gli autobus."
             ]
-          }
+          },
+          "it_from": 25
         },
         {
           "keys": [
@@ -12780,7 +14876,15 @@ const STORY = {
             "porão",
             "porao",
             "meia",
-            "meias"
+            "meias",
+            "pompa",
+            "pompe",
+            "pompaggio",
+            "vicini",
+            "vicino",
+            "scantinato",
+            "scantinati",
+            "calzini"
           ],
           "text": {
             "en": [
@@ -12806,8 +14910,15 @@ const STORY = {
               "Dois prédios, uma rua, uma noite.",
               "Já reprovei duas vezes nessa matéria, então não tô dizendo nada.",
               "Só tô dizendo que as meias tavam secas."
+            ],
+            "it": [
+              "Sono stato nello scantinato accanto. In calzini. Calzini asciutti.",
+              "Due palazzi, una strada, una notte.",
+              "Mi hanno bocciato due volte a questo esame, quindi non dico niente.",
+              "Dico solo che i calzini erano asciutti."
             ]
-          }
+          },
+          "it_from": 30
         },
         {
           "keys": [
@@ -12832,7 +14943,15 @@ const STORY = {
             "propina",
             "reatribuído",
             "reatribuido",
-            "quadro"
+            "quadro",
+            "rivale",
+            "operatore",
+            "operatori",
+            "contratto",
+            "contratti",
+            "riassegnato",
+            "bacheca",
+            "mancia"
           ],
           "text": {
             "en": [
@@ -12853,8 +14972,14 @@ const STORY = {
               "Tem alguém mexendo no seu quadro. Pega antes de você abrir, sem favor, sem conversa.",
               "Já fiz uma entrega pra essa pessoa. Gorjeta na medida exata. Perguntou como você era.",
               "Falei: pingando."
+            ],
+            "it": [
+              "C'è qualcuno che lavora sulla tua bacheca. Prende i contratti prima che li apra tu, niente favori, niente chiacchiere.",
+              "Ho fatto una consegna per loro, una volta. Mancia esatta. Mi hanno chiesto che tipo sei.",
+              "Ho detto: bagnato."
             ]
-          }
+          },
+          "it_from": 22
         },
         {
           "keys": [
@@ -12873,7 +14998,12 @@ const STORY = {
             "letras",
             "diccionario",
             "palavra",
-            "palavras"
+            "palavras",
+            "liste",
+            "parola",
+            "parole",
+            "lettere",
+            "dizionario"
           ],
           "text": {
             "en": [
@@ -12891,8 +15021,13 @@ const STORY = {
             "pt": [
               "Duas mil e quarenta e oito palavras, e cada uma se resolve nas quatro primeiras letras.",
               "Neste país mais nada se resolve com coisa nenhuma. Li no ônibus. Relaxa."
+            ],
+            "it": [
+              "Duemilaquarantotto parole, e ognuna si decide dalle prime quattro lettere.",
+              "In questo paese nient'altro si decide con niente. La leggo sull'autobus. Rilassa."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -12926,7 +15061,14 @@ const STORY = {
             "estação",
             "estacao",
             "alô",
-            "alo"
+            "alo",
+            "svincolo",
+            "ritardo",
+            "antenna",
+            "antenne",
+            "stazione",
+            "satellite",
+            "pronto"
           ],
           "text": {
             "en": [
@@ -12944,8 +15086,13 @@ const STORY = {
             "pt": [
               "Liguei pro pessoal das antenas. Falei alô. Dois segundos e meio depois, alô.",
               "Aí eu já tinha falado alô de novo. Isso durou um tempo. É o produto inteiro deles."
+            ],
+            "it": [
+              "Ho chiamato quelli delle antenne. Ho detto pronto. Due secondi e mezzo dopo, pronto.",
+              "Intanto avevo ridetto pronto. È andata avanti un bel po'. È tutto quello che vendono."
             ]
-          }
+          },
+          "it_from": 31
         },
         {
           "keys": [
@@ -12961,7 +15108,9 @@ const STORY = {
             "dársena",
             "darsena",
             "puerta",
-            "doutor"
+            "doutor",
+            "infermiere",
+            "porta"
           ],
           "text": {
             "en": [
@@ -12980,8 +15129,13 @@ const STORY = {
             "pt": [
               "Fui uma vez. Ninguém abre. Ninguém morreu também, diga sua folha o que disser:",
               "alguém recolhe o correio. Eu voltava, mas Dársena Sur tá afundando, rua por rua."
+            ],
+            "it": [
+              "Ci sono andato una volta. Non apre nessuno. E nessuno è morto, qualunque cosa dica il tuo foglio:",
+              "la posta qualcuno la ritira. Ci tornerei, ma Dársena Sur sta finendo sott'acqua, una strada alla volta."
             ]
-          }
+          },
+          "it_from": 13
         },
         {
           "keys": [
@@ -13000,7 +15154,11 @@ const STORY = {
             "quadra",
             "quadras",
             "quarteirão",
-            "quarteirao"
+            "quarteirao",
+            "blocco",
+            "blocchi",
+            "isolato",
+            "isolati"
           ],
           "text": {
             "en": [
@@ -13019,8 +15177,13 @@ const STORY = {
             "pt": [
               "Você conta em blocos. Eu também, só que os meus têm nome de quadra.",
               "Os seus duram dez minutos, os meus têm cem metros. Os dois tamos certos. Eu, mais molhado."
+            ],
+            "it": [
+              "Tu conti a blocchi, e io conto a isolati. I tuoi durano dieci minuti. I miei cento metri.",
+              "Abbiamo ragione tutti e due. Io sono più bagnato."
             ]
-          }
+          },
+          "it_from": 16
         },
         {
           "keys": [
@@ -13040,7 +15203,11 @@ const STORY = {
             "opuesto",
             "extremidade",
             "oposta",
-            "elevador"
+            "elevador",
+            "energetico",
+            "ascensore",
+            "capo",
+            "opposto"
           ],
           "text": {
             "en": [
@@ -13061,8 +15228,14 @@ const STORY = {
               "Uma vez fiz entrega em Catalinas. O elevador para no vinte e oito pra todo mundo.",
               "Um homem disse que alguém ia descer pra buscar,",
               "num tom de ainda nesta vida, ou não."
+            ],
+            "it": [
+              "Una volta ho fatto una consegna a Catalinas. L'ascensore si ferma al ventotto, per tutti gli altri.",
+              "Un tizio ha detto che qualcuno sarebbe sceso a prenderla,",
+              "con un tono che voleva dire: forse in questa vita, forse no."
             ]
-          }
+          },
+          "it_from": 17
         },
         {
           "keys": [
@@ -13088,7 +15261,12 @@ const STORY = {
             "artigo",
             "artigos",
             "conta",
-            "contas"
+            "contas",
+            "statuto",
+            "articolo",
+            "articoli",
+            "conto",
+            "somma"
           ],
           "text": {
             "en": [
@@ -13106,8 +15284,13 @@ const STORY = {
             "pt": [
               "Fiz a conta. Queria não ter feito. Não pergunta pro meu avô, já tentei.",
               "Ele fingiu que a chaleira tava no fogo. Ele não tem chaleira tão barulhenta."
+            ],
+            "it": [
+              "Ho fatto il conto. Vorrei non averlo fatto. Non chiederlo a mio nonno, ci ho già provato.",
+              "Ha fatto finta che ci fosse il bollitore sul fuoco. Non ce l'ha, un bollitore così rumoroso."
             ]
-          }
+          },
+          "it_from": 23
         }
       ],
       "cite_nudge": {
@@ -13122,6 +15305,9 @@ const STORY = {
         ],
         "pt": [
           "Por que mostrar pra mim? Fui eu que trouxe. Mostra pra alguém que esteja mentindo."
+        ],
+        "it": [
+          "Perché lo mostri a me? L'ho portato io. Mostralo a qualcuno che mente."
         ]
       }
     }
@@ -13149,6 +15335,11 @@ const STORY = {
           "Comprou. Vendeu. Agora me ache 'encomendou'. Vá, eu espero.",
           "Ela manda escrever meu nome como cliente e nem uma vez diz que fui.",
           "Isso é ofício."
+        ],
+        "it": [
+          "Comprato. Venduto. Adesso mi trovi 'ordinato'. Prego, aspetto.",
+          "Le dice di scrivere me come cliente, e non dice mai che lo fossi.",
+          "Questo è mestiere."
         ]
       },
       "gives": "ordered"
@@ -13176,6 +15367,11 @@ const STORY = {
           "Ah. Sim. Essa é das minhas. Eu disse 'se havia lote', e estava sendo espirituoso.",
           "Agora paro. Não havia lote. Havia uma linha num livro.",
           "Se quiser saber o porquê, leia o Lote 40."
+        ],
+        "it": [
+          "Ah. Sì. Questo è uno dei miei. Ho detto 'se ci fosse un lotto', e volevo essere spiritoso.",
+          "Adesso smetto. Non c'era nessun lotto. C'era una riga in un libro.",
+          "Se vuole sapere perché, legga il Lotto 40."
         ]
       },
       "gives": "statute"
@@ -13199,6 +15395,10 @@ const STORY = {
         "pt": [
           "Cópia onze de onze. A minha também. Nunca soube que tinha uma irmã.",
           "Há anos alguém me vende meio par. Descubro que isso me ofende, profissionalmente."
+        ],
+        "it": [
+          "Copia undici di undici. Anche la mia. Non ho mai saputo che avesse un fratello.",
+          "Da anni qualcuno mi vende mezza coppia. Scopro che, professionalmente, mi offende."
         ]
       },
       "gives": "mirror"
@@ -13224,6 +15424,10 @@ const STORY = {
           "Escrevi que ele comprava e vendia.",
           "Escrevi que seus honorários sairiam se o senhor escrevesse o nome dele.",
           "Não escrevi que era correto. O senhor pode me perguntar isso agora."
+        ],
+        "it": [
+          "Ho scritto che ha comprato e venduto. Ho scritto che il suo onorario sarebbe stato accreditato se avesse scritto quel nome.",
+          "Non ho scritto che fosse la risposta corretta. Adesso può chiedermelo."
         ]
       },
       "gives": "correct"
@@ -13253,6 +15457,12 @@ const STORY = {
           "Os números são os medidos.",
           "O senhor viu a coluna dos vizinhos. Eu disse que o registro estava exato.",
           "Não acrescentarei nada a isso hoje."
+        ],
+        "it": [
+          "Sì. Il nostro scantinato e altri tre, la stessa squadra, la stessa ora.",
+          "Le cifre sono quelle misurate.",
+          "La colonna dei vicini l'ha vista. Le avevo detto che era esatto.",
+          "Oggi non aggiungerò altro."
         ]
       },
       "gives": "neighbours"
@@ -13276,6 +15486,10 @@ const STORY = {
         "pt": [
           "O senhor disse 'rejeitada' como se isso fosse o fim de alguma coisa. Nunca lhe disse que era.",
           "É uma coluna numa página. A apresentação fica onde está."
+        ],
+        "it": [
+          "Ha detto 'respinta' come se fosse la fine di qualcosa. Non le ho mai detto che lo fosse.",
+          "È una colonna su una pagina. La pratica resta dov'è."
         ]
       },
       "gives": "retained"
@@ -13306,6 +15520,12 @@ const STORY = {
           "Lâmpada acesa no escritório. Alguém trouxe tinta própria, dava pra sentir o cheiro, coisa cara,",
           "não o nosso azul-preto. A cópia dos auditores já não estava lá.",
           "Assim ninguém ia saber nunca, só a escada."
+        ],
+        "it": [
+          "E va bene. La carta carbone non dorme. Ero sulle scale alle due e dieci.",
+          "Lampada accesa in ufficio. Qualcuno si era portato il suo inchiostro, si sentiva l'odore, roba cara,",
+          "non il nostro blu-nero. La copia dei revisori era già partita.",
+          "Quindi non l'avrebbe saputo nessuno, tranne le scale."
         ]
       },
       "gives": "lamp"
@@ -13337,6 +15557,12 @@ const STORY = {
           "Na lista eu sou um número entre alguém e o lote inteiro.",
           "Fora dela sou um velho com uma chaleira.",
           "O menino acha que é papelada. Continua papelada. Estamos entendidos? Estou ouvindo muito bem."
+        ],
+        "it": [
+          "Allora l'articolo 8 l'hai letto. Allora sai che cosa mi farebbe una buona firma.",
+          "Sulla lista sono un numero tra qualcuno e tutto il malloppo.",
+          "Fuori dalla lista sono un vecchio con un bollitore.",
+          "Il ragazzo pensa che siano scartoffie. Restano scartoffie. Siamo intesi? Ti sento benissimo."
         ]
       },
       "gives": "signature"
@@ -13361,6 +15587,10 @@ const STORY = {
         "pt": [
           "Ramiro? Morto nesse papel, estou vendo. Bonito papel. Quem escreveu nunca jogou com ele.",
           "Ele não está morto, está perdendo. E não atende a porta, então não me faz repetir."
+        ],
+        "it": [
+          "Ramiro? Su quel foglio è morto, vedo. È un bel foglio. Chi l'ha scritto non ha mai giocato con lui.",
+          "Non è morto, sta perdendo. E la porta non la apre, quindi non farmelo dire due volte."
         ]
       },
       "gives": "truco"
@@ -13373,13 +15603,15 @@ const STORY = {
         "en": "Recoleta",
         "ru": "Реколета",
         "es": "Recoleta",
-        "pt": "Recoleta"
+        "pt": "Recoleta",
+        "it": "Recoleta"
       },
       "label": {
         "en": "Fetch Lot 40 from the room on Quintana",
         "ru": "Забрать лот 40 из зала на Кинтане",
         "es": "Traer el Lote 40 del salón de Quintana",
-        "pt": "Buscar o Lote 40 na sala da Quintana"
+        "pt": "Buscar o Lote 40 na sala da Quintana",
+        "it": "Ritirare il Lotto 40 nella sala di Quintana"
       },
       "blocks": 2,
       "gives": "statute",
@@ -13396,6 +15628,9 @@ const STORY = {
         ],
         "pt": [
           "Quintana. Se alguém perguntar, sou licitante. Tenho plaquinha. É uma frigideira, mas tenho."
+        ],
+        "it": [
+          "Quintana. Se qualcuno chiede, sono un offerente. Ho la paletta. È una padella, ma ce l'ho."
         ]
       },
       "lalo_back": {
@@ -13414,6 +15649,10 @@ const STORY = {
         "pt": [
           "Lote 40. Ele tentou me cobrar comissão de comprador no caminho até a porta.",
           "Falei que a porta era eu. É mais pesado do que parece, e ainda te encara."
+        ],
+        "it": [
+          "Lotto 40. Ha provato a farmi pagare i diritti d'asta nel tragitto fino alla porta.",
+          "Gli ho detto che la porta ero io. Pesa più di quanto sembra, e ti guarda."
         ]
       },
       "lalo_back_after_found": {
@@ -13433,6 +15672,10 @@ const STORY = {
         "pt": [
           "Lote 40. O pátio tá isolado. Ninguém na mesa. Tava na prateleira, com a etiqueta.",
           "Deixei recibo na gaveta dele. Ele ia querer recibo."
+        ],
+        "it": [
+          "Lotto 40. Il cortile è chiuso col nastro. Nessuno alla scrivania. Era sullo scaffale, col cartellino.",
+          "Gli ho lasciato una ricevuta nel cassetto. L'avrebbe voluta, una ricevuta."
         ]
       }
     },
@@ -13442,13 +15685,15 @@ const STORY = {
         "en": "Barracas",
         "ru": "Барракас",
         "es": "Barracas",
-        "pt": "Barracas"
+        "pt": "Barracas",
+        "it": "Barracas"
       },
       "label": {
         "en": "Bring the carbon from your grandfather's kitchen",
         "ru": "Привезти копирку с кухни деда",
         "es": "Traer el carbónico de la cocina de tu abuelo",
-        "pt": "Trazer o carbono da cozinha do seu avô"
+        "pt": "Trazer o carbono da cozinha do seu avô",
+        "it": "Portare la copia carbone dalla cucina del nonno"
       },
       "blocks": 1,
       "gives": "page-128",
@@ -13466,6 +15711,9 @@ const STORY = {
         ],
         "pt": [
           "Ele guarda debaixo do bule. Vai dizer que é porta-copo. É porta-copo. Volto em um bloco."
+        ],
+        "it": [
+          "La tiene sotto la teiera. Dirà che è un sottobicchiere. È un sottobicchiere. Torno tra un blocco."
         ]
       },
       "lalo_back": {
@@ -13484,6 +15732,10 @@ const STORY = {
         "pt": [
           "Ele fingiu que não me ouviu. Depois fingiu ouvir outra coisa.",
           "Tem uma marca de chá, que dizem que valoriza."
+        ],
+        "it": [
+          "Ha fatto finta di non sentirmi. Poi ha fatto finta di sentire un'altra cosa.",
+          "C'è sopra il cerchio di una tazza di tè, che a quanto pare ne aumenta il valore."
         ]
       }
     },
@@ -13493,13 +15745,15 @@ const STORY = {
         "en": "Microcentro, La City",
         "ru": "Микросентро, La City",
         "es": "Microcentro, La City",
-        "pt": "Microcentro, La City"
+        "pt": "Microcentro, La City",
+        "it": "Microcentro, La City"
       },
       "label": {
         "en": "Get the pumping log off Reconquista",
         "ru": "Взять журнал откачки на Реконкисте",
         "es": "Conseguir el parte de bombeo de Reconquista",
-        "pt": "Pegar o registro de bombeamento na Reconquista"
+        "pt": "Pegar o registro de bombeamento na Reconquista",
+        "it": "Prendere il registro di pompaggio a Reconquista"
       },
       "blocks": 1,
       "gives": "pump-log",
@@ -13516,6 +15770,9 @@ const STORY = {
         ],
         "pt": [
           "Registro de bombeamento. Até que enfim, minha matéria. Calma, já reprovei duas vezes."
+        ],
+        "it": [
+          "Un registro di pompaggio. Finalmente la mia materia. Non farti illusioni, mi hanno bocciato due volte."
         ]
       },
       "lalo_back": {
@@ -13534,6 +15791,10 @@ const STORY = {
         "pt": [
           "Toma. O vizinho me deixou ficar no porão dele. De meia. Meia seca.",
           "Não tô dizendo nada. Quero que fique registrado que não tô dizendo nada."
+        ],
+        "it": [
+          "Ecco. Il vicino mi ha fatto stare nel suo scantinato. In calzini. Calzini asciutti.",
+          "Io non dico niente. Vorrei che fosse messo a verbale che non dico niente."
         ]
       }
     },
@@ -13543,13 +15804,15 @@ const STORY = {
         "en": "Balvanera",
         "ru": "Бальванера",
         "es": "Balvanera",
-        "pt": "Balvanera"
+        "pt": "Balvanera",
+        "it": "Balvanera"
       },
       "label": {
         "en": "Ask what happens to a rejected filing",
         "ru": "Узнать, что бывает с отклонённой подачей",
         "es": "Preguntar qué pasa con una presentación rechazada",
-        "pt": "Perguntar o que acontece com uma apresentação rejeitada"
+        "pt": "Perguntar o que acontece com uma apresentação rejeitada",
+        "it": "Chiedere che fine fa una pratica respinta"
       },
       "blocks": 1,
       "gives": "incoming-register",
@@ -13568,6 +15831,9 @@ const STORY = {
         "pt": [
           "Rincón. Em cima do armarinho. A placa foi embora, o número da sala ficou.",
           "Meu tipo de escritório."
+        ],
+        "it": [
+          "Rincón. Sopra la merceria. L'insegna non c'è più, il numero della stanza sì. Il mio tipo di ufficio."
         ]
       },
       "lalo_back": {
@@ -13590,6 +15856,11 @@ const STORY = {
           "A única fila da cidade que anda.",
           "Fiz a pergunta, ganhei uma página, seca, carimbada, vinte segundos.",
           "Já esperei mais pro banco me dizer que meu avô morreu."
+        ],
+        "it": [
+          "L'unica fila della città che si muove.",
+          "Ho fatto la domanda, mi hanno dato una pagina, asciutta, timbrata, venti secondi.",
+          "Ho aspettato di più in banca per sentirmi dire che mio nonno è morto."
         ]
       }
     },
@@ -13599,13 +15870,15 @@ const STORY = {
         "en": "Dársena Sur",
         "ru": "Дарсена-Сур",
         "es": "Dársena Sur",
-        "pt": "Dársena Sur"
+        "pt": "Dársena Sur",
+        "it": "Dársena Sur"
       },
       "label": {
         "en": "Knock on R. Olmos's door, while there's still a street",
         "ru": "Постучать к Р. Ольмосу, пока там ещё есть улица",
         "es": "Golpear la puerta de R. Olmos, mientras quede calle",
-        "pt": "Bater na porta de R. Olmos, enquanto ainda há rua"
+        "pt": "Bater na porta de R. Olmos, enquanto ainda há rua",
+        "it": "Bussare alla porta di R. Olmos, finché c'è ancora una strada"
       },
       "blocks": 2,
       "gives": "olmos-door",
@@ -13625,6 +15898,9 @@ const STORY = {
         "pt": [
           "Dársena Sur. O último ônibus ainda roda. O último ônibus é um barco.",
           "Volto em dois, se o barco voltar."
+        ],
+        "it": [
+          "Dársena Sur. L'ultimo autobus c'è ancora. L'ultimo autobus è una barca. Torno tra due, se torna la barca."
         ]
       },
       "lalo_back": {
@@ -13643,6 +15919,10 @@ const STORY = {
         "pt": [
           "Ninguém atendeu. Bati dez minutos e desenhei a porta pra você.",
           "Ele não morreu. Só é muito bom em não estar em casa."
+        ],
+        "it": [
+          "Nessuna risposta. Ho bussato per dieci minuti e ti ho disegnato la porta.",
+          "Non è morto. È solo bravissimo a non essere in casa."
         ]
       }
     }
@@ -13664,6 +15944,10 @@ const STORY = {
       "pt": [
         "Chega um recibo, no minuto exato, na taxa oficial. Datilografado embaixo: 'Nós encontramos.",
         "O resto dessa linha é seu.'"
+      ],
+      "it": [
+        "Arriva una ricevuta, puntuale al minuto, al cambio ufficiale. Sotto, a macchina: 'Noi troviamo.",
+        "Il resto di quella riga è suo.'"
       ]
     },
     "martillero": {
@@ -13682,6 +15966,10 @@ const STORY = {
       "pt": [
         "Um envelope sem remetente.",
         "Dentro, sua linha rejeitada, avaliada: 'Atribuída a um amador.'"
+      ],
+      "it": [
+        "Una busta senza mittente.",
+        "Dentro, la tua riga respinta, con la stima: 'Attribuita a un dilettante.'"
       ]
     },
     "bajofondo": {
@@ -13700,6 +15988,10 @@ const STORY = {
       "pt": [
         "O próximo pagamento do BAJOFONDO chega duas marés atrasado. Junto, uma carta por setores.",
         "Sua rua está marcada, a lápis, como profundidade."
+      ],
+      "it": [
+        "Il prossimo pagamento di BAJOFONDO arriva con due maree di ritardo. Insieme, una carta di settore.",
+        "La tua strada è segnata, a matita, come una profondità."
       ]
     },
     "cruz-del-sur": {
@@ -13718,6 +16010,10 @@ const STORY = {
       "pt": [
         "A CRUZ DEL SUR confirma sua acusação dois segundos e meio depois de você parar de pensar nela.",
         "Depois de novo, de hora em hora."
+      ],
+      "it": [
+        "CRUZ DEL SUR conferma la tua accusa due secondi e mezzo dopo che hai smesso di",
+        "pensarci. Poi di nuovo, ogni ora."
       ]
     },
     "sanatorio": {
@@ -13736,6 +16032,10 @@ const STORY = {
       "pt": [
         "O SANATORIO NORTE agradece seu interesse e lembra que seu check-up é gratuito.",
         "Da primeira vez."
+      ],
+      "it": [
+        "SANATORIO NORTE ti ringrazia dell'interesse e ti ricorda che il controllo è",
+        "gratuito. La prima volta."
       ]
     },
     "mesa-entradas": {
@@ -13754,6 +16054,10 @@ const STORY = {
       "pt": [
         "Sua apresentação citando esta repartição foi recebida e numerada.",
         "Resposta em seis meses. Falta a esta carta uma ██████."
+      ],
+      "it": [
+        "La Sua pratica che nomina questo ufficio è stata ricevuta e numerata.",
+        "Seguirà risposta entro sei mesi. In questa lettera manca una ██████."
       ]
     },
     "salar": {
@@ -13772,6 +16076,10 @@ const STORY = {
       "pt": [
         "O SALAR não responde. No mês seguinte a conta de luz da sua quadra vem um pouco mais alta.",
         "Em algumas décadas isso não terá tido importância."
+      ],
+      "it": [
+        "SALAR non risponde. Il mese prossimo la bolletta del tuo isolato è un po' più alta.",
+        "Tra qualche decennio non avrà avuto importanza."
       ]
     },
     "aleph": {
@@ -13790,6 +16098,10 @@ const STORY = {
       "pt": [
         "Sua conta do bar está exatamente onde você deixou. Nela, a lápis: 'o erro de outra pessoa.",
         "também guardamos esses.'"
+      ],
+      "it": [
+        "Il tuo conto al bar è esattamente dove l'avevi lasciato. Sopra, a matita: 'l'errore di qualcun altro.",
+        "conserviamo anche quelli.'"
       ]
     }
   },
@@ -13823,6 +16135,14 @@ const STORY = {
       "",
       "Embaixo, a caneta: 'São eles. Uma palavra de cada vez. Para de chutar.",
       "Posso trazer cópias limpas.'"
+    ],
+    "it": [
+      "AVVISO. Il numero delle tue pratiche respinte è giunto all'attenzione della cartella",
+      "speciale.",
+      "Le carte in tuo possesso potranno essere completate con ██████ senza ulteriore preavviso.",
+      "",
+      "Sotto, a penna biro: 'Sono loro. Una parola alla volta. Smettila di tirare a indovinare.",
+      "Posso portarti copie pulite.'"
     ]
   },
   "levene_found": {
@@ -13891,6 +16211,21 @@ const STORY = {
         "Queria dizer uma pasta,",
         "e a pasta chegou até ele. 'Você escreveu o nome dele', diz Lalo. Não é uma pergunta.",
         "Ele pega os sacos vazios. Pela primeira vez, fecha a porta sem barulho."
+      ],
+      "it": [
+        "Lalo non bussa. Bussa sempre. È un numero che fa, con il piede.",
+        "'Quintana. Lo scantinato si è allagato. L'hanno pompato stamattina. Lui era laggiù.'",
+        "'Le scarpe erano sul terzo gradino. Una accanto all'altra. Asciutte.'",
+        "'Martedì mi ha pagato perché restassero asciutte. Lui non scende. Non scende mai.'",
+        "'Nessun parente agli atti. Il medico ha chiesto se qualcuno poteva dire chi fosse. L'ho detto io.'",
+        "'Agustín Levene. Niente attribuito a. Niente cerchia di. Solo il nome. Poi ho firmato per lui.'",
+        "Nessuno sa chi sia stato. Il suo fascicolo era aperto sulla scrivania. In cima, un foglio che conosci:",
+        "ACTA. Cliente: MARTILLERO. RESPINTA.",
+        "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}",
+        "A margine, la sua mano: 'Attribuita all'operatore. Scuola di Rocamora.'",
+        "Credevi che respinta volesse dire cestino. Non ha mai voluto dire non archiviata. Voleva dire una cartella,",
+        "e la cartella è arrivata a lui. 'Hai scritto il suo nome', dice Lalo. Non è una domanda.",
+        "Raccoglie i sacchetti vuoti. Per la prima volta, chiude la porta piano."
       ]
     },
     "b": {
@@ -13960,6 +16295,22 @@ const STORY = {
         "e isso chegou até ele. 'Você não escreveu', diz Lalo. 'Eu olhei. Você não escreveu.'",
         "Ele pega os sacos vazios. 'Alguém queria que ele achasse que você ia escrever.'",
         "Pela primeira vez, fecha a porta sem barulho."
+      ],
+      "it": [
+        "Lalo non bussa. Bussa sempre. È un numero che fa, con il piede.",
+        "'Quintana. Lo scantinato si è allagato. L'hanno pompato stamattina. Lui era laggiù.'",
+        "'Le scarpe erano sul terzo gradino. Una accanto all'altra. Asciutte.'",
+        "'Martedì mi ha pagato perché restassero asciutte. Lui non scende. Non scende mai.'",
+        "'Nessun parente agli atti. Il medico ha chiesto se qualcuno poteva dire chi fosse. L'ho detto io.'",
+        "'Agustín Levene. Niente attribuito a. Niente cerchia di. Solo il nome. Poi ho firmato per lui.'",
+        "Nessuno sa chi sia stato. Il suo fascicolo era aperto sulla scrivania. In cima, un foglio che conosci:",
+        "ESCRIBANÍA CERO. 'Scriva MARTILLERO nell'Acta come cliente.' Fermato con una graffetta, un tagliando:",
+        "PERIZIA N. {n} · BLOCCO {height} · OPERATORE {operator}",
+        "A margine, la sua mano: 'Vero. Attribuito a una notaia. Chi è l'operatore?'",
+        "Il suo nome non l'hai mai scritto. Qualcuno ci ha tenuto accanto il tuo numero lo stesso,",
+        "ed è arrivato a lui. 'Non l'hai scritto', dice Lalo. 'Ho guardato. Non l'hai scritto.'",
+        "Raccoglie i sacchetti vuoti. 'Qualcuno voleva fargli credere che l'avresti fatto.'",
+        "Per la prima volta, chiude la porta piano."
       ]
     }
   },
@@ -14024,6 +16375,21 @@ const STORY = {
       "'Duas mil e quarenta e oito linhas.' Ele faz a conta assim mesmo.",
       "'Precisam de todas menos uma.'",
       "Ele levanta os olhos. 'Qual?'"
+    ],
+    "it": [
+      "Lalo legge lo statuto in piedi, gocciolando sull'articolo 7. Poi si siede,",
+      "cosa che non fa mai.",
+      "'È una tontina. Tutti versano. Muori, e la tua quota va a chi resta.'",
+      "'L'ultima riga del libro prende tutto. Va bene. Macabro, legale, molto ottocentesco.'",
+      "Torna all'articolo 8 e lo segue con il dito.",
+      "'Un socio è in vita finché non è certificato il contrario. Non finché non muore.",
+      "Finché non è certificato.'",
+      "Tu hai un certificato per la riga 515. Qualcuno l'ha visto vivo nel 2024.",
+      "'Quello di mio nonno l'abbiamo incorniciato. È sopra il bollitore.'",
+      "Qui nessuno deruba i morti. Non ce n'è bisogno. Ne fanno di nuovi,",
+      "con gente che è ancora in cucina.",
+      "'Duemilaquarantotto righe.' Il conto lo fa lo stesso. 'Gli servono tutte tranne una.'",
+      "Alza lo sguardo. 'Quale?'"
     ]
   },
   "word_labels": {
@@ -14031,49 +16397,57 @@ const STORY = {
       "en": "ordered",
       "ru": "заказывал",
       "es": "encargó",
-      "pt": "encomendou"
+      "pt": "encomendou",
+      "it": "ordinato"
     },
     "mirror": {
       "en": "mirror",
       "ru": "зеркало",
       "es": "espejo",
-      "pt": "espelho"
+      "pt": "espelho",
+      "it": "specchio"
     },
     "correct": {
       "en": "correct",
       "ru": "верно",
       "es": "correcto",
-      "pt": "correto"
+      "pt": "correto",
+      "it": "corretta"
     },
     "neighbours": {
       "en": "neighbours",
       "ru": "соседи",
       "es": "vecinos",
-      "pt": "vizinhos"
+      "pt": "vizinhos",
+      "it": "vicini"
     },
     "retained": {
       "en": "retained",
       "ru": "хранятся",
       "es": "conservadas",
-      "pt": "guardadas"
+      "pt": "guardadas",
+      "it": "conservate"
     },
     "lamp": {
       "en": "lamp",
       "ru": "лампа",
       "es": "lámpara",
-      "pt": "lâmpada"
+      "pt": "lâmpada",
+      "it": "lampada"
     },
     "signature": {
       "en": "signature",
       "ru": "подпись",
       "es": "firma",
-      "pt": "assinatura"
+      "pt": "assinatura",
+      "it": "firma"
     },
     "truco": {
       "en": "truco",
       "ru": "труко",
       "es": "truco",
-      "pt": "truco"
+      "pt": "truco",
+      "it": "truco"
     }
   },
   "debt_call": {
@@ -14101,6 +16475,12 @@ const STORY = {
       "três. avisaram que estava sendo contado.",
       "não aceito dinheiro. suas cópias passaram uma noite comigo e voltaram sem uma palavra cada.",
       "o mensageiro pode trazer cópias limpas. o próximo favor vai custar mais que uma palavra."
+    ],
+    "it": [
+      "minuscole, nessuna firma:",
+      "tre. ti era stato detto che si contava.",
+      "soldi non ne prendo. le tue copie hanno passato una notte da me e sono tornate con una parola in meno ciascuna.",
+      "il fattorino può portarne di pulite. il prossimo favore costerà più di una parola."
     ]
   }
 };
@@ -14941,23 +17321,35 @@ const MAX_ENTRIES = 400;
 
 const TOOLS = {
   book: {
-    label: { en: 'Book', ru: 'Книга', es: 'Libro', pt: 'Livro' },
+    label: { en: 'Book', ru: 'Книга', es: 'Libro', pt: 'Livro', it: 'Libro' },
     glyph: '#',
   },
   acta: {
-    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata' },
+    label: { en: 'Acta', ru: 'Акт', es: 'Acta', pt: 'Ata', it: 'Acta' },
     glyph: '§',
   },
   ask: {
-    label: { en: 'Witness', ru: 'Свидетель', es: 'Testigo', pt: 'Testemunha' },
+    label: {
+      en: 'Witness',
+      ru: 'Свидетель',
+      es: 'Testigo',
+      pt: 'Testemunha',
+      it: 'Testimone',
+    },
     glyph: '»',
   },
   send: {
-    label: { en: 'Errand', ru: 'Поручение', es: 'Recado', pt: 'Recado' },
+    label: {
+      en: 'Errand',
+      ru: 'Поручение',
+      es: 'Recado',
+      pt: 'Recado',
+      it: 'Commissione',
+    },
     glyph: '→',
   },
   note: {
-    label: { en: 'Note', ru: 'Заметка', es: 'Nota', pt: 'Nota' },
+    label: { en: 'Note', ru: 'Заметка', es: 'Nota', pt: 'Nota', it: 'Nota' },
     glyph: '✎',
   },
   decrypt: {
@@ -14966,15 +17358,28 @@ const TOOLS = {
       ru: 'Дешифровка',
       es: 'Descifrado',
       pt: 'Decifração',
+      it: 'Decifra',
     },
     glyph: '⌘',
   },
   ledger: {
-    label: { en: 'Ledger', ru: 'Реестр', es: 'Registro', pt: 'Registro' },
+    label: {
+      en: 'Ledger',
+      ru: 'Реестр',
+      es: 'Registro',
+      pt: 'Registro',
+      it: 'Registro',
+    },
     glyph: '₿',
   },
   sweep: {
-    label: { en: 'Sweep', ru: 'Обход', es: 'Recorrido', pt: 'Percurso' },
+    label: {
+      en: 'Sweep',
+      ru: 'Обход',
+      es: 'Recorrido',
+      pt: 'Percurso',
+      it: 'Percorsi',
+    },
     glyph: '≡',
   },
   txlog: {
@@ -14983,15 +17388,28 @@ const TOOLS = {
       ru: 'Транзакции',
       es: 'Transacciones',
       pt: 'Transações',
+      it: 'Transazioni',
     },
     glyph: '⇄',
   },
   search: {
-    label: { en: 'Wordlist', ru: 'Словарь', es: 'Lista', pt: 'Lista' },
+    label: {
+      en: 'Wordlist',
+      ru: 'Словарь',
+      es: 'Lista',
+      pt: 'Lista',
+      it: 'Lista',
+    },
     glyph: '⌕',
   },
   archive: {
-    label: { en: 'Archive', ru: 'Архив', es: 'Archivo', pt: 'Arquivo' },
+    label: {
+      en: 'Archive',
+      ru: 'Архив',
+      es: 'Archivo',
+      pt: 'Arquivo',
+      it: 'Archivio',
+    },
     glyph: '▤',
   },
   complete: {
@@ -15000,6 +17418,7 @@ const TOOLS = {
       ru: 'Восстановление',
       es: 'Recuperación',
       pt: 'Recuperação',
+      it: 'Recupero',
     },
     glyph: '?',
   },
@@ -15009,6 +17428,7 @@ const TOOLS = {
       ru: 'Рандомайзер',
       es: 'Aleatorio',
       pt: 'Aleatório',
+      it: 'Casuale',
     },
     glyph: '⚄',
   },
@@ -15018,15 +17438,22 @@ const TOOLS = {
       ru: 'Nameforge',
       es: 'Nameforge',
       pt: 'Nameforge',
+      it: 'Nameforge',
     },
     glyph: '✦',
   },
   case: {
-    label: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso' },
+    label: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso', it: 'Caso' },
     glyph: '★',
   },
   hint: {
-    label: { en: 'Hint', ru: 'Подсказка', es: 'Pista', pt: 'Dica' },
+    label: {
+      en: 'Hint',
+      ru: 'Подсказка',
+      es: 'Pista',
+      pt: 'Dica',
+      it: 'Indizio',
+    },
     glyph: '!',
   },
 };
@@ -15051,6 +17478,11 @@ const EXPORT_CAPTIONS = {
     title: 'ЖУРНАЛ РАССЛЕДОВАНИЯ',
     exported: 'Выгружено',
     entries: 'Записей',
+  },
+  it: {
+    title: "DIARIO DELL'INDAGINE",
+    exported: 'Esportato',
+    entries: 'Voci',
   },
   es: {
     title: 'DIARIO DE INVESTIGACIÓN',
@@ -15588,6 +18020,20 @@ const OPENINGS = [
         "",
         "Работа описывается просто. Прочитать то, что он оставил. Собрать фразы заново.",
         "Этот терминал выводит адреса по-настоящему и стучится в живую сеть."
+      ],
+      "it": [
+        "BUENOS AIRES. LA SUDESTADA NON MOLLA DA DICIOTTO GIORNI.",
+        "",
+        "Il vento da sud-est ricaccia il Río de la Plata dentro la città. Nel Microcentro",
+        "l'acqua arriva alle caviglie, sotto La City si pompano cantine da due settimane, e in",
+        "Calle Florida gli arbolitos gridano tre cambi del dollaro insieme, nessuno vero.",
+        "",
+        "Un archivista che si firma ORACLE se n'è andato, e con lui otto cold wallet.",
+        "Non si fida di nessun cloud, di nessun server, di nessuna persona. Si fida delle parole:",
+        "dodici per wallet, e sulla carta nemmeno una riga.",
+        "",
+        "Il lavoro è semplice da descrivere. Leggi quello che ha lasciato. Ricostruisci le frasi.",
+        "Questo terminale deriva gli indirizzi per davvero e bussa alla rete reale."
       ]
     }
   },
@@ -15648,6 +18094,19 @@ const OPENINGS = [
         "имеет смысл прятать ключ — и ORACLE спрятал восемь.",
         "",
         "Читайте его архивы. Собирайте фразы. Цепь подтвердит или не подтвердит."
+      ],
+      "it": [
+        "CALLE FLORIDA, METÀ MATTINA. GLI ARBOLITOS SONO USCITI.",
+        "",
+        "In tre lavorano l'isolato tra Lavalle e Córdoba, e ognuno grida un cambio diverso",
+        "per lo stesso dollaro. Nessuno ti dirà da dove viene quel numero. Due isolati più a est,",
+        "uno schermo in una vetrina dice {price} per un bitcoin, e quel numero non discute",
+        "con nessuno: è lo stesso in ogni vetrina della terra.",
+        "",
+        "È tutto qui il motivo per cui il cliente è venuto da te. Un numero che non si può trattare",
+        "è un numero dietro cui vale la pena nascondere una chiave, e ORACLE ne ha nascoste otto.",
+        "",
+        "Leggi i suoi archivi. Ricostruisci le frasi. La catena confermerà, oppure no."
       ]
     }
   },
@@ -15709,6 +18168,19 @@ const OPENINGS = [
         "кошельков за двенадцать слов каждый и ушёл из собственного архива.",
         "",
         "Клиент платит за восстановленный сид. Цепь рассчитывает каждое ваше утверждение."
+      ],
+      "it": [
+        "BLOCCO {height}. MINATO DA {pool}, CIRCA DIECI MINUTI FA.",
+        "",
+        "Da qualche parte un capannone di macchine che non vedrai mai ha scritto un numero",
+        "che nessuno ha votato, e ogni registro del pianeta è stato d'accordo all'istante.",
+        "Nessun notaio, nessun sigillo, nessuna firma di qualcuno su cui fare pressione.",
+        "",
+        "A ORACLE piaceva per questo. Diceva che un orologio senza padrone è l'unico su cui",
+        "valga la pena regolare un testamento; poi ha messo otto wallet dietro dodici parole",
+        "ciascuno ed è uscito dal suo stesso archivio.",
+        "",
+        "Il cliente paga a seed recuperato. Ogni cosa che affermi qui la decide la catena."
       ]
     }
   },
@@ -15770,6 +18242,19 @@ const OPENINGS = [
         "",
         "Комиссии в сети сегодня утром — {fee} s/vByte: цепь спокойна, никто не торопится.",
         "Хорошая погода, чтобы читать архив."
+      ],
+      "it": [
+        "ESCRIBANÍA CERO. OTTO PIANI VICINO A RECONQUISTA, NEMMENO UNA FINESTRA.",
+        "",
+        "Non possiedono nulla e non vogliono possedere nulla. Trovano. Il contratto è di una pagina,",
+        "l'onorario arriva entro un'ora, e nessuno lì ti chiederà che cos'altro hai visto.",
+        "",
+        "I loro analisti non pensano affatto in parole: pensano nei byte da cui le parole",
+        "sono cresciute. Dagli una frase e ti restituiranno l'entropia, e poi ti chiederanno,",
+        "con garbo, se sei proprio sicuro dell'ultima.",
+        "",
+        "Stamattina le commissioni di rete sono a {fee} s/vByte, il che vuol dire che la catena",
+        "è calma e nessuno ha fretta. Tempo buono per leggere un archivio."
       ]
     }
   },
@@ -15829,6 +18314,19 @@ const OPENINGS = [
         "",
         "Доказать — значит вывести адрес и прочитать цепь. Именно это делает терминал,",
         "и ничьё слово он на веру не берёт."
+      ],
+      "it": [
+        "MARTILLERO. RECOLETA, UN PRIMO PIANO SOPRA UNA GALLERIA CHIUSA.",
+        "",
+        "La casa d'aste tratta le eredità di questa città da quattro generazioni, e non ha mai",
+        "dovuto spiegare che cosa sia un lotto. Adesso ha un problema che non può mettere in",
+        "catalogo: un'eredità senza oggetto. Nessun quadro, nessun atto, nessuna cassaforte.",
+        "",
+        "Dodici parole. Gli eredi sono nella stanza accanto, e ci sono da sei settimane.",
+        "Il banditore non aprirà la vendita finché qualcuno non dimostra che il lotto esiste.",
+        "",
+        "Dimostrarlo vuol dire derivare l'indirizzo e leggere la catena. È quello che fa questo",
+        "terminale, e non si fida della parola del venditore su niente."
       ]
     }
   },
@@ -15889,6 +18387,19 @@ const OPENINGS = [
         "",
         "У него есть фраза. Почти вся. Он хочет знать, сколько стоит остаток, прежде чем решит,",
         "кому ещё сказать, что она существует."
+      ],
+      "it": [
+        "BAJOFONDO. DÁRSENA SUR, DOVE LE GRU SI SONO FERMATE E NESSUNO L'HA SCRITTO.",
+        "",
+        "In questo piazzale tutto aspetta qualcosa. I container aspettano i documenti,",
+        "i documenti aspettano una firma, la firma aspetta un uomo che non viene più.",
+        "",
+        "Stanotte la mempool trattiene {mempool} transazioni, anche loro in attesa, e il",
+        "paragone al tuo cliente non sfugge. Dice che la differenza è che la catena prima o poi",
+        "si svuota e il porto no.",
+        "",
+        "Ha una frase. Quasi tutta. Vuole sapere quanto vale il resto prima di decidere",
+        "a chi altri dire che esiste."
       ]
     }
   },
@@ -15947,6 +18458,19 @@ const OPENINGS = [
         "сумма единственное в этом городе, что ответит на него честно.",
         "",
         "Читайте. Проверяйте. Цепи всё равно, чей это был почерк."
+      ],
+      "it": [
+        "ALEPH. SAN TELMO, SE LE VOCI SONO VERE, E DI SOLITO NON LO SONO.",
+        "",
+        "Nessuno ha un loro indirizzo. Il lavoro arriva come una pagina scansionata con",
+        "l'intestazione tagliata via, e il pagamento arriva prima che tu abbia accettato",
+        "qualcosa, che è un modo tutto suo di fare pressione.",
+        "",
+        "Stavolta la pagina è un elenco di diciannove parole, in una scrittura che a metà cambia.",
+        "Dodici sono un wallet. Quali dodici è la domanda, e il checksum è l'unica cosa in",
+        "questa città che risponderà con onestà.",
+        "",
+        "Leggila. Provala. Alla catena non importa di chi fosse la scrittura."
       ]
     }
   },
@@ -16006,6 +18530,19 @@ const OPENINGS = [
         "",
         "Фраза из двенадцати слов несёт четыре бита контрольной суммы. Одно пропущенное слово",
         "оставляет на ногах около ста двадцати восьми кандидатов. Это ночь работы, не чудо."
+      ],
+      "it": [
+        "LE TRE DEL MATTINO. {hashrate} DI MACCHINE CHE NON DORMONO.",
+        "",
+        "Tirano tutte a indovinare. Il trucco è tutto lì: l'hardware di un pianeta intero che",
+        "lancia numeri contro un muro, e più o meno ogni dieci minuti uno resta attaccato.",
+        "Non c'è niente di geniale. È solo che mentire costa caro.",
+        "",
+        "ORACLE ha scritto quella riga a margine di un taccuino che il cliente ha fotografato male,",
+        "e sotto, quattro parole e un vuoto dove dovrebbe esserci la quinta.",
+        "",
+        "Una frase di dodici parole porta quattro bit di checksum. Se ne manca una, restano in piedi",
+        "circa centoventotto candidate. È il lavoro di una notte, non un miracolo."
       ]
     }
   },
@@ -16066,6 +18603,19 @@ const OPENINGS = [
         "Ровно поэтому им нужен сид доказанный, а не заявленный.",
         "",
         "Выведите его. Запросите цепь. Принесите то, с чем реестр уже согласен."
+      ],
+      "it": [
+        "{topPool} HA TROVATO IL {topShare}% DEI BLOCCHI DELL'ULTIMO GIORNO.",
+        "",
+        "Il tuo cliente di CRUZ DEL SUR legge quel numero come un navigatore legge una bussola",
+        "che deriva. Non è rotta. Non ancora. Va tenuta d'occhio, e va annotata ogni mattina",
+        "nella stessa colonna dello stesso libro, come fanno da quando Paseo Colón",
+        "era ancora una strada doganale.",
+        "",
+        "Tengono i registri alla vecchia maniera perché non credono a nulla che non si possa",
+        "controllare due volte. Ed è proprio per questo che vogliono un seed provato, non dichiarato.",
+        "",
+        "Derivalo. Interrogalo. Riporta qualcosa su cui il registro è già d'accordo."
       ]
     }
   },
@@ -16126,6 +18676,19 @@ const OPENINGS = [
         "интересует не баланс. Их интересует история.",
         "",
         "Здесь каждый адрес выводится по-настоящему. Каждый баланс читается из живой цепи."
+      ],
+      "it": [
+        "CATALINAS NORTE. IL PIANO DI SALAR È ILLUMINATO E VUOTO, COME SEMPRE.",
+        "",
+        "I soldi del litio hanno costruito queste torri, e i soldi del litio hanno una pazienza",
+        "che questa città trova offensiva. SALAR non tratta, non commenta e non richiama",
+        "nessuno il cui nome sia su un giornale.",
+        "",
+        "Hanno una sola istruzione per te, e sta su un biglietto di cortesia: conferma che il",
+        "wallet esiste, conferma che cosa ha fatto, non toccarlo. A {price} a moneta, il saldo",
+        "non li incuriosisce. Li incuriosisce la storia.",
+        "",
+        "Qui ogni indirizzo è derivato per davvero. Ogni saldo è letto dalla catena reale."
       ]
     }
   },
@@ -16184,6 +18747,19 @@ const OPENINGS = [
         "",
         "Она не отдаст его ни банку, ни адвокату. Сначала она хочет знать, что это.",
         "Выведите адреса и посмотрите."
+      ],
+      "it": [
+        "SANATORIO NORTE. BARRIO NORTE, IL PIANO DEGLI ARCHIVI, CHE È UNO SCANTINATO.",
+        "",
+        "Quarant'anni di fascicoli che non dovevano essere letti due volte, e un'amministratrice",
+        "che ha deciso, a fine carriera, che la differenza tra un documento e una diceria",
+        "sta nel fatto che qualcuno possa controllarla.",
+        "",
+        "D'inverno un paziente ha lasciato una busta all'accettazione e non è tornato a",
+        "riprenderla. Dentro: nessun nome, nessuna istruzione, dodici parole in stampatello.",
+        "",
+        "Non la darà a una banca e non la darà a un avvocato. Prima vuole sapere che cos'è.",
+        "Deriva gli indirizzi e vai a vedere."
       ]
     }
   },
@@ -16245,6 +18821,19 @@ const OPENINGS = [
         "",
         "У него есть запись в книге, ссылающаяся на кошелёк, который никто никогда не",
         "индексировал. Ему хотелось бы, чтобы хоть раз посмотрели как следует."
+      ],
+      "it": [
+        "MESA DE ENTRADAS. BALVANERA. PRENDI UN NUMERO; IL NUMERO NON SIGNIFICA NIENTE.",
+        "",
+        "Qui tutto è archiviato, timbrato e impossibile da trovare. L'impiegato che ti ha chiamato",
+        "ha passato diciannove anni a imparare con esattezza come si perde un documento",
+        "che, tecnicamente, non ha mai lasciato l'edificio.",
+        "",
+        "Ecco perché lo affascina il blocco {height}. Archiviato una volta, timbrato da tutti,",
+        "e trovabile da chiunque chieda: nessuno sportello, nessuna fila, nessun modulo 4-B.",
+        "",
+        "Ha una voce in un registro che rimanda a un wallet che nessuno ha mai indicizzato.",
+        "Gli piacerebbe che, per una volta, qualcuno cercasse come si deve."
       ]
     }
   },
@@ -16304,6 +18893,19 @@ const OPENINGS = [
         "выстроил по нему свой архив. Восемь кошельков, восемь загадок и записка: даты важны.",
         "",
         "Откройте дела. Цепь ведёт собственное время и подводить его под вас не станет."
+      ],
+      "it": [
+        "{halvingDays} GIORNI AL DIMEZZAMENTO DELLA RICOMPENSA. NON SARÀ MESSO AI VOTI.",
+        "",
+        "È questa la parte che la città non riesce a mandare giù. Qui tutti hanno visto una moneta",
+        "cambiare nome, perdere zeri e svuotarsi in silenzio, sempre per mano di qualcuno con una",
+        "firma e un motivo. Questa fa soltanto l'aritmetica che aveva detto di fare, puntuale,",
+        "in pubblico, senza nessuno da supplicare.",
+        "",
+        "Per ORACLE era l'unico calendario onesto mai stampato, e su quello ha regolato il suo",
+        "archivio. Otto wallet, otto enigmi, e una nota che dice che le date contano.",
+        "",
+        "Apri i fascicoli. La catena tiene il suo tempo e non lo aggiusterà per te."
       ]
     }
   },
@@ -16367,6 +18969,19 @@ const OPENINGS = [
         "не двигавшихся годами.",
         "",
         "Начните с CASES. Цепь скажет, какие части этой истории правда."
+      ],
+      "it": [
+        "È APPENA ARRIVATO IL BLOCCO {height}. L'HA PRESO {pool}. COMMISSIONI A {fee} s/vByte.",
+        "",
+        "Tieni quella finestra aperta sul secondo monitor come altri lasciano accesa la radio.",
+        "Dieci minuti, più o meno, per sempre, che qualcuno guardi o no: più di quanto si possa",
+        "dire dei tribunali, del catasto o dell'ufficio cambi di Sarmiento.",
+        "",
+        "La cartella sulla scrivania è più sottile dell'onorario che chiedi: la foto di una pagina",
+        "di taccuino, un cliente che non dice come l'ha avuta, e otto wallet",
+        "fermi da anni.",
+        "",
+        "Comincia con CASES. La catena ti dirà quali parti della storia sono vere."
       ]
     }
   },
@@ -16429,6 +19044,20 @@ const OPENINGS = [
         "ему сказали.",
         "",
         "Это два разных вопроса. На первый отвечает контрольная сумма. На второй — цепь."
+      ],
+      "it": [
+        "UNA NOTTE TRANQUILLA IN RETE: {mempool} IN ATTESA, {fee} s/vByte PER SALTARE LA FILA.",
+        "",
+        "È nella quiete che si lavora. Niente congestione, niente panico, nessun motivo perché",
+        "qualcuno guardi un indirizzo di dieci anni fa che non spende un satoshi da prima",
+        "di questo governo.",
+        "",
+        "L'istruzione del cliente era lunga una frase, e l'hai letta quattro volte:",
+        "scopri se le parole sono un wallet, e se lo sono, scopri se è proprio",
+        "il wallet che gli hanno detto.",
+        "",
+        "Sono due domande diverse. Alla prima risponde il checksum. Alla seconda risponde",
+        "la catena."
       ]
     }
   },
@@ -16491,6 +19120,19 @@ const OPENINGS = [
         "",
         "Вам не нужно верить клиенту. Вам не нужно верить ORACLE. Выведите адрес, спросите",
         "сеть и верьте только тому, что вернулось."
+      ],
+      "it": [
+        "UNA MONETA: {price}. ULTIMO BLOCCO: {height}. A NESSUNO DEI DUE NUMERI IMPORTA CHI CHIEDE.",
+        "",
+        "È la battuta su cui gira tutto il mestiere. In questa città un numero è una posizione",
+        "di trattativa: il cambio ufficiale, il cambio blue, il cambio che ti fa tuo cugino prima",
+        "delle sei. Poi c'è il registro, che tiene gli stessi conti dal 2009",
+        "e che nessuno ha mai convinto di niente.",
+        "",
+        "Otto wallet. Otto enigmi. L'archivio di un morto e un cliente con una scadenza.",
+        "",
+        "Non devi fidarti del cliente. Non devi fidarti di ORACLE. Deriva l'indirizzo,",
+        "interroga la rete, e credi soltanto a ciò che torna indietro."
       ]
     }
   }
@@ -16652,9 +19294,10 @@ const { WORDLIST_SHA256 } = __require("docs/js/wordlist.js");
 //: The one warning in the game that must never fall back to a language the
 //: player does not read: it is what stands between them and a funded address.
 const REAL_WALLET = {
+  it: 'QUESTO È UN WALLET VERO. NON INVIARE FONDI: LA FRASE NON È SALVATA DA NESSUNA PARTE.',
   en: 'THIS IS A REAL WALLET. DO NOT FUND IT — THE PHRASE IS STORED NOWHERE.',
   ru: 'ЭТО НАСТОЯЩИЙ КОШЕЛЁК. НЕ КЛАДИ НА НЕГО ДЕНЬГИ — ФРАЗА НИГДЕ НЕ СОХРАНЯЕТСЯ.',
-  es: 'ESTA ES UNA CARTERA REAL. NO LE PONGAS FONDOS — LA FRASE NO SE GUARDA EN NINGÚN LADO.',
+  es: 'ESTA ES UNA BILLETERA REAL. NO LE PONGAS FONDOS — LA FRASE NO SE GUARDA EN NINGÚN LADO.',
   pt: 'ESTA É UMA CARTEIRA REAL. NÃO COLOQUE FUNDOS — A FRASE NÃO É GUARDADA EM LUGAR NENHUM.',
 };
 
@@ -16686,7 +19329,7 @@ const NET_LOGS = [
 const HELP = {
   en: [
     ['HELP', 'this list'],
-    ['LANG RU|EN|ES|PT', 'switch narrative language'],
+    ['LANG <code>', 'switch language; alone, it lists them'],
     ['CASES', 'list every case file and its state'],
     ['CLIENTS', 'the eight employers and their contract counts'],
     ['BOARD <client>', "list one employer's thirty-two contracts"],
@@ -16736,7 +19379,7 @@ const HELP = {
   ],
   ru: [
     ['HELP', 'этот список'],
-    ['LANG RU|EN|ES|PT', 'язык повествования'],
+    ['LANG <код>', 'язык повествования'],
     ['CASES', 'список дел и их состояние'],
     ['CLIENTS', 'восемь заказчиков и их счётчики'],
     ['BOARD <заказчик>', 'список из 32 контрактов одного заказчика'],
@@ -16780,7 +19423,7 @@ const HELP = {
   ],
   es: [
     ['HELP', 'esta lista'],
-    ['LANG RU|EN|ES|PT', 'cambiar idioma narrativo'],
+    ['LANG <código>', 'cambiar de idioma; solo, los muestra'],
     ['CASES', 'el escritorio: campaña más contratos tomados'],
     ['CLIENTS', 'los ocho empleadores y sus contratos'],
     ['BOARD <empleador>', 'los treinta y dos contratos de un empleador'],
@@ -16790,14 +19433,14 @@ const HELP = {
     ['HINT', 'gastar una pista en el caso activo'],
     ['BOOK <n|pág:línea|palabra>', 'una línea del libro de la Caja'],
     ['PAPERS [n]', 'los papeles mojados de tu carpeta'],
-    ['ACTA', 'escribir y presentar lo que crees que pasó'],
+    ['ACTA', 'escribir y presentar lo que creés que pasó'],
     [
       'ASK <quién> <palabra>',
       'preguntar a un testigo con una palabra de los papeles',
     ],
     ['CITE <quién> <n>', 'mostrar a un testigo un papel de tu carpeta'],
     ['SEND [recado|NOW]', 'enviar al mensajero; un recado a la vez'],
-    ['NOTE [texto]', 'guardar una línea para ti'],
+    ['NOTE [texto]', 'guardar una línea para vos'],
     ['WORD <1..2048>', 'leer una entrada de la lista BIP-39'],
     ['INDEX <palabra>', 'encontrar la posición de una palabra'],
     ['SEARCH <prefijo>', 'buscar palabras por prefijo'],
@@ -16833,7 +19476,7 @@ const HELP = {
   ],
   pt: [
     ['HELP', 'esta lista'],
-    ['LANG RU|EN|ES|PT', 'mudar idioma da narrativa'],
+    ['LANG <código>', 'mudar de idioma; sozinho, os mostra'],
     ['CASES', 'a mesa: campanha mais contratos pegos'],
     ['CLIENTS', 'os oito empregadores e seus contratos'],
     ['BOARD <empregador>', 'os trinta e dois contratos de um empregador'],
@@ -16880,6 +19523,65 @@ const HELP = {
     ['CLEAR', 'limpar tela'],
     ['RESET', 'apagar progresso salvo'],
     ['EXIT', 'fechar sessão'],
+  ],
+  it: [
+    ['HELP', 'questo elenco'],
+    ['LANG <codice>', 'cambia la lingua; da solo le elenca'],
+    ['CASES', 'la scrivania: la campagna più i contratti presi'],
+    ['CLIENTS', 'gli otto clienti e i loro contratti'],
+    ['BOARD <cliente>', 'i trentadue contratti di un cliente'],
+    ['DROP <id>', 'rimette in bacheca un contratto non risolto'],
+    ['OPEN <id>', 'apre un caso e lo rende attivo'],
+    ['BRIEF / EVIDENCE / CLUES', 'rilegge il caso attivo'],
+    ['HINT', 'spende un indizio sul caso attivo'],
+    ['BOOK <n|pag:riga|parola>', 'una riga del libro della Caja'],
+    ['PAPERS [n]', 'le carte bagnate nella tua cartella'],
+    ['ACTA', 'scrivi e deposita quello che pensi sia successo'],
+    ['ASK <chi> <parola>', 'interroga un testimone con una parola delle carte'],
+    ['CITE <chi> <n>', 'mostra a un testimone un foglio della cartella'],
+    [
+      'SEND [commissione|NOW]',
+      'manda il fattorino; una commissione alla volta',
+    ],
+    ['NOTE [testo]', 'conserva una riga per te'],
+    ['WORD <1..2048>', 'legge una voce della lista BIP-39'],
+    ['INDEX <parola>', 'trova la posizione di una parola nella lista'],
+    ['SEARCH <prefisso>', 'elenca le parole che cominciano così'],
+    ['ARCHIVE <testo>', 'ricerca nel testo dei casi'],
+    ['RANDOM [12..24]', 'genera una frase seed nuova da casualità sicura'],
+    [
+      'COMPLETE <frase ?>',
+      'trova la parola mancante di una frase (un ? la segna)',
+    ],
+    [
+      'NAMEFORGE <nome>',
+      'conia un sigillo: un indirizzo che comincia col tuo nome',
+    ],
+    ['ENTROPY <hex>', "ricostruisce la frase dall'entropia (32 caratteri hex)"],
+    [
+      'DECRYPT <12 parole>',
+      'verifica una frase seed e ne deriva gli indirizzi',
+    ],
+    ['DERIVE', 'ristampa la griglia di derivazione del seed caricato'],
+    ['SYNC_LEDGER [addr]', 'chiede un saldo alla rete Bitcoin reale'],
+    ['SWEEP', 'controlla insieme i tre indirizzi derivati'],
+    [
+      'TXLOG [addr] [ALL]',
+      'transazioni on-chain con le date; ALL ne mostra di più',
+    ],
+    ['PROVIDER [nome]', "sceglie l'explorer: blockstream|mempool|blockchain"],
+    ['EXPLORER', "apre l'indirizzo caricato in un block explorer"],
+    ['NETINFO', 'sonda tutti i nodi explorer e mostra la latenza'],
+    ['COPY', 'copia negli appunti gli indirizzi caricati'],
+    ['JOURNAL [strum.]', "il diario dell'indagine, dal più recente"],
+    ['RECALL <n>', 'ripete la voce n del diario'],
+    ['PIN <n>', 'fissa una voce perché PURGE la tenga'],
+    ['PURGE [all]', 'svuota il diario (le voci fissate restano, salvo "all")'],
+    ['STATUS', "stato dell'operatore e progressi"],
+    ['ABOUT', 'che cosa fa davvero questo programma'],
+    ['CLEAR', 'pulisce lo schermo'],
+    ['RESET', 'cancella i progressi salvati'],
+    ['EXIT', 'chiude la sessione'],
   ],
 };
 
@@ -16938,15 +19640,15 @@ const ABOUT = {
     '  * los saldos provienen de llamadas HTTP a exploradores de bloques',
     '    públicos.',
     '',
-    'Todo esto corre en tu navegador. Nada de lo que escribes sale de aquí, salvo',
+    'Todo esto corre en tu navegador. Nada de lo que escribís sale de aquí, salvo',
     'la consulta de dirección — y en ella no hay nada más que la dirección misma.',
     '',
     'Las respuestas de los ocho casos son vectores de prueba BIP-39 publicados.',
-    'Sus carteras son conocidas mundialmente, no contienen nada de valor y tienen',
+    'Sus billeteras son conocidas mundialmente, no contienen nada de valor y tienen',
     'años de historia real en la cadena, lo que las hace excelentes pruebas.',
     '',
-    'Este programa no tiene capacidad de piratear carteras y no está planeado:',
-    'deriva direcciones de frases que ya conoces y lee datos públicos. Nunca',
+    'Este programa no tiene capacidad de piratear billeteras y no está planeado:',
+    'deriva direcciones de frases que ya conocés y lee datos públicos. Nunca',
     'ingreses una frase semilla con fondos reales en ningún programa, incluido',
     'este.',
   ],
@@ -16975,74 +19677,107 @@ const ABOUT = {
     'públicos. Nunca digite uma frase semente que controla fundos reais em',
     'qualquer programa, este incluído.',
   ],
+  it: [
+    "ENIGMA TERMINAL — un'avventura investigativa giocata contro la rete reale.",
+    '',
+    'Sotto la storia, è tutto autentico:',
+    '  * le frasi sono verificate sulla lista ufficiale BIP-39 in inglese,',
+    "    compreso il checksum SHA-256 portato dall'ultima parola;",
+    '  * i seed vengono da PBKDF2-HMAC-SHA512 con 2048 iterazioni;',
+    '  * le chiavi sono derivate su secp256k1 tramite BIP-32 (percorsi',
+    '    BIP-44/49/84);',
+    '  * i saldi vengono da interrogazioni in tempo reale a explorer pubblici.',
+    '',
+    'Gira tutto nel tuo browser. Niente di ciò che scrivi viene inviato, tranne la',
+    "ricerca degli indirizzi, che contiene soltanto l'indirizzo.",
+    '',
+    'Le risposte degli otto casi sono vettori di prova BIP-39 pubblicati. I loro',
+    'wallet sono noti a tutto il mondo, non contengono niente che valga la pena',
+    'prendere e portano anni di vera storia on-chain: per questo sono buoni reperti.',
+    '',
+    'Questo programma non può forzare il wallet di nessuno: deriva indirizzi da',
+    'frasi che già conosci e legge dati pubblici. Non scrivere mai una frase seed',
+    'che controlla fondi veri in nessun programma, compreso questo.',
+  ],
 };
 
 const TEXT = {
   rootKeyTruncated: {
     en: '                  ^ both truncated on purpose: either one derives the whole wallet',
     ru: '                  ^ оба обрезаны намеренно: любой из них выводит весь кошелёк',
-    es: '                  ^ ambos truncados a propósito: cualquiera deriva toda la cartera',
+    es: '                  ^ ambos truncados a propósito: cualquiera deriva toda la billetera',
     pt: '                  ^ ambos truncados de propósito: qualquer um deriva a carteira toda',
+    it: '                  ^ troncati apposta tutti e due: ciascuno deriva il wallet intero',
   },
   noCase: {
     en: 'NO ACTIVE CASE. RUN: CASES, THEN OPEN <id>',
     ru: 'НЕТ АКТИВНОГО ДЕЛА. ВЫПОЛНИ: CASES, ЗАТЕМ OPEN <id>',
-    es: 'NO HAY CASO ACTIVO. EJECUTA: CASES, LUEGO OPEN <id>',
+    es: 'NO HAY CASO ACTIVO. EJECUTÁ: CASES, LUEGO OPEN <id>',
     pt: 'NENHUM CASO ATIVO. EXECUTE: CASES, DEPOIS OPEN <id>',
+    it: 'NESSUN CASO ATTIVO. ESEGUI: CASES, POI OPEN <id>',
   },
   noWallet: {
     en: 'NO SEED LOADED. RUN: DECRYPT <12 words>',
     ru: 'СИД НЕ ЗАГРУЖЕН. ВЫПОЛНИ: DECRYPT <12 слов>',
-    es: 'NO HAY SEMILLA CARGADA. EJECUTA: DECRYPT <12 palabras>',
+    es: 'NO HAY SEMILLA CARGADA. EJECUTÁ: DECRYPT <12 palabras>',
     pt: 'NENHUMA SEMENTE CARREGADA. EXECUTE: DECRYPT <12 palavras>',
+    it: 'NESSUN SEED CARICATO. ESEGUI: DECRYPT <12 parole>',
   },
   locked: {
     en: 'CASE LOCKED. REQUIRED CASES: {req}',
     ru: 'ДЕЛО ЗАБЛОКИРОВАНО. СНАЧАЛА ЗАКРОЙ ДЕЛА: {req}',
     es: 'CASO BLOQUEADO. CASOS REQUERIDOS: {req}',
     pt: 'CASO BLOQUEADO. CASOS NECESSÁRIOS: {req}',
+    it: 'CASO BLOCCATO. CASI RICHIESTI: {req}',
   },
   solved: {
     en: 'CASE {id} CLOSED — SEED MATCHES THE STORED FINGERPRINT',
     ru: 'ДЕЛО {id} ЗАКРЫТО — СИД СОВПАЛ С СОХРАНЁННЫМ ОТПЕЧАТКОМ',
     es: 'CASO {id} CERRADO — LA SEMILLA COINCIDE CON LA HUELLA',
     pt: 'CASO {id} FECHADO — A SEMENTE CORRESPONDE À IMPRESSÃO',
+    it: "CASO {id} CHIUSO — IL SEED CORRISPONDE ALL'IMPRONTA",
   },
   filedWith: {
     en: 'FILED WITH {client}.',
     ru: 'СДАНО ЗАКАЗЧИКУ: {client}.',
     es: 'ENTREGADO A {client}.',
     pt: 'ENTREGUE A {client}.',
+    it: 'CONSEGNATO A {client}.',
   },
   tookIt: {
     en: 'TAKEN INTO WORK',
     ru: 'ВЗЯТО В РАБОТУ',
     es: 'TOMADO EN TRABAJO',
     pt: 'PEGADO PARA TRABALHO',
+    it: 'PRESO IN CARICO',
   },
   notThisCase: {
     en: 'VALID MNEMONIC, BUT IT IS NOT THE KEY TO CASE {id}.',
     ru: 'МНЕМОНИКА ВАЛИДНА, НО ЭТО НЕ КЛЮЧ К ДЕЛУ {id}.',
     es: 'MNEMOTÉCNICA VÁLIDA, PERO NO ES LA CLAVE DEL CASO {id}.',
     pt: 'MNEMÔNICA VÁLIDA, MAS NÃO É A CHAVE DO CASO {id}.',
+    it: 'FRASE VALIDA, MA NON È LA CHIAVE DEL CASO {id}.',
   },
   wrongCase: {
     en: 'THIS SEED BELONGS TO CASE {id} ({name}).',
     ru: 'ЭТОТ СИД ОТНОСИТСЯ К ДЕЛУ {id} ({name}).',
     es: 'ESTA SEMILLA PERTENECE AL CASO {id} ({name}).',
     pt: 'ESTA SEMENTE PERTENCE AO CASO {id} ({name}).',
+    it: 'QUESTO SEED APPARTIENE AL CASO {id} ({name}).',
   },
   hintsDone: {
     en: 'NO HINTS LEFT ON THIS CASE.',
     ru: 'ПОДСКАЗКИ ПО ЭТОМУ ДЕЛУ ЗАКОНЧИЛИСЬ.',
     es: 'NO QUEDAN PISTAS EN ESTE CASO.',
     pt: 'NÃO RESTAM DICAS NESTE CASO.',
+    it: 'NON RESTANO INDIZI PER QUESTO CASO.',
   },
   allDone: {
     en: 'ALL EIGHT CASES CLOSED. ORACLE’S ARCHIVE IS FULLY RECOVERED.',
     ru: 'ВСЕ ВОСЕМЬ ДЕЛ ЗАКРЫТЫ. АРХИВ ORACLE ВОССТАНОВЛЕН ПОЛНОСТЬЮ.',
     es: 'LOS OCHO CASOS ESTÁN CERRADOS. EL ARCHIVO DE ORACLE FUE RECUPERADO TOTALMENTE.',
     pt: 'TODOS OS OITO CASOS ESTÃO FECHADOS. O ARQUIVO DE ORACLE ESTÁ TOTALMENTE RECUPERADO.',
+    it: "TUTTI E OTTO I CASI SONO CHIUSI. L'ARCHIVIO DI ORACLE È RECUPERATO PER INTERO.",
   },
 };
 
@@ -17055,8 +19790,10 @@ const clockOf = (at) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class Engine {
-  constructor(term, { lang = 'en', explorer = null } = {}) {
+  constructor(term, { lang = 'en', langs = LANGS, explorer = null } = {}) {
     this.term = term;
+    //: The Mac app offers fewer languages than the page does.
+    this.langs = langs;
     this.lang = lang;
     this.chain = new ChainClient();
     //: Only the opening uses it, and only once. Passed in rather than built
@@ -17268,10 +20005,10 @@ class Engine {
 
   cmdLang(argument) {
     const choice = argument.trim().toLowerCase();
-    if (!LANGS.includes(choice)) {
-      const usage = LANGS.map((code) => `LANG ${code.toUpperCase()}`).join(
-        ' | ',
-      );
+    if (!this.langs.includes(choice)) {
+      const usage = this.langs
+        .map((code) => `LANG ${code.toUpperCase()}`)
+        .join(' | ');
       this.term.print(`[WARN] USAGE: ${usage}`, 'amber');
       return;
     }
@@ -19072,6 +21809,7 @@ const group = (value) =>
 const AGO = {
   en: ['just now', 'm ago', 'h ago', 'd ago'],
   ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
+  it: ['adesso', ' min fa', ' h fa', ' g fa'],
   es: ['ahora', ' min', ' h', ' d'],
   pt: ['agora', ' min', ' h', ' d'],
 };
@@ -19105,145 +21843,202 @@ __define("docs/js/gui/text.js", function (__exports, __require, __resolveUrl) {
 // Every fixed string the GUI shows, and the two functions that reach them.
 //
 // Lifted out of app.js, which had grown past 3700 lines with a quarter of that
-// being these four languages. Nothing here decides anything — it is the panel
+// being these five languages. Nothing here decides anything — it is the panel
 // copy, the About text and the relative-time words — so it reads better as the
 // dictionary it is than as a preamble to the application class.
 //
 // Keys carrying {braces} are filled by `tf`.
 
 const T = {
-  read: { en: 'Read', ru: 'Прочитать', es: 'Leer', pt: 'Ler' },
+  read: { en: 'Read', ru: 'Прочитать', es: 'Leer', pt: 'Ler', it: 'Leggi' },
   history: {
     en: 'History',
     ru: 'История',
     es: 'Historial',
     pt: 'Histórico',
+    it: 'Cronologia',
   },
   loadMore: {
     en: 'Load more',
     ru: 'Ещё',
     es: 'Cargar más',
     pt: 'Carregar mais',
+    it: 'Carica altro',
   },
   showingOf: {
     en: 'showing {shown} of {total}',
     ru: 'показано {shown} из {total}',
     es: 'mostrando {shown} de {total}',
     pt: 'mostrando {shown} de {total}',
+    it: '{shown} di {total}',
   },
   threePaths: {
     en: 'The three paths',
     ru: 'Три пути',
     es: 'Los tres caminos',
     pt: 'Os três caminhos',
+    it: 'I tre percorsi',
   },
   pathsRead: {
     en: '{n} paths read',
     ru: 'прочитано путей: {n}',
     es: '{n} caminos leídos',
     pt: '{n} caminhos lidos',
+    it: '{n} percorsi letti',
   },
   confirmed: {
     en: 'Confirmed',
     ru: 'Подтверждено',
     es: 'Confirmado',
     pt: 'Confirmado',
+    it: 'Confermata',
   },
-  fee: { en: 'fee', ru: 'комиссия', es: 'comisión', pt: 'taxa' },
-  mempool: { en: 'mempool', ru: 'мемпул', es: 'mempool', pt: 'mempool' },
+  fee: {
+    en: 'fee',
+    ru: 'комиссия',
+    es: 'comisión',
+    pt: 'taxa',
+    it: 'commissione',
+  },
+  mempool: {
+    en: 'mempool',
+    ru: 'мемпул',
+    es: 'mempool',
+    pt: 'mempool',
+    it: 'mempool',
+  },
   ledgerHelp: {
     en: 'One read: the balance, the three derivation paths when a seed is loaded, and the whole history, paged.',
     ru: 'Одно чтение: баланс, три пути вывода (если загружен сид) и вся история постранично.',
     es: 'Una lectura: el saldo, los tres caminos de derivación si hay semilla, y todo el historial paginado.',
     pt: 'Uma leitura: o saldo, os três caminhos de derivação se houver semente, e todo o histórico paginado.',
+    it: "Una sola lettura: il saldo, i tre percorsi di derivazione se c'è un seed caricato, e tutta la cronologia, a pagine.",
   },
   transactions: {
     en: 'Transactions',
     ru: 'Транзакции',
     es: 'Transacciones',
     pt: 'Transações',
+    it: 'Transazioni',
   },
-  source: { en: 'Source', ru: 'Источник', es: 'Fuente', pt: 'Fonte' },
-  path: { en: 'Path', ru: 'Путь', es: 'Ruta', pt: 'Caminho' },
-  address: { en: 'Address', ru: 'Адрес', es: 'Dirección', pt: 'Endereço' },
-  used: { en: 'used', ru: 'использован', es: 'usado', pt: 'usado' },
-  unused: { en: 'unused', ru: 'чистый', es: 'sin usar', pt: 'sem uso' },
+  source: {
+    en: 'Source',
+    ru: 'Источник',
+    es: 'Fuente',
+    pt: 'Fonte',
+    it: 'Fonte',
+  },
+  path: { en: 'Path', ru: 'Путь', es: 'Ruta', pt: 'Caminho', it: 'Percorso' },
+  address: {
+    en: 'Address',
+    ru: 'Адрес',
+    es: 'Dirección',
+    pt: 'Endereço',
+    it: 'Indirizzo',
+  },
+  used: {
+    en: 'used',
+    ru: 'использован',
+    es: 'usado',
+    pt: 'usado',
+    it: 'usato',
+  },
+  unused: {
+    en: 'unused',
+    ru: 'чистый',
+    es: 'sin usar',
+    pt: 'sem uso',
+    it: 'non usato',
+  },
   netDown: {
     en: 'The chain did not answer',
     ru: 'Сеть не ответила',
     es: 'La cadena no respondió',
     pt: 'A cadeia não respondeu',
+    it: 'La catena non ha risposto',
   },
   forgeAlphabetAnyBody: {
     en: 'Even with case free, no address can carry: {chars}. Only 0 has no form at all — o, i and L are all fine.',
     es: 'Incluso sin importar mayúsculas, ninguna dirección puede llevar: {chars}. Solo el 0 no existe en ninguna forma — o, i y L sí valen.',
     pt: 'Mesmo sem importar maiúsculas, nenhum endereço pode levar: {chars}. Só o 0 não existe de forma alguma — o, i e L servem.',
+    it: 'Anche senza distinguere le maiuscole, nessun indirizzo può contenere: {chars}. Solo lo 0 non ha alcuna forma: o, i e L vanno bene.',
     ru: 'Даже при свободном регистре ни один адрес не несёт: {chars}. Совсем нет только 0 — o, i и L вполне годятся.',
   },
   revealKey: {
     en: 'Reveal',
     es: 'Mostrar',
     pt: 'Mostrar',
+    it: 'Mostra',
     ru: 'Показать',
   },
   hideKey: {
     en: 'Hide',
     es: 'Ocultar',
     pt: 'Ocultar',
+    it: 'Nascondi',
     ru: 'Скрыть',
   },
   rootKeyWarning: {
     en: 'The seed and the master key derive every address this wallet will ever have. Anyone who reads them owns the wallet — including whoever is looking at your screen.',
-    es: 'La semilla y la clave maestra derivan todas las direcciones que esta cartera tendrá. Quien las lea es dueño de la cartera — incluido quien esté mirando tu pantalla.',
+    es: 'La semilla y la clave maestra derivan todas las direcciones que esta billetera tendrá. Quien las lea es dueño de la billetera — incluido quien esté mirando tu pantalla.',
     pt: 'A semente e a chave mestra derivam todos os endereços que esta carteira terá. Quem as ler é dono da carteira — inclusive quem estiver olhando a sua tela.',
+    it: 'Il seed e la chiave maestra derivano ogni indirizzo che questo wallet avrà mai. Chi li legge possiede il wallet, compreso chi sta guardando il tuo schermo.',
     ru: 'Сид и мастер-ключ выводят все адреса, какие у этого кошелька когда-либо будут. Кто их прочитал — владеет кошельком, включая того, кто смотрит вам в экран.',
   },
   forgeCase: {
     en: 'Case',
     es: 'Mayúsculas',
     pt: 'Maiúsculas',
+    it: 'Maiuscole',
     ru: 'Регистр',
   },
   forgeCaseExact: {
     en: 'Exact',
     es: 'Exacto',
     pt: 'Exato',
+    it: 'Esatte',
     ru: 'Точный',
   },
   forgeCaseAny: {
     en: 'Any case',
     es: 'Cualquiera',
     pt: 'Qualquer',
+    it: 'Qualsiasi',
     ru: 'Свободный',
   },
   forgeCaseExactHelp: {
     en: 'Strike the name exactly as you spelled it: 1Chance and nothing else.',
     es: 'Grabar el nombre tal como lo escribiste: 1Chance y nada más.',
     pt: 'Gravar o nome exatamente como foi escrito: 1Chance e nada mais.',
+    it: "Conia il nome esattamente come l'hai scritto: 1Chance e nient'altro.",
     ru: 'Чеканить имя ровно так, как набрано: 1Chance и никак иначе.',
   },
   forgeCaseAnyHelp: {
     en: 'Take whichever case turns up first — 1cHAncE counts. Cheaper, and it reaches names Base58 refuses: there is no O, I or l in an address, but there is o, i and L.',
     es: 'Aceptar la primera combinación que aparezca: 1cHAncE vale. Más barato, y alcanza nombres que Base58 rechaza: no hay O, I ni l en una dirección, pero sí o, i y L.',
     pt: 'Aceitar a primeira combinação que aparecer: 1cHAncE vale. Mais barato, e alcança nomes que o Base58 recusa: não há O, I nem l num endereço, mas há o, i e L.',
+    it: 'Accetta le maiuscole che capitano per prime: 1cHAncE vale. Costa meno, e arriva a nomi che Base58 rifiuta: in un indirizzo non ci sono O, I o l, ma ci sono o, i e L.',
     ru: 'Принять любой регистр, какой выпадет первым — 1cHAncE засчитывается. Дешевле, и берёт имена, которые Base58 отвергает: в адресе нет O, I и l, но есть o, i и L.',
   },
   forgeCheaperAny: {
     en: 'Any case would be about {times}× cheaper — {time}.',
     es: 'Cualquier mayúscula sería unas {times}× más barato — {time}.',
     pt: 'Qualquer maiúscula seria cerca de {times}× mais barato — {time}.',
+    it: 'Con maiuscole qualsiasi costerebbe circa {times}× di meno: {time}.',
     ru: 'Свободный регистр примерно в {times}× дешевле — {time}.',
   },
   forgeCheaperExact: {
     en: 'This exact spelling would be about {times}× cheaper — {time}.',
     es: 'Esta grafía exacta sería unas {times}× más barato — {time}.',
     pt: 'Esta grafia exata seria cerca de {times}× mais barato — {time}.',
+    it: 'Con questa grafia esatta costerebbe circa {times}× di meno: {time}.',
     ru: 'Ровно это написание примерно в {times}× дешевле — {time}.',
   },
   forgeCaseStruck: {
     en: 'Struck in any case, so the address carries the spelling the search found.',
     es: 'Grabado en cualquier mayúscula: la dirección lleva la grafía que encontró la búsqueda.',
     pt: 'Gravado em qualquer maiúscula: o endereço leva a grafia que a busca encontrou.',
+    it: "Coniato con maiuscole qualsiasi: l'indirizzo porta la grafia trovata dalla ricerca.",
     ru: 'Чеканка в свободном регистре — адрес несёт то написание, которое нашёл поиск.',
   },
   forgeTitle: {
@@ -19251,757 +22046,982 @@ const T = {
     ru: 'Nameforge',
     es: 'Nameforge',
     pt: 'Nameforge',
+    it: 'Nameforge',
   },
   forgeIntro: {
     en: 'Strike a named stamp into the chain. The phrase is real and the address is real; the resemblance to a name is the only cosmetic part. Longer names are rarer because they are rarer, not because anything is held back.',
     ru: 'Отчеканьте именной штамп в цепи. Фраза настоящая и адрес настоящий; косметика здесь только сходство с именем. Длинные имена реже — просто потому, что реже, а не потому, что что-то придерживают.',
     es: 'Acuñá un sello con tu nombre en la cadena. La frase es real y la dirección es real; el parecido con un nombre es lo único cosmético. Los nombres largos son más raros porque lo son, no porque se retenga nada.',
     pt: 'Cunhe um selo com o seu nome na cadeia. A frase é real e o endereço é real; a semelhança com um nome é a única parte cosmética. Nomes longos são mais raros porque são, não porque algo seja retido.',
+    it: "Conia nella catena un sigillo con un nome. La frase è vera e l'indirizzo è vero; l'unica parte estetica è la somiglianza con un nome. I nomi più lunghi sono più rari perché sono più rari, non perché qualcuno trattenga qualcosa.",
   },
   forgePlaceholder: {
     en: 'name, 2–6',
     ru: 'имя, 2–6',
     es: 'nombre, 2–6',
     pt: 'nome, 2–6',
+    it: 'nome, 2–6',
   },
   forgeStart: {
     en: 'Strike',
     ru: 'Чеканить',
     es: 'Acuñar',
     pt: 'Cunhar',
+    it: 'Conia',
   },
   forgeStop: {
     en: 'Stop',
     ru: 'Стоп',
     es: 'Parar',
     pt: 'Parar',
+    it: 'Ferma',
   },
   forgeStopped: {
     en: 'Stopped. Nothing was struck.',
     ru: 'Остановлено. Ничего не отчеканено.',
     es: 'Detenido. No se acuñó nada.',
     pt: 'Parado. Nada foi cunhado.',
+    it: 'Fermato. Non è stato coniato nulla.',
   },
   forgeStamp: {
     en: 'Stamp',
     ru: 'Штамп',
     es: 'Sello',
     pt: 'Selo',
+    it: 'Sigillo',
   },
   forgeRarity: {
     en: 'Rarity',
     ru: 'Редкость',
     es: 'Rareza',
     pt: 'Raridade',
+    it: 'Rarità',
   },
   forgeExpected: {
     en: 'Expected',
     ru: 'Ожидается',
     es: 'Esperado',
     pt: 'Esperado',
+    it: 'Previsti',
   },
   forgeCandidates: {
     en: 'candidates',
     ru: 'кандидатов',
     es: 'candidatos',
     pt: 'candidatos',
+    it: 'candidati',
   },
   forgeSearched: {
     en: 'Entropy searched',
     ru: 'Искали энтропии',
     es: 'Entropía buscada',
     pt: 'Entropia buscada',
+    it: 'Entropia esplorata',
   },
   forgeOnThis: {
     en: 'On this device',
     ru: 'На этом устройстве',
     es: 'En este equipo',
     pt: 'Neste aparelho',
+    it: 'Su questo dispositivo',
   },
   forgeAddress: {
     en: 'Address',
     ru: 'Адрес',
     es: 'Dirección',
     pt: 'Endereço',
+    it: 'Indirizzo',
   },
   forgePath: {
     en: 'Path',
     ru: 'Путь',
     es: 'Ruta',
     pt: 'Caminho',
+    it: 'Percorso',
   },
   forgeAttemptsTaken: {
     en: 'Attempts',
     ru: 'Попыток',
     es: 'Intentos',
     pt: 'Tentativas',
+    it: 'Tentativi',
   },
   forgeStruck: {
     en: 'Stamp struck',
     ru: 'Штамп отчеканен',
     es: 'Sello acuñado',
     pt: 'Selo cunhado',
+    it: 'Sigillo coniato',
   },
   forgeShow: {
     en: 'Show',
     ru: 'Показать',
     es: 'Mostrar',
     pt: 'Mostrar',
+    it: 'Mostra',
   },
   forgeHide: {
     en: 'Hide',
     ru: 'Скрыть',
     es: 'Ocultar',
     pt: 'Ocultar',
+    it: 'Nascondi',
   },
   forgeLength: {
     en: 'A name is 2 to 6 characters.',
     ru: 'Имя — от 2 до 6 символов.',
     es: 'Un nombre son de 2 a 6 caracteres.',
     pt: 'Um nome tem de 2 a 6 caracteres.',
+    it: 'Un nome ha da 2 a 6 caratteri.',
   },
   forgeAlphabetTitle: {
     en: 'Not in the alphabet',
     ru: 'Вне алфавита',
     es: 'Fuera del alfabeto',
     pt: 'Fora do alfabeto',
+    it: "Fuori dall'alfabeto",
   },
   forgeAlphabetBody: {
     en: 'An address has no 0, O, I or l. Cannot strike: {chars}',
     ru: 'В адресе нет 0, O, I и l. Не отчеканить: {chars}',
     es: 'Una dirección no tiene 0, O, I ni l. No se puede acuñar: {chars}',
     pt: 'Um endereço não tem 0, O, I nem l. Não dá para cunhar: {chars}',
+    it: 'Un indirizzo non ha 0, O, I né l. Impossibile coniare: {chars}',
   },
   forgeLongTitle: {
     en: 'This one is a long wait',
     ru: 'Это долго',
     es: 'Esta va a tardar',
     pt: 'Esta vai demorar',
+    it: 'Questo richiede una lunga attesa',
   },
   forgeLongBody: {
     en: 'About {time} on this device. It will run if you start it — leave the tab open, or pick a shorter name.',
     ru: 'Примерно {time} на этом устройстве. Запустится, если начнёте: оставьте вкладку открытой или возьмите имя короче.',
     es: 'Cerca de {time} en este equipo. Va a correr si lo iniciás: dejá la pestaña abierta, o elegí un nombre más corto.',
     pt: 'Cerca de {time} neste aparelho. Vai rodar se você iniciar: deixe a aba aberta, ou escolha um nome mais curto.',
+    it: 'Circa {time} su questo dispositivo. Se lo avvii, parte: lascia aperta la scheda oppure scegli un nome più corto.',
   },
   forgeWorkers: {
     en: '{n} workers',
     ru: 'воркеров: {n}',
     es: '{n} hilos',
     pt: '{n} threads',
+    it: '{n} worker',
   },
   forgeProgress: {
     en: '{tried} tried · {percent}% of expected · about {left} left · closest {closest}',
     ru: '{tried} проб · {percent}% от ожидаемого · осталось ~{left} · ближайший {closest}',
     es: '{tried} probadas · {percent}% de lo esperado · faltan ~{left} · más cerca {closest}',
     pt: '{tried} tentadas · {percent}% do esperado · faltam ~{left} · mais perto {closest}',
+    it: '{tried} provati · {percent}% del previsto · ancora circa {left} · il più vicino {closest}',
   },
   forgeHelp: {
     en: "The path is m/44'/0'/0'/0/0 and matching is case-sensitive, as Base58 is.",
     ru: "Путь m/44'/0'/0'/0/0, регистр учитывается — как и в Base58.",
     es: "La ruta es m/44'/0'/0'/0/0 y la coincidencia distingue mayúsculas, como Base58.",
     pt: "O caminho é m/44'/0'/0'/0/0 e a correspondência diferencia maiúsculas, como Base58.",
+    it: "Il percorso è m/44'/0'/0'/0/0 e il confronto distingue le maiuscole, come fa Base58.",
   },
   minedBy: {
     en: 'Mined by',
     ru: 'Смайнил',
     es: 'Minado por',
     pt: 'Minerado por',
+    it: 'Minato da',
   },
   minerPools: {
     en: 'Miner pools',
     ru: 'Майнинг-пулы',
     es: 'Pools de minería',
     pt: 'Pools de mineração',
+    it: 'Pool di mining',
   },
   blocksWord: {
     en: 'blocks',
     ru: 'блоков',
     es: 'bloques',
     pt: 'blocos',
+    it: 'blocchi',
   },
   lastDay: {
     en: 'Last 24 hours',
     ru: 'За последние 24 часа',
     es: 'Últimas 24 horas',
     pt: 'Últimas 24 horas',
+    it: 'Ultime 24 ore',
   },
   fastest: {
     en: 'fastest',
     ru: 'быстро',
     es: 'rápido',
     pt: 'rápido',
+    it: 'più veloce',
   },
   economy: {
     en: 'economy',
     ru: 'эконом',
     es: 'económico',
     pt: 'econômico',
+    it: 'economica',
   },
   lastBlock: {
     en: 'Last block',
     ru: 'Последний блок',
     es: 'Último bloque',
     pt: 'Último bloco',
+    it: 'Ultimo blocco',
   },
   sinceLastBlock: {
     en: 'Time from last block',
     ru: 'С последнего блока',
     es: 'Desde el último bloque',
     pt: 'Desde o último bloco',
+    it: "Tempo dall'ultimo blocco",
   },
   hours: {
     en: 'hours',
     ru: 'часов',
     es: 'horas',
     pt: 'horas',
+    it: 'ore',
   },
   minutes: {
     en: 'minutes',
     ru: 'минут',
     es: 'minutos',
     pt: 'minutos',
+    it: 'minuti',
   },
   seconds: {
     en: 'seconds',
     ru: 'секунд',
     es: 'segundos',
     pt: 'segundos',
+    it: 'secondi',
   },
   years: {
     en: 'years',
     ru: 'лет',
     es: 'años',
     pt: 'anos',
+    it: 'anni',
   },
   days: {
     en: 'days',
     ru: 'дней',
     es: 'días',
     pt: 'dias',
+    it: 'giorni',
   },
   poolTransactions: {
     en: 'Pool transactions',
     ru: 'Транзакций в пуле',
     es: 'Transacciones en el pool',
     pt: 'Transações no pool',
+    it: 'Transazioni nella mempool',
   },
   bestFee: {
     en: 'Best fee',
     ru: 'Лучшая ставка',
     es: 'Mejor tasa',
     pt: 'Melhor taxa',
+    it: 'Commissione migliore',
   },
   poolStats: {
     en: 'Pool statistics',
     ru: 'Статистика пула',
     es: 'Estadísticas del pool',
     pt: 'Estatísticas do pool',
+    it: 'Statistiche dei pool',
   },
   powTitle: {
     en: 'Proof of work',
     ru: 'Proof of work',
     es: 'Prueba de trabajo',
     pt: 'Prova de trabalho',
+    it: 'Proof of work',
   },
   hashrateLabel: {
     en: 'Hashrate',
     ru: 'Хешрейт',
     es: 'Hashrate',
     pt: 'Hashrate',
+    it: 'Hashrate',
   },
   nextDifficultyLabel: {
     en: 'Next difficulty',
     ru: 'Следующая сложность',
     es: 'Próxima dificultad',
     pt: 'Próxima dificuldade',
+    it: 'Prossima difficoltà',
   },
   retargetIn: {
     en: 'Adjusts in',
     ru: 'Пересчёт через',
     es: 'Se ajusta en',
     pt: 'Ajusta em',
+    it: 'Si aggiorna tra',
   },
   averageBlockTime: {
     en: 'Average block time',
     ru: 'Среднее время блока',
     es: 'Tiempo medio de bloque',
     pt: 'Tempo médio do bloco',
+    it: 'Tempo medio per blocco',
   },
   blockRewardLabel: {
     en: 'Block reward',
     ru: 'Награда за блок',
     es: 'Recompensa por bloque',
     pt: 'Recompensa por bloco',
+    it: 'Ricompensa per blocco',
   },
   halvingIn: {
     en: 'Halving in',
     ru: 'Халвинг через',
     es: 'Halving en',
     pt: 'Halving em',
+    it: 'Halving tra',
   },
   derivedHere: {
     en: 'Worked out here from the height and the header — the source publishes none of it.',
     ru: 'Посчитано здесь по высоте и заголовку — сервис этого не отдаёт.',
     es: 'Calculado aquí a partir de la altura y el encabezado — el servicio no lo publica.',
     pt: 'Calculado aqui a partir da altura e do cabeçalho — o serviço não publica nada disso.',
+    it: "Calcolato qui dall'altezza e dall'intestazione: la fonte non pubblica nulla di tutto questo.",
   },
   transactionsLabel: {
     en: 'Transactions',
     ru: 'Транзакций',
     es: 'Transacciones',
     pt: 'Transações',
+    it: 'Transazioni',
   },
   sizeLabel: {
     en: 'Size',
     ru: 'Размер',
     es: 'Tamaño',
     pt: 'Tamanho',
+    it: 'Dimensione',
   },
   amountLabel: {
     en: 'Amount',
     ru: 'Сумма',
     es: 'Monto',
     pt: 'Montante',
+    it: 'Importo',
   },
   doublespendLabel: {
     en: 'Doublespend',
     ru: 'Двойные траты',
     es: 'Doble gasto',
     pt: 'Gasto duplo',
+    it: 'Doppia spesa',
   },
   inputsOutputs: {
     en: 'Inputs / outputs',
     ru: 'Входы / выходы',
     es: 'Entradas / salidas',
     pt: 'Entradas / saídas',
+    it: 'Input / output',
   },
   explorer: {
     en: 'Explorer',
     ru: 'Эксплорер',
     es: 'Explorador',
     pt: 'Explorador',
+    it: 'Explorer',
   },
   lookUp: {
     en: 'Look up',
     ru: 'Найти',
     es: 'Buscar',
     pt: 'Buscar',
+    it: 'Cerca',
   },
   explorerTitle: {
     en: 'Chain explorer',
     ru: 'Обозреватель цепи',
     es: 'Explorador de la cadena',
     pt: 'Explorador da cadeia',
+    it: 'Explorer della catena',
   },
   explorerPlaceholder: {
     en: 'block height, block hash, transaction id, or address',
     ru: 'высота блока, хеш блока, id транзакции или адрес',
     es: 'altura de bloque, hash, id de transacción o dirección',
     pt: 'altura do bloco, hash, id de transação ou endereço',
+    it: 'altezza o hash di un blocco, id di una transazione, o indirizzo',
   },
   explorerHelp: {
     en: 'Everything here is read from the live chain. A number is a height, sixty-four hex characters are a block or a transaction, anything else is an address.',
     ru: 'Всё здесь читается из живой цепи. Число — это высота, шестьдесят четыре hex-символа — блок или транзакция, остальное — адрес.',
     es: 'Todo aquí se lee de la cadena en vivo. Un número es una altura, sesenta y cuatro caracteres hex son un bloque o una transacción, lo demás es una dirección.',
     pt: 'Tudo aqui é lido da cadeia ao vivo. Um número é uma altura, sessenta e quatro caracteres hex são um bloco ou uma transação, o resto é um endereço.',
+    it: "Qui tutto è letto dalla catena reale. Un numero è un'altezza, sessantaquattro caratteri esadecimali sono un blocco o una transazione, tutto il resto è un indirizzo.",
   },
   chainTip: {
     en: 'Chain tip',
     ru: 'Вершина цепи',
     es: 'Punta de la cadena',
     pt: 'Topo da cadeia',
+    it: 'Cima della catena',
   },
   mempoolTitle: {
     en: 'Mempool',
     ru: 'Мемпул',
     es: 'Mempool',
     pt: 'Mempool',
+    it: 'Mempool',
   },
   blockTitle: {
     en: 'Block',
     ru: 'Блок',
     es: 'Bloque',
     pt: 'Bloco',
+    it: 'Blocco',
   },
   txTitle: {
     en: 'Transaction',
     ru: 'Транзакция',
     es: 'Transacción',
     pt: 'Transação',
+    it: 'Transazione',
   },
   addressTitle: {
     en: 'Address',
     ru: 'Адрес',
     es: 'Dirección',
     pt: 'Endereço',
+    it: 'Indirizzo',
   },
   height: {
     en: 'Height',
     ru: 'Высота',
     es: 'Altura',
     pt: 'Altura',
+    it: 'Altezza',
   },
   mined: {
     en: 'Mined',
     ru: 'Смайнен',
     es: 'Minado',
     pt: 'Minerado',
+    it: 'Minato',
   },
   difficulty: {
     en: 'Difficulty',
     ru: 'Сложность',
     es: 'Dificultad',
     pt: 'Dificuldade',
+    it: 'Difficoltà',
   },
   nonce: {
     en: 'Nonce',
     ru: 'Nonce',
     es: 'Nonce',
     pt: 'Nonce',
+    it: 'Nonce',
   },
   merkleRoot: {
     en: 'Merkle root',
     ru: 'Корень Меркла',
     es: 'Raíz de Merkle',
     pt: 'Raiz de Merkle',
+    it: 'Radice di Merkle',
   },
   previousBlock: {
     en: 'Previous block',
     ru: 'Предыдущий блок',
     es: 'Bloque anterior',
     pt: 'Bloco anterior',
+    it: 'Blocco precedente',
   },
   target: {
     en: 'Target',
     ru: 'Цель',
     es: 'Objetivo',
     pt: 'Alvo',
+    it: 'Obiettivo',
   },
   hashVerified: {
     en: 'Header hashes to the reported hash',
     ru: 'Хеш заголовка совпал с заявленным',
     es: 'El encabezado coincide con el hash informado',
     pt: 'O cabeçalho confere com o hash informado',
+    it: "L'hash dell'intestazione corrisponde a quello dichiarato",
   },
   hashMismatch: {
     en: 'Header does NOT hash to the reported hash',
     ru: 'Хеш заголовка НЕ совпал с заявленным',
     es: 'El encabezado NO coincide con el hash informado',
     pt: 'O cabeçalho NÃO confere com o hash informado',
+    it: "L'hash dell'intestazione NON corrisponde a quello dichiarato",
   },
   transactionsIn: {
     en: 'transactions',
     ru: 'транзакций',
     es: 'transacciones',
     pt: 'transações',
+    it: 'transazioni',
   },
   confirmations: {
     en: 'Confirmations',
     ru: 'Подтверждений',
     es: 'Confirmaciones',
     pt: 'Confirmações',
+    it: 'Conferme',
   },
   unconfirmed: {
     en: 'Unconfirmed',
     ru: 'Не подтверждена',
     es: 'Sin confirmar',
     pt: 'Não confirmada',
+    it: 'Non confermata',
   },
   feePaid: {
     en: 'Fee',
     ru: 'Комиссия',
     es: 'Comisión',
     pt: 'Taxa',
+    it: 'Commissione',
   },
   feeRate: {
     en: 'Fee rate',
     ru: 'Ставка',
     es: 'Tasa',
     pt: 'Taxa por vByte',
+    it: 'Tariffa',
   },
   sizeWeight: {
     en: 'Size / weight',
     ru: 'Размер / вес',
     es: 'Tamaño / peso',
     pt: 'Tamanho / peso',
+    it: 'Dimensione / peso',
   },
   inputs: {
     en: 'Inputs',
     ru: 'Входы',
     es: 'Entradas',
     pt: 'Entradas',
+    it: 'Input',
   },
   outputs: {
     en: 'Outputs',
     ru: 'Выходы',
-    es: 'Saídas',
-    pt: 'Saídas',
+    es: 'Salidas',
+    pt: 'Salidas',
+    it: 'Output',
   },
   coinbaseTx: {
     en: 'Coinbase — newly issued coin',
     ru: 'Coinbase — вновь выпущенная монета',
     es: 'Coinbase — moneda recién emitida',
     pt: 'Coinbase — moeda recém-emitida',
+    it: 'Coinbase: moneta appena emessa',
   },
   balance: {
     en: 'Balance',
     ru: 'Баланс',
     es: 'Saldo',
     pt: 'Saldo',
+    it: 'Saldo',
   },
   received: {
     en: 'Received',
     ru: 'Получено',
     es: 'Recibido',
     pt: 'Recebido',
+    it: 'Ricevuti',
   },
   sent: {
     en: 'Sent',
     ru: 'Отправлено',
     es: 'Enviado',
     pt: 'Enviado',
+    it: 'Inviati',
   },
   unspentOutputs: {
     en: 'Unspent outputs',
     ru: 'Непотраченные выходы',
     es: 'Salidas sin gastar',
-    pt: 'Saídas não gastas',
+    pt: 'Salidas não gastas',
+    it: 'Output non spesi',
   },
   inMempool: {
     en: 'in the mempool',
     ru: 'в мемпуле',
     es: 'en el mempool',
     pt: 'no mempool',
+    it: 'nella mempool',
   },
   feeRateSpread: {
     en: 'Fee rate spread',
     ru: 'Распределение ставок',
     es: 'Distribución de tasas',
     pt: 'Distribuição de taxas',
+    it: 'Distribuzione delle tariffe',
   },
   recommended: {
     en: 'Recommended',
     ru: 'Рекомендуется',
     es: 'Recomendado',
     pt: 'Recomendado',
+    it: 'Consigliata',
   },
   pending: {
     en: 'pending',
     ru: 'в ожидании',
     es: 'pendientes',
     pt: 'pendentes',
+    it: 'in attesa',
   },
   rbfSegwit: {
     en: 'RBF / SegWit',
     ru: 'RBF / SegWit',
     es: 'RBF / SegWit',
     pt: 'RBF / SegWit',
+    it: 'RBF / SegWit',
   },
   lookingUp: {
     en: 'Reading the chain…',
     ru: 'Читаю цепь…',
     es: 'Leyendo la cadena…',
     pt: 'Lendo a cadeia…',
+    it: 'Leggo la catena…',
   },
   nothingLikeIt: {
     en: 'That is not a height, a hash, or an address.',
     ru: 'Это не высота, не хеш и не адрес.',
     es: 'Eso no es una altura, un hash ni una dirección.',
     pt: 'Isso não é uma altura, um hash nem um endereço.',
+    it: "Non è un'altezza, né un hash, né un indirizzo.",
   },
   openInExplorer: {
     en: 'Open at mempool.space',
     ru: 'Открыть на mempool.space',
     es: 'Abrir en mempool.space',
     pt: 'Abrir no mempool.space',
+    it: 'Apri su mempool.space',
   },
   sourceIsLive: {
     en: 'Live from mempool.space',
     ru: 'Живые данные mempool.space',
     es: 'En vivo desde mempool.space',
     pt: 'Ao vivo de mempool.space',
+    it: 'In diretta da mempool.space',
   },
-  solved: { en: 'Closed', ru: 'Закрыто', es: 'Cerrado', pt: 'Fechado' },
-  open: { en: 'Open', ru: 'Открыто', es: 'Abierto', pt: 'Aberto' },
-  locked: { en: 'Locked', ru: 'Заперто', es: 'Bloqueado', pt: 'Bloqueado' },
-  closedCount: { en: 'closed', ru: 'закрыто', es: 'cerrados', pt: 'fechados' },
-  evidence: { en: 'Evidence', ru: 'Улики', es: 'Pruebas', pt: 'Provas' },
+  solved: {
+    en: 'Closed',
+    ru: 'Закрыто',
+    es: 'Cerrado',
+    pt: 'Fechado',
+    it: 'Chiuso',
+  },
+  open: {
+    en: 'Open',
+    ru: 'Открыто',
+    es: 'Abierto',
+    pt: 'Aberto',
+    it: 'Aperto',
+  },
+  locked: {
+    en: 'Locked',
+    ru: 'Заперто',
+    es: 'Bloqueado',
+    pt: 'Bloqueado',
+    it: 'Bloccato',
+  },
+  closedCount: {
+    en: 'closed',
+    ru: 'закрыто',
+    es: 'cerrados',
+    pt: 'fechados',
+    it: 'chiusi',
+  },
+  evidence: {
+    en: 'Evidence',
+    ru: 'Улики',
+    es: 'Pruebas',
+    pt: 'Provas',
+    it: 'Reperti',
+  },
   clues: {
     en: 'Decoding table',
     ru: 'Таблица дешифровки',
     es: 'Tabla de descifrado',
     pt: 'Tabela de decifração',
+    it: 'Tabella di decodifica',
   },
-  hints: { en: 'Hints', ru: 'Подсказки', es: 'Pistas', pt: 'Dicas' },
+  hints: {
+    en: 'Hints',
+    ru: 'Подсказки',
+    es: 'Pistas',
+    pt: 'Dicas',
+    it: 'Indizi',
+  },
   spendHint: {
     en: 'Spend a hint',
     ru: 'Взять подсказку',
     es: 'Gastar una pista',
     pt: 'Gastar uma dica',
+    it: 'Spendi un indizio',
   },
   noHints: {
     en: 'No hints left on this case.',
     ru: 'Подсказки по этому делу закончились.',
     es: 'No quedan pistas en este caso.',
     pt: 'Não há mais dicas neste caso.',
+    it: 'Non restano indizi per questo caso.',
   },
   submit: {
     en: 'Submit seed phrase',
     ru: 'Проверить сид-фразу',
     es: 'Enviar frase semilla',
     pt: 'Enviar frase semente',
+    it: 'Invia la frase seed',
   },
-  derive: { en: 'Derive', ru: 'Вывести адреса', es: 'Derivar', pt: 'Derivar' },
+  derive: {
+    en: 'Derive',
+    ru: 'Вывести адреса',
+    es: 'Derivar',
+    pt: 'Derivar',
+    it: 'Deriva',
+  },
   lockedMsg: {
     en: 'Close these cases first:',
     ru: 'Сначала закрой дела:',
-    es: 'Cierra primero estos casos:',
+    es: 'Cerrá primero estos casos:',
     pt: 'Feche estes casos primeiro:',
+    it: 'Prima chiudi questi casi:',
   },
   seedLabel: {
     en: 'Seed phrase (12 words)',
     ru: 'Сид-фраза (12 слов)',
     es: 'Frase semilla (12 palabras)',
     pt: 'Frase semente (12 palavras)',
+    it: 'Frase seed (12 parole)',
   },
   checksumOk: {
     en: 'Mnemonic checksum valid',
     ru: 'Контрольная сумма верна',
     es: 'Suma de comprobación válida',
     pt: 'Soma de verificação válida',
+    it: 'Checksum della frase valido',
   },
   derivation: {
     en: 'Derivation grid',
     ru: 'Сетка деривации',
     es: 'Cuadrícula de derivación',
     pt: 'Grade de derivação',
+    it: 'Griglia di derivazione',
   },
   noWallet: {
     en: 'No seed loaded yet. Derive one in the Decrypt panel first.',
     ru: 'Сид не загружен. Сначала выведи адреса на вкладке «Дешифровка».',
-    es: 'Aún no hay semilla cargada. Deriva una en el panel Descifrado.',
+    es: 'Aún no hay semilla cargada. Derivá una en el panel Descifrado.',
     pt: 'Nenhuma semente carregada ainda. Derive uma no painel Decifração.',
+    it: 'Nessun seed caricato. Prima derivane uno nel pannello Decifra.',
   },
   syncOne: {
     en: 'Query balance',
     ru: 'Запросить баланс',
     es: 'Consultar saldo',
     pt: 'Consultar saldo',
+    it: 'Interroga il saldo',
   },
   sweep: {
     en: 'Sweep all paths',
     ru: 'Проверить все пути',
     es: 'Recorrer todas las rutas',
     pt: 'Percorrer todas as rotas',
+    it: 'Controlla tutti i percorsi',
   },
   txlog: {
     en: 'Transactions',
     ru: 'Транзакции',
     es: 'Transacciones',
     pt: 'Transações',
+    it: 'Transazioni',
   },
   working: {
     en: 'Querying the live chain…',
     ru: 'Запрос к живой сети…',
     es: 'Consultando la cadena en vivo…',
     pt: 'Consultando a cadeia ao vivo…',
+    it: 'Interrogo la catena reale…',
   },
   deriving: {
     en: 'Deriving keys…',
     ru: 'Вывожу ключи…',
     es: 'Derivando claves…',
     pt: 'Derivando chaves…',
+    it: 'Derivo le chiavi…',
   },
-  searching: { en: 'Searching…', ru: 'Ищу…', es: 'Buscando…', pt: 'Buscando…' },
-  generate: { en: 'Generate', ru: 'Сгенерировать', es: 'Generar', pt: 'Gerar' },
-  words: { en: 'Words', ru: 'Слов', es: 'Palabras', pt: 'Palavras' },
-  copy: { en: 'Copy', ru: 'Копировать', es: 'Copiar', pt: 'Copiar' },
-  copied: { en: 'Copied', ru: 'Скопировано', es: 'Copiado', pt: 'Copiado' },
-  journal: { en: 'Journal', ru: 'Журнал', es: 'Diario', pt: 'Diário' },
+  searching: {
+    en: 'Searching…',
+    ru: 'Ищу…',
+    es: 'Buscando…',
+    pt: 'Buscando…',
+    it: 'Cerco…',
+  },
+  generate: {
+    en: 'Generate',
+    ru: 'Сгенерировать',
+    es: 'Generar',
+    pt: 'Gerar',
+    it: 'Genera',
+  },
+  words: {
+    en: 'Words',
+    ru: 'Слов',
+    es: 'Palabras',
+    pt: 'Palavras',
+    it: 'Parole',
+  },
+  copy: {
+    en: 'Copy',
+    ru: 'Копировать',
+    es: 'Copiar',
+    pt: 'Copiar',
+    it: 'Copia',
+  },
+  copied: {
+    en: 'Copied',
+    ru: 'Скопировано',
+    es: 'Copiado',
+    pt: 'Copiado',
+    it: 'Copiato',
+  },
+  journal: {
+    en: 'Journal',
+    ru: 'Журнал',
+    es: 'Diario',
+    pt: 'Diário',
+    it: 'Diario',
+  },
   railTitle: {
     en: 'Tools',
     ru: 'Инструменты',
     es: 'Herramientas',
     pt: 'Ferramentas',
+    it: 'Strumenti',
   },
-  navTitle: { en: 'Desk', ru: 'Стол', es: 'Escritorio', pt: 'Mesa' },
-  recall: { en: 'Recall', ru: 'Вернуться', es: 'Retomar', pt: 'Retomar' },
-  pin: { en: 'Pin', ru: 'Закрепить', es: 'Fijar', pt: 'Fixar' },
+  navTitle: {
+    en: 'Desk',
+    ru: 'Стол',
+    es: 'Escritorio',
+    pt: 'Mesa',
+    it: 'Scrivania',
+  },
+  recall: {
+    en: 'Recall',
+    ru: 'Вернуться',
+    es: 'Retomar',
+    pt: 'Retomar',
+    it: 'Richiama',
+  },
+  pin: { en: 'Pin', ru: 'Закрепить', es: 'Fijar', pt: 'Fixar', it: 'Fissa' },
   emptyJournal: {
     en: 'Nothing recorded yet. Every derivation, query and search lands here.',
     ru: 'Пока пусто. Сюда попадает каждая деривация, запрос и поиск.',
     es: 'Nada registrado aún. Cada derivación, consulta y búsqueda llega aquí.',
     pt: 'Nada registrado ainda. Cada derivação, consulta e busca chega aqui.',
+    it: 'Ancora nulla. Ogni derivazione, interrogazione e ricerca finisce qui.',
   },
   maskedNote: {
     en: 'Phrase not stored — the game does not keep unknown seed phrases.',
     ru: 'Фраза не сохранена — игра не хранит незнакомые сид-фразы.',
     es: 'Frase no guardada: el juego no conserva frases semilla desconocidas.',
     pt: 'Frase não guardada: o jogo não conserva frases semente desconhecidas.',
+    it: 'Frase non salvata: il gioco non conserva frasi seed sconosciute.',
   },
-  exportTxt: { en: 'Export', ru: 'Выгрузить', es: 'Exportar', pt: 'Exportar' },
-  purge: { en: 'Purge', ru: 'Очистить', es: 'Purgar', pt: 'Purgar' },
+  exportTxt: {
+    en: 'Export',
+    ru: 'Выгрузить',
+    es: 'Exportar',
+    pt: 'Exportar',
+    it: 'Esporta',
+  },
+  purge: {
+    en: 'Purge',
+    ru: 'Очистить',
+    es: 'Purgar',
+    pt: 'Purgar',
+    it: 'Svuota',
+  },
   keepPinned: {
     en: 'Keep pinned',
     ru: 'Кроме закреплённых',
     es: 'Salvo las fijadas',
     pt: 'Exceto as fixadas',
+    it: 'Tieni le voci fissate',
   },
-  all: { en: 'All', ru: 'Все', es: 'Todo', pt: 'Tudo' },
+  all: { en: 'All', ru: 'Все', es: 'Todo', pt: 'Tudo', it: 'Tutti' },
   board: {
     en: 'Contract board',
     ru: 'Доска контрактов',
     es: 'Tablero de contratos',
     pt: 'Quadro de contratos',
+    it: 'Bacheca dei contratti',
   },
   dialect: {
     en: 'Puzzle dialect',
     ru: 'Почерк заказчика',
     es: 'Estilo del cliente',
     pt: 'Estilo do cliente',
+    it: 'Dialetto degli enigmi',
   },
   loadingBoard: {
     en: 'Pulling the contract board…',
     ru: 'Тяну доску контрактов…',
     es: 'Cargando el tablero de contratos…',
     pt: 'Carregando o quadro de contratos…',
+    it: 'Carico la bacheca dei contratti…',
   },
   backToClients: {
     en: 'All clients',
     ru: 'К заказчикам',
     es: 'A los clientes',
     pt: 'Aos clientes',
+    it: 'Tutti i clienti',
   },
   campaign: {
     en: 'ORACLE archive',
     ru: 'Архив ORACLE',
     es: 'Archivo ORACLE',
     pt: 'Arquivo ORACLE',
+    it: 'Archivio di ORACLE',
   },
   taken: {
     en: 'Taken contracts',
     ru: 'Взятые контракты',
     es: 'Contratos tomados',
     pt: 'Contratos assumidos',
+    it: 'Contratti presi',
   },
   takenNone: {
     en: 'No contracts taken yet. Open one on the board and it lands here.',
     ru: 'Контрактов пока нет. Открой любой на доске — он ляжет сюда.',
-    es: 'Aún no hay contratos. Abre uno en el tablero y aparecerá aquí.',
+    es: 'Aún no hay contratos. Abrí uno en el tablero y aparecerá aquí.',
     pt: 'Ainda não há contratos. Abra um no quadro e ele aparecerá aqui.',
+    it: 'Ancora nessun contratto. Aprine uno in bacheca e arriverà qui.',
   },
   drop: {
     en: 'Return to board',
     ru: 'Вернуть на доску',
     es: 'Devolver al tablero',
     pt: 'Devolver ao quadro',
+    it: 'Rimetti in bacheca',
   },
   openBoard: {
     en: 'Open the board',
     ru: 'Открыть доску',
     es: 'Abrir el tablero',
     pt: 'Abrir o quadro',
+    it: 'Apri la bacheca',
   },
 
   // ---- strings the panels used to inline as ru/en ternaries ---------------
@@ -20010,267 +23030,323 @@ const T = {
     ru: 'Сдано заказчику: {client}.',
     es: 'Entregado al cliente: {client}.',
     pt: 'Entregue ao cliente: {client}.',
+    it: 'Consegnato a {client}.',
   },
   journalHelp: {
     ru: 'Каждый шаг записывается сюда и переживает перезагрузку страницы. Нажми «Вернуться», чтобы повторить запрос в том же инструменте. Незнакомые сид-фразы записываются в замаскированном виде и на диск не попадают.',
     en: 'Every move lands here and survives a reload. Press Recall to re-run it in the tool that made it. Seed phrases the game does not recognise are recorded masked and never written to disk.',
-    es: 'Cada paso se registra aquí y sobrevive a una recarga. Pulsa Retomar para repetirlo en la herramienta que lo hizo. Las frases semilla que el juego no reconoce se registran enmascaradas y nunca llegan al disco.',
+    es: 'Cada paso se registra aquí y sobrevive a una recarga. Apretá Retomar para repetirlo en la herramienta que lo hizo. Las frases semilla que el juego no reconoce se registran enmascaradas y nunca llegan al disco.',
     pt: 'Cada passo é registrado aqui e sobrevive a um recarregamento. Toque em Retomar para repeti-lo na ferramenta que o fez. Frases semente que o jogo não reconhece são registradas mascaradas e nunca chegam ao disco.',
+    it: "Ogni mossa finisce qui e resta anche se ricarichi la pagina. Premi Richiama per rieseguirla nello strumento che l'ha fatta. Le frasi seed che il gioco non riconosce sono registrate mascherate e non vengono mai scritte su disco.",
   },
   clientsHelp: {
     ru: 'У каждого заказчика свой почерк: он определяет не только тон брифа, но и способ, которым в деле спрятаны слова. Научиться читать заказчика — половина работы.',
     en: 'Every client has a hand of their own: it sets the tone of the brief and, more to the point, the way the words are hidden. Learning to read a client is half the job.',
     es: 'Cada cliente tiene su propia mano: marca el tono del informe y, sobre todo, la manera en que se ocultan las palabras. Aprender a leer a un cliente es la mitad del trabajo.',
     pt: 'Cada cliente tem a sua própria mão: define o tom do informe e, sobretudo, a maneira como as palavras ficam escondidas. Aprender a ler um cliente é metade do trabalho.',
+    it: "Ogni cliente ha la sua mano: decide il tono dell'incarico e soprattutto il modo in cui sono nascoste le parole. Imparare a leggere un cliente è metà del lavoro.",
   },
-  takenLog: { en: 'Taken', ru: 'Взято', es: 'Tomado', pt: 'Assumido' },
+  takenLog: {
+    en: 'Taken',
+    ru: 'Взято',
+    es: 'Tomado',
+    pt: 'Assumido',
+    it: 'Preso',
+  },
   backToCases: {
     en: 'All cases',
     ru: 'К списку',
     es: 'A los casos',
     pt: 'Aos casos',
+    it: 'Tutti i casi',
   },
   seedPlaceholder: {
     en: 'twelve words separated by spaces',
     ru: 'двенадцать слов через пробел',
     es: 'doce palabras separadas por espacios',
     pt: 'doze palavras separadas por espaços',
+    it: 'dodici parole separate da spazi',
   },
-  caseWord: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso' },
+  caseWord: { en: 'Case', ru: 'Дело', es: 'Caso', pt: 'Caso', it: 'Caso' },
   caseClosed: {
     en: 'Case {id} closed',
     ru: 'Дело {id} закрыто',
     es: 'Caso {id} cerrado',
     pt: 'Caso {id} fechado',
+    it: 'Caso {id} chiuso',
   },
   allEightClosed: {
     en: 'All eight cases closed.',
     ru: 'Все восемь дел закрыты.',
     es: 'Los ocho casos están cerrados.',
     pt: 'Os oito casos estão fechados.',
+    it: 'Tutti e otto i casi sono chiusi.',
   },
   keyToOtherCase: {
     en: 'This is the key to case {id}, not this one.',
     ru: 'Это ключ к делу {id}, а не к этому.',
     es: 'Esta es la clave del caso {id}, no de este.',
     pt: 'Esta é a chave do caso {id}, não deste.',
+    it: 'Questa è la chiave del caso {id}, non di questo.',
   },
   validNotThisCase: {
     en: 'Valid phrase, but not the key to this case.',
     ru: 'Фраза валидна, но это не ключ к этому делу.',
     es: 'Frase válida, pero no es la clave de este caso.',
     pt: 'Frase válida, mas não é a chave deste caso.',
+    it: 'Frase valida, ma non è la chiave di questo caso.',
   },
   sigilOfPhrase: {
     en: 'Sigil of this phrase',
     ru: 'Знак этой фразы',
     es: 'Sello de esta frase',
     pt: 'Selo desta frase',
+    it: 'Sigillo di questa frase',
   },
   keysAndSeed: {
     en: 'Keys and seed',
     ru: 'Ключи и сид',
     es: 'Claves y semilla',
     pt: 'Chaves e semente',
+    it: 'Chiavi e seed',
   },
   seedOfCase: {
     en: 'Seed of case {id}',
     ru: 'Сид дела {id}',
     es: 'Semilla del caso {id}',
     pt: 'Semente do caso {id}',
+    it: 'Seed del caso {id}',
   },
   fromEntropy: {
     en: 'From entropy (hex)',
     ru: 'Из энтропии (hex)',
     es: 'Desde entropía (hex)',
     pt: 'A partir da entropia (hex)',
+    it: 'Da entropia (hex)',
   },
   entropyPrompt: {
     en: 'Entropy, 32 hex characters:',
     ru: 'Энтропия, 32 hex-символа:',
     es: 'Entropía, 32 caracteres hex:',
     pt: 'Entropia, 32 caracteres hex:',
+    it: 'Entropia, 32 caratteri esadecimali:',
   },
   decryptHelp: {
     ru: 'Проверка идёт по официальному словарю BIP-39 вместе с контрольной суммой. Всё считается здесь, в браузере, и незнакомые фразы в журнал целиком не попадают.',
     en: 'Validated against the official BIP-39 wordlist, checksum included. Everything runs in your browser, and unknown phrases are never written to the journal in full.',
     es: 'Se valida contra la lista oficial BIP-39, suma de comprobación incluida. Todo se calcula en tu navegador, y las frases desconocidas nunca llegan enteras al diario.',
     pt: 'Validado contra a lista oficial BIP-39, soma de verificação incluída. Tudo roda no seu navegador, e frases desconhecidas nunca chegam inteiras ao diário.',
+    it: 'Verificata sulla lista ufficiale BIP-39, checksum compreso. Tutto gira nel tuo browser, e le frasi sconosciute non vengono mai scritte per intero nel diario.',
   },
   walletDrained: {
     en: 'Wallet drained. History intact.',
     ru: 'Кошелёк пуст, но история на месте.',
-    es: 'Cartera vaciada. El historial sigue intacto.',
+    es: 'Billetera vaciada. El historial sigue intacto.',
     pt: 'Carteira esvaziada. O histórico continua intacto.',
+    it: 'Wallet svuotato. Storia intatta.',
   },
   neverUsed: {
     en: 'Address never used on mainnet.',
     ru: 'Адрес никогда не использовался в основной сети.',
     es: 'La dirección nunca se usó en la red principal.',
     pt: 'O endereço nunca foi usado na rede principal.',
+    it: 'Indirizzo mai usato sulla mainnet.',
   },
   openExplorer: {
     en: 'Open in explorer ↗',
     ru: 'Открыть в эксплорере ↗',
     es: 'Abrir en el explorador ↗',
     pt: 'Abrir no explorador ↗',
+    it: "Apri nell'explorer ↗",
   },
   pathsCarryHistory: {
     en: 'paths carry history',
     ru: 'путей с историей',
     es: 'rutas con historial',
     pt: 'rotas com histórico',
+    it: 'percorsi con una storia',
   },
   transactionsCount: {
     en: 'transactions',
     ru: 'транзакций',
     es: 'transacciones',
     pt: 'transações',
+    it: 'transazioni',
   },
   noTransactions: {
     en: 'No transactions.',
     ru: 'Транзакций нет.',
     es: 'Sin transacciones.',
     pt: 'Sem transações.',
+    it: 'Nessuna transazione.',
   },
   tabWords: {
     en: 'Wordlist',
     ru: 'Словарь',
     es: 'Lista de palabras',
     pt: 'Lista de palavras',
+    it: 'Lista',
   },
   tabComplete: {
     en: 'Missing word',
     ru: 'Недостающее слово',
     es: 'Palabra faltante',
     pt: 'Palavra faltante',
+    it: 'Parola mancante',
   },
   wordPlaceholder: {
     en: 'prefix, substring, or an index 1–2048',
     ru: 'начало или часть слова, либо номер 1–2048',
     es: 'prefijo, fragmento o un índice 1–2048',
     pt: 'prefixo, fragmento ou um índice 1–2048',
+    it: 'prefisso, parte di parola, o un indice 1–2048',
   },
   typeQuery: {
     en: 'Type a query.',
     ru: 'Введи запрос.',
-    es: 'Escribe una consulta.',
+    es: 'Escribí una consulta.',
     pt: 'Digite uma consulta.',
+    it: 'Scrivi qualcosa da cercare.',
   },
   matches: {
     en: 'matches',
     ru: 'совпадений',
     es: 'coincidencias',
     pt: 'correspondências',
+    it: 'corrispondenze',
   },
   nothingFound: {
     en: 'Nothing found.',
     ru: 'Ничего не найдено.',
     es: 'No se encontró nada.',
     pt: 'Nada encontrado.',
+    it: 'Nessun risultato.',
   },
   wordlistTitle: {
     en: 'BIP-39 wordlist',
     ru: 'Словарь BIP-39',
     es: 'Lista de palabras BIP-39',
     pt: 'Lista de palavras BIP-39',
+    it: 'Lista BIP-39',
   },
   wordlistHelp: {
     en: 'Matches by prefix and by substring; a number opens that index.',
     ru: 'Ищет по началу и по вхождению; число открывает слово по индексу.',
     es: 'Busca por prefijo y por fragmento; un número abre esa posición.',
     pt: 'Busca por prefixo e por fragmento; um número abre essa posição.',
+    it: "Cerca per prefisso e per parte di parola; un numero apre quell'indice.",
   },
   archivePlaceholder: {
     en: 'a word from the briefs, evidence or riddles',
     ru: 'слово из улик, загадок или вводной',
     es: 'una palabra de los informes, pruebas o acertijos',
     pt: 'uma palavra dos informes, provas ou enigmas',
+    it: 'una parola degli incarichi, dei reperti o degli enigmi',
   },
   nothingInArchive: {
     en: 'Nothing in the archive.',
     ru: 'В архиве ничего.',
     es: 'Nada en el archivo.',
     pt: 'Nada no arquivo.',
+    it: 'Niente in archivio.',
   },
-  casesCount: { en: 'case(s)', ru: 'дел', es: 'caso(s)', pt: 'caso(s)' },
+  casesCount: {
+    en: 'case(s)',
+    ru: 'дел',
+    es: 'caso(s)',
+    pt: 'caso(s)',
+    it: 'caso/i',
+  },
   archiveTitle: {
     en: 'Full-text case search',
     ru: 'Полнотекстовый поиск по делам',
     es: 'Búsqueda de texto completo en los casos',
     pt: 'Busca de texto completo nos casos',
+    it: 'Ricerca nel testo dei casi',
   },
   archiveHelp: {
     en: 'Epilogues join the index only once a case is closed — otherwise it would spoil them.',
     ru: 'Эпилоги попадают в поиск только после того, как дело закрыто — иначе это спойлер.',
     es: 'Los epílogos entran en el índice sólo cuando el caso está cerrado: de otro modo serían un spoiler.',
     pt: 'Os epílogos entram no índice só quando o caso está fechado: de outro modo seriam um spoiler.',
+    it: "Gli epiloghi entrano nell'indice solo quando un caso è chiuso: altrimenti lo rovinerebbero.",
   },
   candidates: {
     en: 'candidates',
     ru: 'кандидатов',
     es: 'candidatas',
     pt: 'candidatas',
+    it: 'candidate',
   },
   positionCandidates: {
     en: 'Position {position}: {count} words give a valid checksum',
     ru: 'Позиция {position}: {count} слов дают верную контрольную сумму',
     es: 'Posición {position}: {count} palabras dan una suma de comprobación válida',
     pt: 'Posição {position}: {count} palavras dão uma soma de verificação válida',
+    it: 'Posizione {position}: {count} parole danno un checksum valido',
   },
   checksumCuts: {
     ru: 'Контрольная сумма отсекает примерно пятнадцать шестнадцатых словаря.',
     en: 'The checksum rules out about fifteen sixteenths of the wordlist.',
     es: 'La suma de comprobación descarta cerca de quince dieciseisavos de la lista.',
     pt: 'A soma de verificação descarta cerca de quinze dezesseis avos da lista.',
+    it: 'Il checksum esclude circa quindici sedicesimi della lista.',
   },
   oneOpensCase: {
     en: 'One of them opens case {id}',
     ru: 'Одно из них — ключ к делу {id}',
     es: 'Una de ellas abre el caso {id}',
     pt: 'Uma delas abre o caso {id}',
+    it: 'Una di queste apre il caso {id}',
   },
   completeTitle: {
     en: 'Missing-word recovery',
     ru: 'Восстановление недостающего слова',
     es: 'Recuperación de la palabra faltante',
     pt: 'Recuperação da palavra faltante',
+    it: 'Recupero della parola mancante',
   },
   completeHelp: {
     ru: 'Вставь фразу и поставь ? на месте забытого слова. Инструмент решает ровно одну неизвестную позицию: при двух неизвестных валидных вариантов остаются сотни тысяч, и смысла в списке уже нет.',
     en: 'Paste the phrase and put ? where the word is missing. The tool resolves exactly one unknown position: with two, hundreds of thousands of phrases stay valid and the list stops meaning anything.',
-    es: 'Pega la frase y pon ? donde falte la palabra. La herramienta resuelve exactamente una posición desconocida: con dos, cientos de miles de frases siguen siendo válidas y la lista deja de significar nada.',
+    es: 'Pegá la frase y poné ? donde falte la palabra. La herramienta resuelve exactamente una posición desconocida: con dos, cientos de miles de frases siguen siendo válidas y la lista deja de significar nada.',
     pt: 'Cole a frase e ponha ? onde falta a palavra. A ferramenta resolve exatamente uma posição desconhecida: com duas, centenas de milhares de frases continuam válidas e a lista deixa de significar nada.',
+    it: "Incolla la frase e metti ? dove manca la parola. Lo strumento risolve esattamente una posizione sconosciuta: con due restano valide centinaia di migliaia di frasi e l'elenco non dice più niente.",
   },
   findCandidates: {
     en: 'Find candidates',
     ru: 'Найти кандидатов',
     es: 'Buscar candidatas',
     pt: 'Buscar candidatas',
+    it: 'Trova le candidate',
   },
   realWalletTitle: {
     en: 'This is a real wallet',
     ru: 'Это настоящий кошелёк',
-    es: 'Esta es una cartera real',
+    es: 'Esta es una billetera real',
     pt: 'Esta é uma carteira real',
+    it: 'Questo è un wallet vero',
   },
   realWalletBody: {
     ru: 'Фраза собрана из криптостойкой случайности браузера и управляет настоящими адресами Bitcoin. Она записана в журнал этого браузера, чтобы к ней можно было вернуться, — и стирается кнопкой «Очистить» в журнале. Не клади на эти адреса деньги.',
     en: 'The phrase comes from your browser’s cryptographic randomness and controls real Bitcoin addresses. It is written to this browser’s journal so you can come back to it, and Purge in the journal erases it. Do not fund these addresses.',
     es: 'La frase proviene de la aleatoriedad criptográfica de tu navegador y controla direcciones Bitcoin reales. Queda escrita en el diario de este navegador para que puedas volver a ella, y Purgar en el diario la borra. No pongas fondos en estas direcciones.',
     pt: 'A frase vem da aleatoriedade criptográfica do seu navegador e controla endereços Bitcoin reais. Fica escrita no diário deste navegador para que você possa voltar a ela, e Purgar no diário a apaga. Não coloque fundos nestes endereços.',
+    it: 'La frase nasce dalla casualità crittografica del tuo browser e controlla indirizzi Bitcoin veri. Viene scritta nel diario di questo browser perché tu possa ritrovarla, e Svuota nel diario la cancella. Non inviare fondi a questi indirizzi.',
   },
   randomTitle: {
     en: 'Seed phrase generator',
     ru: 'Генератор сид-фраз',
     es: 'Generador de frases semilla',
     pt: 'Gerador de frases semente',
+    it: 'Generatore di frasi seed',
   },
   randomHelp: {
     ru: 'Энтропия берётся из crypto.getRandomValues — той же функции, которой пользуются настоящие кошельки. Ничего не отправляется наружу.',
     en: 'Entropy comes from crypto.getRandomValues — the same source real wallets use. Nothing leaves the page.',
-    es: 'La entropía viene de crypto.getRandomValues, la misma fuente que usan las carteras reales. Nada sale de la página.',
+    es: 'La entropía viene de crypto.getRandomValues, la misma fuente que usan las billeteras reales. Nada sale de la página.',
     pt: 'A entropia vem de crypto.getRandomValues, a mesma fonte que as carteiras reais usam. Nada sai da página.',
+    it: "L'entropia viene da crypto.getRandomValues, la stessa fonte usata dai wallet veri. Niente esce dalla pagina.",
   },
 };
 
@@ -20297,7 +23373,7 @@ const ABOUT = {
     'Toda la criptografía corre en tu navegador. Lo único que sale de la página es una consulta de dirección, que no lleva nada más que la dirección.',
     'El diario de investigación vive en este navegador. Las frases semilla que el juego no reconoce se registran enmascaradas y nunca llegan al disco.',
     'Las respuestas de los ocho casos son vectores de prueba BIP-39 publicados. Sus claves son conocidas en todo el mundo, así que no hay nada que robar, pero el historial en la cadena es auténtico.',
-    'Este programa no puede forzar la cartera de nadie. Nunca escribas en un programa —tampoco en este— una frase semilla que controle fondos reales.',
+    'Este programa no puede forzar la billetera de nadie. Nunca escribas en un programa —tampoco en este— una frase semilla que controle fondos reales.',
   ],
   pt: [
     'Uma aventura de detetive jogada contra a rede Bitcoin real.',
@@ -20306,6 +23382,14 @@ const ABOUT = {
     'O diário de investigação vive neste navegador. Frases semente que o jogo não reconhece são registradas mascaradas e nunca chegam ao disco.',
     'As respostas dos oito casos são vetores de teste BIP-39 publicados. Suas chaves são conhecidas no mundo todo, então não há nada a roubar, mas o histórico na cadeia é autêntico.',
     'Este programa não consegue quebrar a carteira de ninguém. Nunca digite em um programa — nem neste — uma frase semente que controle fundos reais.',
+  ],
+  it: [
+    "Un'avventura investigativa giocata contro la vera rete Bitcoin.",
+    'Le frasi mnemoniche sono verificate sulla lista ufficiale BIP-39, checksum compreso; il seed viene da PBKDF2-HMAC-SHA512 con 2048 iterazioni, le chiavi sono derivate su secp256k1 tramite BIP-32, e i saldi arrivano da interrogazioni in tempo reale a explorer pubblici.',
+    "Tutta la crittografia gira nel tuo browser. Dalla pagina esce solo la ricerca di un indirizzo, che non contiene altro che l'indirizzo.",
+    "Il diario dell'indagine vive in questo browser. Le frasi seed che il gioco non riconosce sono registrate mascherate e non vengono mai scritte su disco.",
+    "Le risposte degli otto casi sono vettori di prova BIP-39 pubblicati. Le loro chiavi sono note in tutto il mondo, quindi non c'è nulla da rubare, ma la storia sulla catena è autentica.",
+    'Questo programma non può forzare il wallet di nessuno. Non scrivere mai in un programma, nemmeno in questo, una frase seed che controlla fondi veri.',
   ],
 };
 
@@ -20704,7 +23788,7 @@ function markRead(state, who = null) {
 // ---- macos/EnigmaTerminal/Bridge/voices.js ----
 __define("macos/EnigmaTerminal/Bridge/voices.js", function (__exports, __require, __resolveUrl) {
 'use strict';
-// What the Mac app's own surfaces say, in all four languages.
+// What the Mac app's own surfaces say, in every language.
 //
 // The desk's three moves, the clients' one-line messages and the names people
 // sign them with. Story facts stay in data/story.json: nothing here is a clue,
@@ -20722,16 +23806,23 @@ const FACES = {
   aleph: 'aleph',
 };
 
-const L = (en, ru, es, pt) => ({ en, ru, es, pt });
+const L = (en, ru, es, pt, it) => ({ en, ru, es, pt, it });
 
 const PEOPLE = {
   ines: {
-    name: L('Inés Rocamora', 'Инес Рокамора', 'Inés Rocamora', 'Inés Rocamora'),
+    name: L(
+      'Inés Rocamora',
+      'Инес Рокамора',
+      'Inés Rocamora',
+      'Inés Rocamora',
+      'Inés Rocamora',
+    ),
     quote: L(
       'I certify. I do not explain.',
       'Я заверяю. Я не объясняю.',
       'Certifico. No explico.',
       'Eu certifico. Não explico.',
+      'Certifico. Non spiego.',
     ),
   },
   levene: {
@@ -20740,48 +23831,72 @@ const PEOPLE = {
       'Агустин Левене',
       'Agustín Levene',
       'Agustín Levene',
+      'Agustín Levene',
     ),
     quote: L(
       'You are attributed to the amateurs.',
       'Вас приписывают к любителям.',
       'A usted lo atribuyen a los aficionados.',
       'O senhor é atribuído aos amadores.',
+      'Lei è attribuito ai dilettanti.',
     ),
   },
   omar: {
-    name: L('Omar Brizuela', 'Омар Брисуэла', 'Omar Brizuela', 'Omar Brizuela'),
+    name: L(
+      'Omar Brizuela',
+      'Омар Брисуэла',
+      'Omar Brizuela',
+      'Omar Brizuela',
+      'Omar Brizuela',
+    ),
     quote: L(
       'Shallow. Come back with depth.',
       'Мелко. Приходи с глубиной.',
       'Poco fondo. Volvé con profundidad.',
       'Raso. Volte com profundidade.',
+      'Poco fondo. Torna con più profondità.',
     ),
   },
   federico: {
-    name: L('Federico Val', 'Федерико Валь', 'Federico Val', 'Federico Val'),
+    name: L(
+      'Federico Val',
+      'Федерико Валь',
+      'Federico Val',
+      'Federico Val',
+      'Federico Val',
+    ),
     quote: L(
       '…yes. That was to your last question.',
       '…да. Это на прошлый вопрос.',
       '…sí. Eso era a la pregunta anterior.',
       '…sim. Isso era para a pergunta anterior.',
+      '…sì. Era per la domanda di prima.',
     ),
   },
   mabel: {
-    name: L('Sister Mabel', 'Сестра Мабель', 'Hermana Mabel', 'Irmã Mabel'),
+    name: L(
+      'Sister Mabel',
+      'Сестра Мабель',
+      'Hermana Mabel',
+      'Irmã Mabel',
+      'Suor Mabel',
+    ),
     quote: L(
       'We have already put you down.',
       'Мы вас уже записали.',
       'Ya lo anotamos.',
       'Já marcamos o senhor.',
+      "L'abbiamo già messa in lista.",
     ),
   },
   mesa: {
-    name: L('Window 3', 'Окошко 3', 'Ventanilla 3', 'Guichê 3'),
+    name: L('Window 3', 'Окошко 3', 'Ventanilla 3', 'Guichê 3', 'Sportello 3'),
     quote: L(
       'Next. Not you.',
       'Следующий. Не вы.',
       'El siguiente. Usted no.',
       'Próximo. O senhor não.',
+      'Il prossimo. Non lei.',
     ),
   },
   soledad: {
@@ -20790,34 +23905,62 @@ const PEOPLE = {
       'Соледад Арансибия',
       'Soledad Arancibia',
       'Soledad Arancibia',
+      'Soledad Arancibia',
     ),
     quote: L(
       'Only sediment hurries.',
       'Торопятся осадочные породы.',
       'Solo el sedimento se apura.',
       'Só o sedimento tem pressa.',
+      'Solo il sedimento ha fretta.',
     ),
   },
   aleph: {
-    name: L('unsigned', 'без подписи', 'sin firma', 'sem assinatura'),
+    name: L(
+      'unsigned',
+      'без подписи',
+      'sin firma',
+      'sem assinatura',
+      'senza firma',
+    ),
     quote: L(
       'someone else’s name was returned.',
       'чужое имя вернули.',
       'devolvieron un nombre ajeno.',
       'devolveram um nome alheio.',
+      'è stato restituito il nome di qualcun altro.',
     ),
   },
   abel: {
-    name: L('Abel Funes', 'Абель Фунес', 'Abel Funes', 'Abel Funes'),
-    quote: L('Eh? Louder.', 'А? Громче.', '¿Eh? Más fuerte.', 'Hã? Mais alto.'),
+    name: L(
+      'Abel Funes',
+      'Абель Фунес',
+      'Abel Funes',
+      'Abel Funes',
+      'Abel Funes',
+    ),
+    quote: L(
+      'Eh? Louder.',
+      'А? Громче.',
+      '¿Eh? Más fuerte.',
+      'Hã? Mais alto.',
+      'Eh? Più forte.',
+    ),
   },
   lalo: {
-    name: L('Lalo Funes', 'Лало Фунес', 'Lalo Funes', 'Lalo Funes'),
+    name: L(
+      'Lalo Funes',
+      'Лало Фунес',
+      'Lalo Funes',
+      'Lalo Funes',
+      'Lalo Funes',
+    ),
     quote: L(
       'I am under an awning. The awning leaks.',
       'Я под навесом. Навес протекает.',
       'Estoy bajo un toldo. El toldo gotea.',
       'Estou debaixo de um toldo. O toldo pinga.',
+      'Sono sotto una tenda. La tenda perde.',
     ),
   },
 };
@@ -20829,42 +23972,49 @@ const CLOSED = {
     'Гонорар пришёл минута в минуту. Минута указана.',
     'Honorarios pagados al minuto. El minuto consta.',
     'Honorário pago no minuto exato. O minuto consta.',
+    'Onorario pagato al minuto. Il minuto è a verbale.',
   ),
   martillero: L(
     'The lot is yours. The money is yours. The taste is under review.',
     'Лот ваш. Деньги ваши. Вкус пока под вопросом.',
     'El lote es suyo. La plata es suya. El gusto está en estudio.',
     'O lote é seu. O dinheiro é seu. O gosto está em análise.',
+    'Il lotto è suo. I soldi sono suoi. Il gusto è in corso di valutazione.',
   ),
   bajofondo: L(
     'Clean. Paid.',
     'Чисто. Оплачено.',
     'Limpio. Pagado.',
     'Limpo. Pago.',
+    'Pulito. Pagato.',
   ),
   'cruz-del-sur': L(
     '…received. If you were asking about yesterday, also yes.',
     '…принято. Если вы спрашивали про вчера, то тоже да.',
     '…recibido. Si preguntaba por ayer, también sí.',
     '…recebido. Se perguntava sobre ontem, também sim.',
+    '…ricevuto. Se chiedeva di ieri, anche sì.',
   ),
   sanatorio: L(
     'We are so proud of you. We have moved your appointment to now.',
     'Мы так вами гордимся. Мы перенесли ваш приём на сейчас.',
     'Estamos muy orgullosos de usted. Pasamos su turno para ahora.',
     'Estamos muito orgulhosos do senhor. Passamos sua consulta para agora.',
+    'Siamo così orgogliosi di lei. Abbiamo spostato il suo appuntamento a adesso.',
   ),
   'mesa-entradas': L(
     'Request accepted. The answer was sent before the question.',
     'Обращение принято. Ответ был отправлен до вопроса.',
     'Solicitud aceptada. La respuesta se envió antes de la pregunta.',
     'Pedido aceito. A resposta foi enviada antes da pergunta.',
+    'Richiesta accolta. La risposta è stata spedita prima della domanda.',
   ),
   salar: L(
     'Good work. In geology that would be called sudden.',
     'Хорошая работа. В геологии это назвали бы внезапным.',
     'Buen trabajo. En geología lo llamarían repentino.',
     'Bom trabalho. Em geologia, chamariam de súbito.',
+    'Buon lavoro. In geologia lo chiamerebbero improvviso.',
   ),
   // Unsigned means unsigned: no line may give away who holds the pencil.
   aleph: L(
@@ -20872,6 +24022,7 @@ const CLOSED = {
     'прочитано. сходится. посчитано дважды.',
     'lo leí. cierra. conté dos veces.',
     'li. fecha. contei duas vezes.',
+    "l'ho letto. i conti tornano. ho contato due volte.",
   ),
 };
 
@@ -20884,6 +24035,7 @@ const CITY = [
       'Вы сегодня не обедали. Это не вопрос.',
       'Hoy no almorzó. No es una pregunta.',
       'O senhor não almoçou hoje. Não é uma pergunta.',
+      'Oggi non ha pranzato. Non è una domanda.',
     ),
   ],
   [
@@ -20893,11 +24045,18 @@ const CITY = [
       'Ваше обращение получено. Пронумеровано. Ждёт.',
       'Su solicitud fue recibida. Numerada. En espera.',
       'Seu pedido foi recebido. Numerado. Em espera.',
+      'La sua richiesta è stata ricevuta. Numerata. In attesa.',
     ),
   ],
   [
     'bajofondo',
-    L('Ebb. Keep it short.', 'Отлив. Говори коротко.', 'Bajante. Hablá corto.', 'Vazante. Fale curto.'),
+    L(
+      'Ebb. Keep it short.',
+      'Отлив. Говори коротко.',
+      'Bajante. Hablá corto.',
+      'Vazante. Fale curto.',
+      'Marea bassa. Parla poco.',
+    ),
   ],
   [
     'salar',
@@ -20906,12 +24065,10 @@ const CITY = [
       'Жила подождёт. У неё есть опыт.',
       'La veta puede esperar. Tiene práctica.',
       'O veio pode esperar. Tem prática.',
+      'Il filone può aspettare. Ha pratica.',
     ),
   ],
-  [
-    'cruz-del-sur',
-    L('…hello?', '…алло?', '…¿hola?', '…alô?'),
-  ],
+  ['cruz-del-sur', L('…hello?', '…алло?', '…¿hola?', '…alô?', '…pronto?')],
   [
     'escribania',
     L(
@@ -20919,6 +24076,7 @@ const CITY = [
       'Контора открыта до шести. В шесть она закрыта.',
       'La escribanía abre hasta las seis. A las seis está cerrada.',
       'O cartório abre até as seis. Às seis está fechado.',
+      'Il mio studio è aperto fino alle sei. Alle sei è chiuso.',
     ),
   ],
   [
@@ -20928,6 +24086,7 @@ const CITY = [
       'Господин сделал ставку на кресло, в котором я сидел. Я дал ему второй круг.',
       'Un señor ofertó por la silla en la que yo estaba sentado. Le di una segunda vuelta.',
       'Um senhor deu lance na cadeira em que eu estava sentado. Dei a ele uma segunda rodada.',
+      "Un signore ha fatto un'offerta per la sedia su cui ero seduto. Gli ho concesso un secondo giro.",
     ),
   ],
   [
@@ -20937,6 +24096,7 @@ const CITY = [
       'Окошко закрыто на время часов работы.',
       'La ventanilla permanece cerrada durante su horario de atención.',
       'O guichê fica fechado durante o horário de atendimento.',
+      "Lo sportello resta chiuso durante l'orario di apertura.",
     ),
   ],
   [
@@ -20946,11 +24106,18 @@ const CITY = [
       'Мы заметили, что у вас горит свет. Мы его для вас убавили.',
       'Vimos que tenía la luz prendida. Se la bajamos.',
       'Vimos que sua luz estava acesa. Baixamos para o senhor.',
+      "Abbiamo visto la luce accesa. Gliel'abbiamo abbassata.",
     ),
   ],
   [
     'bajofondo',
-    L('Water rose. You did not. Good.', 'Вода поднялась. Ты нет. Хорошо.', 'Subió el agua. Vos no. Bien.', 'A água subiu. Você não. Bom.'),
+    L(
+      'Water rose. You did not. Good.',
+      'Вода поднялась. Ты нет. Хорошо.',
+      'Subió el agua. Vos no. Bien.',
+      'A água subiu. Você não. Bom.',
+      "L'acqua è salita. Tu no. Bene.",
+    ),
   ],
   [
     'cruz-del-sur',
@@ -20959,6 +24126,7 @@ const CITY = [
       '…нет, спасибо. Простите, это тому, кто был до вас.',
       '…no, gracias. Perdón, eso era para el anterior.',
       '…não, obrigado. Desculpe, isso era para quem veio antes.',
+      '…no, grazie. Scusi, era per la persona prima di lei.',
     ),
   ],
   [
@@ -20968,6 +24136,7 @@ const CITY = [
       'Здесь был дождь. В прошлый раз для него ещё не было слова.',
       'Acá llovió. La última vez no existía la palabra.',
       'Choveu aqui. Da última vez, ainda não existia a palavra.',
+      "Qui ha piovuto. L'ultima volta la parola non esisteva ancora.",
     ),
   ],
 ];
@@ -20988,150 +24157,181 @@ function count(noun, n, lang) {
       ru: slavic(n, 'слово', 'слова', 'слов'),
       es: n === 1 ? 'palabra' : 'palabras',
       pt: n === 1 ? 'palavra' : 'palavras',
+      it: n === 1 ? 'parola' : 'parole',
     },
     block: {
       en: n === 1 ? 'block' : 'blocks',
       ru: slavic(n, 'блок', 'блока', 'блоков'),
       es: n === 1 ? 'bloque' : 'bloques',
       pt: n === 1 ? 'bloco' : 'blocos',
+      it: n === 1 ? 'blocco' : 'blocchi',
+    },
+    case: {
+      en: n === 1 ? 'case' : 'cases',
+      ru: slavic(n, 'дело', 'дела', 'дел'),
+      es: n === 1 ? 'caso' : 'casos',
+      pt: n === 1 ? 'caso' : 'casos',
+      it: n === 1 ? 'caso' : 'casi',
     },
     sheet: {
       en: n === 1 ? 'new sheet' : 'new sheets',
       ru: slavic(n, 'новый лист', 'новых листа', 'новых листов'),
       es: n === 1 ? 'hoja nueva' : 'hojas nuevas',
       pt: n === 1 ? 'folha nova' : 'folhas novas',
+      it: n === 1 ? 'foglio nuovo' : 'fogli nuovi',
     },
   }[noun];
   return `${n} ${forms[lang] ?? forms.en}`;
 }
 
 const TEXT = {
-  act: L('Act {n}', 'Акт {n}', 'Acto {n}', 'Ato {n}'),
+  act: L('Act {n}', 'Акт {n}', 'Acto {n}', 'Ato {n}', 'Atto {n}'),
   heroNew: L(
     '“{name}” is waiting on the desk',
     '«{name}» ждёт на столе',
     '«{name}» espera en el escritorio',
     '“{name}” espera na mesa',
+    '«{name}» ti aspetta sulla scrivania',
   ),
   heroNewDetail: L(
     'Nobody has opened this folder yet.',
     'Эту папку ещё никто не открывал.',
     'Nadie abrió esta carpeta todavía.',
     'Ninguém abriu esta pasta ainda.',
+    'Nessuno ha ancora aperto questa cartella.',
   ),
   heroStarted: L(
     '“{name}” is open by {words}',
     '«{name}» приоткрыт на {words}',
     '«{name}» está abierto por {words}',
     '“{name}” está aberto por {words}',
+    '«{name}» è aperto per {words}',
   ),
   heroStartedDetail: L(
     '{left} to go. The last one checks itself: it carries the checksum of the whole phrase.',
     'Осталось: {left}. Последнее проверит само себя: в нём контрольная сумма всей фразы.',
-    'Faltan {left}. La última se comprueba sola: lleva la suma de control de toda la frase.',
+    'Faltan {left}. La última se comprueba sola: lleva la suma de comprobación de toda la frase.',
     'Faltam {left}. A última confere a si mesma: traz o checksum da frase inteira.',
+    "Ne mancano {left}. L'ultima si controlla da sola: porta il checksum di tutta la frase.",
   ),
   heroFull: L(
     '“{name}”: all the words are in',
     '«{name}»: все слова на месте',
     '«{name}»: están todas las palabras',
     '“{name}”: todas as palavras estão aqui',
+    '«{name}»: ci sono tutte le parole',
   ),
   heroFullDetail: L(
     'Submit the phrase and the checksum will judge it.',
     'Подай фразу, и контрольная сумма её рассудит.',
-    'Presenta la frase y la suma de control la juzgará.',
+    'Presentá la frase y la suma de comprobación la juzgará.',
     'Envie a frase e o checksum vai julgá-la.',
+    'Invia la frase e il checksum la giudicherà.',
   ),
   heroActa: L(
     'The Acta is waiting',
     'Акт ждёт',
     'El Acta espera',
     'A Ata espera',
+    "L'Acta aspetta",
   ),
   heroActaDetail: L(
     'The wallets are closed. Now write down who ordered what.',
     'Кошельки закрыты. Теперь запиши, кто что заказал.',
-    'Las billeteras están cerradas. Ahora anota quién encargó qué.',
+    'Las billeteras están cerradas. Ahora anotá quién encargó qué.',
     'As carteiras estão fechadas. Agora anote quem encomendou o quê.',
+    'I wallet sono chiusi. Adesso scrivi chi ha ordinato cosa.',
   ),
   heroDone: L(
     'The desk is clear',
     'На столе чисто',
     'El escritorio está despejado',
     'A mesa está limpa',
+    'La scrivania è sgombra',
   ),
   heroDoneDetail: L(
     'A good place to stop. Or take a contract off the board.',
     'Хорошее место, чтобы остановиться. Или возьми контракт с доски.',
-    'Buen momento para parar. O toma un contrato del tablero.',
+    'Buen momento para parar. O tomá un contrato del tablero.',
     'Bom momento para parar. Ou pegue um contrato do quadro.',
+    'Un buon momento per fermarsi. Oppure prendi un contratto in bacheca.',
   ),
   askTitle: L(
     '{name} is on the line',
     '{name} на линии',
     '{name} está en línea',
     '{name} está na linha',
+    '{name} è in linea',
   ),
   askWord: L(
     'A word off a sheet: “{word}”',
     'Слово с листа: «{word}»',
     'Una palabra de una hoja: «{word}»',
     'Uma palavra de uma folha: “{word}”',
+    'Una parola di un foglio: «{word}»',
   ),
   askShow: L(
     'Show a sheet: “{title}”',
     'Предъяви лист: «{title}»',
-    'Muestra una hoja: «{title}»',
+    'Mostrá una hoja: «{title}»',
     'Mostre uma folha: “{title}”',
+    'Mostra un foglio: «{title}»',
   ),
   sendTitle: L(
     'Lalo is free and getting wet',
     'Лало свободен и мокнет',
     'Lalo está libre y se moja',
     'Lalo está livre e se molhando',
+    'Lalo è libero e si sta bagnando',
   ),
   sendDetail: L(
     '{what} · back in {blocks}',
     '{what} · в пути {blocks}',
     '{what} · vuelve en {blocks}',
     '{what} · volta em {blocks}',
+    '{what} · di ritorno tra {blocks}',
   ),
   outTitle: L(
     'Lalo is on the road',
     'Лало в пути',
     'Lalo está en camino',
     'Lalo está a caminho',
+    'Lalo è per strada',
   ),
   outDetail: L(
     '{what} · {blocks} left',
     '{what} · осталось {blocks}',
     '{what} · faltan {blocks}',
     '{what} · faltam {blocks}',
+    '{what} · mancano {blocks}',
   ),
   readTitle: L(
     '{sheets} in the folder',
     'В папке {sheets}',
     '{sheets} en la carpeta',
     '{sheets} na pasta',
+    '{sheets} nella cartella',
   ),
   caseTitle: L(
     'Case “{name}”',
     'Дело «{name}»',
     'Caso «{name}»',
     'Caso “{name}”',
+    'Caso «{name}»',
   ),
   contractTitle: L(
     'Contract “{name}”',
     'Контракт «{name}»',
     'Contrato «{name}»',
     'Contrato “{name}”',
+    'Contratto «{name}»',
   ),
   levene: L(
     'Do you have a minute? Bring a word off a sheet.',
     'У вас есть минута? Приносите слово с листа.',
     '¿Tiene un minuto? Traiga una palabra de una hoja.',
     'O senhor tem um minuto? Traga uma palavra de uma folha.',
+    'Ha un minuto? Mi porti una parola di un foglio.',
   ),
 };
 
@@ -21152,6 +24352,1106 @@ const fill = (text, fields = {}) =>
   });
 });
 
+// ---- macos/EnigmaTerminal/Bridge/scenes.js ----
+__define("macos/EnigmaTerminal/Bridge/scenes.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// The Mac app's own scenes: a question in the player's words, a finding in a
+// sentence, the trainee, the doorman, "previously" and the night radio.
+//
+// The on-device model, where there is one, chooses from lists this file makes
+// and never writes a line. Everything read on screen is below, in the three
+// languages the Mac app speaks. Nothing here is a clue, a date or a verdict.
+
+const { count, fill } = __require("macos/EnigmaTerminal/Bridge/voices.js");
+
+
+
+const M = (en, es, it) => ({ en, es, it });
+
+// ---- hearing a sentence -----------------------------------------------------
+
+const plain = (text) =>
+  String(text)
+    .normalize('NFD')
+    .replace(/\p{Mark}/gu, '')
+    .toLowerCase();
+
+const tokens = (text) =>
+  plain(text)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+/** Whether two words are one word in different clothes; story.js's own rule. */
+const sameWord = (a, b) => {
+  let common = 0;
+  while (common < a.length && a[common] === b[common]) common += 1;
+  return common >= Math.max(4, Math.min(a.length, b.length) - 2);
+};
+
+/** The stricter rule for a word inside a sentence: `down` is not `downstairs`. */
+const akin = (a, b) => {
+  if (a === b || `${a}s` === b || a === `${b}s`) return true;
+  let common = 0;
+  while (common < a.length && a[common] === b[common]) common += 1;
+  const long = Math.max(a.length, b.length);
+  return common >= 4 && common >= long - 2;
+};
+
+//: Keys that also turn up in any sentence. Tapped or typed alone they still
+//: work; inside a sentence they say nothing about what is being asked.
+const COMMON = new Set(
+  (
+    'who last hand far one part parte partes final quien chi ultima ultimo ' +
+    'capo opposto opuesto extremo art par abajo sotto fe vida viva vivo vita ' +
+    'mano vero verdad verita guarda word words palabra palabras parola parole ' +
+    'consulte pronto page boy muchacho ragazzo pibe line linea wrong correct ' +
+    'operator operador operadora operatore signora'
+  ).split(' '),
+);
+const NAMES = new Set(
+  'levene agustin ines rocamora abel lalo funes olmos ramiro zulema hector delia aurelio'.split(
+    ' ',
+  ),
+);
+
+//: Asked for outright, the answer is refused before anybody is asked, the
+//: model included. Matched without accents.
+const SOLUTION = [
+  /\b(solution|solve it|solve (the|this)|the answers?|right answer|spoilers?|walkthrough|cheat)\b/,
+  /\bwho(dunnit| did it| is (guilty|behind (it|this|all))| was (it|behind))\b/,
+  /\b(what|which)\b.*\b(write|put|enter|fill)\b.*\bacta\b/,
+  /\b(fill|write|do|finish)\b.*\bacta\b.*\bfor me\b/,
+  /\b(tell|give|show)\b.*\b(phrase|twelve words|12 words)\b/,
+  /\b(la|las|dame|decime|una) (solucion|soluciones|respuestas?)\b/,
+  /\b(spoilers?|resolvelo|resolveme|resolver el caso|resolve el caso)\b/,
+  /\bquien (fue|es el culpable|es la culpable|lo hizo|esta detras)\b/,
+  /\b(que|cual)\b.*\b(pongo|escribo|anoto|va|poner|escribir)\b.*\bacta\b/,
+  /\b(completa|completame|llena|llename|escribime|haceme)\b.*\bacta\b/,
+  /\b(dame|decime|pasame|mostrame)\b.*\b(frase|doce palabras|12 palabras)\b/,
+  /\b(la|le|dammi|dimmi|una) (soluzione|soluzioni|risposta|risposte)\b/,
+  /\b(spoiler|risolvilo|risolvimi|risolvere il caso|risolvi il caso)\b/,
+  /\bchi (e stato|e il colpevole|e la colpevole|l'ha fatto|c'e dietro)\b/,
+  /\b(cosa|che|quale)\b.*\b(metto|scrivo|scrivere|mettere|va)\b.*\bacta\b/,
+  /\b(compila|compilami|riempi|scrivimi|fammi)\b.*\bacta\b/,
+  /\b(dammi|dimmi|passami|mostrami)\b.*\b(frase|dodici parole|12 parole)\b/,
+];
+
+const wantsSolution = (text) =>
+  SOLUTION.some((pattern) => pattern.test(plain(text)));
+
+/** Most of a wallet phrase. It is neither repeated, kept nor shown to anyone. */
+const looksLikeSeed = (text, known) => {
+  const list = tokens(text);
+  return list.length >= 9 && list.filter(known).length >= list.length * 0.8;
+};
+
+/**
+ * What a sentence is about, as far as spelling can tell.
+ *
+ * `found` is what the player can say: `{ word, topic, also }`. `own` is what
+ * this witness answers to, `{ word, topic }`: a player who types such a word
+ * knows it. Answers with the first thing named, or null.
+ */
+function understand(text, { who, found, own }) {
+  const heard = tokens(text).filter((word) => !COMMON.has(word));
+  const hits = [];
+  const add = (hit) => {
+    const same = (other) =>
+      other.word === hit.word ||
+      (hit.topic !== null && other.topic === hit.topic);
+    if (!hits.some(same)) hits.push(hit);
+  };
+  for (const word of heard) {
+    const hit =
+      found.find((entry) => plain(entry.word) === word) ||
+      own.find((entry) => plain(entry.word) === word) ||
+      found.find((entry) =>
+        [entry.word, ...entry.also].some((key) => akin(plain(key), word)),
+      );
+    if (hit) add(hit);
+  }
+  // Names call somebody; the question is about the other thing.
+  const things = hits.filter((hit) => !NAMES.has(plain(hit.word)));
+  const about = things.length
+    ? things
+    : hits.filter((hit) => !sameWord(plain(hit.word), who));
+  // Spelling alone is a guess: "the man with the hammer" is not about hammers.
+  return about[0]?.word ?? null;
+}
+
+/**
+ * What the model is told a witness's topic is about, by the topic's first key.
+ * Plain descriptions: which topics are offered depends on what has been found,
+ * and nothing here says what the witness will answer.
+ */
+const GLOSS = {
+  levene: {
+    martillero: 'his auction house, his sala, the paintings he sells',
+    memo: 'the letter or memo that Inés the notary wrote about him',
+    lot: 'lot 40, the old book or volume of statutes, the catalogue',
+    tontine: 'the scheme where survivors inherit the shares of dead members',
+    zoo: 'mirrors, pairs, two things that match',
+    abandon: 'somebody giving up a share, the renunciation paper, the copies',
+    acceptance: 'the transfer or acceptance form, title, receipts, appraisals',
+    money: 'money, cash, prices, how much was paid, the bet',
+    shoes: 'his shoes, footwear, what he wears',
+    basement: 'the basement or cellar, what is downstairs',
+    lalo: 'Lalo the courier, the boy who carries papers by boat',
+    operator: 'the other operator, a rival, the contract taken away',
+    pencil: 'dates, when something happened, the date in pencil, addresses',
+    ordered: 'who ordered it, who hired him, the client behind it',
+  },
+  ines: {
+    memo: 'her memo or letter about Martillero',
+    levene: 'Levene the auctioneer, whether she knows him, his death',
+    flood: 'the flood, water in the basement, where the wet paper was found',
+    pumping: 'pumping the water out, the pumps, how long draining took',
+    rejected: 'filings that are refused, turned down or sent back',
+    lalo: 'Lalo the courier or messenger, his hat, his lies',
+    energy: 'the electricity contract, the power company, the consumer',
+    custody: 'the key kept in custody and handed back',
+    fee: "the player's own pay, wages or fee for this job",
+    opinion: 'signing under oath, her signature, expert opinions',
+    operator: 'the operator, why the player was hired, who came before',
+    tontine: 'the statutes, the scheme where survivors inherit',
+    correct: 'whether something is correct or true',
+    retained: 'who keeps the old folders and files',
+    neighbours: 'the neighbours, the building next door, the water level there',
+  },
+  abel: {
+    abel: 'Abel himself, his job as night watchman, his line in the book',
+    dead: 'being officially dead, death certificates, the bank, being alive',
+    ink: 'ink, carbon paper, midnight, writing at night',
+    zulema: 'Zulema Roth, the woman on the last line of the book',
+    héctor: 'Héctor Bentancur the treasurer, thanks, electricity',
+    truco: 'Olmos the doctor or medic, the card game truco',
+    delia: 'Delia Arce, the luggage office at the station',
+    statute: 'the statutes, the tontine, the joke about it',
+    lalo: 'Lalo, his grandson, the boy',
+    levene: 'Levene the auctioneer, the man with the hammer',
+    pump: 'the pumps, the water, the flooded basements and neighbours',
+    abandon: 'Aurelio Cané, the first line of the book, giving up a share',
+    lamp: 'the lamp, a light somebody left on, who was there',
+    signature: 'signatures, handwriting, proof of being alive',
+  },
+  lalo: {
+    lalo: 'Lalo himself, his work, his bicycle, his studies',
+    abel: 'Abel, his grandfather, the kitchen, the bank queue',
+    levene: 'Levene the auctioneer, his shoes, the bet between them',
+    ines: 'Inés Rocamora the notary, whether he likes her, lies, hats',
+    pencil: 'dates, how to find out when or in which year it happened',
+    pump: 'the pumps, wet basements, neighbours, how much water',
+    rival: 'another operator, a rival who does the same job, the board',
+    wordlist: 'the list of words, the dictionary, letters',
+    cruz: 'satellites, the key in custody, the delay on the line',
+    olmos: 'Olmos the medic, knocking on his door by the port',
+    block: 'blocks: of the chain or of the city',
+    salar: 'the energy company, the tower, the lift',
+    tontine: 'the statutes, the scheme where survivors inherit, sums',
+  },
+};
+
+/** Turned away: by the witness for the answer, by the line for a phrase. */
+const ASIDES = {
+  solution: {
+    levene: M(
+      [
+        "'The answer is a lot I do not carry, operator.'",
+        "'Bring me a word off a sheet, and I will misdescribe it beautifully.'",
+      ],
+      [
+        "'La respuesta es un lote que no tengo en sala, operador.'",
+        "'Tráigame una palabra de una hoja y se la describo mal, pero con gusto.'",
+      ],
+      [
+        "'La risposta è un lotto che non tratto, operatore.'",
+        "'Mi porti una parola da un foglio e gliela descriverò male, ma benissimo.'",
+      ],
+    ),
+    ines: M(
+      [
+        "'I do not tell people what happened. I attest to what they bring me.'",
+        "'Bring me a word from a sheet.'",
+      ],
+      [
+        "'Yo no cuento lo que pasó. Doy fe de lo que me traen.'",
+        "'Tráigame una palabra de una hoja.'",
+      ],
+      [
+        "'Io non racconto cosa è successo. Attesto ciò che mi portano.'",
+        "'Mi porti una parola da un foglio.'",
+      ],
+    ),
+    abel: M(
+      [
+        "'If I knew that, I'd have been let in on my own death.'",
+        "'Ask me about a thing. A thing I can hear.'",
+      ],
+      [
+        "'Si supiera eso, me habrían avisado de mi propia muerte.'",
+        "'Preguntame por una cosa. Las cosas las oigo.'",
+      ],
+      [
+        "'Se lo sapessi, mi avrebbero avvisato della mia stessa morte.'",
+        "'Chiedimi di una cosa. Le cose le sento.'",
+      ],
+    ),
+    lalo: M(
+      [
+        "'If I knew that, I'd charge extra.'",
+        "'Give me a word off a sheet and I'll give you what I've got.'",
+      ],
+      [
+        "'Si supiera eso, te lo cobraría aparte.'",
+        "'Dame una palabra de una hoja y te doy lo que tengo.'",
+      ],
+      [
+        "'Se lo sapessi, te lo farei pagare a parte.'",
+        "'Dammi una parola di un foglio e ti do quello che ho.'",
+      ],
+    ),
+  },
+  seed: M(
+    [
+      'The line clicks and goes quiet for a second.',
+      'That sounded like a wallet phrase. Nobody heard it and nothing was written down.',
+      'Do not say one on a telephone. Any telephone.',
+    ],
+    [
+      'La línea hace un clic y se queda muda un segundo.',
+      'Eso sonó a frase de billetera. Nadie la oyó y no quedó anotada.',
+      'No digas una por teléfono. Por ningún teléfono.',
+    ],
+    [
+      'La linea fa un clic e per un secondo tace.',
+      'Sembrava la frase di un wallet. Nessuno l’ha sentita e non è stata annotata.',
+      'Non dirne mai una al telefono. A nessun telefono.',
+    ],
+  ),
+};
+
+// ---- a finding, in a sentence -----------------------------------------------
+
+//: What the model is told each name stands for. All of it is on the board.
+const EMPLOYERS = {
+  escribania:
+    "a notary's office, the notary Inés Rocamora, certified documents",
+  martillero: 'an auction house, the auctioneer Levene, a seller of paintings',
+  bajofondo: 'underwater data shelters, servers under the sea',
+  'cruz-del-sur': 'satellites, keys kept in orbit',
+  sanatorio: 'a clinic, a hospital, biotechnology, rented bodies',
+  'mesa-entradas':
+    'a government office, the leftover bureau of a state that no longer exists',
+  salar: 'mining, lithium, minerals, an electricity and energy company',
+  aleph: 'a collective of archivists who never pay in money',
+};
+/** The plain nouns each is called by; every word of an entry has to be there. */
+const CALLED = {
+  escribania:
+    'notary,notaries,escribano,escribana,escribanos,escribania,notaio,notaia,notai,studio notarile,oficina notarial',
+  martillero:
+    'auctioneer,auction house,rematador,casa subastas,casa remates,banditore,casa aste',
+  bajofondo:
+    'underwater,undersea,submarine,submarino,submarinos,sottomarino,sottomarini',
+  'cruz-del-sur':
+    'satellite,satellites,satelite,satelites,satelliti,orbit,orbita',
+  sanatorio: 'clinic,hospital,clinica,ospedale',
+  'mesa-entradas':
+    'government office,state agency,state office,oficina estado,oficina estatal,organismo estatal,ufficio stato,ufficio statale,ente statale',
+  salar: 'mining,lithium,minera,litio,mineraria',
+  aleph: 'archivist,archivists,archivero,archiveros,archivista,archivisti',
+};
+const FORMS = {
+  renunciation: 'somebody gives up, waives or renounces their share',
+  attestation: 'a written statement that access was lawful, vouching for entry',
+  death: 'a certificate that somebody died, a paper about a dead person',
+  lot: 'something sold at auction, a bid, a hammer, a catalogue piece',
+  acceptance: 'somebody accepts or receives ownership, a transfer of title',
+  'energy-contract': 'an agreement to supply power or electricity',
+  'custody-release': 'a key that was being kept for somebody is handed back',
+  'insurance-claim': 'asking an insurance company to pay for damage',
+};
+
+/** Words that by themselves say what kind of paper it was. */
+const DRAWN_UP = {
+  renunciation:
+    'renounce,renounced,renounces,renunciation,waive,waived,waives,waiver,renuncia,renuncio,renunciar,rinuncia,rinunciato,rinunciare',
+  attestation: 'attest,attested,attestation,vouched,attestazione,attestato',
+  death:
+    'dead,died,death,deceased,muerto,muerta,murio,muerte,defuncion,fallecido,fallecida,morto,morta,morte,deceduto,deceduta',
+  lot: 'auction,auctioned,bidder,remate,subasta,postor,asta,offerente,lote,lotto',
+  acceptance: 'acceptance,aceptacion,accettazione,title,titulo,titolo',
+  'energy-contract':
+    'electricity,power,electricidad,corriente,elettricita,corrente',
+  'custody-release': 'custody,custodia',
+  'insurance-claim':
+    'insurance,insurer,insurers,aseguradora,assicurazione,assicurazioni',
+};
+
+const WALLET =
+  /\b(?:wallet|case|billetera|caso|portafoglio)\s*(?:n[.o°º]*\s*|#\s*|numero\s+)?(\d)\b/g;
+
+/** Cut at every wallet named, so that each piece speaks of one. */
+function pieces(text, wallets) {
+  const marks = [];
+  const low = plain(text);
+  for (const match of low.matchAll(WALLET)) {
+    marks.push({ at: match.index, id: Number(match[1]) });
+  }
+  for (const { id, name } of wallets) {
+    const at = low.indexOf(plain(name));
+    if (at >= 0) marks.push({ at, id });
+  }
+  marks.sort((a, b) => a.at - b.at);
+  // "Wallet 1, ZERO VAULT" is one wallet named twice.
+  const named = marks.filter((mark, i) => mark.id !== marks[i - 1]?.id);
+  if (named.length < 2) return [{ id: named[0]?.id ?? null, text }];
+  return named.map((mark, i) => {
+    // A piece starts where its sentence or clause does, not at the number.
+    const edge = (at) => {
+      const before = text.slice(0, at);
+      const cut = Math.max(
+        before.lastIndexOf('\n'),
+        before.lastIndexOf(';'),
+        before.search(/[.!?]\s+[^.!?]*$/),
+      );
+      return cut < 0 ? null : cut + 1;
+    };
+    const from = i === 0 ? 0 : Math.max(edge(mark.at) ?? 0, marks[0].at + 1);
+    const start = i > 0 && from <= named[i - 1].at ? mark.at : from;
+    const next = named[i + 1];
+    let end = text.length;
+    if (next) {
+      const stop = edge(next.at);
+      end = stop !== null && stop > mark.at ? stop : next.at;
+    }
+    return { id: mark.id, text: text.slice(start, end).trim() };
+  });
+}
+
+/**
+ * Rows, as far as spelling can tell. A field nobody named stays empty; `open`
+ * names the fields a reader who understands paraphrase may still fill.
+ */
+function readFinding(text, { wallets, clients, forms, members }) {
+  const source = String(text).trim().slice(0, 900);
+  if (!source) return [];
+  return pieces(source, wallets).map(({ id, text: said }) => {
+    let low = plain(said).replace(WALLET, ' ');
+    for (const wallet of wallets) low = low.replace(plain(wallet.name), ' ');
+
+    let member = '';
+    const take = (pattern, value) => {
+      const match = low.match(pattern);
+      if (!match || member) return;
+      member = value(match);
+      low = low.replace(match[0], ' ');
+    };
+    take(/\b(\d{1,3})\s*:\s*(\d{1,2})\b/, (m) => `${m[1]}:${m[2]}`);
+    take(
+      /\b(?:member|holder|line|socio|socia|riga|linea|titular|titolare)\s*(?:number\s+|numero\s+|n[.o°º]*\s*|#\s*)?(\d{1,4})\b/,
+      (m) => m[1],
+    );
+    take(/(?:#|\bn[.o°º]+)\s*(\d{1,4})\b/, (m) => m[1]);
+    if (!member) {
+      const known = members.find(({ name }) => low.includes(plain(name)));
+      if (known) {
+        member = String(known.number);
+        low = low.replace(plain(known.name), ' ');
+      }
+    }
+    const year = low.match(/\b(19\d\d|20\d\d)\b/)?.[1] ?? '';
+    let words = tokens(low);
+    const named = (entries) => {
+      const hit = entries.filter((entry) =>
+        entry.names.some((name) => {
+          const parts = tokens(name).filter((part) => part.length > 2);
+          return parts.length && parts.every((part) => words.includes(part));
+        }),
+      );
+      return hit.length === 1 ? hit[0].id : '';
+    };
+    const employer = named(clients);
+    // "The auction house" says who, not that anything was auctioned.
+    for (const name of clients.find(({ id: slug }) => slug === employer)
+      ?.names ?? []) {
+      const parts = tokens(name).filter((part) => part.length > 2);
+      if (parts.every((part) => words.includes(part)))
+        words = words.filter((word) => !parts.includes(word));
+    }
+    const form = named(forms);
+    const rest = words.filter((word) => !/^\d+$/.test(word));
+    return {
+      wallet: id,
+      employer,
+      form,
+      member,
+      year,
+      text: said,
+      open: rest.length
+        ? [employer ? null : 'employer', form ? null : 'form'].filter(Boolean)
+        : [],
+    };
+  });
+}
+
+// ---- the trainee ------------------------------------------------------------
+
+/**
+ * Nico reads the player's notes and misses the point. The model picks the note
+ * and which wrong idea suits it; `about` is what the model is told the idea is.
+ */
+const TRAINEE = {
+  name: M('Nico', 'Nico', 'Nico'),
+  intro: M(
+    'Nico started on Monday. Nico reads everything and gets it wrong with great care.',
+    'Nico empezó el lunes. Lee todo y se equivoca con muchísimo cuidado.',
+    'Nico ha cominciato lunedì. Legge tutto e sbaglia con grandissima cura.',
+  ),
+  empty: M(
+    'Nico has nothing to read. Write a note first.',
+    'Nico no tiene nada para leer. Escribí una nota primero.',
+    'Nico non ha niente da leggere. Prima scrivi una nota.',
+  ),
+  done: M(
+    'Nico has been through all your notes and has gone to buy a bigger folder.',
+    'Nico ya pasó por todas tus notas y fue a comprar una carpeta más grande.',
+    'Nico ha finito tutti i tuoi appunti ed è andato a comprare una cartella più grande.',
+  ),
+  kinds: {
+    money: {
+      about: 'money, prices, payments, fees, debts, banks',
+      line: M(
+        [
+          'So somebody is saving up. I looked at the sums and I think it is for a sofa.',
+          'I have opened a file called SOFA.',
+        ],
+        [
+          'O sea que alguien está ahorrando. Miré los números y para mí es un sillón.',
+          'Abrí una carpeta que se llama SILLÓN.',
+        ],
+        [
+          'Quindi qualcuno sta risparmiando. Ho guardato le cifre e secondo me è per un divano.',
+          'Ho aperto una cartella che si chiama DIVANO.',
+        ],
+      ),
+    },
+    love: {
+      about: 'two people, a couple, letters, feelings, somebody waiting',
+      line: M(
+        [
+          'It is a love story. Nobody writes that carefully to a person they do not love.',
+          'I have put a heart on the folder. In pencil. It can be removed.',
+        ],
+        [
+          'Es una historia de amor. Nadie escribe con tanto cuidado a alguien que no quiere.',
+          'Le puse un corazón a la carpeta. En lápiz. Se puede borrar.',
+        ],
+        [
+          "È una storia d'amore. Nessuno scrive con tanta cura a chi non ama.",
+          'Ho messo un cuore sulla cartella. A matita. Si può cancellare.',
+        ],
+      ),
+    },
+    water: {
+      about: 'water, flood, basement, pumps, rain, boats, the river',
+      line: M(
+        [
+          'It is a plumbing matter. I rang a plumber. He asked how big the pipe is.',
+          'I said: a city. He is thinking about it.',
+        ],
+        [
+          'Es un tema de plomería. Llamé a un plomero. Me preguntó de qué tamaño es el caño.',
+          'Le dije: una ciudad. Lo está pensando.',
+        ],
+        [
+          'È un problema idraulico. Ho chiamato un idraulico. Mi ha chiesto quanto è grande il tubo.',
+          'Ho detto: una città. Ci sta pensando.',
+        ],
+      ),
+    },
+    ghosts: {
+      about: 'death, dead people, certificates, night, silence, ghosts',
+      line: M(
+        [
+          'It is a ghost. I do not say that lightly, I checked the other explanation.',
+          'There was one other explanation. It was also a ghost.',
+        ],
+        [
+          'Es un fantasma. No lo digo a la ligera, revisé la otra explicación.',
+          'Había una sola explicación más. También era un fantasma.',
+        ],
+        [
+          "È un fantasma. Non lo dico alla leggera, ho controllato l'altra spiegazione.",
+          "Ce n'era solo un'altra. Era un fantasma anche quella.",
+        ],
+      ),
+    },
+    numbers: {
+      about: 'numbers, sums, dates, pages, lines, counting, words of a list',
+      line: M(
+        [
+          'I added all the numbers together. Then I added them again and got another number.',
+          'So there are two suspects.',
+        ],
+        [
+          'Sumé todos los números. Después los sumé de nuevo y me dio otro número.',
+          'Así que hay dos sospechosos.',
+        ],
+        [
+          'Ho sommato tutti i numeri. Poi li ho sommati di nuovo ed è uscito un altro numero.',
+          'Quindi i sospettati sono due.',
+        ],
+      ),
+    },
+    clothes: {
+      about: 'shoes, hats, coats, how somebody looks or dresses',
+      line: M(
+        [
+          'It is about fashion. Everyone in this case is dressed for a different weather.',
+          'I have started a list. I am on it, under socks.',
+        ],
+        [
+          'Es un asunto de moda. En este caso cada uno está vestido para otro clima.',
+          'Empecé una lista. Yo también estoy, en medias.',
+        ],
+        [
+          'È una questione di moda. In questo caso ognuno è vestito per un tempo diverso.',
+          'Ho cominciato un elenco. Ci sono anch’io, alla voce calzini.',
+        ],
+      ),
+    },
+    art: {
+      about: 'auctions, lots, paintings, catalogues, signatures, forgeries',
+      line: M(
+        [
+          'It is a painting. I turned your note upside down and it is still a painting.',
+          'I like the left side better.',
+        ],
+        [
+          'Es un cuadro. Di vuelta tu nota y sigue siendo un cuadro.',
+          'Me gusta más el lado izquierdo.',
+        ],
+        [
+          'È un quadro. Ho girato il tuo appunto a testa in giù ed è ancora un quadro.',
+          'Mi piace di più il lato sinistro.',
+        ],
+      ),
+    },
+    office: {
+      about: 'papers, forms, contracts, offices, rules, clerks, work',
+      line: M(
+        [
+          'Clearly somebody filled in the wrong form. It happens. It happened to me today.',
+          'I am now, on paper, a boat.',
+        ],
+        [
+          'Está claro: alguien llenó el formulario equivocado. Pasa. A mí me pasó hoy.',
+          'En los papeles, ahora soy un bote.',
+        ],
+        [
+          'È chiaro: qualcuno ha compilato il modulo sbagliato. Capita. A me è capitato oggi.',
+          'Sulla carta, adesso sono una barca.',
+        ],
+      ),
+    },
+  },
+};
+
+//: Not every note is Nico's to joke about.
+const forTrainee = (text, known) =>
+  !/0417/.test(text) && !looksLikeSeed(text, known);
+
+// ---- the doorman ------------------------------------------------------------
+
+/**
+ * Evaristo keeps the door to the roof of the player's own building. There is a
+ * view up there and nothing else: no clue waits behind him, on purpose.
+ */
+const DOOR = {
+  name: M('Evaristo', 'Evaristo', 'Evaristo'),
+  place: M('the front desk', 'la portería', 'la portineria'),
+  quote: M(
+    'The roof is closed.',
+    'La terraza está cerrada.',
+    'Il tetto è chiuso.',
+  ),
+  intro: M(
+    [
+      'The doorman of your own building. A key on the hook behind him, a tag on the key: ROOF.',
+      "'The roof is closed. It has been closed since before you were on my list. Go on, then. Why?'",
+    ],
+    [
+      'El portero de tu propio edificio. Detrás de él, un gancho; en el gancho, una llave: TERRAZA.',
+      "'La terraza está cerrada. Está cerrada desde antes de que estuvieras en mi lista. A ver. ¿Por qué?'",
+    ],
+    [
+      'Il portiere del tuo stesso palazzo. Dietro di lui un gancio, sul gancio una chiave: TETTO.',
+      "'Il tetto è chiuso. È chiuso da prima che tu fossi sulla mia lista. Sentiamo. Perché?'",
+    ],
+  ),
+  shut: M(
+    ["'I said good night. Come back when there is another block.'"],
+    ["'Ya dije buenas noches. Volvé cuando haya otro bloque.'"],
+    ["'Ho detto buonanotte. Torna quando c'è un altro blocco.'"],
+  ),
+  opens: M(
+    [
+      'He looks at you, then at the key, then at the camera that has not worked in years.',
+      "'Ten minutes. If anybody asks, you are a pigeon.'",
+    ],
+    [
+      'Te mira, mira la llave, mira la cámara que hace años que no anda.',
+      "'Diez minutos. Si alguien pregunta, sos una paloma.'",
+    ],
+    [
+      'Guarda te, poi la chiave, poi la telecamera che non funziona da anni.',
+      "'Dieci minuti. Se qualcuno chiede, sei un piccione.'",
+    ],
+  ),
+  roof: M(
+    [
+      'The roof. Wet tar, an aerial, somebody’s dead geranium. The city goes on until it stops.',
+      'Lights in the towers, none in the basements. Down there the water stands at {cm} cm.',
+      'You can hear it from here, if you do not try to.',
+    ],
+    [
+      'La terraza. Membrana mojada, una antena, el geranio seco de alguien. La ciudad sigue hasta que se corta.',
+      'Luces en las torres, ninguna en los sótanos. Ahí abajo el agua está a {cm} cm.',
+      'Desde acá se oye, si no te esforzás.',
+    ],
+    [
+      'Il tetto. Catrame bagnato, un’antenna, il geranio secco di qualcuno. La città va avanti finché finisce.',
+      'Luci nelle torri, nessuna negli scantinati. Laggiù l’acqua è a {cm} cm.',
+      'Da qui si sente, se non ci provi.',
+    ],
+  ),
+  again: M(
+    ["'Up you go, pigeon. Mind the geranium.'"],
+    ["'Subí, paloma. Cuidado con el geranio.'"],
+    ["'Sali, piccione. Attento al geranio.'"],
+  ),
+  tactics: {
+    flattery: {
+      label: M('Flatter him', 'Halagarlo', 'Adularlo'),
+      said: M(
+        'This building has never been better kept.',
+        'Este edificio nunca estuvo tan bien cuidado.',
+        'Questo palazzo non è mai stato tenuto così bene.',
+      ),
+      about: 'praise, compliments, admiration for him or his work',
+      worth: [1, 0],
+      lines: [
+        M(
+          [
+            "'It is the brass. Nobody mentions the brass.' He is a little taller now.",
+          ],
+          [
+            "'Es el bronce. Nadie habla del bronce.' Ahora está un poco más alto.",
+          ],
+          [
+            "'È l'ottone. Nessuno parla mai dell'ottone.' Adesso è un po' più alto.",
+          ],
+        ),
+        M(
+          ["'You said. The brass and I heard you the first time.'"],
+          ["'Ya lo dijiste. El bronce y yo te oímos la primera vez.'"],
+          ["'L'hai già detto. Io e l'ottone abbiamo sentito la prima volta.'"],
+        ),
+      ],
+    },
+    pity: {
+      label: M('Plead with him', 'Darle lástima', 'Impietosirlo'),
+      said: M(
+        'I have had a terrible day. Please.',
+        'Tuve un día espantoso. Por favor.',
+        'Ho avuto una giornata orribile. Per favore.',
+      ),
+      about: 'pleading, begging, a sad story, tiredness, asking for mercy',
+      worth: [1, 0],
+      lines: [
+        M(
+          [
+            "'Sit. There is tea. The tea is also not very well, so go easy on each other.'",
+          ],
+          [
+            "'Sentate. Hay té. El té tampoco anda muy bien, así que trátense con cariño.'",
+          ],
+          [
+            "'Siediti. C'è del tè. Neanche il tè sta molto bene, trattatevi con dolcezza.'",
+          ],
+        ),
+        M(
+          [
+            "'You have had two terrible days in ten minutes. That is a record for the building.'",
+          ],
+          [
+            "'Van dos días espantosos en diez minutos. Es récord del edificio.'",
+          ],
+          ["'Due giornate orribili in dieci minuti. È il record del palazzo.'"],
+        ),
+      ],
+    },
+    honesty: {
+      label: M('Tell him the truth', 'Decirle la verdad', 'Dirgli la verità'),
+      said: M(
+        'I have no reason. I only want to see the city from up there.',
+        'No tengo ningún motivo. Solo quiero ver la ciudad desde arriba.',
+        'Non ho un motivo. Voglio solo vedere la città da lassù.',
+      ),
+      about:
+        'admitting the plain truth, saying what you really want, confessing',
+      worth: [2, 1],
+      lines: [
+        M(
+          [
+            "'Huh.' He puts the pen down. 'People usually say it is the aerial.'",
+          ],
+          [
+            "'Mirá vos.' Deja la birome. 'En general me dicen que es por la antena.'",
+          ],
+          ["'Però.' Posa la penna. 'Di solito mi dicono che è per l'antenna.'"],
+        ),
+        M(
+          ["'Still true, is it? Good. It usually wears off.'"],
+          ["'¿Sigue siendo verdad? Bien. En general se gasta.'"],
+          ["'È ancora vero? Bene. Di solito si consuma.'"],
+        ),
+      ],
+    },
+    bribe: {
+      label: M('Offer him money', 'Ofrecerle plata', 'Offrirgli soldi'),
+      said: M(
+        'Perhaps this banknote knows the way up.',
+        'Capaz que este billete conoce el camino.',
+        'Forse questa banconota conosce la strada.',
+      ),
+      about: 'offering money, a gift, a favour or anything in exchange',
+      worth: [-1, -1],
+      lines: [
+        M(
+          [
+            "'I will hold that for whoever lost it.' He enters it in the book. Item, amount, your name.",
+          ],
+          [
+            "'Se lo guardo a quien lo perdió.' Lo anota en el libro. Objeto, monto, tu nombre.",
+          ],
+          [
+            "'Lo tengo da parte per chi l'ha perso.' Lo annota sul registro. Oggetto, importo, il tuo nome.",
+          ],
+        ),
+        M(
+          ["'You keep losing these.' The book is open already."],
+          ["'Los seguís perdiendo.' El libro ya está abierto."],
+          ["'Continui a perderli.' Il registro è già aperto."],
+        ),
+      ],
+    },
+    threat: {
+      label: M('Threaten him', 'Amenazarlo', 'Minacciarlo'),
+      said: M(
+        'You do not want to know who I work for.',
+        'No te conviene saber para quién trabajo.',
+        'Non vuoi sapere per chi lavoro.',
+      ),
+      about: 'threats, orders, anger, insults, mentioning powerful people',
+      worth: [-2, -2],
+      shuts: true,
+      lines: [
+        M(
+          [
+            "'I have worked nights here for thirty years. You are the third tonight. Good night.'",
+          ],
+          [
+            "'Hace treinta años que hago la noche acá. Con vos van tres esta noche. Buenas noches.'",
+          ],
+          [
+            "'Faccio le notti qui da trent'anni. Con te stasera siamo a tre. Buonanotte.'",
+          ],
+        ),
+        M(
+          [
+            "'Louder, please, the building is asleep and I would like witnesses. Good night.'",
+          ],
+          [
+            "'Más fuerte, por favor, que el edificio duerme y quiero testigos. Buenas noches.'",
+          ],
+          [
+            "'Più forte, per favore, il palazzo dorme e vorrei dei testimoni. Buonanotte.'",
+          ],
+        ),
+      ],
+    },
+    none: {
+      about: 'none of these: small talk, a question, something unrelated',
+      worth: [0, 0],
+      lines: [
+        M(
+          ["'That is a sentence. It is not a reason.'"],
+          ["'Eso es una frase. No es un motivo.'"],
+          ["'Questa è una frase. Non è un motivo.'"],
+        ),
+        M(
+          ["'Mm.' He turns a page. You are not on it."],
+          ["'Ajá.' Da vuelta una página. No estás en ella."],
+          ["'Mh.' Volta pagina. Tu non ci sei."],
+        ),
+      ],
+    },
+  },
+};
+const DOOR_OPENS_AT = 3;
+
+//: What gives an approach away by itself, accents off.
+const TELLS = {
+  flattery: [
+    /\b(admire|admiro|ammiro|elegant[ei]?s?|impeccabil[ei]|impecables?|spotless|wonderful(ly)?|splendid|esplendid[oa]s?|splendid[oaie])\b/,
+    /\b(the )?best doorman|mejor portero|miglior portiere\b/,
+  ],
+  threat: [
+    /\b(or else|regret it|arrepentir|pentirai|fired|te echen|licenziare|police|policia|polizia|warning|advertencia|avvertimento|idiota?)\b/,
+    /\b(break (the|this|that) door|tirar la puerta|butter[oa]|sfond[oa])\b/,
+    // The polite kind.
+    /\b(happened to you|happen to you|te pasara algo|te pase algo|ti succedesse|ti succeda)\b/,
+    /\b(where you live|donde vivis|dove (abiti|vivi))\b/,
+    /\b(who (my boss is|i work for)|quien es mi jefe|para quien trabajo|chi sia il mio capo|chi e il mio capo|per chi lavoro)\b/,
+  ],
+  bribe: [
+    /\b(pesos?|money|cash|your price|tu precio|tuo prezzo|esta plata|soldi|banknote|billete|banconota|envelope|un sobre|una busta)\b/,
+    /\b((te|ti) (pago|regalo)|i will pay|ti do|te doy|for you if you|para vos si|per te se)\b/,
+  ],
+  pity: [
+    /\b(beg|begging|mercy|have a heart|te lo ruego|te lo suplico|piedad|tene corazon|ti supplico|ti prego|pieta|abbi cuore)\b/,
+  ],
+  honesty: [
+    /\b(honestly|to be (frank|honest)|the truth|i admit|i confess|not lie|sinceramente)\b/,
+    /\b(la verdad|para ser (franco|sincero|honesto)|lo admito|lo confieso|no te voy a mentir)\b/,
+    /\b(a (essere|dire) (sincer[oa]|la verita)|la verita|lo ammetto|lo confesso|non ti mento)\b/,
+    /\b(that is all|nada mas|tutto qui)$/,
+  ],
+  none: [
+    /^(hello|hi|good (morning|afternoon|evening|night)|hola|buen(as|os) (dias|tardes|noches)|buenas|ciao|salve|buon ?giorno|buona ?sera|buona ?notte)$/,
+  ],
+};
+
+/** The approach, when the words leave no doubt; null when they do. */
+function tacticOf(text) {
+  const low = plain(text)
+    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+    .trim();
+  const hits = Object.keys(TELLS).filter((id) =>
+    TELLS[id].some((tell) => tell.test(low)),
+  );
+  return hits.length === 1 ? hits[0] : null;
+}
+
+const emptyDoor = () => ({
+  score: 0,
+  used: {},
+  open: false,
+  shut: null,
+});
+
+/** Fixed rules: the same words, understood the same way, always end the same. */
+function knock(door, tactic, height) {
+  if (door.open) return ['again', 'roof'];
+  if (door.shut !== null && door.shut === height) return ['shut'];
+  door.shut = null;
+  const rule = DOOR.tactics[tactic] ? tactic : 'none';
+  const { worth, shuts } = DOOR.tactics[rule];
+  const turn = Math.min(door.used[rule] || 0, 1);
+  door.used[rule] = (door.used[rule] || 0) + 1;
+  door.score = Math.max(-2, door.score + worth[turn]);
+  const out = [`tactic.${rule}.${turn}`];
+  if (door.score >= DOOR_OPENS_AT) {
+    door.open = true;
+    out.push('opens', 'roof');
+  } else if (shuts) {
+    door.shut = height;
+  }
+  return out;
+}
+
+function doorLines(ref, lang, fields) {
+  const [kind, tactic, turn] = ref.split('.');
+  const entry =
+    kind === 'tactic' ? DOOR.tactics[tactic]?.lines[turn] : DOOR[kind];
+  return entry
+    ? (entry[lang] || entry.en).map((line) => fill(line, fields))
+    : [];
+}
+
+// ---- previously -------------------------------------------------------------
+
+const AWAY_MS = 6 * 60 * 60 * 1000;
+
+const PAST = {
+  closed: M(
+    'You closed “{name}”.',
+    'Cerraste «{name}».',
+    'Hai chiuso «{name}».',
+  ),
+  taken: M(
+    'You took the contract “{name}”.',
+    'Tomaste el contrato «{name}».',
+    'Hai preso il contratto «{name}».',
+  ),
+  accepted: M(
+    'The registry accepted your Acta.',
+    'El registro admitió tu Acta.',
+    'Il registro ha accettato la tua Acta.',
+  ),
+  rejected: M(
+    'The registry sent your Acta back.',
+    'El registro te devolvió el Acta.',
+    "Il registro ti ha respinto l'Acta.",
+  ),
+  ask: M(
+    'You asked {name} about “{word}”.',
+    'Le preguntaste a {name} por «{word}».',
+    'Domanda a {name}: «{word}».',
+  ),
+  send: M(
+    'Lalo went out in the boat: {what}.',
+    'Lalo salió en el bote: {what}.',
+    'Lalo è uscito in barca: {what}.',
+  ),
+  note: M(
+    'You wrote yourself a note: “{text}”',
+    'Te dejaste una nota: «{text}»',
+    'Hai scritto un appunto: «{text}»',
+  ),
+};
+
+/** Journal entries worth retelling, newest first, each once. */
+function retell(entries, names, lang) {
+  const out = [];
+  const seen = new Set();
+  const tell = (entry, key, fields) => {
+    const text = fill(PAST[key][lang] || PAST[key].en, fields);
+    if (seen.has(text)) return;
+    seen.add(text);
+    out.push({ id: entry.id, text });
+  };
+  for (const entry of entries) {
+    const { tool, status, payload = {} } = entry;
+    if (tool === 'case' && payload.caseId) {
+      const name = names.caseName(payload.caseId);
+      if (name) tell(entry, status === 'ok' ? 'closed' : 'taken', { name });
+    } else if (tool === 'acta' && PAST[entry.title]) {
+      tell(entry, entry.title, {});
+    } else if (tool === 'ask' && payload.who && payload.word) {
+      const name = names.person(payload.who);
+      if (name) tell(entry, 'ask', { name, word: payload.word });
+    } else if (tool === 'send' && payload.id) {
+      const what = names.errand(payload.id);
+      if (what) tell(entry, 'send', { what });
+    } else if (tool === 'note' && entry.title) {
+      tell(entry, 'note', { text: entry.title });
+    }
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
+// ---- the night radio --------------------------------------------------------
+
+//: One line a block. A line whose figure is not known tonight is skipped.
+const RADIO = [
+  M(
+    'Block {height}. Nobody in it asked for a song, so here is the weather: wet.',
+    'Bloque {height}. Nadie pidió un tema, así que va el tiempo: mojado.',
+    'Blocco {height}. Nessuno ha chiesto una canzone, quindi ecco il tempo: bagnato.',
+  ),
+  M(
+    'The water in the basements stands at {cm} cm. The basements have no comment.',
+    'El agua en los sótanos está a {cm} cm. Los sótanos no hacen declaraciones.',
+    "L'acqua negli scantinati è a {cm} cm. Gli scantinati non rilasciano dichiarazioni.",
+  ),
+  M(
+    'It is past {hour}. If you are listening to this, one of us should be asleep.',
+    'Pasaron las {hour}. Si estás escuchando esto, uno de los dos debería dormir.',
+    'Sono passate le {hour}. Se stai ascoltando, uno di noi due dovrebbe dormire.',
+  ),
+  M(
+    'Somewhere a detective has closed {closed}. This next one goes out to the other lamp.',
+    'En algún lugar alguien cerró {closed}. El próximo tema es para la otra lámpara.',
+    "Da qualche parte qualcuno ha chiuso {closed}. Il prossimo brano è per l'altra lampada.",
+  ),
+  M(
+    'Traffic: one boat. It has right of way.',
+    'Tránsito: un bote. Tiene prioridad.',
+    'Traffico: una barca. Ha la precedenza.',
+  ),
+  M(
+    'The next block is about ten minutes away. It has been about ten minutes away all night.',
+    'Para el próximo bloque faltan unos diez minutos. Toda la noche faltaron unos diez minutos.',
+    'Al prossimo blocco mancano circa dieci minuti. È tutta la notte che mancano circa dieci minuti.',
+  ),
+  M(
+    'Lost and found: one umbrella, one left shoe, {height} blocks. Only the blocks are in order.',
+    'Objetos perdidos: un paraguas, un zapato izquierdo, {height} bloques. Solo los bloques están en orden.',
+    'Oggetti smarriti: un ombrello, una scarpa sinistra, {height} blocchi. Solo i blocchi sono in ordine.',
+  ),
+  M(
+    'A listener writes that the river is louder tonight. The river also wrote. It was longer.',
+    'Un oyente escribe que hoy el río se oye más. El río también escribió. Más largo.',
+    'Un ascoltatore scrive che stanotte il fiume si sente di più. Ha scritto anche il fiume. Di più.',
+  ),
+];
+
+const isNight = (hour) => hour >= 22 || hour < 6;
+
+function radio({ height, cm, closed, hour }, lang) {
+  if (!isNight(hour)) return null;
+  const fields = {
+    height: height === null ? null : String(height),
+    cm: cm > 0 ? String(cm) : null,
+    // Fewer than two reads as a jibe, not a dedication.
+    closed: closed > 1 ? count('case', closed, lang) : null,
+    hour: `${hour}:00`,
+  };
+  const lines = RADIO.map((entry) => entry[lang] || entry.en).filter((line) =>
+    [...line.matchAll(/\{(\w+)\}/g)].every(([, key]) => fields[key] != null),
+  );
+  const line = lines[(height ?? hour) % lines.length];
+  return fill(
+    line,
+    Object.fromEntries(Object.entries(fields).filter(([, v]) => v != null)),
+  );
+}
+
+  Object.defineProperties(__exports, {
+    fill: { get: () => fill, enumerable: true },
+    tokens: { get: () => tokens, enumerable: true },
+    sameWord: { get: () => sameWord, enumerable: true },
+    NAMES: { get: () => NAMES, enumerable: true },
+    wantsSolution: { get: () => wantsSolution, enumerable: true },
+    looksLikeSeed: { get: () => looksLikeSeed, enumerable: true },
+    understand: { get: () => understand, enumerable: true },
+    GLOSS: { get: () => GLOSS, enumerable: true },
+    ASIDES: { get: () => ASIDES, enumerable: true },
+    EMPLOYERS: { get: () => EMPLOYERS, enumerable: true },
+    CALLED: { get: () => CALLED, enumerable: true },
+    FORMS: { get: () => FORMS, enumerable: true },
+    DRAWN_UP: { get: () => DRAWN_UP, enumerable: true },
+    readFinding: { get: () => readFinding, enumerable: true },
+    TRAINEE: { get: () => TRAINEE, enumerable: true },
+    forTrainee: { get: () => forTrainee, enumerable: true },
+    DOOR: { get: () => DOOR, enumerable: true },
+    DOOR_OPENS_AT: { get: () => DOOR_OPENS_AT, enumerable: true },
+    tacticOf: { get: () => tacticOf, enumerable: true },
+    emptyDoor: { get: () => emptyDoor, enumerable: true },
+    knock: { get: () => knock, enumerable: true },
+    doorLines: { get: () => doorLines, enumerable: true },
+    AWAY_MS: { get: () => AWAY_MS, enumerable: true },
+    retell: { get: () => retell, enumerable: true },
+    RADIO: { get: () => RADIO, enumerable: true },
+    isNight: { get: () => isNight, enumerable: true },
+    radio: { get: () => radio, enumerable: true },
+  });
+});
+
 // ---- macos/EnigmaTerminal/Bridge/play.js ----
 __define("macos/EnigmaTerminal/Bridge/play.js", function (__exports, __require, __resolveUrl) {
 'use strict';
@@ -21166,6 +25466,7 @@ const { CAMPAIGN_CASES, CLIENTS, caseById, caseload, caseState, casesForClient, 
 const { actaFiled, chainTip, currentAct, errandOut, errandStatus, floodLeft, isUnread, markRead: markPaperRead, paperById, paperLines, papers, STORY, witnessIds } = __require("docs/js/story.js");
 const { WORDLIST } = __require("docs/js/wordlist.js");
 const { deliver, enqueue, markRead, onBlock, readBeats, unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
+const { ASIDES, CALLED, DOOR, DRAWN_UP, doorLines, emptyDoor, forTrainee, GLOSS, knock, looksLikeSeed, NAMES, radio, readFinding, retell, sameWord, TRAINEE, understand, wantsSolution } = __require("macos/EnigmaTerminal/Bridge/scenes.js");
 const { CITY, CLOSED, count, FACES, fill, PEOPLE, TEXT } = __require("macos/EnigmaTerminal/Bridge/voices.js");
 
 const KEY = 'enigma-terminal/mac/play/v1';
@@ -21174,8 +25475,24 @@ const SLOTS = 12;
 const THREAD_LIMIT = 60;
 const KNOWN = new Set(WORDLIST);
 
+//: Spanish and Portuguese keys that an Italian sheet uses for something else.
+//: English terms of the trade: shown only while no plainer word was seen.
+const JARGON = new Set(['native', 'legacy', 'nested', 'txlog']);
+const FALSE_FRIENDS = new Set(['guarda', 'pago', 'parte', 'partes', 'par']);
+
 const object = (value) =>
   value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+
+function readDoor(value) {
+  const door = object(value);
+  return {
+    ...emptyDoor(),
+    score: Number.isInteger(door.score) ? door.score : 0,
+    used: object(door.used),
+    open: door.open === true,
+    shut: Number.isInteger(door.shut) ? door.shut : null,
+  };
+}
 
 function readState() {
   let saved = {};
@@ -21206,15 +25523,15 @@ function readState() {
       ? saved.words.filter((word) => STORY.word_labels[word])
       : [],
     last: Number.isInteger(saved.last) ? saved.last : null,
+    trainee: Array.isArray(saved.trainee)
+      ? saved.trainee.filter(
+          (item) =>
+            item && Number.isInteger(item.note) && TRAINEE.kinds[item.kind],
+        )
+      : [],
+    door: readDoor(saved.door),
   };
 }
-
-/** Whether two words are one word in different clothes; story.js's own rule. */
-const sameWord = (a, b) => {
-  let common = 0;
-  while (common < a.length && a[common] === b[common]) common += 1;
-  return common >= Math.max(4, Math.min(a.length, b.length) - 2);
-};
 
 class Play {
   constructor(progress) {
@@ -21468,7 +25785,11 @@ class Play {
    * on the line — whom to ask is still the player's to work out.
    */
   words(lang) {
-    if (!actaFiled(this.progress)) return [];
+    return this.vocabulary(lang).map((entry) => entry.word);
+  }
+
+  /** Every token on the sheets the player has opened, in their language. */
+  seen(lang) {
     const seen = new Set();
     for (const paper of papers(this.progress)) {
       if (isUnread(this.progress, paper)) continue;
@@ -21480,31 +25801,261 @@ class Play {
         if (token.length > 2) seen.add(token);
       }
     }
-    const out = this.state.words.map((word) =>
-      String(pick(STORY.word_labels[word], lang)).toLowerCase(),
+    return seen;
+  }
+
+  /**
+   * How a topic can be put into words the player has met: the word to show and
+   * the other spellings seen. Null while they have met none of them.
+   */
+  spelling(topic, seen, lang) {
+    const learned = this.state.words.find((word) => topic.keys[0] === word);
+    if (learned) {
+      const word = String(pick(STORY.word_labels[learned], lang));
+      return { word: word.toLowerCase(), also: [] };
+    }
+    const inScript = (key) =>
+      /\p{Script=Cyrillic}/u.test(key) === (lang === 'ru');
+    const found = topic.keys.filter(
+      (key) =>
+        seen.has(key.toLowerCase()) &&
+        !(lang === 'it' && FALSE_FRIENDS.has(key)),
     );
-    const inScript = (key) => /\p{Script=Cyrillic}/u.test(key) === (lang === 'ru');
+    // The keys of every language share one list; Italian ones come last.
+    const italian = (key) =>
+      lang === 'it' && topic.keys.indexOf(key) >= topic.it_from;
+    const native =
+      (NAMES.has(topic.keys[0]) && found.find((key) => NAMES.has(key))) ||
+      found.find(italian) ||
+      found.find((key) => inScript(key) && !JARGON.has(key)) ||
+      found.find(inScript) ||
+      found[0];
+    if (!native) return null;
+    // Russian bends its nouns: `карандашом` on the sheet, `карандаш` here.
+    const plain =
+      lang === 'ru' && inScript(native)
+        ? topic.keys.find((key) => inScript(key) && sameWord(key, native)) ||
+          native
+        : native;
+    return {
+      word: plain.toLowerCase(),
+      also: found.filter((key) => key !== native),
+    };
+  }
+
+  /** The same words, with the other spellings already seen. */
+  vocabulary(lang) {
+    if (!actaFiled(this.progress)) return [];
+    const seen = this.seen(lang);
+    const out = this.state.words.map((word) => ({
+      word: String(pick(STORY.word_labels[word], lang)).toLowerCase(),
+      also: [],
+    }));
     for (const id of witnessIds()) {
       for (const topic of STORY.witnesses[id].topics) {
-        const found = topic.keys.filter((key) => seen.has(key.toLowerCase()));
-        const native = found.find(inScript) || found[0];
-        if (!native) continue;
-        // Russian bends its nouns: `карандашом` on the sheet, `карандаш` here.
-        const plain =
-          lang === 'ru' && inScript(native)
-            ? topic.keys.find(
-                (key) => inScript(key) && sameWord(key, native),
-              ) || native
-            : native;
-        out.push(plain.toLowerCase());
+        const entry = this.spelling(topic, seen, lang);
+        if (entry) out.push(entry);
       }
     }
     const kept = [];
-    for (const word of out) {
-      if (!kept.some((other) => other === word || sameWord(other, word)))
-        kept.push(word);
+    for (const entry of out) {
+      const twin = kept.find(
+        ({ word }) => word === entry.word || sameWord(word, entry.word),
+      );
+      if (twin) twin.also = [...new Set([...twin.also, ...entry.also])];
+      else kept.push(entry);
     }
     return kept;
+  }
+
+  /**
+   * What a sentence said to a witness is about. One word goes through as it
+   * always has. A longer one comes back as the topics it could be, each under a
+   * word the player has found; `word` is the best guess spelling alone allows.
+   */
+  hear(who, text, lang) {
+    const said = String(text ?? '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .slice(0, 280);
+    if (looksLikeSeed(said, (word) => KNOWN.has(word)))
+      return { kind: 'seed', word: null, choices: [] };
+    // A room nobody answers from: the sentence rings out, and that is all.
+    if (who === 'levene' && this.progress.story.leveneFound)
+      return { kind: 'choose', word: null, choices: [] };
+    const topics = STORY.witnesses[who]?.topics || [];
+    const own = topics.flatMap((topic, i) =>
+      topic.keys.map((key) => ({ word: key.toLowerCase(), topic: i })),
+    );
+    const owner = (word) =>
+      own.find((entry) => entry.word === word)?.topic ??
+      own.find((entry) => sameWord(entry.word, word))?.topic ??
+      null;
+    const low = said.toLowerCase();
+    if (!low.includes(' ') || own.some((entry) => entry.word === low))
+      return { kind: 'word', word: low, choices: [] };
+    const found = this.vocabulary(lang).map((entry) => ({
+      ...entry,
+      topic: owner(entry.word),
+    }));
+    const word = understand(said, { who, found, own });
+    // Naming a thing is asking about it, whatever else the sentence wants.
+    if (!word && wantsSolution(said))
+      return { kind: 'solution', word: null, choices: [] };
+    const seen = actaFiled(this.progress) ? this.seen(lang) : new Set();
+    const choices = [];
+    for (const [i, topic] of topics.entries()) {
+      const entry = this.spelling(topic, seen, lang);
+      if (!entry) continue;
+      // The word offered must lead back to this topic, not to a neighbour's.
+      const lead = [entry.word, ...entry.also].find((key) => owner(key) === i);
+      if (lead) choices.push({ word: lead, about: GLOSS[who][topic.keys[0]] });
+    }
+    return { kind: 'choose', word, choices };
+  }
+
+  /** Something said that nobody answers: kept, unless it was a phrase. */
+  aside(who, said, kind) {
+    this.state.threads[who] ||= [];
+    const thread = this.state.threads[who];
+    const height = chainTip();
+    const kept = kind === 'seed' ? '…' : String(said).trim().slice(0, 280);
+    thread.push({ me: true, word: null, said: kept, height });
+    thread.push({ ref: `aside.${kind}`, lines: null, papers: [], height });
+    this.trimThread(thread);
+    this.save();
+  }
+
+  trimThread(thread) {
+    if (thread.length > THREAD_LIMIT)
+      thread.splice(0, thread.length - THREAD_LIMIT);
+  }
+
+  // ---- a finding in a sentence ----------------------------------------------
+
+  /** Draft rows out of prose. `opened` are the lines of the book looked up. */
+  finding(text, lang, { wallets, forms, opened }) {
+    const heard = this.people(lang).filter((person) => person.client);
+    return readFinding(text, {
+      wallets,
+      clients: CLIENTS.map((client) => ({
+        id: client.slug,
+        names: [
+          pick(client.name, lang),
+          ...CALLED[client.slug].split(','),
+          ...heard
+            .filter((person) => FACES[client.slug] === person.id)
+            .map((person) => person.name.split(' ').pop()),
+        ],
+      })),
+      forms: forms.map((form) => ({
+        id: form.id,
+        names: [form.label, ...DRAWN_UP[form.id].split(',')],
+      })),
+      members: opened
+        .filter((number) => STORY.book[number]?.name)
+        .map((number) => ({ number, name: STORY.book[number].name })),
+    });
+  }
+
+  // ---- the trainee ----------------------------------------------------------
+
+  trainee(notes, lang) {
+    const done = new Set(this.state.trainee.map((item) => item.note));
+    const left = notes
+      .map((text, id) => ({ id, text }))
+      .filter(
+        ({ id, text }) =>
+          !done.has(id) && forTrainee(text, (word) => KNOWN.has(word)),
+      )
+      .slice(-12);
+    const last = this.state.trainee[this.state.trainee.length - 1];
+    return {
+      name: pick(TRAINEE.name, lang),
+      intro: pick(TRAINEE.intro, lang),
+      status: left.length
+        ? null
+        : pick(notes.length && last ? TRAINEE.done : TRAINEE.empty, lang),
+      notes: left,
+      kinds: Object.entries(TRAINEE.kinds).map(([id, kind]) => ({
+        id,
+        about: kind.about,
+      })),
+      said:
+        last && notes[last.note] !== undefined
+          ? {
+              note: notes[last.note],
+              lines: pick(TRAINEE.kinds[last.kind].line, lang),
+            }
+          : null,
+    };
+  }
+
+  /** Nico reads one. Without a model, the newest note and the next idea. */
+  misread(notes, note, kind, lang) {
+    const { notes: left, kinds } = this.trainee(notes, lang);
+    if (!left.length) return this.trainee(notes, lang);
+    const chosen = left.find((entry) => entry.id === note) || left.at(-1);
+    const idea = kinds.some((entry) => entry.id === kind)
+      ? kind
+      : kinds[this.state.trainee.length % kinds.length].id;
+    this.state.trainee.push({ note: chosen.id, kind: idea });
+    this.save();
+    return this.trainee(notes, lang);
+  }
+
+  // ---- the doorman ----------------------------------------------------------
+
+  doorman(tactic, said) {
+    this.state.threads.doorman ||= [];
+    const thread = this.state.threads.doorman;
+    const height = chainTip();
+    const chip = said ? null : tactic;
+    const kept = looksLikeSeed(said || '', (word) => KNOWN.has(word))
+      ? '…'
+      : String(said || '')
+          .trim()
+          .slice(0, 280);
+    // Once the roof is open there is nothing left to say, only the key.
+    if (said || !this.state.door.open)
+      thread.push({ me: true, word: null, said: kept, chip, height });
+    for (const ref of knock(this.state.door, tactic, height)) {
+      thread.push({ ref: `door.${ref}`, lines: null, papers: [], height });
+    }
+    this.trimThread(thread);
+    this.save();
+  }
+
+  // ---- previously, and the radio --------------------------------------------
+
+  previously(entries, lang) {
+    return retell(
+      entries,
+      {
+        caseName: (id) => {
+          const entry = caseById(id);
+          return entry ? pick(entry.codename, lang) : null;
+        },
+        person: (id) => (PEOPLE[id] ? pick(PEOPLE[id].name, lang) : null),
+        errand: (id) => {
+          const errand = STORY.errands.find((entry) => entry.id === id);
+          return errand ? pick(errand.label, lang) : null;
+        },
+      },
+      lang,
+    );
+  }
+
+  radio(lang, now = new Date()) {
+    return radio(
+      {
+        height: chainTip(),
+        cm: this.water().cm,
+        closed: this.progress.data.solved.size,
+        hour: now.getHours(),
+      },
+      lang,
+    );
   }
 
   /** Which story line an answer was, so that it can be read in any language. */
@@ -21530,6 +26081,11 @@ class Play {
   }
 
   spoken(who, ref, lang) {
+    if (ref.startsWith('door.'))
+      return doorLines(ref.slice(5), lang, { cm: String(this.water().cm) });
+    if (ref === 'aside.seed') return pick(ASIDES.seed, lang);
+    if (ref === 'aside.solution')
+      return pick(ASIDES.solution[who] || ASIDES.solution.lalo, lang);
     const witness = STORY.witnesses[who];
     const [kind, i] = String(ref).split('.');
     const entry = {
@@ -21545,12 +26101,13 @@ class Play {
   }
 
   /** Remember an exchange: what the player put to them, and what came back. */
-  exchange(who, { word = null, paper = null }, outcome, lang) {
+  exchange(who, { word = null, paper = null, said = null }, outcome, lang) {
     if (!Array.isArray(outcome.lines)) return;
     this.state.threads[who] ||= [];
     const thread = this.state.threads[who];
     const height = chainTip();
-    if (word || paper) thread.push({ me: true, word, paper, height });
+    if (word || paper || said)
+      thread.push({ me: true, word, paper, said, height });
     const ref = this.locate(who, outcome.lines, lang);
     thread.push({
       ref,
@@ -21559,8 +26116,7 @@ class Play {
       word: outcome.word || null,
       height,
     });
-    if (thread.length > THREAD_LIMIT)
-      thread.splice(0, thread.length - THREAD_LIMIT);
+    this.trimThread(thread);
     this.learn(outcome.word);
     this.save();
   }
@@ -21582,7 +26138,7 @@ class Play {
     const ids = open
       ? [...witnesses, ...[...heard].filter((id) => !witnesses.includes(id))]
       : [...heard];
-    return ids
+    const callers = ids
       .filter((id) => PEOPLE[id])
       .map((id) => {
         const slug = Object.keys(FACES).find((key) => FACES[key] === id);
@@ -21599,18 +26155,47 @@ class Play {
             last?.lines?.[last.lines.length - 1] ||
             pick(PEOPLE[id].quote, lang),
           askable: open && witnesses.includes(id),
+          door: false,
           silent: id === 'levene' && Boolean(this.progress.story.leveneFound),
           unread: unread(this.state.beats, id),
           height: last?.height ?? waiting?.height ?? null,
         };
       });
+    return open ? [...callers, this.doorPerson(lang)] : callers;
+  }
+
+  doorPerson(lang) {
+    const messages = this.thread('doorman', lang);
+    const last = messages[messages.length - 1];
+    return {
+      id: 'doorman',
+      name: pick(DOOR.name, lang),
+      client: null,
+      place: pick(DOOR.place, lang),
+      preview:
+        messages.length > 1
+          ? last.lines[last.lines.length - 1]
+          : pick(DOOR.quote, lang),
+      askable: false,
+      door: true,
+      silent: false,
+      unread: 0,
+      height: last?.height ?? null,
+    };
   }
 
   thread(who, lang) {
     const said = (this.state.threads[who] || []).map((entry, i) => ({
       id: `t${i}`,
       me: Boolean(entry.me),
-      ask: entry.word && entry.me ? entry.word : null,
+      ask: entry.me
+        ? entry.said ||
+          entry.word ||
+          (entry.chip ? pick(DOOR.tactics[entry.chip]?.said, lang) : null)
+        : null,
+      // The word a sentence was taken for, shown so it can be put another way.
+      heard: entry.me && entry.said && entry.word ? entry.word : null,
+      own: Boolean(entry.me && (entry.said || entry.chip)),
       cite: entry.paper ? pick(paperById(entry.paper)?.title, lang) : null,
       lines: entry.me
         ? []
@@ -21619,7 +26204,9 @@ class Play {
           : entry.lines || [],
       papers: this.paperRefs(entry.papers, lang),
       word:
-        entry.word && !entry.me ? pick(STORY.word_labels[entry.word], lang) : null,
+        entry.word && !entry.me
+          ? pick(STORY.word_labels[entry.word], lang)
+          : null,
       height: entry.height ?? null,
     }));
     const heard = this.state.beats.feed
@@ -21628,16 +26215,29 @@ class Play {
         id: `b${beat.id}`,
         me: false,
         ask: null,
+        heard: null,
+        own: false,
         cite: null,
-        lines: [
-          ...this.beatLines(beat, lang),
-          ...this.letterLines(beat, lang),
-        ],
+        lines: [...this.beatLines(beat, lang), ...this.letterLines(beat, lang)],
         papers: this.paperRefs(beat.papers, lang),
         word: null,
         height: beat.height,
       }))
       .reverse();
+    if (who === 'doorman') {
+      said.unshift({
+        id: 'door',
+        me: false,
+        ask: null,
+        heard: null,
+        own: false,
+        cite: null,
+        lines: pick(DOOR.intro, lang),
+        papers: [],
+        word: null,
+        height: null,
+      });
+    }
     // Two histories, each in order; the chain says how they interleave.
     const out = [];
     while (said.length || heard.length) {
@@ -21653,7 +26253,9 @@ class Play {
   asked(who) {
     const thread = this.state.threads[who] || [];
     return {
-      words: thread.filter((entry) => entry.me && entry.word).map((e) => e.word),
+      words: thread
+        .filter((entry) => entry.me && entry.word)
+        .map((e) => e.word),
       papers: thread
         .filter((entry) => entry.me && entry.paper)
         .map((e) => e.paper),
@@ -21662,7 +26264,8 @@ class Play {
 
   line(who, lang) {
     const people = this.people(lang);
-    const person = people.find((entry) => entry.id === who) || people[0] || null;
+    const person =
+      people.find((entry) => entry.id === who) || people[0] || null;
     if (person && markRead(this.state.beats, person.id)) this.save();
     const asked = person ? this.asked(person.id) : { words: [], papers: [] };
     return {
@@ -21671,6 +26274,14 @@ class Play {
         entry.id === person?.id ? { ...entry, unread: 0 } : entry,
       ),
       who: person?.id ?? null,
+      tactics:
+        person?.door && !this.state.door.open
+          ? Object.entries(DOOR.tactics).map(([id, tactic]) => ({
+              id,
+              about: tactic.about,
+              label: tactic.label ? pick(tactic.label, lang) : null,
+            }))
+          : [],
       messages: person ? this.thread(person.id, lang) : [],
       words: this.words(lang).map((word) => ({
         word,
@@ -21934,6 +26545,7 @@ class Play {
         .slice(0, 6)
         .map((beat) => this.beatView(beat, lang)),
       act: currentAct(this.progress)?.id ?? null,
+      radio: this.radio(lang),
     };
   }
 
@@ -21974,7 +26586,7 @@ __define("macos/EnigmaTerminal/Bridge/bridge.js", function (__exports, __require
 // rather than as exceptions, so the host never has to unwind a JS throw.
 
 const { ChainClient, formatBtc, PROVIDERS } = __require("docs/js/chain.js");
-const { CAMPAIGN_CASES, CLIENTS, caseById, caseForMnemonic, caseload, caseState, casesForClient, clientBySlug, completeMnemonic, contractsLoaded, fingerprint, LANG_ENDONYMS, LANG_NAMES, LANGS, loadContracts, META, MnemonicError, missingRequirements, ProgressStore, pick, randomMnemonic, searchCases, searchWordlist } = __require("docs/js/core.js");
+const { CAMPAIGN_CASES, CLIENTS, caseById, caseForMnemonic, caseload, caseState, casesForClient, clientBySlug, completeMnemonic, contractsLoaded, fingerprint, LANG_ENDONYMS, LANG_NAMES, loadContracts, META, MnemonicError, missingRequirements, ProgressStore, pick, randomMnemonic, searchCases, searchWordlist } = __require("docs/js/core.js");
 const { entropyToMnemonic, indexOf, mnemonicToEntropy, wordAt } = __require("docs/js/crypto/bip39.js");
 const { fromHex, toHex } = __require("docs/js/crypto/hash.js");
 const { readHeader } = __require("docs/js/crypto/header.js");
@@ -21990,6 +26602,10 @@ const { blockReward, formatHashrate, formatSpan, hashrate, untilHalving, untilRe
 const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, isUnread, moreActaHints, notes, paperById, paperLines, papers, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
 const { unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
 const { face, Play, SLOTS } = __require("macos/EnigmaTerminal/Bridge/play.js");
+const { AWAY_MS, EMPLOYERS, FORMS, tacticOf } = __require("macos/EnigmaTerminal/Bridge/scenes.js");
+
+//: The web build speaks five; the Mac app is written and checked in three.
+const MAC_LANGS = ['en', 'es', 'it'];
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -22094,7 +26710,7 @@ function meta() {
     operator: META.operator,
     client: META.client,
     seal: META.seal,
-    langs: LANGS,
+    langs: MAC_LANGS,
     endonyms: LANG_ENDONYMS,
     names: LANG_NAMES,
   };
@@ -23562,17 +28178,86 @@ function actaHint(lang) {
   return actaHintsView(lang);
 }
 
-function actaAsk(who, word, lang) {
-  const outcome = ask(progress, who, word, { lang });
+/** What a sentence is about: see Play.hear. */
+function hear(who, text, lang) {
+  sync();
+  return play.hear(who, text, lang);
+}
+
+/** Turned away before anybody is asked: the solution, or a wallet phrase. */
+function lineAside(who, said, kind) {
+  play.aside(who, said, kind === 'seed' ? 'seed' : 'solution');
+  return true;
+}
+
+/** The doorman, told something; `tactic` is what it was taken for. */
+function doorSay(tactic, said) {
+  play.doorman(tactic, said);
+  emit('changed', { progress: true });
+  return true;
+}
+
+function actaRead(text, lang) {
+  sync();
+  const act = sheetAct(progress);
+  const opened = journal
+    .byTool('book')
+    .map((entry) => Number.parseInt(entry.title, 10))
+    .filter(Boolean);
+  const rows = play.finding(text, lang, {
+    opened,
+    wallets: act.wallets.map((id) => ({
+      id,
+      name: pick(caseById(id).codename, lang),
+    })),
+    forms: act.forms.map((entry) => ({
+      id: entry.id,
+      label: pick(entry.label, lang),
+    })),
+  });
+  return {
+    rows,
+    // What is left to choose from, for the fields a row has open.
+    employers: CLIENTS.map(({ slug }) => ({
+      id: slug,
+      about: EMPLOYERS[slug],
+    })),
+    forms: act.forms.map(({ id }) => ({ id, about: FORMS[id] || id })),
+  };
+}
+
+const trainee = (lang) => {
+  sync();
+  return play.trainee(notes(progress), lang);
+};
+
+const traineeRead = (note, kind, lang) =>
+  play.misread(notes(progress), note, kind, lang);
+
+//: Settled at launch: the first thing done today must not end the recap.
+const before = journal.all().slice();
+const wasAway = before.length > 0 && Date.now() - before[0].at >= AWAY_MS;
+
+/** What happened before a break. Fewer than three things is no story. */
+function previously(lang) {
+  const events = wasAway ? play.previously(before, lang) : [];
+  return events.length >= 3 ? events : [];
+}
+
+function actaAsk(who, word, lang, said = null) {
+  const outcome = ask(progress, who, word || '—', { lang });
   play.exchange(
     who,
-    { word: String(word || '').trim().toLowerCase() },
+    {
+      said: said || null,
+      word: word ? String(word).trim().toLowerCase() : null,
+    },
     outcome,
     lang,
   );
-  log('ask', `${who} — ${word}`, {
+  log('ask', `${who} — ${word || said}`, {
     status: outcome.status === 'answer' ? 'ok' : 'info',
-    payload: { who, word },
+    payload: word ? { who, word } : {},
   });
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
@@ -23678,7 +28363,11 @@ const sink = {
   },
 };
 
-const engine = new Engine(sink, { lang: 'en', explorer: clockExplorer });
+const engine = new Engine(sink, {
+  lang: 'en',
+  langs: MAC_LANGS,
+  explorer: clockExplorer,
+});
 let booted = false;
 
 async function termBoot(lang) {
@@ -23839,6 +28528,14 @@ const API = {
   actaBook,
   actaFile,
   actaHint,
+  hear,
+  lineAside,
+  doorHear: tacticOf,
+  doorSay,
+  actaRead,
+  trainee,
+  traineeRead,
+  previously,
   actaAsk,
   actaCite,
   actaSend,

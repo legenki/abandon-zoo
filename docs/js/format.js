@@ -21,6 +21,7 @@ export const group = (value) =>
 export const AGO = {
   en: ['just now', 'm ago', 'h ago', 'd ago'],
   ru: ['только что', ' мин назад', ' ч назад', ' дн назад'],
+  it: ['adesso', ' min fa', ' h fa', ' g fa'],
   es: ['ahora', ' min', ' h', ' d'],
   pt: ['agora', ' min', ' h', ' d'],
 };

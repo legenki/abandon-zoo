@@ -22,7 +22,7 @@ HTTP calls to public block explorers.
 
 ▶ **Play in the browser: <https://legenki.github.io/enigma-terminal/>**
 
-In Russian, English, Argentine Spanish and Brazilian Portuguese. The first two acts
+In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. The first two acts
 are written, covering wallets 1 to 6; wallets 7 and 8 still carry their older text.
 
 ---
@@ -103,6 +103,15 @@ one message (`macos/EnigmaTerminal/Bridge/`), and case folders open as words go 
 everything it plays by is the web build's own code: `tools/build_engine_bundle.mjs` links
 `docs/js` into one script that runs in JavaScriptCore, with timers, `fetch`, storage and
 the Nameforge workers answered natively.
+
+It speaks English, Argentine Spanish and Italian. Where Apple's on-device model is there,
+a witness can be asked a question in the player's own words, a finding can be written as a
+sentence, a doorman can be talked round. The model only picks from what the game offers it
+(`Sources/Core/Wits.swift`): it writes nothing that is shown, is never told what the player
+has not found, and never says whether an answer is right. Without it, or when it is slow or
+unsure, single words and forms work as they always did. `tools/measure_model.sh` counts how
+often it understands; `tools/check_scenes.mjs` checks what it is offered.
+
 Progress, the journal, the language and the daylight setting are kept under the browser's
 own keys. The sigils are the browser's too: minidenticons, ported so that an address looks
 the same in both.
@@ -187,7 +196,7 @@ a second design living inside the first.
 | Command | What it does |
 |---|---|
 | `HELP` / `ABOUT` | this list / what the program actually does |
-| `LANG RU\|EN\|ES\|PT` | narrative language |
+| `LANG RU\|EN\|ES\|PT\|IT` | narrative language |
 | `CASES` | the desk: the campaign plus taken contracts |
 | `CLIENTS` | the eight employers and their contract counts |
 | `BOARD <client>` | one employer's thirty-two contracts |
@@ -445,7 +454,7 @@ tools/build_macos_app.sh   compiles and packages the native macOS desktop applic
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     492 tests, including the Python ↔ JavaScript diff
+tests/                     524 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -455,7 +464,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 492 tests
+python -m pytest tests -v          # 524 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

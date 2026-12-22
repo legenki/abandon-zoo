@@ -12,6 +12,9 @@ struct LineView: View {
 
     private var person: LinePerson? { model?.people.first { $0.id == model?.who } }
     private var canAsk: Bool { person?.askable == true && !busy }
+    private var canSay: Bool { canAsk || (person?.door == true && !busy) }
+    /// Whether a sentence will be understood, or only a word.
+    private var ownWords: Bool { Wits.ready(app.lang) }
 
     var body: some View {
         Group {
@@ -96,12 +99,20 @@ struct LineView: View {
                 }
                 .defaultScrollAnchor(.bottom)
                 .onChange(of: model.messages.last?.id) { _, last in
-                    if let last { withAnimation { proxy.scrollTo(last, anchor: .bottom) } }
+                    guard let last else { return }
+                    withAnimation { proxy.scrollTo(last, anchor: .bottom) }
+                    // The footer can change height with the answer: settle again.
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        proxy.scrollTo(last, anchor: .bottom)
+                    }
                 }
             }
             if let person {
                 if person.askable {
-                    composer
+                    composer(app.chrome(ownWords ? "askOwn" : "wordField"))
+                } else if person.door {
+                    doorway(model.tactics)
                 } else {
                     HelpText(text: app.chrome("writesOnlyHelp")).padding(14)
                 }
@@ -123,7 +134,7 @@ struct LineView: View {
                 }
             }
             Spacer(minLength: 6)
-            Text(app.chrome(person.silent ? "noAnswer" : person.askable ? "onLine" : "writesOnly"))
+            Text(app.chrome(person.silent ? "noAnswer" : person.askable || person.door ? "onLine" : "writesOnly"))
                 .font(.caption)
                 .padding(.horizontal, 9)
                 .padding(.vertical, 3)
@@ -135,7 +146,25 @@ struct LineView: View {
 
     @ViewBuilder
     private func bubble(_ message: LineMessage) -> some View {
-        if message.me {
+        if message.me && message.own {
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(message.ask ?? "")
+                    .font(.callout.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(palette.isDark ? palette.ink : palette.paper)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(
+                        palette.isDark ? palette.waterSoft : palette.glyph,
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
+                if let heard = message.heard {
+                    Text(app.chrome("heardAs", ["w": heard])).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: 420, alignment: .trailing)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        } else if message.me {
             HStack(spacing: 7) {
                 Text(app.chrome(message.cite == nil ? "kindAsk" : "showSheet")).font(.caption).opacity(0.65)
                 Text(message.cite ?? message.ask ?? "").font(.callout.weight(.medium))
@@ -167,9 +196,41 @@ struct LineView: View {
         }
     }
 
-    private var composer: some View {
+    /// The doorman: any words where they can be understood, five ways anywhere.
+    private func doorway(_ tactics: [LineTactic]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if !tactics.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    if ownWords { Text(app.chrome("doorChips")).font(.caption).foregroundStyle(.secondary) }
+                    Flow {
+                        ForEach(tactics.filter { $0.label != nil }) { tactic in
+                            Button(tactic.label ?? "") { knock(tactic.id) }
+                                .buttonStyle(.plain)
+                                .font(.callout)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(palette.surface, in: Capsule())
+                                .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
+                        }
+                    }
+                }
+                .disabled(busy)
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+                .padding(.bottom, ownWords ? 0 : 14)
+                if ownWords { composer(app.chrome("doorField")) }
+            } else {
+                Button(app.chrome("openIt")) { knock("honesty") }
+                    .buttonStyle(PillStyle())
+                    .disabled(busy)
+                    .padding(14)
+            }
+        }
+    }
+
+    private func composer(_ hint: String) -> some View {
         HStack(spacing: 8) {
-            TextField(app.chrome("wordField"), text: $word)
+            TextField(hint, text: $word)
                 .textFieldStyle(.plain)
                 .focused($typing)
                 .onSubmit { ask(word) }
@@ -181,7 +242,7 @@ struct LineView: View {
                     .background(palette.btn, in: Circle())
             }
             .buttonStyle(.plain)
-            .disabled(!canAsk || word.trimmingCharacters(in: .whitespaces).isEmpty)
+            .disabled(!canSay || word.trimmingCharacters(in: .whitespaces).isEmpty)
             .accessibilityLabel(app.chrome("kindAsk"))
         }
         .padding(.leading, 14)
@@ -247,11 +308,25 @@ struct LineView: View {
 
     private func ask(_ text: String) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let who = model?.who, canAsk, !clean.isEmpty else { return }
+        guard let model, let who = model.who, canSay, !clean.isEmpty else { return }
         busy = true
         word = ""
         Task {
-            _ = try? await Engine.actaAsk(who, clean, app.lang)
+            if person?.door == true {
+                await Scenes.say(clean, model.tactics, app.lang)
+            } else {
+                await Scenes.ask(who, clean, app.lang)
+            }
+            await load()
+            busy = false
+        }
+    }
+
+    private func knock(_ tactic: String) {
+        guard canSay else { return }
+        busy = true
+        Task {
+            await Engine.doorSay(tactic, "")
             await load()
             busy = false
         }
