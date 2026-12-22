@@ -455,7 +455,7 @@ tools/build_macos_app.sh   compiles and packages the native macOS desktop applic
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     525 tests, including the Python ↔ JavaScript diff
+tests/                     528 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -465,7 +465,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 525 tests
+python -m pytest tests -v          # 528 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

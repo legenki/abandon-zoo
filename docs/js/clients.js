@@ -408,7 +408,7 @@ export const CLIENTS = [
         "дамп памяти рабочей станции"
       ],
       "en": [
-        "a ESCRIBANÍA CERO terminal statement",
+        "an ESCRIBANÍA CERO terminal statement",
         "an audit tape off a dot-matrix printer",
         "an unsigned internal memo",
         "a workstation memory dump"

@@ -229,17 +229,24 @@ struct CaseDetailView: View {
             HelpText(text: app.chrome("slotsHelp"))
         }
 
-        WaterStrip {
-            Image(systemName: "character.book.closed").foregroundStyle(.secondary)
-        } text: {
-            Text(app.t("wordlistTitle")).font(.callout.weight(.semibold))
-            Text(app.t("wordlistHelp")).font(.callout).foregroundStyle(.secondary)
-        } action: {
-            Button(app.chrome("openIt")) {
-                app.showRail = true
-                app.rail.recall(tab: .words, value: slot.map { words[$0] } ?? "", lang: app.lang)
+        if detail.kind == "entropy" {
+            BytesField { mnemonic in
+                spread(mnemonic, from: 0)
+                slot = nil
             }
-            .buttonStyle(PillStyle())
+        } else {
+            WaterStrip {
+                Image(systemName: "character.book.closed").foregroundStyle(.secondary)
+            } text: {
+                Text(app.t("wordlistTitle")).font(.callout.weight(.semibold))
+                Text(app.t("wordlistHelp")).font(.callout).foregroundStyle(.secondary)
+            } action: {
+                Button(app.chrome("openIt")) {
+                    app.showRail = true
+                    app.rail.recall(tab: .words, value: slot.map { words[$0] } ?? "", lang: app.lang)
+                }
+                .buttonStyle(PillStyle())
+            }
         }
         }
 
@@ -388,6 +395,74 @@ struct CaseDetailView: View {
             _ = await Engine.caseDraft(caseID, words)
             result = try? await Engine.submitCase(caseID, text, app.lang)
             working = false
+        }
+    }
+}
+
+/// Where a case made of bytes takes them: thirty-two hex characters, counted
+/// as they are typed, turned into the twelve words they stand for.
+private struct BytesField: View {
+    let fill: (String) -> Void
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var palette
+    @State private var text = ""
+    @State private var failure: String?
+    @FocusState private var typing: Bool
+
+    private static let length = 32
+
+    /// The clue writes a byte as 0x48, and people copy what they see.
+    private var hex: String {
+        text.lowercased()
+            .replacingOccurrences(of: "0x", with: "")
+            .filter { !$0.isWhitespace && $0 != "," }
+    }
+
+    private var clean: Bool { hex.allSatisfy { $0.isASCII && $0.isHexDigit } }
+    private var ready: Bool { clean && hex.count == Self.length }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: "ENTROPY").font(.callout.weight(.semibold))
+            Text(app.chrome("bytesHelp"))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                TextField("", text: $text)
+                    .modifier(FieldStyle())
+                    .font(.body.monospaced())
+                    .autocorrectionDisabled()
+                    .accessibilityLabel(app.t("entropyPrompt"))
+                    .focused($typing)
+                    .onSubmit(use)
+                Text(verbatim: "\(hex.count)/\(Self.length)")
+                    .font(.callout.monospacedDigit())
+                    .foregroundStyle(clean && hex.count <= Self.length ? palette.muted : palette.danger)
+                Button(app.chrome("bytesFill"), action: use)
+                    .buttonStyle(PillStyle())
+                    .disabled(!ready)
+            }
+            if let problem = clean ? failure : app.chrome("bytesBad") {
+                Text(problem).font(.caption).foregroundStyle(palette.danger)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.waterSoft, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+        .onChange(of: text) { failure = nil }
+        .task {
+            // The window hands the first word the focus; here it belongs to the bytes.
+            try? await Task.sleep(for: .milliseconds(60))
+            typing = true
+        }
+    }
+
+    private func use() {
+        guard ready else { return }
+        let bytes = hex
+        Task {
+            do { fill(try await Engine.fromEntropy(bytes).mnemonic) } catch { failure = error.localizedDescription }
         }
     }
 }

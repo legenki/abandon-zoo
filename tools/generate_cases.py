@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -333,6 +334,113 @@ ENTROPY_CLUES = {
     },
 }
 
+#: The first hint: the method, worked once on an example of its own.
+#:
+#: It used to be the primer again, word for word, so the first of three hints
+#: bought what was already printed above it. An example teaches the same step
+#: without touching the answer; a test holds every example clear of the case it
+#: is shown in. ``{w17}`` is the seventeenth word of the list, and so on.
+FIRST_HINT = {
+    "index_math": {
+        "ru": "Бери по одной строке. Будь там 5 × 3 + 2, вышло бы 17, а семнадцатое слово словаря — «{w17}». Остальные строки решаются так же.",
+        "en": "Take one line at a time. If it said 5 × 3 + 2, that would be 17, and word 17 in the list is '{w17}'. Every other line works the same way.",
+        "es": "Andá de a una línea. Si dijera 5 × 3 + 2, daría 17, y la palabra 17 de la lista es '{w17}'. Las demás líneas se resuelven igual.",
+        "pt": "Vá uma linha por vez. Se dissesse 5 × 3 + 2, daria 17, e a palavra 17 da lista é '{w17}'. As outras linhas se resolvem do mesmo jeito.",
+        "it": "Prendi una riga alla volta. Se dicesse 5 × 3 + 2, farebbe 17, e la parola 17 della lista è '{w17}'. Le altre righe si risolvono allo stesso modo.",
+    },
+    "mirror_index": {
+        "ru": "Будь в строке число 2000, считай так: 2049 − 2000 = 49, а сорок девятое слово словаря — «{w49}». И так каждую строку.",
+        "en": "If a line gave 2000, you would take 2049 − 2000 = 49, and word 49 in the list is '{w49}'. Do that for every line.",
+        "es": "Si una línea diera 2000, harías 2049 − 2000 = 49, y la palabra 49 de la lista es '{w49}'. Hacé lo mismo con cada línea.",
+        "pt": "Se uma linha desse 2000, você faria 2049 − 2000 = 49, e a palavra 49 da lista é '{w49}'. Faça o mesmo com cada linha.",
+        "it": "Se una riga desse 2000, faresti 2049 − 2000 = 49, e la parola 49 della lista è '{w49}'. Fai lo stesso con ogni riga.",
+    },
+    "grid_coords": {
+        "ru": "Ряд 3, колонка 5 — это (3 − 1) × 16 + 5 = 37, а тридцать седьмое слово словаря — «{w37}». И так каждую строку.",
+        "en": "Row 3, column 5 would be (3 − 1) × 16 + 5 = 37, and word 37 in the list is '{w37}'. Do that for every line.",
+        "es": "Fila 3, columna 5 sería (3 − 1) × 16 + 5 = 37, y la palabra 37 de la lista es '{w37}'. Hacé lo mismo con cada línea.",
+        "pt": "Linha 3, coluna 5 seria (3 − 1) × 16 + 5 = 37, e a palavra 37 da lista é '{w37}'. Faça o mesmo com cada linha.",
+        "it": "Riga 3, colonna 5 sarebbe (3 − 1) × 16 + 5 = 37, e la parola 37 della lista è '{w37}'. Fai lo stesso con ogni riga.",
+    },
+    "ledger_amounts": {
+        "ru": "Отбрось нули в начале. 0.00000250 BTC — это 250 сатоши, а двести пятидесятое слово словаря — «{w250}».",
+        "en": "Drop the zeros in front. 0.00000250 BTC is 250 satoshi, and word 250 in the list is '{w250}'.",
+        "es": "Sacá los ceros de adelante. 0.00000250 BTC son 250 satoshis, y la palabra 250 de la lista es '{w250}'.",
+        "pt": "Tire os zeros da frente. 0.00000250 BTC são 250 satoshis, e a palavra 250 da lista é '{w250}'.",
+        "it": "Togli gli zeri davanti. 0.00000250 BTC sono 250 satoshi, e la parola 250 della lista è '{w250}'.",
+    },
+    "unique_prefix": {
+        "ru": "Набери буквы из кавычек в поиске по словарю. Обычно остаётся одно слово. Если строка просит самую короткую ветку, слов будет несколько: бери самое короткое.",
+        "en": "Type the quoted letters into the wordlist search. Usually one word is left. Where a line asks for the shortest branch there will be several: take the shortest.",
+        "es": "Escribí las letras entre comillas en el buscador de la lista. Casi siempre queda una sola palabra. Si la línea pide la rama más corta, habrá varias: tomá la más corta.",
+        "pt": "Digite as letras entre aspas na busca da lista. Quase sempre sobra uma só palavra. Se a linha pede o ramo mais curto, haverá várias: fique com a mais curta.",
+        "it": "Scrivi le lettere tra virgolette nella ricerca della lista. Di solito resta una sola parola. Se la riga chiede il ramo più corto, ce ne saranno diverse: prendi la più corta.",
+    },
+    "neighbour": {
+        "ru": "Словарь идёт по алфавиту, и слова в нём пронумерованы. «{w20}» стоит под номером 20: следующее за ним — номер 21, «{w21}», а перед ним — номер 19, «{w19}».",
+        "en": "The list is alphabetical and numbered. '{w20}' is number 20: the one after it is number 21, '{w21}', and the one before it is number 19, '{w19}'.",
+        "es": "La lista es alfabética y está numerada. '{w20}' es la número 20: la siguiente es la 21, '{w21}', y la anterior es la 19, '{w19}'.",
+        "pt": "A lista é alfabética e numerada. '{w20}' é a número 20: a próxima é a 21, '{w21}', e a anterior é a 19, '{w19}'.",
+        "it": "La lista è alfabetica e numerata. '{w20}' è la numero 20: quella dopo è la 21, '{w21}', e quella prima è la 19, '{w19}'.",
+    },
+    "redacted": {
+        "ru": "Возьми строку после COMPLETE целиком, со знаком вопроса на месте пропуска, и отдай её подбору слова по контрольной сумме. Подойдут многие слова, но дело откроет одно, и оно будет отмечено.",
+        "en": "Take the whole line after COMPLETE, question mark included, and give it to the checksum search for a missing word. Many words will fit, but only one opens this case, and it will be marked.",
+        "es": "Tomá entera la línea que sigue a COMPLETE, con el signo de pregunta, y pasásela a la búsqueda por suma de comprobación. Van a encajar muchas palabras, pero una sola abre este caso, y va a aparecer marcada.",
+        "pt": "Pegue a linha inteira depois de COMPLETE, com o ponto de interrogação, e passe-a para a busca pela soma de verificação. Muitas palavras vão servir, mas só uma abre este caso, e ela aparecerá marcada.",
+        "it": "Prendi tutta la riga dopo COMPLETE, punto interrogativo compreso, e passala alla ricerca tramite checksum. Molte parole andranno bene, ma una sola apre questo caso, e sarà segnalata.",
+    },
+}
+
+#: Bytes have four shapes of their own, and each trips a player differently.
+FIRST_HINT_ENTROPY = {
+    "repeat": {
+        "ru": "Байт — это два hex-символа, а «0x» — просто пометка, её не пишут. Будь байт 0xcd, строка была бы cdcdcd… — шестнадцать раз, всего 32 символа.",
+        "en": "A byte is two hex characters, and '0x' is only a label: leave it out. If the byte were 0xcd, the line would be cdcdcd… sixteen times over, 32 characters in all.",
+        "es": "Un byte son dos caracteres hex, y '0x' es solo una marca: no se escribe. Si el byte fuera 0xcd, la línea sería cdcdcd… dieciséis veces, 32 caracteres en total.",
+        "pt": "Um byte são dois caracteres hex, e '0x' é só uma marca: não se escreve. Se o byte fosse 0xcd, a linha seria cdcdcd… dezesseis vezes, 32 caracteres no total.",
+        "it": "Un byte sono due caratteri esadecimali, e '0x' è solo un'etichetta: non si scrive. Se il byte fosse 0xcd, la riga sarebbe cdcdcd… sedici volte, 32 caratteri in tutto.",
+    },
+    "alternate": {
+        "ru": "Байт — это два hex-символа, а «0x» — просто пометка, её не пишут. Будь это 0xcd и 0xef, строка была бы cdefcdef… — восемь пар, всего 32 символа.",
+        "en": "A byte is two hex characters, and '0x' is only a label: leave it out. If they were 0xcd and 0xef, the line would be cdefcdef… eight pairs, 32 characters in all.",
+        "es": "Un byte son dos caracteres hex, y '0x' es solo una marca: no se escribe. Si fueran 0xcd y 0xef, la línea sería cdefcdef… ocho pares, 32 caracteres en total.",
+        "pt": "Um byte são dois caracteres hex, e '0x' é só uma marca: não se escreve. Se fossem 0xcd e 0xef, a linha seria cdefcdef… oito pares, 32 caracteres no total.",
+        "it": "Un byte sono due caratteri esadecimali, e '0x' è solo un'etichetta: non si scrive. Se fossero 0xcd e 0xef, la riga sarebbe cdefcdef… otto coppie, 32 caratteri in tutto.",
+    },
+    "ascend": {
+        "ru": "Числа здесь десятичные, а записать их надо в hex, по два символа. С шагом 3 от 10 вышло бы 10, 13, 16, 19, то есть 0a0d1013… — шестнадцать чисел, 32 символа.",
+        "en": "The numbers here are decimal, but they are written down in hex, two characters each. Stepping by 3 from 10 gives 10, 13, 16, 19, that is 0a0d1013… sixteen numbers, 32 characters.",
+        "es": "Los números están en decimal, pero se escriben en hex, dos caracteres cada uno. De a 3 desde 10 da 10, 13, 16, 19, o sea 0a0d1013… dieciséis números, 32 caracteres.",
+        "pt": "Os números estão em decimal, mas são escritos em hex, dois caracteres cada. De 3 em 3 desde 10 dá 10, 13, 16, 19, ou seja 0a0d1013… dezesseis números, 32 caracteres.",
+        "it": "I numeri qui sono decimali, ma si scrivono in esadecimale, due caratteri ciascuno. Di 3 in 3 partendo da 10 viene 10, 13, 16, 19, cioè 0a0d1013… sedici numeri, 32 caratteri.",
+    },
+    "ascii": {
+        "ru": "В ASCII каждая буква — один байт, два hex-символа: A — 41, B — 42 и так до O — 4f, дальше P — 50, Q — 51 и до Z — 5a. Запиши все восемь букв, потом ещё раз.",
+        "en": "In ASCII each letter is one byte, two hex characters: A is 41, B is 42 and so on to O, 4f; then P is 50, Q is 51, up to Z, 5a. Write all eight letters, then write them again.",
+        "es": "En ASCII cada letra es un byte, dos caracteres hex: A es 41, B es 42 y así hasta O, 4f; después P es 50, Q es 51, hasta Z, 5a. Escribí las ocho letras y después escribilas otra vez.",
+        "pt": "Em ASCII cada letra é um byte, dois caracteres hex: A é 41, B é 42 e assim até O, 4f; depois P é 50, Q é 51, até Z, 5a. Escreva as oito letras e depois escreva de novo.",
+        "it": "In ASCII ogni lettera è un byte, due caratteri esadecimali: A è 41, B è 42 e così via fino a O, 4f; poi P è 50, Q è 51, fino a Z, 5a. Scrivi tutte e otto le lettere, poi riscrivile.",
+    },
+}
+
+
+def first_hint(archetype: str, style: str | None, lang: str) -> str:
+    if style is not None:
+        return FIRST_HINT_ENTROPY[style][lang]
+    return re.sub(r"\{w(\d+)\}", lambda m: word_at(int(m.group(1))),
+                  FIRST_HINT[archetype][lang])
+
+
+def russian_years(count: int) -> str:
+    """1 год, 2 года, 5 лет, 11 лет, 21 год."""
+    if count % 100 in range(11, 15):
+        return f"{count} лет"
+    if count % 10 == 1:
+        return f"{count} год"
+    return f"{count} года" if count % 10 in (2, 3, 4) else f"{count} лет"
+
+
 def entropy_clue_lines(spec: dict, entropy: bytes) -> list[dict]:
     template = ENTROPY_CLUES[spec["style"]]
     fields = {
@@ -392,7 +500,7 @@ BRIEF = {
 
 HOOKS = {
     "ru": [
-        "Кошелёк числится за человеком, которого не могут найти уже {years} года.",
+        "Кошелёк числится за человеком, которого не могут найти уже {years}.",
         "Ключ был у подрядчика. Подрядчик закрылся, документы уехали в макулатуру, кошелёк остался.",
         "Владелец умер, наследники судятся, а фраза лежит в сейфе, который никто не может открыть.",
         "Счёт заморожен формально. Фактически его просто некому разморозить.",
@@ -402,7 +510,7 @@ HOOKS = {
         "Про этот кошелёк забыли настолько прочно, что о нём напомнил налоговый запрос.",
         "Расчёт шёл через cueva на Флориде. Cueva закрылась в ту же неделю, вместе с ключом.",
         "Фразу записали на обороте билета в Субте. Билет нашли, обратную сторону — нет.",
-        "Владелец держал ключ в депозитной ячейке на Реконкисте. Банк съехал {years} года назад.",
+        "Владелец держал ключ в депозитной ячейке на Реконкисте. Банк съехал {years} назад.",
         "Судестада залила подвал, и вместе с архивом ушёл единственный человек, знавший фразу.",
         "Арболито с Флориды взял кошелёк в залог и с тех пор не выходит на связь.",
         "Ключ уехал с грузом в Мар-дель-Плату и вернулся без хозяина.",
@@ -531,11 +639,11 @@ def make_case(client: dict, slot: int, case_id: int, deck: list) -> dict:
         mnemonic = entropy_to_mnemonic(entropy)
         clue_lines = entropy_clue_lines(spec, entropy)
         steps = [{"kind": "entropy", "hex": entropy.hex()}]
-        kind = "entropy"
+        kind, style = "entropy", spec["style"]
     else:
         mnemonic = entropy_to_mnemonic(draw_entropy(rng))
         clue_lines, steps = build_puzzle(mnemonic, archetype, rng)
-        kind = "words"
+        kind, style = "words", None
 
     validate(mnemonic)
 
@@ -583,7 +691,8 @@ def make_case(client: dict, slot: int, case_id: int, deck: list) -> dict:
                 district=client["district"][lang],
                 act=client["acts"][lang][act],
                 act_index=act_index,
-                hook=HOOKS[lang][hook_i].format(years=years),
+                hook=HOOKS[lang][hook_i].format(
+                    years=russian_years(years) if lang == "ru" else years),
             )
             for line in BRIEF[lang]
         ]
@@ -602,7 +711,7 @@ def make_case(client: dict, slot: int, case_id: int, deck: list) -> dict:
     for lang in LANGS:
         joiner = WORDS[lang]
         case.setdefault("hints", {})[lang] = [
-            DIALECT_PRIMER[archetype][lang],
+            first_hint(archetype, style, lang),
             (f"{joiner} 1-6: " + ", ".join(words[:6])) if kind == "words"
             else ENTROPY_OPENER[lang] + steps[0]["hex"][:8],
             (f"{joiner} 7-12: " + ", ".join(words[6:])) if kind == "words"

@@ -472,6 +472,7 @@ function openCase(id, lang) {
   const view = {
     ...caseRow(caseFile, lang),
     title: `${String(caseFile.id).padStart(2, '0')} · ${pick(caseFile.codename, lang)}`,
+    kind: caseFile.kind,
     locked: state === 'locked' ? missingRequirements(caseFile, progress) : null,
     brief: [],
     evidence: [],

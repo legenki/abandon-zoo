@@ -265,6 +265,39 @@ def test_hints_always_spell_out_the_answer(cases):
                 assert word in blob, f"case {case['id']} hint never names '{word}'"
 
 
+def test_the_first_hint_adds_something(cases):
+    """It used to be the primer again, so the first of three bought nothing."""
+    for case in cases:
+        for lang in LANGS:
+            assert case["hints"][lang][0] not in case["clues"][lang], \
+                f"case {case['id']} sells its own clue as a hint in {lang}"
+
+
+def test_the_first_hint_never_gives_the_answer_away(cases):
+    """Its worked example must not turn out to be a word of the case."""
+    for case in cases:
+        phrase = set(solve(case).split())
+        for lang in LANGS:
+            hint = case["hints"][lang][0]
+            assert "{" not in hint, f"case {case['id']} has a hole in its {lang} hint"
+            quoted = set(re.findall(r"['«]([a-z]+)['»]", hint))
+            assert not quoted & phrase, f"case {case['id']} hint names {quoted & phrase}"
+            for step in case["solution"]["steps"]:
+                if step["kind"] == "entropy":
+                    assert step["hex"][:4] not in hint
+
+
+def test_the_brief_counts_and_articles_are_grammatical(cases):
+    for case in cases:
+        for line in case["brief"]["ru"]:
+            for count, noun in re.findall(r"(\d+) (год|года|лет)\b", line):
+                right = "года" if count in ("2", "3", "4") else "лет"
+                assert noun == right, f"case {case['id']}: {count} {noun}"
+        for field in ("brief", "evidence", "clues", "hints", "epilogue"):
+            for line in case[field]["en"]:
+                assert not re.search(r"\b[Aa] [AEIO][A-ZÍ]+", line), line
+
+
 def test_progression_only_ever_points_backwards(cases):
     ids = {case["id"] for case in cases} | set(range(1, 9))
     for case in cases:

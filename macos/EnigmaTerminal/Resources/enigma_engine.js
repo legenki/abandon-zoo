@@ -2565,7 +2565,7 @@ const CLIENTS = [
         "дамп памяти рабочей станции"
       ],
       "en": [
-        "a ESCRIBANÍA CERO terminal statement",
+        "an ESCRIBANÍA CERO terminal statement",
         "an audit tape off a dot-matrix printer",
         "an unsigned internal memo",
         "a workstation memory dump"
@@ -29259,6 +29259,7 @@ function openCase(id, lang) {
   const view = {
     ...caseRow(caseFile, lang),
     title: `${String(caseFile.id).padStart(2, '0')} · ${pick(caseFile.codename, lang)}`,
+    kind: caseFile.kind,
     locked: state === 'locked' ? missingRequirements(caseFile, progress) : null,
     brief: [],
     evidence: [],

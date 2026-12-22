@@ -109,6 +109,18 @@ check(
   'case 1 opens with brief and clues',
 );
 
+// A case made of bytes says so, and its bytes become words the page can place.
+const ofBytes = await call('openCase', 2, 'en');
+check(
+  opened.kind === 'words' && ofBytes.kind === 'entropy',
+  'a case says whether it is made of words or of bytes',
+);
+const spelled = await call('fromEntropy', '00'.repeat(16));
+check(
+  spelled.mnemonic === TEST_VECTOR,
+  'thirty-two hex characters become the twelve words they stand for',
+);
+
 const decrypted = await call('decrypt', TEST_VECTOR, 'en');
 check(
   decrypted.wallet?.addresses.length === 3 &&
