@@ -303,8 +303,7 @@ struct GamePage: View {
 
     private func press(_ press: KeyPress, _ game: GameView) -> KeyPress.Result {
         guard !game.done, press.modifiers.isDisjoint(with: [.command, .control, .option]) else { return .ignored }
-        let letter = press.characters.lowercased()
-        let typed = letter.count == 1 && letter.allSatisfy { $0.isASCII && $0.isLetter }
+        let letter = LatinKey.letter(press)
         let erase = press.key == .delete || press.key == .deleteForward
         let headings: [KeyEquivalent: String] = [.upArrow: "up", .downArrow: "down", .leftArrow: "left", .rightArrow: "right"]
         if game.boat != nil {
@@ -313,11 +312,11 @@ struct GamePage: View {
             return .handled
         }
         if game.anagram != nil {
-            if erase { act("back") } else if typed { act("type", letter) } else { return .ignored }
+            if erase { act("back") } else if let letter { act("type", letter) } else { return .ignored }
             return .handled
         }
         if let board = game.cipher, let code = cursor {
-            if typed {
+            if let letter {
                 // A letter that is given already stands for another number.
                 guard !board.codes.contains(where: { $0.fixed && $0.letter == letter }) else { return .handled }
                 act("put", ["code": code, "letter": letter])
@@ -332,7 +331,7 @@ struct GamePage: View {
             return .handled
         }
         if let board = game.crossword, let cell = cursor {
-            return write(board, cell, typed ? letter : nil, erase, headings[press.key], tab: press.key == .tab)
+            return write(board, cell, letter, erase, headings[press.key], tab: press.key == .tab)
         }
         return .ignored
     }
