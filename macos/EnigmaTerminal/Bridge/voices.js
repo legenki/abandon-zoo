@@ -4,6 +4,8 @@
 // sign them with. Story facts stay in data/story.json: nothing here is a clue,
 // a date or a verdict, and no line may be mistaken for one.
 
+import { SMALLTALK } from './smalltalk.js';
+
 /** Who speaks for each employer. ALEPH and MESA have no face, on purpose. */
 export const FACES = {
   escribania: 'ines',
@@ -349,6 +351,10 @@ export const CITY = [
       "Qui ha piovuto. L'ultima volta la parola non esisteva ancora.",
     ),
   ],
+  // One from each in turn, so that a run of them is never one voice.
+  ...SMALLTALK.martillero.flatMap((_, i) =>
+    Object.entries(SMALLTALK).map(([slug, lines]) => [slug, lines[i]]),
+  ),
 ];
 
 const slavic = (n, one, few, many) => {

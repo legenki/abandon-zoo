@@ -26,6 +26,14 @@ export const emptyBeats = () => ({
   city: 0,
 });
 
+/** The newest of each piece of noise: a chat where a line is said once. */
+const unrepeated = (feed) =>
+  feed.filter(
+    (item, i) =>
+      item.kind !== 'city' ||
+      feed.findIndex((other) => other.key === item.key) === i,
+  );
+
 /** A hand-edited save is a fresh one, as everywhere else in the game. */
 export function readBeats(value) {
   const base = emptyBeats();
@@ -38,7 +46,7 @@ export function readBeats(value) {
     height: Number.isInteger(value.height) ? value.height : null,
     serial: Number.isInteger(value.serial) ? value.serial : 0,
     queue: list(value.queue),
-    feed: list(value.feed),
+    feed: unrepeated(list(value.feed)),
     city: Number.isInteger(value.city) ? value.city : 0,
   };
 }

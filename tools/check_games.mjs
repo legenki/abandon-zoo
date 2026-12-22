@@ -14,6 +14,7 @@ globalThis.localStorage = {
 const games = await import('../macos/EnigmaTerminal/Bridge/games.js');
 const { Arcade, CLUES, EVERY, GAMES, NOTES, OFFERS, POCKET, solveByClues } =
   await import('../macos/EnigmaTerminal/Bridge/arcade.js');
+const { readBeats } = await import('../macos/EnigmaTerminal/Bridge/beats.js');
 const { Play } = await import('../macos/EnigmaTerminal/Bridge/play.js');
 const { ProgressStore } = await import('../docs/js/core.js');
 const { validateMnemonic } = await import('../docs/js/crypto/bip39.js');
@@ -230,6 +231,21 @@ for (const kind of games.KINDS) {
   check(
     play.arcade.state.favours === POCKET,
     `no more than ${POCKET} are held`,
+  );
+
+  const chats = new Map();
+  for (const shown of play.state.beats.feed) {
+    const view = play.beatView(shown, 'en');
+    chats.set(view.who, [...(chats.get(view.who) || []), view.lines.join(' ')]);
+  }
+  check(
+    [...chats.values()].every((said) => new Set(said).size === said.length),
+    `${play.state.beats.feed.length} messages and nobody repeats themselves`,
+  );
+  const old = { kind: 'city', who: 'levene', key: 'city:6' };
+  check(
+    readBeats({ feed: [old, old, old] }).feed.length === 1,
+    'an old save forgets its repeats',
   );
 
   progress.useHint(1);

@@ -276,7 +276,13 @@ export class Play {
         const lines = CITY.map(([slug], i) => ({ slug, i })).filter(
           ({ slug }) => !dead || slug !== 'martillero',
         );
-        const { slug, i } = lines[n % lines.length];
+        // Nobody repeats what can still be read in their chat.
+        const said = new Set(beats.feed.map((beat) => beat.key));
+        const fresh = [...lines.slice(n % lines.length), ...lines].find(
+          (line) => !said.has(`city:${line.i}`),
+        );
+        if (!fresh) return null;
+        const { slug, i } = fresh;
         return { kind: 'city', who: FACES[slug], key: `city:${i}` };
       },
     });
@@ -288,7 +294,10 @@ export class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
-    if (kind === 'game') return [pick(OFFERS[beat.who], lang)];
+    if (kind === 'game') {
+      const offers = OFFERS[beat.who];
+      return [pick(offers[beat.key.split(':')[3]] || offers[0], lang)];
+    }
     if (kind === 'letter') return pick(STORY.noise[id], lang) || [];
     if (kind === 'city') return CITY[id] ? [pick(CITY[id][1], lang)] : [];
     if (kind === 'errand') {

@@ -24077,6 +24077,431 @@ function makeGame(kind, count, seed, note = '') {
   });
 });
 
+// ---- macos/EnigmaTerminal/Bridge/smalltalk.js ----
+__define("macos/EnigmaTerminal/Bridge/smalltalk.js", function (__exports, __require, __resolveUrl) {
+'use strict';
+// More noise of the city, so that nobody says the same thing twice in a chat.
+//
+// Eight lines each, in English, Russian, Spanish, Portuguese and Italian. Small
+// daily events only: never a clue, a date or a verdict. The order inside a list
+// is part of the save (a beat keeps an index), so add at the end.
+
+const L = (en, ru, es, pt, it) => ({ en, ru, es, pt, it });
+
+const SMALLTALK = {
+  sanatorio: [
+    L(
+      'We knitted you a scarf. It is long. We did not know when to stop.',
+      'Мы связали вам шарф. Он длинный. Мы не знали, когда остановиться.',
+      'Le tejimos una bufanda. Es larga. No sabíamos cuándo parar.',
+      'Tricotamos um cachecol para o senhor. É comprido. Não sabíamos quando parar.',
+      'Le abbiamo fatto una sciarpa. È lunga. Non sapevamo quando fermarci.',
+    ),
+    L(
+      'There is soup. There was also soup yesterday. We are building towards something.',
+      'Есть суп. Вчера тоже был суп. Мы к чему-то идём.',
+      'Hay sopa. Ayer también hubo sopa. Vamos hacia algo.',
+      'Tem sopa. Ontem também teve sopa. Estamos chegando a algum lugar.',
+      "C'è la zuppa. Anche ieri c'era la zuppa. Stiamo andando da qualche parte.",
+    ),
+    L(
+      'A patient asked for silence. We gave him a small one to start with.',
+      'Пациент попросил тишины. Для начала мы дали ему маленькую.',
+      'Un paciente pidió silencio. Para empezar le dimos uno chico.',
+      'Um paciente pediu silêncio. Para começar, demos um pequeno.',
+      'Un paziente ha chiesto silenzio. Per cominciare gliene abbiamo dato uno piccolo.',
+    ),
+    L(
+      'You sounded tired. You had not said anything, but we could tell.',
+      'У вас был усталый голос. Вы ничего не говорили, но мы поняли.',
+      'Se lo oía cansado. No había dicho nada, pero se notaba.',
+      'O senhor parecia cansado. Não tinha dito nada, mas dava para notar.',
+      'Aveva la voce stanca. Non aveva detto niente, ma si capiva.',
+    ),
+    L(
+      'We watered your plant. If you do not have a plant, please tell us whose it is.',
+      'Мы полили ваш цветок. Если у вас нет цветка, скажите, чей это.',
+      'Regamos su planta. Si no tiene planta, díganos de quién es.',
+      'Regamos sua planta. Se o senhor não tem planta, diga de quem é.',
+      'Abbiamo annaffiato la sua pianta. Se non ha piante, ci dica di chi è.',
+    ),
+    L(
+      'The new nurse is very gentle. Nobody has noticed her yet.',
+      'Новая сестра очень деликатна. Её пока никто не заметил.',
+      'La enfermera nueva es muy delicada. Todavía nadie la notó.',
+      'A enfermeira nova é muito delicada. Ninguém a notou ainda.',
+      "L'infermiera nuova è molto delicata. Nessuno l'ha ancora notata.",
+    ),
+    L(
+      'Take a coat. We have looked at the sky and we do not like its tone.',
+      'Возьмите пальто. Мы посмотрели на небо, нам не нравится его тон.',
+      'Lleve abrigo. Miramos el cielo y no nos gusta su tono.',
+      'Leve um casaco. Olhamos o céu e não gostamos do tom dele.',
+      'Prenda il cappotto. Abbiamo guardato il cielo e non ci piace il suo tono.',
+    ),
+    L(
+      'It is somebody’s birthday on the second floor. We are finding out whose.',
+      'На втором этаже у кого-то день рождения. Выясняем, у кого.',
+      'En el segundo piso alguien cumple años. Estamos averiguando quién.',
+      'No segundo andar alguém faz aniversário. Estamos descobrindo quem.',
+      'Al secondo piano è il compleanno di qualcuno. Stiamo scoprendo di chi.',
+    ),
+  ],
+  'mesa-entradas': [
+    L(
+      'The queue has been moved. The people in it have not been informed.',
+      'Очередь перенесена. Стоящие в ней не уведомлены.',
+      'La fila fue trasladada. Quienes la integran no fueron notificados.',
+      'A fila foi transferida. Os que nela estão não foram avisados.',
+      'La fila è stata spostata. Chi ne fa parte non è stato avvisato.',
+    ),
+    L(
+      'Form 9 is out of stock. To request it, use form 9.',
+      'Бланк 9 закончился. Чтобы его запросить, заполните бланк 9.',
+      'El formulario 9 está agotado. Para solicitarlo, use el formulario 9.',
+      'O formulário 9 está esgotado. Para solicitá-lo, use o formulário 9.',
+      'Il modulo 9 è esaurito. Per richiederlo, usare il modulo 9.',
+    ),
+    L(
+      'A pen has been provided. It is attached to the previous window.',
+      'Ручка предоставлена. Она прикреплена к предыдущему окошку.',
+      'Se dispuso una lapicera. Está atada a la ventanilla anterior.',
+      'Foi fornecida uma caneta. Está presa ao guichê anterior.',
+      'È stata fornita una penna. È legata allo sportello precedente.',
+    ),
+    L(
+      'Your complaint about the wait has been placed in the wait.',
+      'Ваша жалоба на ожидание поставлена в ожидание.',
+      'Su queja por la espera fue puesta en espera.',
+      'Sua reclamação sobre a espera foi colocada em espera.',
+      "Il suo reclamo per l'attesa è stato messo in attesa.",
+    ),
+    L(
+      'Number 41 is being served. Number 42 has been cancelled as a precaution.',
+      'Обслуживается номер 41. Номер 42 отменён из предосторожности.',
+      'Se atiende el número 41. El 42 fue anulado por precaución.',
+      'Atende-se o número 41. O 42 foi cancelado por precaução.',
+      'Si serve il numero 41. Il 42 è stato annullato per precauzione.',
+    ),
+    L(
+      'The clock in the hall is correct. The hall is under review.',
+      'Часы в зале идут верно. Зал на проверке.',
+      'El reloj de la sala es correcto. La sala está en revisión.',
+      'O relógio da sala está certo. A sala está em revisão.',
+      "L'orologio della sala è giusto. La sala è in fase di revisione.",
+    ),
+    L(
+      'Thank you for not leaning on the counter. It has been noted that you did.',
+      'Спасибо, что не облокачиваетесь на стойку. Отмечено, что вы облокотились.',
+      'Gracias por no apoyarse en el mostrador. Consta que se apoyó.',
+      'Obrigado por não se apoiar no balcão. Consta que se apoiou.',
+      'Grazie di non appoggiarsi al banco. Risulta che si è appoggiato.',
+    ),
+    L(
+      'A signature is required here, here, and in a room that is locked.',
+      'Подпись нужна здесь, здесь и в комнате, которая заперта.',
+      'Se requiere una firma acá, acá y en una sala que está cerrada.',
+      'É necessária uma assinatura aqui, aqui e numa sala que está trancada.',
+      'Serve una firma qui, qui e in una stanza chiusa a chiave.',
+    ),
+  ],
+  bajofondo: [
+    L(
+      'Pump four is singing. Bad song.',
+      'Четвёртый насос поёт. Плохая песня.',
+      'La bomba cuatro canta. Mal tema.',
+      'A bomba quatro está cantando. Música ruim.',
+      'La pompa quattro canta. Brutta canzone.',
+    ),
+    L(
+      'Found a boot. Left. If you have the right one, call.',
+      'Нашёл сапог. Левый. Если у тебя правый, звони.',
+      'Encontré una bota. Izquierda. Si tenés la derecha, llamá.',
+      'Achei uma bota. Esquerda. Se tiver a direita, ligue.',
+      'Trovato uno stivale. Sinistro. Se hai il destro, chiama.',
+    ),
+    L(
+      'A fish looked at me today. I looked first.',
+      'На меня сегодня посмотрела рыба. Я посмотрел раньше.',
+      'Hoy me miró un pez. Yo lo miré primero.',
+      'Hoje um peixe me olhou. Eu olhei primeiro.',
+      "Oggi un pesce mi ha guardato. L'ho guardato prima io.",
+    ),
+    L(
+      'Stairs are wet. The ones below are wetter.',
+      'Лестница мокрая. Ниже мокрее.',
+      'La escalera está mojada. Más abajo, peor.',
+      'A escada está molhada. Mais embaixo, pior.',
+      'Le scale sono bagnate. Più giù, peggio.',
+    ),
+    L(
+      'Somebody oiled the hatch. Not me. I respect it.',
+      'Кто-то смазал люк. Не я. Уважаю.',
+      'Alguien aceitó la escotilla. Yo no fui. Lo respeto.',
+      'Alguém lubrificou a escotilha. Não fui eu. Respeito.',
+      'Qualcuno ha oliato il portello. Non io. Lo rispetto.',
+    ),
+    L(
+      'Coffee fell in. The water improved.',
+      'Уронил кофе в воду. Воде лучше.',
+      'Se me cayó el café al agua. Mejoró el agua.',
+      'O café caiu na água. A água melhorou.',
+      "Il caffè è finito in acqua. L'acqua è migliorata.",
+    ),
+    L(
+      'New lamp. Now I can see what I was stepping on.',
+      'Новая лампа. Теперь видно, на что я наступал.',
+      'Lámpara nueva. Ahora veo lo que venía pisando.',
+      'Lâmpada nova. Agora vejo no que eu pisava.',
+      'Lampada nuova. Adesso vedo cosa calpestavo.',
+    ),
+    L(
+      'Quiet shift. I do not trust it.',
+      'Тихая смена. Не доверяю.',
+      'Turno tranquilo. No le creo.',
+      'Turno calmo. Não confio.',
+      'Turno tranquillo. Non mi fido.',
+    ),
+  ],
+  salar: [
+    L(
+      'I named a stone this morning. It has not changed its behaviour.',
+      'Утром я дала имя камню. Он ведёт себя как прежде.',
+      'Esta mañana le puse nombre a una piedra. No cambió de conducta.',
+      'Hoje de manhã dei nome a uma pedra. Ela não mudou de comportamento.',
+      'Stamattina ho dato un nome a una pietra. Non ha cambiato comportamento.',
+    ),
+    L(
+      'The wind took my hat. It is going to the right place, only early.',
+      'Ветер унёс мою шляпу. Она летит куда надо, просто рано.',
+      'El viento se llevó mi sombrero. Va al lugar correcto, solo que temprano.',
+      'O vento levou meu chapéu. Vai para o lugar certo, só que cedo.',
+      'Il vento mi ha preso il cappello. Va nel posto giusto, solo in anticipo.',
+    ),
+    L(
+      'A visitor asked when the lake would be back. I said to bring a chair.',
+      'Приезжий спросил, когда вернётся озеро. Я посоветовала взять стул.',
+      'Un visitante preguntó cuándo vuelve el lago. Le dije que trajera una silla.',
+      'Um visitante perguntou quando o lago volta. Eu disse que trouxesse uma cadeira.',
+      'Un visitatore ha chiesto quando torna il lago. Gli ho detto di portare una sedia.',
+    ),
+    L(
+      'My watch stopped. I noticed after a week. Nothing had been missed.',
+      'У меня встали часы. Заметила через неделю. Ничего не пропустила.',
+      'Se me paró el reloj. Lo noté a la semana. No me había perdido nada.',
+      'Meu relógio parou. Notei uma semana depois. Não tinha perdido nada.',
+      "Mi si è fermato l'orologio. Me ne sono accorta dopo una settimana. Non avevo perso niente.",
+    ),
+    L(
+      'It is so flat here that I saw tomorrow’s truck.',
+      'Здесь так ровно, что я увидела завтрашний грузовик.',
+      'Acá es tan llano que vi el camión de mañana.',
+      'Aqui é tão plano que vi o caminhão de amanhã.',
+      'Qui è così piatto che ho visto il camion di domani.',
+    ),
+    L(
+      'Salt on the table, salt in the bed, salt in the tea. The soup is bland.',
+      'Соль на столе, соль в постели, соль в чае. Суп несолёный.',
+      'Sal en la mesa, sal en la cama, sal en el té. La sopa, sosa.',
+      'Sal na mesa, sal na cama, sal no chá. A sopa, sem gosto.',
+      'Sale sul tavolo, sale nel letto, sale nel tè. La zuppa è sciapa.',
+    ),
+    L(
+      'I was told to be brief. For a mountain, I am.',
+      'Меня просили покороче. Для горы это коротко.',
+      'Me pidieron que fuera breve. Para una montaña, lo soy.',
+      'Pediram que eu fosse breve. Para uma montanha, sou.',
+      'Mi hanno chiesto di essere breve. Per una montagna, lo sono.',
+    ),
+    L(
+      'A flamingo stood beside me for an hour. We agreed on most things.',
+      'Час рядом со мной простоял фламинго. Мы почти во всём сошлись.',
+      'Un flamenco estuvo una hora a mi lado. Coincidimos en casi todo.',
+      'Um flamingo ficou uma hora ao meu lado. Concordamos em quase tudo.',
+      "Un fenicottero è rimasto accanto a me per un'ora. Eravamo d'accordo su quasi tutto.",
+    ),
+  ],
+  'cruz-del-sur': [
+    L(
+      '…is this thing on? Good. I will call back when I have something to say.',
+      '…оно работает? Хорошо. Перезвоню, когда будет что сказать.',
+      '…¿esto anda? Bien. Llamo cuando tenga algo que decir.',
+      '…isto está ligado? Bom. Ligo quando tiver algo a dizer.',
+      '…funziona? Bene. Richiamo quando avrò qualcosa da dire.',
+    ),
+    L(
+      '…happy new year. It left here on time.',
+      '…с Новым годом. Отсюда вышло вовремя.',
+      '…feliz año nuevo. De acá salió a tiempo.',
+      '…feliz ano novo. Daqui saiu na hora.',
+      '…buon anno. Da qui è partito in orario.',
+    ),
+    L(
+      '…I can hear somebody chewing on the line. Take your time.',
+      '…на линии кто-то жуёт. Не торопитесь.',
+      '…oigo a alguien masticar en la línea. Tómese su tiempo.',
+      '…ouço alguém mastigando na linha. Fique à vontade.',
+      '…sento qualcuno che mastica in linea. Faccia con calma.',
+    ),
+    L(
+      '…yes, with milk. Oh. That was for the kitchen.',
+      '…да, с молоком. Ой. Это было на кухню.',
+      '…sí, con leche. Ah. Eso era para la cocina.',
+      '…sim, com leite. Ah. Isso era para a cozinha.',
+      '…sì, con il latte. Ah. Era per la cucina.',
+    ),
+    L(
+      '…it is snowing here, or the screen is broken. Either way I am wearing a hat.',
+      '…здесь снег или экран сломан. В любом случае я в шапке.',
+      '…acá nieva o se rompió la pantalla. Por las dudas tengo gorro.',
+      '…aqui está nevando ou a tela quebrou. Na dúvida, estou de gorro.',
+      '…qui nevica o si è rotto lo schermo. Nel dubbio porto il cappello.',
+    ),
+    L(
+      '…you were breaking up. I filled in the gaps myself. It went well for you.',
+      '…вас было плохо слышно. Пропуски я додумал сам. У вас всё сложилось удачно.',
+      '…se cortaba. Completé los huecos yo. A usted le fue bien.',
+      '…estava cortando. Preenchi as lacunas eu mesmo. Deu tudo certo para o senhor.',
+      '…si sentiva a tratti. I vuoti li ho riempiti io. A lei è andata bene.',
+    ),
+    L(
+      '…my own voice has just come back. It sounds younger.',
+      '…ко мне только что вернулся мой голос. Он звучит моложе.',
+      '…recién me volvió mi propia voz. Suena más joven.',
+      '…minha própria voz acabou de voltar. Parece mais jovem.',
+      '…mi è appena tornata la mia voce. Sembra più giovane.',
+    ),
+    L(
+      '…sorry for the delay. There was no news, and it took a while to arrive.',
+      '…простите за задержку. Новостей не было, и они долго шли.',
+      '…perdón por la demora. No había novedades, y tardaron en llegar.',
+      '…desculpe a demora. Não havia novidades, e elas custaram a chegar.',
+      "…scusi l'attesa. Non c'erano novità, e ci hanno messo un po' ad arrivare.",
+    ),
+  ],
+  escribania: [
+    L(
+      'A gentleman signed with a flourish. I have asked him to sign without it.',
+      'Господин расписался с завитком. Я попросила его расписаться без завитка.',
+      'Un señor firmó con una rúbrica. Le pedí que firmara sin ella.',
+      'Um senhor assinou com um floreio. Pedi que assinasse sem ele.',
+      'Un signore ha firmato con uno svolazzo. Gli ho chiesto di firmare senza.',
+    ),
+    L(
+      'My stamp is dry. Until it is inked, nothing has happened today.',
+      'Печать высохла. Пока её не заправят, сегодня ничего не произошло.',
+      'El sello está seco. Hasta que lo entinten, hoy no pasó nada.',
+      'O carimbo está seco. Até ser entintado, hoje nada aconteceu.',
+      'Il timbro è asciutto. Finché non lo inchiostrano, oggi non è successo niente.',
+    ),
+    L(
+      'I was wished a good morning. I have asked for it in writing.',
+      'Мне пожелали доброго утра. Я попросила в письменном виде.',
+      'Me desearon buenos días. Los pedí por escrito.',
+      'Desejaram-me bom dia. Pedi por escrito.',
+      "Mi hanno augurato il buongiorno. L'ho chiesto per iscritto.",
+    ),
+    L(
+      'The copy is identical to the original. I prefer the copy. It arrived on time.',
+      'Копия неотличима от оригинала. Мне больше нравится копия. Она пришла вовремя.',
+      'La copia es idéntica al original. Prefiero la copia. Llegó a horario.',
+      'A cópia é idêntica ao original. Prefiro a cópia. Chegou na hora.',
+      "La copia è identica all'originale. Preferisco la copia. È arrivata in orario.",
+    ),
+    L(
+      'Two brothers came to agree. I witnessed it. It lasted four minutes.',
+      'Два брата пришли договориться. Я засвидетельствовала. Продержались четыре минуты.',
+      'Dos hermanos vinieron a ponerse de acuerdo. Di fe. Duró cuatro minutos.',
+      'Dois irmãos vieram fazer um acordo. Testemunhei. Durou quatro minutos.',
+      "Due fratelli sono venuti a mettersi d'accordo. Ho fatto da testimone. È durato quattro minuti.",
+    ),
+    L(
+      'I have been told I am strict. The remark is undated and therefore void.',
+      'Мне сказали, что я строга. Замечание без даты и потому недействительно.',
+      'Me dijeron que soy estricta. El comentario no tiene fecha y por lo tanto es nulo.',
+      'Disseram que sou rigorosa. O comentário não tem data e, portanto, é nulo.',
+      "Mi hanno detto che sono severa. L'osservazione non è datata e quindi è nulla.",
+    ),
+    L(
+      'The margin is three centimetres. It is not a suggestion, it is a margin.',
+      'Поле три сантиметра. Это не пожелание, это поле.',
+      'El margen es de tres centímetros. No es una sugerencia, es un margen.',
+      'A margem é de três centímetros. Não é uma sugestão, é uma margem.',
+      'Il margine è di tre centimetri. Non è un consiglio, è un margine.',
+    ),
+    L(
+      'I took a holiday once. The certificate is on the wall.',
+      'Однажды я была в отпуске. Справка висит на стене.',
+      'Una vez me tomé vacaciones. El certificado está en la pared.',
+      'Uma vez tirei férias. O atestado está na parede.',
+      'Una volta sono andata in vacanza. Il certificato è appeso al muro.',
+    ),
+  ],
+  martillero: [
+    L(
+      'I coughed at the wrong moment and now own a harp.',
+      'Я кашлянул не вовремя и теперь владею арфой.',
+      'Tosí en mal momento y ahora soy dueño de un arpa.',
+      'Tossi na hora errada e agora sou dono de uma harpa.',
+      "Ho tossito al momento sbagliato e adesso possiedo un'arpa.",
+    ),
+    L(
+      'The vase is a pair. We have the other half of the pair in mind.',
+      'Ваза парная. Вторую мы держим в уме.',
+      'El jarrón es un par. La otra mitad la tenemos en mente.',
+      'O vaso é um par. A outra metade temos em mente.',
+      "Il vaso è una coppia. L'altra metà l'abbiamo in mente.",
+    ),
+    L(
+      'A lady asked whether the clock works. I told her it is retired.',
+      'Дама спросила, ходят ли часы. Я ответил, что они на пенсии.',
+      'Una señora preguntó si el reloj funciona. Le dije que está jubilado.',
+      'Uma senhora perguntou se o relógio funciona. Eu disse que está aposentado.',
+      "Una signora ha chiesto se l'orologio funziona. Le ho detto che è in pensione.",
+    ),
+    L(
+      'The room was empty tonight. I sold with restraint.',
+      'Сегодня зал был пуст. Я продавал сдержанно.',
+      'Hoy la sala estuvo vacía. Vendí con mesura.',
+      'Hoje a sala estava vazia. Vendi com moderação.',
+      'Stasera la sala era vuota. Ho venduto con misura.',
+    ),
+    L(
+      'Somebody applauded a wardrobe. I bowed on its behalf.',
+      'Кто-то аплодировал шкафу. Я поклонился за него.',
+      'Alguien aplaudió un ropero. Saludé en su nombre.',
+      'Alguém aplaudiu um guarda-roupa. Agradeci em nome dele.',
+      'Qualcuno ha applaudito un armadio. Mi sono inchinato io per lui.',
+    ),
+    L(
+      'The painting is of the school of somebody. We are choosing the somebody.',
+      'Картина школы кого-то. Мы выбираем кого.',
+      'El cuadro es de la escuela de alguien. Estamos eligiendo a ese alguien.',
+      'O quadro é da escola de alguém. Estamos escolhendo o alguém.',
+      'Il quadro è della scuola di qualcuno. Stiamo scegliendo il qualcuno.',
+    ),
+    L(
+      'I have a new gavel. The old one had begun to agree with people.',
+      'У меня новый молоток. Старый начал соглашаться с людьми.',
+      'Tengo martillo nuevo. El viejo había empezado a darle la razón a la gente.',
+      'Tenho um martelo novo. O velho tinha começado a concordar com as pessoas.',
+      'Ho un martelletto nuovo. Quello vecchio cominciava a dare ragione alla gente.',
+    ),
+    L(
+      'One gentleman bid against himself and lost. He took it well.',
+      'Один господин торговался сам с собой и проиграл. Держался достойно.',
+      'Un señor pujó contra sí mismo y perdió. Lo tomó bien.',
+      'Um senhor deu lances contra si mesmo e perdeu. Levou na esportiva.',
+      "Un signore ha rilanciato contro sé stesso e ha perso. L'ha presa bene.",
+    ),
+  ],
+};
+
+  Object.defineProperties(__exports, {
+    SMALLTALK: { get: () => SMALLTALK, enumerable: true },
+  });
+});
+
 // ---- macos/EnigmaTerminal/Bridge/voices.js ----
 __define("macos/EnigmaTerminal/Bridge/voices.js", function (__exports, __require, __resolveUrl) {
 'use strict';
@@ -24085,6 +24510,8 @@ __define("macos/EnigmaTerminal/Bridge/voices.js", function (__exports, __require
 // The desk's three moves, the clients' one-line messages and the names people
 // sign them with. Story facts stay in data/story.json: nothing here is a clue,
 // a date or a verdict, and no line may be mistaken for one.
+
+const { SMALLTALK } = __require("macos/EnigmaTerminal/Bridge/smalltalk.js");
 
 /** Who speaks for each employer. ALEPH and MESA have no face, on purpose. */
 const FACES = {
@@ -24431,6 +24858,10 @@ const CITY = [
       "Qui ha piovuto. L'ultima volta la parola non esisteva ancora.",
     ),
   ],
+  // One from each in turn, so that a run of them is never one voice.
+  ...SMALLTALK.martillero.flatMap((_, i) =>
+    Object.entries(SMALLTALK).map(([slug, lines]) => [slug, lines[i]]),
+  ),
 ];
 
 const slavic = (n, one, few, many) => {
@@ -24738,36 +25169,108 @@ const GAMES = {
 
 /** What comes with a puzzle on the line. Lalo sends his own once he is met. */
 const OFFERS = {
-  ines: L(
-    'A form with numbered squares. Complete it in print. I certify the result, not the enjoyment.',
-    'Un formulario con casillas numeradas. Complételo en imprenta. Certifico el resultado, no el disfrute.',
-    'Un modulo a caselle numerate. Lo compili in stampatello. Certifico il risultato, non il divertimento.',
-  ),
-  omar: L(
-    'A whole phrase went under and only the letters came up. Find the words. Mind the diagonals, they bite.',
-    'Se hundió una frase entera y subieron solo las letras. Encontrá las palabras. Ojo con las diagonales, muerden.',
-    'Una frase intera è andata a fondo e sono risalite solo le lettere. Trova le parole. Occhio alle diagonali, mordono.',
-  ),
-  federico: L(
-    '…hello? The last word arrived in pieces. All the letters are there. The order was lost on the way.',
-    '…¿hola? La última palabra llegó en pedazos. Las letras están todas. El orden se perdió en el camino.',
-    "…pronto? L'ultima parola è arrivata a pezzi. Le lettere ci sono tutte. L'ordine si è perso per strada.",
-  ),
-  soledad: L(
-    'Someone sent me a note in numbers. Stones are clearer. Read it for me, there is no hurry.',
-    'Alguien me mandó una nota en números. Las piedras son más claras. Leémela, no hay apuro.',
-    "Qualcuno mi ha mandato un biglietto in numeri. Le pietre sono più chiare. Leggimelo, non c'è fretta.",
-  ),
-  mabel: L(
-    'The clinic boat has slipped its rope, dear, with our papers on it. Would you bring them in? Do sit down first.',
-    'Se nos soltó la lancha de la clínica, con los papeles arriba. ¿Los trae? Siéntese primero.',
-    'Si è slegata la barca della clinica, con le nostre carte sopra. Ce le riporta? Prima si sieda, però.',
-  ),
-  lalo: L(
-    'Boss, the boat has no brakes today. You steer, I grab the papers. What could go wrong.',
-    'Che, hoy la lancha no tiene frenos. Vos manejás, yo agarro los papeles. Qué puede salir mal.',
-    'Senti, oggi la barca è senza freni. Tu guidi, io prendo le carte. Cosa può andare storto.',
-  ),
+  ines: [
+    L(
+      'A form with numbered squares. Complete it in print. I certify the result, not the enjoyment.',
+      'Un formulario con casillas numeradas. Complételo en imprenta. Certifico el resultado, no el disfrute.',
+      'Un modulo a caselle numerate. Lo compili in stampatello. Certifico il risultato, non il divertimento.',
+    ),
+    L(
+      'Another form. The squares are numbered, as squares should be. Black ink.',
+      'Otro formulario. Las casillas están numeradas, como corresponde. Tinta negra.',
+      'Un altro modulo. Le caselle sono numerate, come si deve. Inchiostro nero.',
+    ),
+    L(
+      'A client left this unfinished. I do not keep unfinished things. Complete it or return it.',
+      'Un cliente dejó esto sin terminar. No guardo cosas sin terminar. Complételo o devuélvalo.',
+      "Un cliente l'ha lasciato a metà. Non conservo cose a metà. Lo completi o lo restituisca.",
+    ),
+  ],
+  omar: [
+    L(
+      'A whole phrase went under and only the letters came up. Find the words. Mind the diagonals, they bite.',
+      'Se hundió una frase entera y subieron solo las letras. Encontrá las palabras. Ojo con las diagonales, muerden.',
+      'Una frase intera è andata a fondo e sono risalite solo le lettere. Trova le parole. Occhio alle diagonali, mordono.',
+    ),
+    L(
+      'More letters in the filter. Same as before: words in there somewhere. Bring a towel.',
+      'Más letras en el filtro. Como la otra vez: hay palabras ahí adentro. Traé toalla.',
+      "Altre lettere nel filtro. Come l'altra volta: lì dentro ci sono parole. Porta un asciugamano.",
+    ),
+    L(
+      'Drained a room. Alphabet all over the floor. Sort it, I have a pump on.',
+      'Vacié un cuarto. Quedó el abecedario en el piso. Ordenalo, tengo una bomba andando.',
+      'Svuotata una stanza. Alfabeto su tutto il pavimento. Sistemalo tu, ho una pompa accesa.',
+    ),
+  ],
+  federico: [
+    L(
+      '…hello? The last word arrived in pieces. All the letters are there. The order was lost on the way.',
+      '…¿hola? La última palabra llegó en pedazos. Las letras están todas. El orden se perdió en el camino.',
+      "…pronto? L'ultima parola è arrivata a pezzi. Le lettere ci sono tutte. L'ordine si è perso per strada.",
+    ),
+    L(
+      '…it happened again. The end of the sentence came first, in a bag. Could you put it together?',
+      '…pasó de nuevo. El final de la frase llegó primero, en una bolsa. ¿Me lo arma?',
+      '…è successo di nuovo. La fine della frase è arrivata prima, in un sacchetto. Me la rimette insieme?',
+    ),
+    L(
+      '…one word is missing, and I am holding all of its letters. I have tried shaking them.',
+      '…falta una palabra y tengo todas sus letras en la mano. Ya probé sacudirlas.',
+      '…manca una parola e ho in mano tutte le sue lettere. Ho già provato a scuoterle.',
+    ),
+  ],
+  soledad: [
+    L(
+      'Someone sent me a note in numbers. Stones are clearer. Read it for me, there is no hurry.',
+      'Alguien me mandó una nota en números. Las piedras son más claras. Leémela, no hay apuro.',
+      "Qualcuno mi ha mandato un biglietto in numeri. Le pietre sono più chiare. Leggimelo, non c'è fretta.",
+    ),
+    L(
+      'Another note in numbers. Whoever writes them has time. I like that in a person.',
+      'Otra nota en números. Quien las escribe tiene tiempo. Eso me gusta en una persona.',
+      'Un altro biglietto in numeri. Chi li scrive ha tempo. In una persona mi piace.',
+    ),
+    L(
+      'This was under a stone. The stone could not read it either.',
+      'Esto estaba debajo de una piedra. La piedra tampoco supo leerlo.',
+      'Questo era sotto una pietra. Nemmeno la pietra è riuscita a leggerlo.',
+    ),
+  ],
+  mabel: [
+    L(
+      'The clinic boat has slipped its rope, dear, with our papers on it. Would you bring them in? Do sit down first.',
+      'Se nos soltó la lancha de la clínica, con los papeles arriba. ¿Los trae? Siéntese primero.',
+      'Si è slegata la barca della clinica, con le nostre carte sopra. Ce le riporta? Prima si sieda, però.',
+    ),
+    L(
+      'The boat is off again. We tied it very kindly, perhaps too kindly. Would you?',
+      'La lancha se soltó otra vez. La atamos con mucho cariño, quizás demasiado. ¿Nos ayuda?',
+      "La barca se n'è andata di nuovo. L'avevamo legata con dolcezza, forse troppa. Ci aiuta?",
+    ),
+    L(
+      'Our papers are out on the water, enjoying themselves. Please bring them in before supper.',
+      'Nuestros papeles andan por el agua, muy contentos. Tráigalos antes de la cena, por favor.',
+      "Le nostre carte sono in giro sull'acqua, contentissime. Ce le riporti prima di cena, per favore.",
+    ),
+  ],
+  lalo: [
+    L(
+      'Boss, the boat has no brakes today. You steer, I grab the papers. What could go wrong.',
+      'Che, hoy la lancha no tiene frenos. Vos manejás, yo agarro los papeles. Qué puede salir mal.',
+      'Senti, oggi la barca è senza freni. Tu guidi, io prendo le carte. Cosa può andare storto.',
+    ),
+    L(
+      'I found the brakes. They were in the other boat. We are in this one.',
+      'Encontré los frenos. Estaban en la otra lancha. Nosotros estamos en esta.',
+      "Ho trovato i freni. Erano nell'altra barca. Noi siamo in questa.",
+    ),
+    L(
+      'Same boat, same problem, new papers. I brought sandwiches. One is wet.',
+      'La misma lancha, el mismo problema, otros papeles. Traje sándwiches. Uno está mojado.',
+      'Stessa barca, stesso problema, altre carte. Ho portato i panini. Uno è bagnato.',
+    ),
+  ],
 };
 
 /** Ordinary sentences to hide. None says anything about the case. */
@@ -24859,6 +25362,7 @@ function readGame(value) {
     count: game.count,
     seed: game.seed,
     who: PEOPLE[game.who] ? game.who : SENDERS[game.kind],
+    said: OFFERS[game.who]?.[game.said] ? game.said : 0,
     lang: ['en', 'es', 'it'].includes(game.lang) ? game.lang : null,
     input: object(game.input),
     hints: whole(game.hints),
@@ -24982,11 +25486,14 @@ class Arcade {
     const count = COUNTS[Math.floor(this.state.turn / KINDS.length) % 3];
     const who = kind === 'boat' && met ? 'lalo' : SENDERS[kind];
     const seed = token();
+    // Each asks in new words, until they have used all of theirs.
+    const said =
+      Math.floor(this.state.turn / KINDS.length) % OFFERS[who].length;
     this.state.turn += 1;
     this.state.sent = height;
-    this.state.games.offer = this.fresh(kind, count, seed, who);
+    this.state.games.offer = { ...this.fresh(kind, count, seed, who), said };
     this.save();
-    return { kind: 'client', who, key: `game:${kind}:${seed}` };
+    return { kind: 'client', who, key: `game:${kind}:${seed}:${said}` };
   }
 
   /** Where the puzzle a message brought stands now. */
@@ -25069,7 +25576,7 @@ class Arcade {
       name: pick(GAMES[game.kind].name, lang),
       who: slot === 'offer' || game.kind === 'cipher' ? game.who : null,
       person: pick(PEOPLE[game.who].name, lang),
-      line: slot === 'offer' ? pick(OFFERS[game.who], lang) : null,
+      line: slot === 'offer' ? pick(OFFERS[game.who][game.said ?? 0], lang) : null,
       started: Object.keys(game.input).length > 0,
       done: game.done,
     });
@@ -25442,6 +25949,14 @@ const emptyBeats = () => ({
   city: 0,
 });
 
+/** The newest of each piece of noise: a chat where a line is said once. */
+const unrepeated = (feed) =>
+  feed.filter(
+    (item, i) =>
+      item.kind !== 'city' ||
+      feed.findIndex((other) => other.key === item.key) === i,
+  );
+
 /** A hand-edited save is a fresh one, as everywhere else in the game. */
 function readBeats(value) {
   const base = emptyBeats();
@@ -25454,7 +25969,7 @@ function readBeats(value) {
     height: Number.isInteger(value.height) ? value.height : null,
     serial: Number.isInteger(value.serial) ? value.serial : 0,
     queue: list(value.queue),
-    feed: list(value.feed),
+    feed: unrepeated(list(value.feed)),
     city: Number.isInteger(value.city) ? value.city : 0,
   };
 }
@@ -27371,7 +27886,13 @@ class Play {
         const lines = CITY.map(([slug], i) => ({ slug, i })).filter(
           ({ slug }) => !dead || slug !== 'martillero',
         );
-        const { slug, i } = lines[n % lines.length];
+        // Nobody repeats what can still be read in their chat.
+        const said = new Set(beats.feed.map((beat) => beat.key));
+        const fresh = [...lines.slice(n % lines.length), ...lines].find(
+          (line) => !said.has(`city:${line.i}`),
+        );
+        if (!fresh) return null;
+        const { slug, i } = fresh;
         return { kind: 'city', who: FACES[slug], key: `city:${i}` };
       },
     });
@@ -27383,7 +27904,10 @@ class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
-    if (kind === 'game') return [pick(OFFERS[beat.who], lang)];
+    if (kind === 'game') {
+      const offers = OFFERS[beat.who];
+      return [pick(offers[beat.key.split(':')[3]] || offers[0], lang)];
+    }
     if (kind === 'letter') return pick(STORY.noise[id], lang) || [];
     if (kind === 'city') return CITY[id] ? [pick(CITY[id][1], lang)] : [];
     if (kind === 'errand') {

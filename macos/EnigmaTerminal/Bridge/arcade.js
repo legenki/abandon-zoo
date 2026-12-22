@@ -99,36 +99,108 @@ export const GAMES = {
 
 /** What comes with a puzzle on the line. Lalo sends his own once he is met. */
 export const OFFERS = {
-  ines: L(
-    'A form with numbered squares. Complete it in print. I certify the result, not the enjoyment.',
-    'Un formulario con casillas numeradas. Complételo en imprenta. Certifico el resultado, no el disfrute.',
-    'Un modulo a caselle numerate. Lo compili in stampatello. Certifico il risultato, non il divertimento.',
-  ),
-  omar: L(
-    'A whole phrase went under and only the letters came up. Find the words. Mind the diagonals, they bite.',
-    'Se hundió una frase entera y subieron solo las letras. Encontrá las palabras. Ojo con las diagonales, muerden.',
-    'Una frase intera è andata a fondo e sono risalite solo le lettere. Trova le parole. Occhio alle diagonali, mordono.',
-  ),
-  federico: L(
-    '…hello? The last word arrived in pieces. All the letters are there. The order was lost on the way.',
-    '…¿hola? La última palabra llegó en pedazos. Las letras están todas. El orden se perdió en el camino.',
-    "…pronto? L'ultima parola è arrivata a pezzi. Le lettere ci sono tutte. L'ordine si è perso per strada.",
-  ),
-  soledad: L(
-    'Someone sent me a note in numbers. Stones are clearer. Read it for me, there is no hurry.',
-    'Alguien me mandó una nota en números. Las piedras son más claras. Leémela, no hay apuro.',
-    "Qualcuno mi ha mandato un biglietto in numeri. Le pietre sono più chiare. Leggimelo, non c'è fretta.",
-  ),
-  mabel: L(
-    'The clinic boat has slipped its rope, dear, with our papers on it. Would you bring them in? Do sit down first.',
-    'Se nos soltó la lancha de la clínica, con los papeles arriba. ¿Los trae? Siéntese primero.',
-    'Si è slegata la barca della clinica, con le nostre carte sopra. Ce le riporta? Prima si sieda, però.',
-  ),
-  lalo: L(
-    'Boss, the boat has no brakes today. You steer, I grab the papers. What could go wrong.',
-    'Che, hoy la lancha no tiene frenos. Vos manejás, yo agarro los papeles. Qué puede salir mal.',
-    'Senti, oggi la barca è senza freni. Tu guidi, io prendo le carte. Cosa può andare storto.',
-  ),
+  ines: [
+    L(
+      'A form with numbered squares. Complete it in print. I certify the result, not the enjoyment.',
+      'Un formulario con casillas numeradas. Complételo en imprenta. Certifico el resultado, no el disfrute.',
+      'Un modulo a caselle numerate. Lo compili in stampatello. Certifico il risultato, non il divertimento.',
+    ),
+    L(
+      'Another form. The squares are numbered, as squares should be. Black ink.',
+      'Otro formulario. Las casillas están numeradas, como corresponde. Tinta negra.',
+      'Un altro modulo. Le caselle sono numerate, come si deve. Inchiostro nero.',
+    ),
+    L(
+      'A client left this unfinished. I do not keep unfinished things. Complete it or return it.',
+      'Un cliente dejó esto sin terminar. No guardo cosas sin terminar. Complételo o devuélvalo.',
+      "Un cliente l'ha lasciato a metà. Non conservo cose a metà. Lo completi o lo restituisca.",
+    ),
+  ],
+  omar: [
+    L(
+      'A whole phrase went under and only the letters came up. Find the words. Mind the diagonals, they bite.',
+      'Se hundió una frase entera y subieron solo las letras. Encontrá las palabras. Ojo con las diagonales, muerden.',
+      'Una frase intera è andata a fondo e sono risalite solo le lettere. Trova le parole. Occhio alle diagonali, mordono.',
+    ),
+    L(
+      'More letters in the filter. Same as before: words in there somewhere. Bring a towel.',
+      'Más letras en el filtro. Como la otra vez: hay palabras ahí adentro. Traé toalla.',
+      "Altre lettere nel filtro. Come l'altra volta: lì dentro ci sono parole. Porta un asciugamano.",
+    ),
+    L(
+      'Drained a room. Alphabet all over the floor. Sort it, I have a pump on.',
+      'Vacié un cuarto. Quedó el abecedario en el piso. Ordenalo, tengo una bomba andando.',
+      'Svuotata una stanza. Alfabeto su tutto il pavimento. Sistemalo tu, ho una pompa accesa.',
+    ),
+  ],
+  federico: [
+    L(
+      '…hello? The last word arrived in pieces. All the letters are there. The order was lost on the way.',
+      '…¿hola? La última palabra llegó en pedazos. Las letras están todas. El orden se perdió en el camino.',
+      "…pronto? L'ultima parola è arrivata a pezzi. Le lettere ci sono tutte. L'ordine si è perso per strada.",
+    ),
+    L(
+      '…it happened again. The end of the sentence came first, in a bag. Could you put it together?',
+      '…pasó de nuevo. El final de la frase llegó primero, en una bolsa. ¿Me lo arma?',
+      '…è successo di nuovo. La fine della frase è arrivata prima, in un sacchetto. Me la rimette insieme?',
+    ),
+    L(
+      '…one word is missing, and I am holding all of its letters. I have tried shaking them.',
+      '…falta una palabra y tengo todas sus letras en la mano. Ya probé sacudirlas.',
+      '…manca una parola e ho in mano tutte le sue lettere. Ho già provato a scuoterle.',
+    ),
+  ],
+  soledad: [
+    L(
+      'Someone sent me a note in numbers. Stones are clearer. Read it for me, there is no hurry.',
+      'Alguien me mandó una nota en números. Las piedras son más claras. Leémela, no hay apuro.',
+      "Qualcuno mi ha mandato un biglietto in numeri. Le pietre sono più chiare. Leggimelo, non c'è fretta.",
+    ),
+    L(
+      'Another note in numbers. Whoever writes them has time. I like that in a person.',
+      'Otra nota en números. Quien las escribe tiene tiempo. Eso me gusta en una persona.',
+      'Un altro biglietto in numeri. Chi li scrive ha tempo. In una persona mi piace.',
+    ),
+    L(
+      'This was under a stone. The stone could not read it either.',
+      'Esto estaba debajo de una piedra. La piedra tampoco supo leerlo.',
+      'Questo era sotto una pietra. Nemmeno la pietra è riuscita a leggerlo.',
+    ),
+  ],
+  mabel: [
+    L(
+      'The clinic boat has slipped its rope, dear, with our papers on it. Would you bring them in? Do sit down first.',
+      'Se nos soltó la lancha de la clínica, con los papeles arriba. ¿Los trae? Siéntese primero.',
+      'Si è slegata la barca della clinica, con le nostre carte sopra. Ce le riporta? Prima si sieda, però.',
+    ),
+    L(
+      'The boat is off again. We tied it very kindly, perhaps too kindly. Would you?',
+      'La lancha se soltó otra vez. La atamos con mucho cariño, quizás demasiado. ¿Nos ayuda?',
+      "La barca se n'è andata di nuovo. L'avevamo legata con dolcezza, forse troppa. Ci aiuta?",
+    ),
+    L(
+      'Our papers are out on the water, enjoying themselves. Please bring them in before supper.',
+      'Nuestros papeles andan por el agua, muy contentos. Tráigalos antes de la cena, por favor.',
+      "Le nostre carte sono in giro sull'acqua, contentissime. Ce le riporti prima di cena, per favore.",
+    ),
+  ],
+  lalo: [
+    L(
+      'Boss, the boat has no brakes today. You steer, I grab the papers. What could go wrong.',
+      'Che, hoy la lancha no tiene frenos. Vos manejás, yo agarro los papeles. Qué puede salir mal.',
+      'Senti, oggi la barca è senza freni. Tu guidi, io prendo le carte. Cosa può andare storto.',
+    ),
+    L(
+      'I found the brakes. They were in the other boat. We are in this one.',
+      'Encontré los frenos. Estaban en la otra lancha. Nosotros estamos en esta.',
+      "Ho trovato i freni. Erano nell'altra barca. Noi siamo in questa.",
+    ),
+    L(
+      'Same boat, same problem, new papers. I brought sandwiches. One is wet.',
+      'La misma lancha, el mismo problema, otros papeles. Traje sándwiches. Uno está mojado.',
+      'Stessa barca, stesso problema, altre carte. Ho portato i panini. Uno è bagnato.',
+    ),
+  ],
 };
 
 /** Ordinary sentences to hide. None says anything about the case. */
@@ -220,6 +292,7 @@ function readGame(value) {
     count: game.count,
     seed: game.seed,
     who: PEOPLE[game.who] ? game.who : SENDERS[game.kind],
+    said: OFFERS[game.who]?.[game.said] ? game.said : 0,
     lang: ['en', 'es', 'it'].includes(game.lang) ? game.lang : null,
     input: object(game.input),
     hints: whole(game.hints),
@@ -343,11 +416,14 @@ export class Arcade {
     const count = COUNTS[Math.floor(this.state.turn / KINDS.length) % 3];
     const who = kind === 'boat' && met ? 'lalo' : SENDERS[kind];
     const seed = token();
+    // Each asks in new words, until they have used all of theirs.
+    const said =
+      Math.floor(this.state.turn / KINDS.length) % OFFERS[who].length;
     this.state.turn += 1;
     this.state.sent = height;
-    this.state.games.offer = this.fresh(kind, count, seed, who);
+    this.state.games.offer = { ...this.fresh(kind, count, seed, who), said };
     this.save();
-    return { kind: 'client', who, key: `game:${kind}:${seed}` };
+    return { kind: 'client', who, key: `game:${kind}:${seed}:${said}` };
   }
 
   /** Where the puzzle a message brought stands now. */
@@ -430,7 +506,7 @@ export class Arcade {
       name: pick(GAMES[game.kind].name, lang),
       who: slot === 'offer' || game.kind === 'cipher' ? game.who : null,
       person: pick(PEOPLE[game.who].name, lang),
-      line: slot === 'offer' ? pick(OFFERS[game.who], lang) : null,
+      line: slot === 'offer' ? pick(OFFERS[game.who][game.said ?? 0], lang) : null,
       started: Object.keys(game.input).length > 0,
       done: game.done,
     });
