@@ -2,7 +2,7 @@
 
 export const CAMPAIGN = {
   "meta": {
-    "title": "ENIGMA TERMINAL",
+    "title": "ABANDON ZOO",
     "subtitle": {
       "ru": "СИМУЛЯТОР ЦИФРОВОГО ДЕТЕКТИВА // REAL NET BUILD",
       "en": "DIGITAL DETECTIVE SIMULATOR // REAL NET BUILD",

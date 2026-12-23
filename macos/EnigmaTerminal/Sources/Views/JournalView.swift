@@ -184,7 +184,7 @@ struct JournalView: View {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
             let panel = NSSavePanel()
-            panel.nameFieldStringValue = "enigma-terminal-journal.txt"
+            panel.nameFieldStringValue = "abandon-zoo-journal.txt"
             panel.allowedContentTypes = [.plainText]
             if panel.runModal() == .OK, let url = panel.url {
                 try? text.write(to: url, atomically: true, encoding: .utf8)

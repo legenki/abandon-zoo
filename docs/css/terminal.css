@@ -292,8 +292,12 @@ html, body {
 }
 
 @media (max-width: 640px) {
-  .bar__sub { display: none; }
   .seg__btn { padding: 4px 7px; }
+}
+
+/* On a phone the name goes on two lines. Half of it is another name. */
+@media (max-width: 480px) {
+  .bar__mark { flex-direction: column; gap: 1px; font-size: 9px; line-height: 1.1; letter-spacing: 0.1em; }
 }
 
 #stage { position: relative; min-height: 0; }

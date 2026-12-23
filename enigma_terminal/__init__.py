@@ -1,4 +1,4 @@
-"""ENIGMA TERMINAL — a cyberpunk detective quest over the real Bitcoin network."""
+"""ABANDON ZOO — a cyberpunk detective quest over the real Bitcoin network."""
 
 import importlib.metadata
 

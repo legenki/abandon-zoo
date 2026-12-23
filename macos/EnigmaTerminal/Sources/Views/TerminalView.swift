@@ -8,7 +8,7 @@ struct TermLine: Identifiable {
 /// The terminal's scrollback and input, kept across page switches.
 @MainActor
 final class TerminalModel: ObservableObject {
-    static let prompt = "nullsec@enigma:~$ "
+    static let prompt = "nullsec@zoo:~$ "
 
     @Published private(set) var lines: [TermLine] = []
     @Published var input = ""

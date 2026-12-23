@@ -10,7 +10,7 @@ struct AboutView: View {
         } content: {
             HeroPanel(art: "folder", folder: .almost) {
                 Text(app.meta.map { "v\($0.version) · macOS" } ?? "").font(.caption).foregroundStyle(.secondary)
-                Text("Enigma Terminal").font(.system(size: 28, weight: .medium, design: .serif))
+                Text("Abandon Zoo").font(.system(size: 28, weight: .medium, design: .serif))
                 HelpText(text: app.chrome("native"))
                 HStack(spacing: 8) {
                     Link(app.chrome("source"), destination: URL(string: "https://github.com/legenki/enigma-terminal")!)

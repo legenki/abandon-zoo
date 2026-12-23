@@ -7,7 +7,7 @@ struct EnigmaTerminalApp: App {
     var body: some Scene {
         // One window: the desk is one desk, and two windows over the same
         // save would only argue with each other.
-        Window("Enigma Terminal", id: "main") {
+        Window("Abandon Zoo", id: "main") {
             ContentView()
                 .environmentObject(app)
         }

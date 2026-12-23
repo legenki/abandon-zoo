@@ -13,6 +13,14 @@ Cutting a release is: bump those three, write the entry below, then push a tag
 refuses a tag that does not match the declared version and takes the published
 notes from the entry, so the tag, the code and these notes cannot drift apart.
 
+## Unreleased
+
+- The game is called ABANDON ZOO, after the first and last words on the BIP-39
+  list. Saves carry over: the storage keys and the Mac bundle id are unchanged.
+  The Mac app now builds to `dist/Abandon Zoo.app`.
+- A new icon on the Mac and in the browser tab: the two Os of ZOO as eyes, half
+  under water.
+
 ## 3.1.0
 
 The game becomes an investigation. A riddle used to be the whole job: type the

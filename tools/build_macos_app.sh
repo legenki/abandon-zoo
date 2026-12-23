@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build script for Enigma Terminal Native SwiftUI macOS App
+# Build script for Abandon Zoo Native SwiftUI macOS App
 # Target: macOS 26.0 and above
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-APP_NAME="Enigma Terminal"
+APP_NAME="Abandon Zoo"
 BUNDLE_NAME="${APP_NAME}.app"
 DIST_DIR="${ROOT_DIR}/dist"
 APP_DIR="${DIST_DIR}/${BUNDLE_NAME}"

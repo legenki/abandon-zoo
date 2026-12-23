@@ -2,12 +2,12 @@
 // and occasional horizontal tear slices. Plain 2D canvas, deliberately cheap —
 // it is on screen the whole time the game is open.
 
-const TITLE = 'ENIGMA TERMINAL';
+const TITLE = 'ABANDON ZOO';
 const SUBTITLE = 'REAL NET BUILD';
 //: What is left of the wordmark once the banner is 18px instead of 72. The
-//: whole title cannot be read at that size, so the mark carries the initials
-//: of the game's name and the split does the rest.
-const MARK = 'ET';
+//: whole title cannot be read at that size, so the mark carries the two Os of
+//: ZOO, the pair of eyes on the icon, and the split does the rest.
+const MARK = 'OO';
 
 //: The CSS honours prefers-reduced-motion for its transitions; this banner
 //: redraws every frame for as long as the game is open, so it has to honour it
