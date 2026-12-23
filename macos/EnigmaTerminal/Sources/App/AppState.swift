@@ -360,6 +360,14 @@ final class AppState: ObservableObject {
         }
     }
 
+    /// Take a case out onto the map.
+    func walk(_ id: Int) {
+        Task {
+            await city.walk(id, lang)
+            open(.city)
+        }
+    }
+
     /// A puzzle, by where it is kept; `new` deals another of that many words.
     func openGame(_ slot: String, new count: Int? = nil) {
         Task {

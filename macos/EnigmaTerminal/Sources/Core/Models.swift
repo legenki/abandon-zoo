@@ -116,12 +116,84 @@ struct CityState: Codable, Equatable {
         let solved: Int
         let total: Int
         let onLine: Bool
+        /// Nobody picks up here any more.
+        let silent: Bool
         let courier: Ahead.Courier?
         let sinking: Ahead.Sinking?
     }
 
+    /// Somewhere past the eight districts, while the courier is there.
+    struct Outside: Codable, Equatable {
+        let name: String
+        let courier: Ahead.Courier
+    }
+
+    /// A case that can be walked on the map, and the client it is for.
+    struct Offer: Codable, Equatable, Identifiable {
+        let id: Int
+        let codename: String
+        let client: String
+    }
+
+    /// The case being walked.
+    let trail: Int?
+    let offers: [Offer]
+    let outside: Outside?
     let windows: [Window]
     let districts: [District]
+}
+
+/// A phrase as twelve stops across the city.
+struct Trail: Codable, Equatable {
+    struct Stop: Codable, Equatable {
+        /// What the clue gives away: always the district, perhaps no more.
+        let district: Int
+        let street: Int?
+        let house: Int?
+        let text: String
+        let last: Bool
+        /// The window the player settled on.
+        var place: Int?
+        let crossed: [Int]
+        /// Streets Lalo has asked, by their place among the 128.
+        let asked: [Int]
+        let wrong: [Int]
+    }
+
+    struct Scout: Codable, Equatable {
+        /// Out for this trail, not for another one.
+        let here: Bool
+        let stop: Int
+        let street: Int
+        let inBlocks: String
+    }
+
+    let id: Int
+    let codename: String
+    let state: String
+    /// Eleven words stand, and the last street can be tried.
+    let ready: Bool
+    var stops: [Stop]
+    /// Windows that have been knocked on, with their words.
+    let doors: [CityState.Window]
+    let dark: [Int]
+    let free: Bool
+    let scout: Scout?
+    let hurry: Bool
+}
+
+struct Knock: Codable {
+    /// What came of it: word, set, early, dark, wrong or lit.
+    let answer: String
+    let word: String
+    let place: Int
+    let result: SubmitResult?
+    let trail: Trail
+}
+
+struct StreetAsked: Codable {
+    let line: String
+    let trail: Trail
 }
 
 /// How far the water has come up in the basements.
@@ -378,6 +450,8 @@ struct CaseDetail: Codable {
     let hints: Hints
     let folder: FolderState
     let draft: [String]
+    /// Walked on the map: its clues are stops, and trail() has them.
+    let trail: Bool
 }
 
 // MARK: - Wallets
@@ -407,6 +481,8 @@ struct SubmitResult: Codable {
     let notices: [Notice]
     let wallet: Wallet?
     let state: String
+    /// Windows this very case lit, in the order of its phrase.
+    let lit: [Int]
 }
 
 struct DecryptResult: Codable {

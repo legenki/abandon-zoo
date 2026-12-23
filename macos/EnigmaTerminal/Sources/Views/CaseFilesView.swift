@@ -116,6 +116,9 @@ struct CaseDetailView: View {
     @Environment(\.palette) private var palette
     @State private var detail: CaseDetail?
     @State private var hints: Hints?
+    /// The stops of a case that is walked on the map, and the map to name them by.
+    @State private var trail: Trail?
+    @State private var map: CityMap?
     @State private var words = Array(repeating: "", count: 12)
     @State private var known: [Bool] = []
     @State private var shown = false
@@ -201,7 +204,10 @@ struct CaseDetailView: View {
 
         // The verdict comes first: it is what the button was pressed for.
         if working { WorkingLine(text: app.t("deriving")) }
-        if let result { NoticeStack(notices: result.notices) }
+        if let result {
+            if !result.lit.isEmpty { LightsPanel(places: result.lit) }
+            NoticeStack(notices: result.notices)
+        }
 
         VStack(alignment: .leading, spacing: 8) { StoryLines(lines: detail.brief) }
             .padding(18)
@@ -223,11 +229,29 @@ struct CaseDetailView: View {
             }
         }
 
+        if detail.trail && state != "solved" {
+            WaterStrip {
+                Image(systemName: "map").foregroundStyle(.secondary)
+            } text: {
+                Text(app.chrome("trailTitle")).font(.callout.weight(.semibold))
+                Text(app.chrome("trailHelp")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } action: {
+                Button(app.chrome("trailOpen")) {
+                    Task {
+                        // What was typed here a moment ago goes along.
+                        _ = await Engine.caseDraft(caseID, words)
+                        app.walk(caseID)
+                    }
+                }
+                .buttonStyle(PillStyle(prominent: true))
+            }
+        }
+
         if !finished {
         VStack(alignment: .leading, spacing: 10) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 4), spacing: 10) {
                 ForEach(words.indices, id: \.self) { index in
-                    slotCard(index, clue: clues?.clues[index])
+                    slotCard(index, clue: clues?.clues[index] ?? step(index))
                 }
             }
             ForEach(clues?.notes ?? [], id: \.self) { HelpText(text: $0) }
@@ -296,6 +320,13 @@ struct CaseDetailView: View {
             }
         }
         return clues.count == 12 ? (clues, notes) : nil
+    }
+
+    /// The same, for a stop on the map.
+    private func step(_ index: Int) -> Clue? {
+        guard let map, let trail, trail.stops.indices.contains(index) else { return nil }
+        let stop = trail.stops[index]
+        return Clue(shape: "", text: "\(stop.address(map, app))\n\(stop.text)")
     }
 
     private func slotCard(_ index: Int, clue: Clue?) -> some View {
@@ -379,6 +410,10 @@ struct CaseDetailView: View {
             detail = next
             hints = next.hints
             failure = nil
+            if next.trail {
+                map = await CityMap.shared.value
+                trail = try? await Engine.trail(caseID, app.lang)
+            }
         } catch {
             failure = error.localizedDescription
         }

@@ -115,6 +115,7 @@ import { unread } from './beats.js';
 import { topicOf } from './chat.js';
 import { face, Play, SLOTS } from './play.js';
 import { AWAY_MS, EMPLOYERS, FORMS, tacticOf } from './scenes.js';
+import { TRAILS } from './trails.js';
 
 //: The web build speaks five; the Mac app is written and checked in three.
 const MAC_LANGS = ['en', 'es', 'it'];
@@ -390,6 +391,7 @@ function caseList(lang) {
 
 function dropCase(id) {
   progress.drop(Number(id));
+  play.trails.forget(id);
   emit('changed', { progress: true });
   return true;
 }
@@ -456,8 +458,15 @@ function clientBoard(slug, lang) {
   };
 }
 
-function hintView(caseFile, lang) {
+/** A case walked on the map has no rows to count: its first hint is its own. */
+function hintsOf(caseFile, lang) {
   const hints = pick(caseFile.hints, lang) || [];
+  const trail = TRAILS[caseFile.id];
+  return trail ? [pick(trail.hint, lang), ...hints.slice(1)] : hints;
+}
+
+function hintView(caseFile, lang) {
+  const hints = hintsOf(caseFile, lang);
   const shown = progress.hintsUsed(caseFile.id);
   return {
     shown: hints
@@ -492,13 +501,16 @@ function openCase(id, lang) {
     clues: [],
     hints: { shown: [], total: 0, more: false },
     draft: play.draft(caseFile.id),
+    trail: play.trails.has(caseFile.id),
   };
   if (state === 'locked') return view;
+  const walked = TRAILS[caseFile.id];
   return {
     ...view,
     brief: pick(caseFile.brief, lang) || [],
-    evidence: pick(caseFile.evidence, lang) || [],
-    clues: pick(caseFile.clues, lang) || [],
+    evidence: pick((walked || caseFile).evidence, lang) || [],
+    // The stops stand on the map, and trail() gives them to the case page.
+    clues: walked ? [] : pick(caseFile.clues, lang) || [],
     hints: hintView(caseFile, lang),
   };
 }
@@ -506,7 +518,7 @@ function openCase(id, lang) {
 function useHint(id, lang) {
   sync();
   const caseFile = caseById(id);
-  const hints = pick(caseFile.hints, lang) || [];
+  const hints = hintsOf(caseFile, lang);
   const used = progress.useHint(caseFile.id);
   log(
     'hint',
@@ -528,8 +540,11 @@ function submitCase(id, phrase, lang) {
     app.wallet = wallet;
     const owner = caseForMnemonic(wallet.mnemonic);
     const out = [note('ok', t('checksumOk', lang), wallet.primary.address)];
+    let lit = [];
     if (owner && owner.id === caseFile.id) {
+      const before = new Set(play.state.lit.windows);
       out.push(...closeAndReport(caseFile, wallet, lang));
+      lit = play.phraseWindows(wallet.mnemonic).filter((n) => !before.has(n));
     } else if (owner) {
       out.push(note('warn', tf('keyToOtherCase', lang, { id: owner.id })));
     } else {
@@ -540,6 +555,7 @@ function submitCase(id, phrase, lang) {
       notices: out,
       wallet: walletView(wallet),
       state: caseState(caseFile, progress),
+      lit,
     };
   } catch (error) {
     log('decrypt', errorText(error), { status: 'danger' });
@@ -552,6 +568,7 @@ function submitCase(id, phrase, lang) {
         ),
       ],
       wallet: null,
+      lit: [],
       state: caseState(caseFile, progress),
     };
   }
@@ -1516,7 +1533,7 @@ function errandsView(lang, notice = null) {
       return {
         id: errand.id,
         status,
-        canSend: status === 'open' && !out,
+        canSend: status === 'open' && !out && play.trails.free(),
         line: `${pick(errand.district, lang)} · ${pick(errand.label, lang)} · ${say(label, lang)}${
           left !== null && status === 'open'
             ? ` · ${say('floodLeft', lang, { blocks: left })}`
@@ -1820,6 +1837,11 @@ function witnessAnswer(outcome, lang) {
 }
 
 function actaSend(id, lang) {
+  if (play.trails.state.scout) {
+    return errandsView(lang, [
+      note('info', '', play.trails.line('busy', lang)),
+    ]);
+  }
   const sent = sendErrand(progress, id, { height: chainTip(), lang });
   let notices = [];
   if (sent.status === 'sent') {
@@ -1930,7 +1952,11 @@ function beat(height) {
   let fetched = null;
   const outcome = play.block(height, () => {
     const back = collectErrand(progress, { height, lang: 'en' });
-    if (!back?.id) return null;
+    if (!back?.id) {
+      const said = play.trails.collect({ height });
+      if (said) fetched = said;
+      return said;
+    }
     fetched = back;
     log('send', back.id, { status: 'ok', payload: { id: back.id } });
     return play.returned(back, { read: false });
@@ -1980,9 +2006,15 @@ function favour(what, lang) {
   const { arcade } = play;
   if (arcade.state.favours) {
     const used =
-      what === 'debt' ? repay(progress) : hurryErrand(progress, HURRY_BLOCKS);
+      what === 'debt'
+        ? repay(progress)
+        : hurryErrand(progress, HURRY_BLOCKS) ||
+          play.trails.hurry(HURRY_BLOCKS);
     if (used) arcade.spend();
-    if (used && what !== 'debt') errandsView(lang);
+    if (used && what !== 'debt') {
+      errandsView(lang);
+      play.trails.collect({ read: true });
+    }
     if (used) emit('changed', { progress: true });
   }
   return games(lang);
@@ -2011,6 +2043,78 @@ function inWordlist(list) {
 
 function readBeats() {
   return play.readAll();
+}
+
+// ---- a case walked on the map -----------------------------------------------
+
+/** Eleven words and a window: does the phrase they make check out? */
+function sound(words, place) {
+  try {
+    mnemonicToEntropy([...words, play.wordAt(place)].join(' '));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function trail(id, lang) {
+  sync();
+  // He may have come back while nobody was counting blocks.
+  if (play.trails.collect({ read: true })) emit('changed', { progress: true });
+  const words = play.trails.eleven(id);
+  return play.trails.view(id, lang, (place) => !sound(words, place));
+}
+
+/** Put a trail on the map, or take it off with a null. */
+function trailWalk(id, lang) {
+  play.trails.walk(id);
+  if (id !== null) play.touch(Number(id));
+  return id === null ? null : trail(id, lang);
+}
+
+/**
+ * A knock on a window. It answers with its word. At the last stop, with eleven
+ * words in place, it answers for the whole phrase.
+ */
+function trailKnock(id, stop, place, lang) {
+  sync();
+  const { trails } = play;
+  const word = trails.open(id, place);
+  const last = stop === SLOTS - 1;
+  const words = last ? trails.eleven(id) : null;
+  let answer = 'word';
+  let result = null;
+  if (trails.named(id, stop, place)) {
+    trails.put(id, stop, place);
+    answer = 'set';
+  } else if (words && !sound(words, place)) {
+    answer = 'dark';
+  } else if (words) {
+    result = submitCase(id, [...words, word].join(' '), lang);
+    answer = result.state === 'solved' ? 'lit' : 'wrong';
+  } else if (last) {
+    answer = 'early';
+  }
+  return { answer, word, place, result, trail: trail(id, lang) };
+}
+
+function trailPut(id, stop, place, lang) {
+  play.trails.put(id, stop, place);
+  return trail(id, lang);
+}
+
+/** Send Lalo to ask on a street, by its place among the 128. */
+function trailAsk(id, stop, street, lang) {
+  sync();
+  const sent = play.trails.ask(id, stop, street);
+  if (sent) {
+    log('send', play.trails.what(lang), { payload: { caseId: Number(id) } });
+    emit('changed', { progress: true });
+  }
+  return {
+    line: play.trails.line(sent ? 'out' : 'busy', lang),
+    trail: trail(id, lang),
+  };
 }
 
 const heartbeat = new Heartbeat(clockExplorer, {
@@ -2064,6 +2168,11 @@ const API = {
   gamePlay,
   favour,
   caseDraft,
+  trail,
+  trailWalk,
+  trailKnock,
+  trailPut,
+  trailAsk,
   inWordlist,
   contracts,
   caseList,

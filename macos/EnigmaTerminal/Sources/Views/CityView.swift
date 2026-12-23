@@ -13,25 +13,26 @@ struct CityView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            PanelHeader(panel: .city, subtitle: app.chrome("cityLead")) {
-                Text(verbatim: "\(app.desk.score.windows) / \(app.desk.score.of)")
+            PanelHeader(panel: .city, subtitle: app.chrome(model.trail == nil || model.verdict != nil ? "cityLead" : "trailHelp")) {
+                Text(verbatim: "\(lit) / \(app.desk.score.of)")
                     .font(.title2.weight(.semibold).monospacedDigit())
                     .foregroundStyle(palette.warn)
                     .accessibilityLabel(app.chrome("windows"))
-                    .accessibilityValue("\(app.desk.score.windows)")
+                    .accessibilityValue("\(lit)")
             }
             if let map, let city {
                 GeometryReader { proxy in
                     // Too narrow for a card on the river: it goes under the map.
                     if proxy.size.width < 720 {
                         VStack(spacing: 12) {
-                            CityBoard(map: map, city: city, look: $model.look, margin: 0)
-                            CityCard(map: map, city: city, look: $model.look).frame(height: min(300, proxy.size.height * 0.45), alignment: .top)
+                            board(map, city, margin: 0)
+                            card(map, city, wide: true)
+                                .frame(height: min(model.trail == nil ? 300 : 380, proxy.size.height * (model.trail == nil ? 0.45 : 0.55)), alignment: .top)
                         }
                     } else {
-                        CityBoard(map: map, city: city, look: $model.look, margin: 284)
+                        board(map, city, margin: 284)
                             .overlay(alignment: .topTrailing) {
-                                CityCard(map: map, city: city, look: $model.look)
+                                card(map, city)
                                     .frame(width: 270)
                                     .frame(maxHeight: proxy.size.height - 28, alignment: .top)
                                     .padding(14)
@@ -51,21 +52,35 @@ struct CityView: View {
             if map == nil { map = await CityMap.shared.value }
             guard let next = try? await Engine.city(app.lang) else { return }
             if !model.opened {
-                // Open where something is happening, or where the most is lit.
+                // Open where something is happening, or where the most is lit;
+                // in a dark city, on somebody who has a walk to offer.
                 model.opened = true
+                let offer = next.districts.firstIndex { district in next.offers.contains { $0.client == district.slug } }
                 model.look.district = next.districts.firstIndex { $0.sinking?.near == true || $0.courier != nil }
+                    ?? (next.windows.isEmpty ? offer : nil)
                     ?? next.districts.indices.max { next.districts[$0].lit < next.districts[$1].lit } ?? 0
             }
             city = next
+            await model.refresh(next, app.lang)
         }
     }
-}
 
-/// Kept while the player is on another page.
-@MainActor
-final class CityModel: ObservableObject {
-    @Published var look = CityLook()
-    var opened = false
+    private var lit: Int { city?.shining(besides: Set(model.waiting)).count ?? app.desk.score.windows }
+
+    private func board(_ map: CityMap, _ city: CityState, margin: CGFloat) -> some View {
+        CityBoard(map: map, city: city, look: $model.look, margin: margin, waiting: Set(model.waiting), trail: model.trail,
+                  stop: model.verdict == nil ? model.stop : nil) { place in
+            Task { await model.knock(place, app, still: still) }
+        }
+    }
+
+    @ViewBuilder private func card(_ map: CityMap, _ city: CityState, wide: Bool = false) -> some View {
+        if let trail = model.trail {
+            TrailCard(map: map, trail: trail, wide: wide, model: model)
+        } else {
+            CityCard(map: map, city: city, look: $model.look)
+        }
+    }
 }
 
 /// Where the player is looking.
@@ -95,12 +110,19 @@ struct CityLook: Equatable {
 
 // MARK: - The map
 
-private struct CityBoard: View {
+struct CityBoard: View {
     let map: CityMap
     let city: CityState
     @Binding var look: CityLook
     /// What the card covers on the right.
     let margin: CGFloat
+    /// Lit by the core and not shown yet.
+    var waiting: Set<Int> = []
+    var trail: Trail?
+    var stop: Int?
+    /// A picture of one part of the city, not to be pressed.
+    var frame: CGRect?
+    var knock: ((Int) -> Void)?
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var palette
 
@@ -109,16 +131,20 @@ private struct CityBoard: View {
         CGPoint(x: 452, y: 262), CGPoint(x: 128, y: 6), CGPoint(x: 312, y: 596), CGPoint(x: 460, y: 362),
         CGPoint(x: 8, y: 84), CGPoint(x: 60, y: 458), CGPoint(x: 322, y: 84), CGPoint(x: 248, y: 470),
     ]
+    /// Barracas, south of San Telmo: past the last of the eight.
+    private static let beyond = CGPoint(x: 176, y: 636)
 
     var body: some View {
         GeometryReader { proxy in
             let camera = Camera(showing: scene,
                                 in: CGSize(width: proxy.size.width - margin, height: proxy.size.height))
             ZStack(alignment: .topLeading) {
-                CityCanvas(map: map, lit: Set(city.windows.map(\.place)), look: look, palette: palette, camera: camera)
+                CityCanvas(map: map, lit: city.shining(besides: waiting), look: look, palette: palette,
+                           plain: frame != nil, stops: trail?.stops.map(\.place) ?? [], stop: stop, opened: Set(trail?.doors.map(\.place) ?? []),
+                           out: out, camera: camera)
                     .contentShape(Rectangle())
                     .onTapGesture(count: 2) { point in
-                        if !look.close, let hit = district(at: camera.map(point)) { look.choose(hit); look.close = true }
+                        if frame == nil, !look.close, let hit = district(at: camera.map(point)) { look.choose(hit); look.close = true }
                     }
                     .onTapGesture { press(camera.map($0), camera) }
                     .onContinuousHover { phase in
@@ -128,8 +154,9 @@ private struct CityBoard: View {
                     .accessibilityHidden(true)
                 if look.close {
                     if let place = look.window { note(place, camera) }
-                } else {
+                } else if frame == nil {
                     ForEach(city.districts.indices, id: \.self) { label($0, camera) }
+                    if let outside = city.outside { visitor(outside, camera) }
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
@@ -141,6 +168,7 @@ private struct CityBoard: View {
 
     /// The city, a district, or a street with a little of what is around it.
     private var scene: CGRect {
+        if let frame { return frame }
         guard look.close else { return CityMap.core }
         let district = map.districts[look.district]
         guard let street = look.street else { return district.bounds.insetBy(dx: -14, dy: -14) }
@@ -156,9 +184,18 @@ private struct CityBoard: View {
         map.districts.firstIndex { $0.outline.contains(point) }
     }
 
+    /// Windows of the stop being read that are known to be the wrong ones.
+    private var out: Set<Int> {
+        guard let trail, let stop else { return [] }
+        return Set(trail.stops[stop].crossed + (trail.stops[stop].last ? trail.dark : []))
+    }
+
     private func press(_ point: CGPoint, _ camera: Camera) {
+        guard frame == nil else { return }
         if look.close {
-            if let place = map.window(near: point, in: look.district, within: 11 / camera.scale) { look.street = (place >> 4) & 15 }
+            guard let place = map.window(near: point, in: look.district, within: 11 / camera.scale) else { return }
+            // On the street already: that is a knock. Off it: a change of street.
+            if trail != nil, look.street == (place >> 4) & 15 { knock?(place) } else { look.street = (place >> 4) & 15 }
         } else if let hit = district(at: point) {
             look.choose(hit)
         }
@@ -167,13 +204,15 @@ private struct CityBoard: View {
     private func label(_ index: Int, _ camera: Camera) -> some View {
         let state = city.districts[index]
         let at = camera.screen(Self.labels[index])
+        // Counted up as they light, not ahead of it.
+        let lit = city.shining(besides: waiting).filter { $0 >> 8 == index }.count
         let chosen = look.district == index
         return Button { look.choose(index) } label: {
             HStack(spacing: 5) {
                 if state.courier != nil { Portrait(who: "lalo", name: "Lalo", size: 16) }
                 if state.sinking != nil { Circle().fill(palette.info).frame(width: 7, height: 7) }
                 Text(map.districts[index].name)
-                Text(verbatim: "\(state.lit)").foregroundStyle(palette.warn).monospacedDigit()
+                Text(verbatim: "\(lit)").foregroundStyle(palette.warn).monospacedDigit()
             }
             .font(.caption.weight(.medium))
             .padding(.horizontal, 8)
@@ -185,14 +224,32 @@ private struct CityBoard: View {
         .fixedSize()
         .offset(x: max(6, at.x), y: max(6, at.y))
         .accessibilityLabel(map.districts[index].name)
-        .accessibilityValue(app.chrome("cityWindows", ["a": "\(state.lit)", "b": "256"]))
+        .accessibilityValue(app.chrome("cityWindows", ["a": "\(lit)", "b": "256"]))
         .accessibilityAddTraits(chosen ? .isSelected : [])
+    }
+
+    /// Lalo, somewhere the map has no windows.
+    private func visitor(_ outside: CityState.Outside, _ camera: Camera) -> some View {
+        let at = camera.screen(Self.beyond)
+        return HStack(spacing: 5) {
+            Portrait(who: "lalo", name: "Lalo", size: 16)
+            Text(outside.name)
+            Text(app.chrome("laloIn", ["n": outside.courier.inBlocks])).foregroundStyle(.secondary)
+        }
+        .font(.caption.weight(.medium))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(palette.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
+        .fixedSize()
+        .offset(x: max(6, at.x), y: max(6, at.y))
+        .accessibilityElement(children: .combine)
     }
 
     /// The address under the pointer, and its word once it is lit.
     private func note(_ place: Int, _ camera: Camera) -> some View {
         let at = camera.screen(map.point(place))
-        let word = city.windows.first { $0.place == place }?.word
+        let word = city.windows.first { $0.place == place }?.word ?? trail?.word(place)
         return VStack(alignment: .leading, spacing: 1) {
             Text(map.districts[place >> 8].streets[(place >> 4) & 15].name).fontWeight(.medium)
             HStack(spacing: 5) {
@@ -249,6 +306,13 @@ private struct CityCanvas: View, Animatable {
     let lit: Set<Int>
     let look: CityLook
     let palette: Palette
+    /// A picture: no district is chosen on it.
+    var plain = false
+    /// The windows of a trail in its order, where there are any yet.
+    var stops: [Int?] = []
+    var stop: Int?
+    var opened: Set<Int> = []
+    var out: Set<Int> = []
     var camera: Camera
 
     var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
@@ -279,7 +343,7 @@ private struct CityCanvas: View, Animatable {
             draw(map.avenues, palette.silt.opacity(0.6), 1.3)
             draw(map.motorways, palette.silt.opacity(0.4), 2.2)
             for district in map.districts { draw(district.outline, palette.siltDeep.opacity(0.6), 1.1) }
-            draw(map.districts[look.district].outline, palette.accent, 1.5)
+            if !plain { draw(map.districts[look.district].outline, palette.accent, 1.5) }
 
             let street = look.close ? look.street.map { map.districts[look.district].streets[$0] } : nil
             if let street {
@@ -301,23 +365,48 @@ private struct CityCanvas: View, Animatable {
             context.fill(dark, with: .color(palette.silt.opacity(0.5)))
             context.fill(bright, with: .color(palette.warn))
 
+            defer { route(flat) }
             guard let street else { return }
             let toScreen = CGAffineTransform(scaleX: camera.scale, y: camera.scale).translatedBy(x: -camera.x, y: -camera.y)
             var numbered: [CGRect] = []
             for (index, house) in street.windows.enumerated() {
-                let on = lit.contains(look.district << 8 | (look.street ?? 0) << 4 | index)
+                let place = look.district << 8 | (look.street ?? 0) << 4 | index
+                let on = lit.contains(place)
+                let gone = out.contains(place)
                 let at = camera.screen(house.middle)
                 let large = house.shown(least: 17 / camera.scale).applying(toScreen)
                 // A number that would cover the last one is left to the card.
                 let room = !numbered.contains { $0.intersects(large.boundingRect) }
                 let badge = room ? large : house.shown(least: least).applying(toScreen)
-                flat.fill(badge, with: .color(on ? palette.warn : palette.surface))
-                flat.stroke(badge, with: .color(palette.accent), lineWidth: 1)
+                flat.fill(badge, with: .color(on ? palette.warn : gone ? palette.sunken : opened.contains(place) ? palette.waterSoft : palette.surface))
+                flat.stroke(badge, with: .color(gone ? palette.line : palette.accent), lineWidth: 1)
                 guard room else { continue }
                 numbered.append(large.boundingRect)
                 flat.draw(Text(verbatim: "\(index + 1)").font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(on ? palette.bg : palette.ink), at: at)
+                    .foregroundStyle(on ? palette.bg : gone ? palette.muted : palette.ink), at: at)
             }
+        }
+    }
+
+    /// The way walked so far: a line between stops that follow one another, and
+    /// a numbered pin on each.
+    private func route(_ context: GraphicsContext) {
+        let pins = stops.map { $0.map { camera.screen(map.point($0)) } }
+        var line = Path()
+        for (from, to) in zip(pins, pins.dropFirst()) {
+            guard let from, let to else { continue }
+            line.move(to: from)
+            line.addLine(to: to)
+        }
+        context.stroke(line, with: .color(palette.accent), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [2, 5]))
+        for (index, pin) in pins.enumerated() {
+            guard let pin, let place = stops[index] else { continue }
+            let radius: CGFloat = index == stop ? 10 : 8.5
+            let circle = Path(ellipseIn: CGRect(x: pin.x - radius, y: pin.y - radius, width: radius * 2, height: radius * 2))
+            let on = lit.contains(place)
+            context.fill(circle, with: .color(on ? palette.warn : palette.accent))
+            context.stroke(circle, with: .color(palette.surface), lineWidth: 1.5)
+            context.draw(Text(verbatim: "\(index + 1)").font(.system(size: 9, weight: .bold)).foregroundStyle(palette.bg), at: pin)
         }
     }
 }
@@ -360,8 +449,9 @@ private struct CityCard: View {
                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
             }
         }
-        Text(state.quote)
+        Text(state.silent ? app.chrome("citySilent") : state.quote)
             .font(.system(size: 15, design: .serif))
+            .foregroundStyle(state.silent ? palette.muted : palette.ink)
             .fixedSize(horizontal: false, vertical: true)
         VStack(alignment: .leading, spacing: 6) {
             Text(app.chrome("cityWindows", ["a": "\(state.lit)", "b": "256"])).font(.callout.weight(.medium)).monospacedDigit()
@@ -373,8 +463,19 @@ private struct CityCard: View {
             FactRow(name: app.chrome("water"), value: app.chrome("streetShuts", ["n": street.inBlocks]), tint: palette.info)
         }
         FactRow(name: app.chrome("cityContracts"), value: "\(state.solved) / \(state.total)")
+        ForEach(city.offers.filter { $0.client == state.slug }) { offer in
+            VStack(alignment: .leading, spacing: 8) {
+                Text(offer.codename).font(.callout.weight(.semibold))
+                Text(app.chrome("trailTitle")).font(.callout).foregroundStyle(.secondary)
+                Button(app.chrome("trailOpen")) { app.walk(offer.id) }.buttonStyle(PillStyle(prominent: true))
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(palette.waterSoft, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+        }
         Flow(spacing: 8) {
-            Button(app.chrome("cityCloser")) { look.close = true }.buttonStyle(PillStyle(prominent: true))
+            Button(app.chrome("cityCloser")) { look.close = true }
+                .buttonStyle(PillStyle(prominent: !city.offers.contains { $0.client == state.slug }))
             Button(Panel.board.label(app.lang)) { app.show(.board, [.client(state.slug)]) }
             if state.onLine {
                 Button(app.chrome("call")) { app.openLine(state.who) }
