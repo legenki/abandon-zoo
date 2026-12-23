@@ -26,6 +26,9 @@ HTTP calls to public block explorers.
 
 ▶ **Play in the browser: <https://legenki.github.io/abandon-zoo/>**
 
+▶ **Or on a Mac: [download the app](https://github.com/legenki/abandon-zoo/releases/latest)**
+(Apple silicon, macOS 26 or later)
+
 In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. The first two acts
 are written, covering wallets 1 to 6; wallets 7 and 8 still carry their older text.
 
@@ -92,7 +95,12 @@ python3 -m http.server 8000 --directory docs
 # http://localhost:8000
 ```
 
-Or build and run the native macOS desktop application (macOS 26+):
+On a Mac, take `Abandon-Zoo-…-macOS.zip` from the
+[latest release](https://github.com/legenki/abandon-zoo/releases/latest). The app is not
+notarized by Apple, so the first time macOS refuses to open it: go to System Settings →
+Privacy & Security and press **Open Anyway**. Once is enough.
+
+Or build it yourself (macOS 26+, Xcode 27):
 
 ```bash
 ./tools/build_macos_app.sh
@@ -458,12 +466,14 @@ tools/measure_leading.mjs  re-measures the distribution behind nameforge.json
 tools/js_vectors.mjs       runs the JS crypto under Node for the parity tests
 tools/js_commands.mjs      reports the web build's command and panel surface
 tools/smoke_web.mjs        opens the page in a browser and presses the buttons
-tools/build_macos_app.sh   compiles and packages the native macOS desktop application
+tools/build_macos_app.sh   compiles the native macOS app into dist/
+tools/package_macos_app.sh  builds it and packs the archive a release carries
+tools/check_macos_launch.sh  unpacks that archive and checks that the app starts
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     541 tests, including the Python ↔ JavaScript diff
+tests/                     543 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -473,7 +483,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 541 tests
+python -m pytest tests -v          # 543 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is
@@ -500,8 +510,13 @@ Repository settings → **Pages** → **Source: GitHub Actions**. From then on e
 
 Versions follow semantic versioning, with the major number reserved for changes
 that invalidate a saved game. One number lives in `pyproject.toml`,
-`data/cases.json` and `enigma_terminal/__init__.py`, and a test fails if the
-three disagree. What changed in each is in [CHANGELOG.md](CHANGELOG.md).
+`data/cases.json`, `enigma_terminal/__init__.py` and the Mac app's `Info.plist`, and
+a test fails if the four disagree. What changed in each is in
+[CHANGELOG.md](CHANGELOG.md).
+
+Pushing a `v*` tag publishes a release through `.github/workflows/release.yml`, with the
+notes from the changelog and the Mac app built from that tag. If the app does not build
+or does not start, nothing is published.
 
 ## Licence
 

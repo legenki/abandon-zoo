@@ -168,7 +168,9 @@ final class AppState: ObservableObject {
         await loadLexicon()
         await refreshDesk()
         await Engine.startClock()
-        await Engine.loadContracts()
+        let contracts = await Engine.loadContracts()
+        // tools/check_macos_launch.sh waits for this line.
+        NSLog("[app] core %@ up, %d contracts", meta?.version ?? "?", contracts)
         await refreshDesk()
         Wits.warm(lang)
         recap = await Scenes.previously(lang)
