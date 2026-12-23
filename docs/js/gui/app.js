@@ -3977,7 +3977,7 @@ export class GuiApp {
         { class: 'row' },
         el('a', {
           class: 'btn',
-          href: 'https://github.com/legenki/enigma-terminal',
+          href: 'https://github.com/legenki/abandon-zoo',
           target: '_blank',
           rel: 'noopener',
           text: 'Source on GitHub ↗',

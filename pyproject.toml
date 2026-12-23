@@ -38,8 +38,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://legenki.github.io/enigma-terminal/"
-Source = "https://github.com/legenki/enigma-terminal"
+Homepage = "https://legenki.github.io/abandon-zoo/"
+Source = "https://github.com/legenki/abandon-zoo"
 
 [tool.setuptools]
 packages = ["enigma_terminal"]

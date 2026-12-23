@@ -20,6 +20,9 @@ notes from the entry, so the tag, the code and these notes cannot drift apart.
   The Mac app now builds to `dist/Abandon Zoo.app`.
 - A new icon on the Mac and in the browser tab: the two Os of ZOO as eyes, half
   under water.
+- The repository is now `legenki/abandon-zoo`, and the game is played at
+  <https://legenki.github.io/abandon-zoo/>. The old play address no longer opens.
+  Progress in the browser carries over, because the site's origin is the same.
 
 ## 3.1.0
 

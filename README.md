@@ -4,7 +4,7 @@
 
 *Abandon* is the first of the 2048 words on the BIP-39 list and *zoo* is the last. In
 this game every one of them is a person. The game was called ENIGMA TERMINAL until
-December 2026; the repository, its address and the storage keys keep the old name.
+December 2026; the code and the storage keys keep the old name.
 
 Buenos Aires, now — or a version of now. The sudestada has not let up in eighteen
 days, Microcentro is ankle-deep, and on Florida the *arbolitos* are quoting three
@@ -24,7 +24,7 @@ into a seed with PBKDF2-HMAC-SHA512, and walked through BIP-32 over secp256k1 to
 produce addresses of all three kinds — whose balances are then fetched with live
 HTTP calls to public block explorers.
 
-▶ **Play in the browser: <https://legenki.github.io/enigma-terminal/>**
+▶ **Play in the browser: <https://legenki.github.io/abandon-zoo/>**
 
 In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. The first two acts
 are written, covering wallets 1 to 6; wallets 7 and 8 still carry their older text.
@@ -85,7 +85,7 @@ browser:
 
 ## Quick start
 
-Open <https://legenki.github.io/enigma-terminal/>, or serve it locally:
+Open <https://legenki.github.io/abandon-zoo/>, or serve it locally:
 
 ```bash
 python3 -m http.server 8000 --directory docs
