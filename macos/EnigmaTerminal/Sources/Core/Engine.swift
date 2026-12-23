@@ -22,7 +22,8 @@ enum Engine {
 
     static func meta() async throws -> EngineMeta { try await get("meta") }
     static func lexicon(_ lang: String) async throws -> Lexicon { try await get("dictionary", lang) }
-    static func desk() async throws -> Desk { try await get("desk") }
+    static func desk(_ lang: String) async throws -> Desk { try await get("desk", lang) }
+    static func city(_ lang: String) async throws -> CityState { try await get("city", lang) }
     static func loadContracts() async { await run("contracts") }
     static func startClock() async { await run("startClock") }
 

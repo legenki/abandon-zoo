@@ -83,6 +83,10 @@ def test_macos_app_bundled_resources(built_app):
     assert board.exists(), "the contracts board is missing"
     assert board.read_bytes() == (ROOT / "docs" / "data" / "contracts.json").read_bytes()
 
+    # The map, with the note its licence asks for.
+    for name in ("buenos-aires.json", "README.md"):
+        assert (resources_dir / "city" / name).exists(), f"city/{name} is missing"
+
     # AppIcon.icns check
     icon = resources_dir / "AppIcon.icns"
     assert icon.exists(), "Contents/Resources/AppIcon.icns is missing"

@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The app's own drawings: fifteen page glyphs and the folder.
+// The app's own drawings: sixteen page glyphs and the folder.
 //
 // Every glyph is built the same way — a layer of silt behind, a graphite shape
 // in front, one terracotta point — so the set reads as one hand, by day and by
@@ -51,6 +51,11 @@ enum Glyphs {
             Layer(.silt, "M18 3H12C9.79 3 8 4.79 8 7V10C8 12.21 9.79 14 12 14H18C20.21 14 22 12.21 22 10V7C22 4.79 20.21 3 18 3Z"),
             Layer(.glyph, "M6 8H12C13.06 8 14.08 8.42 14.83 9.17C15.58 9.92 16 10.94 16 12V14C16 15.06 15.58 16.08 14.83 16.83C14.08 17.58 13.06 18 12 18H9L5 21.5V18C4.12 17.77 3.34 17.25 2.8 16.53C2.25 15.8 1.97 14.91 2 14V12C2 10.94 2.42 9.92 3.17 9.17C3.92 8.42 4.94 8 6 8Z"),
             Layer(.accent, "M9 14.7C9.94 14.7 10.7 13.94 10.7 13C10.7 12.06 9.94 11.3 9 11.3C8.06 11.3 7.3 12.06 7.3 13C7.3 13.94 8.06 14.7 9 14.7Z"),
+        ],
+        .city: [
+            Layer(.silt, "M5.5 3H10.5C11.88 3 13 4.12 13 5.5V18.5C13 19.88 11.88 21 10.5 21H5.5C4.12 21 3 19.88 3 18.5V5.5C3 4.12 4.12 3 5.5 3Z"),
+            Layer(.glyph, "M11.5 9H18.5C19.88 9 21 10.12 21 11.5V18.5C21 19.88 19.88 21 18.5 21H11.5C10.12 21 9 19.88 9 18.5V11.5C9 10.12 10.12 9 11.5 9Z"),
+            Layer(.accent, "M14.1 13.3H15.9C16.34 13.3 16.7 13.66 16.7 14.1V15.9C16.7 16.34 16.34 16.7 15.9 16.7H14.1C13.66 16.7 13.3 16.34 13.3 15.9V14.1C13.3 13.66 13.66 13.3 14.1 13.3Z"),
         ],
         .games: [
             Layer(.silt, "M13.5 2H11.5C10.12 2 9 3.12 9 4.5V19.5C9 20.88 10.12 22 11.5 22H13.5C14.88 22 16 20.88 16 19.5V4.5C16 3.12 14.88 2 13.5 2Z"),

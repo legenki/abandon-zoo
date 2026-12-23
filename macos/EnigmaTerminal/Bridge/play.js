@@ -9,6 +9,7 @@ import {
   CAMPAIGN_CASES,
   CLIENTS,
   caseById,
+  caseForMnemonic,
   caseload,
   caseState,
   casesForClient,
@@ -32,7 +33,7 @@ import {
   witnessIds,
 } from '../../../docs/js/story.js';
 import { WORDLIST } from '../../../docs/js/wordlist.js';
-import { Arcade, OFFERS } from './arcade.js';
+import { Arcade, OFFERS, POCKET } from './arcade.js';
 import {
   deliver,
   enqueue,
@@ -69,6 +70,9 @@ const KEY = 'enigma-terminal/mac/play/v1';
 export const SLOTS = 12;
 const THREAD_LIMIT = 60;
 const KNOWN = new Set(WORDLIST);
+const PLACE = new Map(WORDLIST.map((word, i) => [word, i]));
+//: Blocks before a street goes under when the toolbar starts to say so.
+const WATER_NEAR = 3;
 
 //: Spanish and Portuguese keys that an Italian sheet uses for something else.
 //: English terms of the trade: shown only while no plainer word was seen.
@@ -86,6 +90,25 @@ function readDoor(value) {
     used: object(door.used),
     open: door.open === true,
     shut: Number.isInteger(door.shut) ? door.shut : null,
+  };
+}
+
+/**
+ * The windows. Every word of the list is one, and a closed case lights its own.
+ * Kept as one unordered pile over all cases, with the cases it was made from:
+ * no phrase can be read back out of it.
+ */
+function readLit(value) {
+  const lit = object(value);
+  const whole = (list, limit) =>
+    Array.isArray(list)
+      ? [...new Set(list)].filter(
+          (n) => Number.isInteger(n) && n >= 0 && n < limit,
+        )
+      : [];
+  return {
+    cases: whole(lit.cases, Number.POSITIVE_INFINITY),
+    windows: whole(lit.windows, WORDLIST.length),
   };
 }
 
@@ -125,6 +148,7 @@ function readState() {
         )
       : [],
     door: readDoor(saved.door),
+    lit: readLit(saved.lit),
   };
 }
 
@@ -219,6 +243,143 @@ export class Play {
       });
     }
     this.save();
+  }
+
+  // ---- the windows ----------------------------------------------------------
+
+  /** Light a closed case's words. Once a case; a word already lit stays lit. */
+  light(id, mnemonic) {
+    const { lit } = this.state;
+    const key = Number(id);
+    if (!this.progress.isSolved(key) || lit.cases.includes(key)) return;
+    const windows = new Set(lit.windows);
+    for (const word of mnemonic.split(' ')) windows.add(PLACE.get(word));
+    lit.windows = [...windows].sort((a, b) => a - b);
+    lit.cases.push(key);
+    this.save();
+  }
+
+  /**
+   * Cases closed before windows were counted, or in the terminal: their phrases
+   * are in the journal, which keeps those the game recognised. A case whose
+   * entry is gone stays dark until its phrase is derived again.
+   */
+  relight(entries, closed) {
+    const { lit } = this.state;
+    if (lit.cases.some((id) => !this.progress.isSolved(id))) {
+      // The progress was erased, and the windows were part of it.
+      this.state.lit = readLit(null);
+      this.save();
+    }
+    const dark = closed.filter((id) => !this.state.lit.cases.includes(id));
+    if (!dark.length) return;
+    const phrases = new Set(
+      entries.map((entry) => entry.payload?.mnemonic).filter(Boolean),
+    );
+    const key = `${dark.join()}/${phrases.size}`;
+    if (this.searched === key) return;
+    this.searched = key;
+    for (const phrase of phrases) {
+      const owner = caseForMnemonic(phrase);
+      if (owner) this.light(owner.id, phrase);
+    }
+  }
+
+  score(closed) {
+    const { lit } = this.state;
+    return {
+      windows: lit.windows.length,
+      of: WORDLIST.length,
+      closed: closed.length,
+      clean: closed.filter((id) => !this.progress.hintsUsed(id)).length,
+      dark: closed.filter((id) => !lit.cases.includes(id)).length,
+      favours: this.arcade.state.favours,
+      pocket: POCKET,
+    };
+  }
+
+  /**
+   * The city: the lit windows by their place on the list, and whoever keeps each
+   * district. The word is given only for a window that is lit.
+   */
+  city(lang) {
+    const lit = this.state.lit.windows;
+    const at = (errand) =>
+      CLIENTS.findIndex((client) => client.district.en === errand.district.en);
+    const out = errandOut(this.progress);
+    const { courier, sinking } = this.ahead(lang);
+    const wet = sinking && this.sinkingErrand();
+    return {
+      windows: lit.map((place) => ({ place, word: WORDLIST[place] })),
+      districts: CLIENTS.map((client, i) => {
+        const cases = casesForClient(client.slug);
+        return {
+          slug: client.slug,
+          client: pick(client.name, lang),
+          ...face(client.slug, lang),
+          lit: lit.filter((place) => place >> 8 === i).length,
+          solved: cases.filter((entry) => this.progress.isSolved(entry.id))
+            .length,
+          total: cases.length,
+          onLine: this.reachable(client.slug),
+          courier: courier && at(out) === i ? courier : null,
+          sinking: wet && at(wet) === i ? sinking : null,
+        };
+      }),
+    };
+  }
+
+  // ---- what to wait for -----------------------------------------------------
+
+  /** Blocks until the courier is home, or null while he is. */
+  courierLeft() {
+    const errand = errandOut(this.progress);
+    if (!errand) return null;
+    const height = chainTip();
+    const due = this.progress.story.errand.height;
+    return height !== null && due !== null
+      ? Math.max(0, due - height)
+      : errand.blocks;
+  }
+
+  /** The street the water is coming for, while an errand there is still open. */
+  sinkingErrand() {
+    if (!actaFiled(this.progress) || !this.progress.story.actTwoStart)
+      return null;
+    const height = chainTip();
+    return (
+      STORY.errands.find(
+        (entry) =>
+          entry.closes_after !== null &&
+          errandStatus(this.progress, entry, { height }) === 'open',
+      ) ?? null
+    );
+  }
+
+  sinking(lang) {
+    const errand = this.sinkingErrand();
+    if (!errand) return null;
+    const blocks = floodLeft(this.progress, errand, { height: chainTip() });
+    return {
+      district: pick(errand.district, lang),
+      blocks,
+      inBlocks: count('block', blocks, lang),
+      near: blocks <= WATER_NEAR,
+    };
+  }
+
+  ahead(lang) {
+    const left = this.courierLeft();
+    return {
+      courier:
+        left === null
+          ? null
+          : {
+              inBlocks: count('block', left, lang),
+              hurry: this.arcade.state.favours > 0,
+            },
+      sinking: this.sinking(lang),
+    };
   }
 
   leveneRings() {
@@ -1205,17 +1366,11 @@ export class Play {
   courier(lang) {
     const errand = errandOut(this.progress);
     if (!errand) return null;
-    const height = chainTip();
-    const due = this.progress.story.errand.height;
-    const left =
-      height !== null && due !== null
-        ? Math.max(0, due - height)
-        : errand.blocks;
     return {
       title: pick(TEXT.outTitle, lang),
       detail: fill(pick(TEXT.outDetail, lang), {
         what: pick(errand.label, lang),
-        blocks: count('block', left, lang),
+        blocks: count('block', this.courierLeft(), lang),
       }),
       hurry: this.arcade.state.favours > 0,
     };

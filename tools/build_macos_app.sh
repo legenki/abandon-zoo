@@ -47,7 +47,10 @@ echo "==> Bundling the contracts board..."
 mkdir -p "${APP_DIR}/Contents/Resources/web/docs/data"
 cp "${ROOT_DIR}/docs/data/contracts.json" "${APP_DIR}/Contents/Resources/web/docs/data/contracts.json"
 
-# 4c. Portraits and hero renders, when the checkout has them. Without them the
+# 4c. The city's map, with the note its licence asks for.
+cp -R "${MACOS_DIR}/Resources/city" "${APP_DIR}/Contents/Resources/city"
+
+# 4d. Portraits and hero renders, when the checkout has them. Without them the
 #     app draws initials and glyphs instead.
 if [ -d "${MACOS_DIR}/Resources/portraits" ]; then
     cp -R "${MACOS_DIR}/Resources/portraits" "${APP_DIR}/Contents/Resources/portraits"

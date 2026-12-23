@@ -91,6 +91,72 @@ const city = (n) => ({ kind: 'city', who: 'mesa', key: `city:${n}` });
   check(lines.every(whole), `${lines.length} lines exist in four languages`);
 }
 
+// ---- the windows ------------------------------------------------------------
+
+{
+  const store = new ProgressStore();
+  const first =
+    'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
+  const entry = { payload: { mnemonic: first } };
+  const play = new Play(store);
+  play.light(1, first);
+  check(play.score([]).windows === 0, 'an open case lights nothing');
+  store.markSolved(1);
+  play.light(1, first);
+  play.light(1, first);
+  check(
+    play.score([1]).windows === 2,
+    'a closed case lights each of its words once',
+  );
+  check(new Play(store).score([1]).windows === 2, 'windows survive a relaunch');
+  check(
+    ![...storage.values()].join('').includes('abandon'),
+    'and the save holds no words, only places on the list',
+  );
+  store.useHint(1);
+  check(
+    play.score([1]).clean === 0 && play.score([1]).windows === 2,
+    'a hint costs the clean close and no window',
+  );
+  store.reset();
+  play.relight([entry], []);
+  check(play.score([]).windows === 0, 'erased progress takes the windows');
+  store.markSolved(1);
+  play.relight([], [1]);
+  check(play.score([1]).dark === 1, 'a case without its words is owned up to');
+  play.relight([entry], [1]);
+  check(
+    play.score([1]).windows === 2 && play.score([1]).dark === 0,
+    'an older case is lit from the journal',
+  );
+  const city = play.city('en');
+  check(
+    city.windows.map((w) => `${w.place} ${w.word}`).join() ===
+      '0 abandon,3 about' &&
+      city.districts.length === 8 &&
+      city.districts[0].lit === 2 &&
+      city.districts.slice(1).every((d) => d.lit === 0),
+    'the city gives a lit window its word, and puts it in its district',
+  );
+  store.reset();
+  storage.clear();
+
+  // The second act, before anybody goes to the street by the water.
+  story.setChainTip(1000);
+  store.story.filedActs.push(1);
+  store.story.actTwoStart = { height: 1000, at: 0 };
+  const near = (height) => {
+    story.setChainTip(height);
+    return play.ahead('en').sinking;
+  };
+  check(!near(1002).near && near(1003).near, 'the water is news from 3 blocks');
+  check(near(1003).inBlocks === '3 blocks', 'and says how long is left');
+  check(near(1006) === null, 'a street under water is no longer awaited');
+  store.reset();
+  storage.clear();
+  story.setChainTip(null);
+}
+
 // ---- drafts, the line, the desk ---------------------------------------------
 
 const progress = new ProgressStore();
@@ -150,6 +216,10 @@ const progress = new ProgressStore();
     const back = story.collectErrand(progress, { height });
     return back ? play.returned(back, { read: false }) : null;
   };
+  check(
+    play.ahead('es').courier.inBlocks === '2 bloques',
+    'the toolbar says when he is back',
+  );
   play.block(1000, collect(1000));
   check(play.block(1001, collect(1001)).beats[0].kind === 'city', 'not yet');
   check(
@@ -158,6 +228,11 @@ const progress = new ProgressStore();
   );
   story.setChainTip(1002);
   check(play.water().cm === 2, 'the water rises a centimetre a block');
+  const { sinking, courier } = play.ahead('en');
+  check(
+    courier === null && sinking === null,
+    'an errand run is neither awaited nor sinking',
+  );
   for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
     const view = play.today(lang);
     check(

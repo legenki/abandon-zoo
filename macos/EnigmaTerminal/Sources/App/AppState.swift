@@ -75,6 +75,7 @@ final class AppState: ObservableObject {
             UserDefaults.standard.set(lang, forKey: Self.langKey)
             Task {
                 await loadLexicon()
+                await refreshDesk()
                 await retellRecap()
             }
         }
@@ -95,6 +96,12 @@ final class AppState: ObservableObject {
     @Published private(set) var lexicon: Lexicon = .empty
     @Published private(set) var meta: EngineMeta?
     @Published private(set) var desk: Desk = .empty
+    /// Windows lit a moment ago, while the toolbar still says so.
+    @Published private(set) var gained: Int?
+    /// Words found in the case on screen, for the way back out of it.
+    @Published var found: Int?
+    private var deskRead = false
+    private var gainedTask: Task<Void, Never>?
     /// Bumped whenever the core says progress or the journal changed.
     @Published private(set) var revision = 0
     @Published var handoff: Handoff?
@@ -123,6 +130,7 @@ final class AppState: ObservableObject {
     let random = RandomModel()
     let forge = ForgeModel()
     let rail = RailModel()
+    let city = CityModel()
 
     private var ticker: AnyCancellable?
     /// Three things from before a break, until the player has read them.
@@ -187,7 +195,22 @@ final class AppState: ObservableObject {
     }
 
     func refreshDesk() async {
-        if let next = try? await Engine.desk(), next != desk { desk = next }
+        guard let next = try? await Engine.desk(lang), next != desk else { return }
+        // Old cases counted at launch are not news; a case closed just now is.
+        let more = next.score.windows - desk.score.windows
+        if deskRead && more > 0 && next.contractsLoaded == desk.contractsLoaded { celebrate(more) }
+        desk = next
+        deskRead = true
+    }
+
+    /// Say how many windows a case lit, for a moment.
+    private func celebrate(_ windows: Int) {
+        gained = windows
+        gainedTask?.cancel()
+        gainedTask = Task {
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { gained = nil }
+        }
     }
 
     private func repaint(animated: Bool) {
