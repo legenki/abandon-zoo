@@ -128,6 +128,16 @@ check(
       '1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA',
   'decrypt derives the BIP-44 test vector address',
 );
+const lit = await call('desk', 'en');
+check(
+  lit.closed === 1 && lit.score.windows === 2 && lit.score.dark === 0,
+  'the case it closes lights its two different words',
+);
+const city = await call('city', 'es');
+check(
+  city.windows.length === 2 && city.districts.every((d) => d.total === 32),
+  'the city shows the two windows and all 256 contracts',
+);
 
 const completed = await call(
   'complete',

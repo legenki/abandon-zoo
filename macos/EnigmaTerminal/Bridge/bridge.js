@@ -228,10 +228,14 @@ function meta() {
   };
 }
 
-function desk() {
+function desk(lang = 'en') {
   sync();
   const load = caseload(progress);
-  const closed = load.filter((entry) => progress.isSolved(entry.id)).length;
+  const solved = load
+    .filter((entry) => progress.isSolved(entry.id))
+    .map((entry) => entry.id);
+  const closed = solved.length;
+  play.relight(journal.all(), solved);
   return {
     closed,
     total: load.length,
@@ -248,7 +252,15 @@ function desk() {
     unread: unread(play.state.beats),
     papers: play.unreadPapers().length,
     water: play.water(),
+    score: play.score(solved),
+    ahead: play.ahead(lang),
   };
+}
+
+/** The map: what is lit, and who keeps each district. */
+function city(lang) {
+  sync();
+  return play.city(lang);
 }
 
 // ---------------------------------------------------------------------------
@@ -298,6 +310,7 @@ function closeAndReport(caseFile, wallet, lang, { blind = false } = {}) {
   });
   if (closed.first) {
     play.closed(caseFile);
+    play.light(caseFile.id, wallet.mnemonic);
     if (closed.leveneCalls) play.leveneRings();
     log(
       'case',
@@ -2038,6 +2051,7 @@ const API = {
   meta,
   dictionary,
   desk,
+  city,
   status,
   startClock,
   today,

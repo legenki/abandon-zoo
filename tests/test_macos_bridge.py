@@ -128,15 +128,15 @@ def test_the_shell_keeps_the_web_storage_keys():
 
 
 def test_every_page_has_its_own_icon():
-    """Fifteen pages, fifteen glyphs: a silt layer, a front, one accent."""
+    """Sixteen pages, sixteen glyphs: a silt layer, a front, one accent."""
     glyphs = (MACOS / "Sources" / "Core" / "Glyphs.swift").read_text(encoding="utf-8")
     panels = (MACOS / "Sources" / "Core" / "Panels.swift").read_text(encoding="utf-8")
     cases = re.search(r"case (desk, .+)", panels).group(1).split(", ")
-    assert len(cases) == 15, cases
+    assert len(cases) == 16, cases
     glyphs = glyphs[: glyphs.index("static let folders")]
     drawn = re.findall(r"^        \.(\w+): \[(.+?)\],$", glyphs, re.MULTILINE | re.DOTALL)
     assert {name for name, _ in drawn} == set(cases)
-    assert len({shape for _, shape in drawn}) == 15, "two pages share an icon"
+    assert len({shape for _, shape in drawn}) == 16, "two pages share an icon"
     for name, shape in drawn:
         for layer in (".silt", ".glyph", ".accent"):
             assert layer in shape, f"{name} has no {layer} layer"

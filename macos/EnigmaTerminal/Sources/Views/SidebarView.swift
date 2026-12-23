@@ -58,6 +58,7 @@ struct SidebarView: View {
     private func badge(for panel: Panel) -> Text? {
         switch panel {
         case .line: return app.desk.unread > 0 ? Text(verbatim: "\(app.desk.unread)") : nil
+        case .city: return app.desk.score.windows > 0 ? Text(verbatim: "\(app.desk.score.windows)") : nil
         case .cases: return Text(verbatim: "\(app.desk.campaignClosed)/\(app.desk.campaignTotal)")
         case .acta: return app.desk.papers > 0 ? Text(verbatim: "\(app.desk.papers)") : nil
         case .journal: return app.desk.log > 0 ? Text(verbatim: "\(app.desk.log)") : nil

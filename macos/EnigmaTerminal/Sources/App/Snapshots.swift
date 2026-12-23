@@ -20,6 +20,10 @@ enum Snapshots {
                 await runGames(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "bytes" {
                 await runBytes(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "top" {
+                await runTop(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "city" {
+                await runCity(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
                 await runScenes(app, dir)
             } else if scenario {
@@ -43,6 +47,128 @@ enum Snapshots {
             }
             // An open sheet would hold a polite quit back.
             exit(0)
+        }
+    }
+
+    /// The toolbar: quiet, with something to wait for, in a case, and pressed.
+    /// The city, whole and close up, by night and by day; and a click on it.
+    private static func runCity(_ app: AppState, _ dir: String) async {
+        app.digest = nil
+        app.sheet = nil
+        app.banner = nil
+        await Engine.loadContracts()
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.toolbar != nil }) else { return }
+        func shot(_ name: String, _ look: CityLook) async {
+            app.city.look = look
+            try? await Task.sleep(for: .seconds(1.4))
+            app.digest = nil
+            app.banner = nil
+            capture("\(dir)/\(name).png")
+        }
+        for (mode, lang, width) in [(DaylightMode.dark, "en", 1280.0), (.light, "es", 1500.0), (.light, "it", 860.0)] {
+            app.daylight = mode
+            app.lang = lang
+            window.setContentSize(NSSize(width: width, height: 820))
+            app.open(.city)
+            try? await Task.sleep(for: .seconds(2))
+            await shot("city-\(lang)", CityLook(district: 2))
+            await shot("city-\(lang)-close", CityLook(district: 6, close: true))
+            await shot("city-\(lang)-street", CityLook(district: 6, close: true, street: 13, window: 6 << 8 | 13 << 4 | 5))
+        }
+        app.city.look = CityLook(district: 2)
+        window.setContentSize(NSSize(width: 1280, height: 820))
+        try? await Task.sleep(for: .seconds(1))
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        try? await Task.sleep(for: .seconds(0.5))
+        for clicks in [1, 2] {
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                if let event = NSEvent.mouseEvent(with: type, location: NSPoint(x: 520, y: 400), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                                  windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: clicks, pressure: 1) {
+                    window.sendEvent(event)
+                }
+            }
+            try? await Task.sleep(for: .seconds(0.15))
+        }
+        try? await Task.sleep(for: .seconds(1.5))
+        print("after a double click", window.isKeyWindow, app.city.look)
+    }
+
+    private static func runTop(_ app: AppState, _ dir: String) async {
+        func clear() async {
+            app.digest = nil
+            app.sheet = nil
+            app.banner = nil
+            try? await Task.sleep(for: .seconds(0.8))
+        }
+        await clear()
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.toolbar != nil }) else { return }
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+        await Engine.loadContracts()
+        func press(_ x: CGFloat, _ name: String) async {
+            let point = NSPoint(x: x, y: window.frame.height - 26)
+            func event(_ type: NSEvent.EventType) -> NSEvent? {
+                NSEvent.mouseEvent(with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                   windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)
+            }
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            try? await Task.sleep(for: .seconds(0.4))
+            print(name, "active", NSApp.isActive, "key", window.isKeyWindow)
+            if let down = event(.leftMouseDown), let up = event(.leftMouseUp) {
+                window.sendEvent(down)
+                try? await Task.sleep(for: .seconds(0.05))
+                window.sendEvent(up)
+            }
+            try? await Task.sleep(for: .seconds(1))
+            let popover = NSApp.windows.first { $0.isVisible && $0 !== window && String(describing: Swift.type(of: $0)).contains("Popover") }
+            print(name, window.isKeyWindow || popover != nil ? "key" : "not key", popover == nil ? "did not open" : "opened")
+            popover?.close()
+            try? await Task.sleep(for: .seconds(0.5))
+        }
+        func card(_ view: some View, _ name: String) {
+            let host = NSHostingView(rootView: view
+                .background(app.palette.surface)
+                .environmentObject(app)
+                .environment(\.palette, app.palette)
+                .tint(app.palette.accent)
+                .preferredColorScheme(app.palette.isDark ? .dark : .light))
+            host.frame = NSRect(origin: .zero, size: host.fittingSize)
+            let plain = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+            plain.appearance = NSAppearance(named: app.palette.isDark ? .darkAqua : .aqua)
+            plain.contentView = host
+            host.layoutSubtreeIfNeeded()
+            if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
+                host.cacheDisplay(in: host.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\(dir)/\(name).png"))
+            }
+        }
+        for (mode, lang) in [(DaylightMode.dark, "en"), (.light, "es"), (.light, "it")] {
+            app.daylight = mode
+            app.lang = lang
+            app.open(.desk)
+            try? await Task.sleep(for: .seconds(2))
+            capture("\(dir)/\(lang)-top.png")
+            app.show(.cases, [.caseFile(5)])
+            try? await Task.sleep(for: .seconds(2))
+            capture("\(dir)/\(lang)-top-case.png")
+            app.open(.desk)
+            if lang == "en" {
+                let phrase = Array(repeating: "abandon", count: 11).joined(separator: " ") + " about"
+                await Engine.run("decrypt", phrase, lang)
+                try? await Task.sleep(for: .seconds(1.2))
+                capture("\(dir)/\(lang)-top-gained.png")
+                await Engine.run("actaSend", "page-128", lang)
+                await app.refreshDesk()
+                try? await Task.sleep(for: .seconds(4))
+                capture("\(dir)/\(lang)-top-courier.png")
+            }
+            card(AheadCard(clock: app.clock) {}, "\(lang)-ahead")
+            card(ScoreCard {}, "\(lang)-score")
+            await clear()
+            await press(window.frame.width / 2 + 116, "\(lang)-ahead")
+            await press(window.frame.width - 135, "\(lang)-score")
         }
     }
 

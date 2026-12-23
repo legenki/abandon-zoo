@@ -96,14 +96,17 @@ open "dist/Enigma Terminal.app"
 ```
 
 The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
-fifteen pages, each with its own icon, the block clock in the toolbar, the wordlist and
-missing-word recovery in the inspector. Two pages are the Mac's own: the desk a session
-starts from, the line, where clients write and can be answered and witnesses take questions,
-and the puzzles, five small games that each hide a real BIP-39 phrase of 12 to 24 words. Each new block brings
-one message (`macos/EnigmaTerminal/Bridge/`), and case folders open as words go in. But
-everything it plays by is the web build's own code: `tools/build_engine_bundle.mjs` links
-`docs/js` into one script that runs in JavaScriptCore, with timers, `fetch`, storage and
-the Nameforge workers answered natively.
+sixteen pages, each with its own icon, the block clock in the toolbar with what the next
+blocks are known to bring, the wordlist and missing-word recovery in the inspector. The
+score is windows: each word of the BIP-39 list is one, and closing a case lights those in
+its phrase. The city page puts all 2048 on a map of Buenos Aires, eight districts of sixteen
+real streets, each window a real house. Other pages are the Mac's own too: the desk a
+session starts from, the line, where clients write and can be answered and witnesses take
+questions, and the puzzles, five small games that each hide a real BIP-39 phrase of 12 to 24
+words. Each new block brings one message (`macos/EnigmaTerminal/Bridge/`), and case folders
+open as words go in. But everything it plays by is the web build's own code:
+`tools/build_engine_bundle.mjs` links `docs/js` into one script that runs in JavaScriptCore,
+with timers, `fetch`, storage and the Nameforge workers answered natively.
 
 It speaks English, Argentine Spanish and Italian. Where Apple's on-device model is there,
 a witness can be asked a question in the player's own words, a finding can be written as a
@@ -453,9 +456,10 @@ tools/js_commands.mjs      reports the web build's command and panel surface
 tools/smoke_web.mjs        opens the page in a browser and presses the buttons
 tools/build_macos_app.sh   compiles and packages the native macOS desktop application
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
+tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     528 tests, including the Python ↔ JavaScript diff
+tests/                     540 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -465,7 +469,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 528 tests
+python -m pytest tests -v          # 540 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is
@@ -497,4 +501,7 @@ three disagree. What changed in each is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The Mac app's map,
+`macos/EnigmaTerminal/Resources/city/buenos-aires.json`, is made from data © OpenStreetMap
+contributors and is available under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).

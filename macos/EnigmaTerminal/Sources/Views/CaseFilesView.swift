@@ -158,7 +158,12 @@ struct CaseDetailView: View {
         }
         .task(id: "\(caseID)·\(app.lang)") { await load() }
         .task(id: words) { await keep() }
+        .onChange(of: counted, initial: true) { _, now in app.found = now }
+        .onDisappear { app.found = nil }
     }
+
+    /// Words found, while there are any left to find.
+    private var counted: Int? { state == "open" && detail != nil ? filled : nil }
 
     private var state: String { result?.state ?? detail?.state ?? "open" }
 

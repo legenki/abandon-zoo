@@ -66,6 +66,7 @@ struct PanelHost: View {
             switch panel {
             case .desk: TodayView()
             case .line: LineView()
+            case .city: CityView(model: app.city)
             case .games: GamesView()
             case .terminal: TerminalView(model: app.terminal)
             case .cases: CaseListView()

@@ -32,6 +32,7 @@ struct AboutView: View {
                         ["OPERATOR", meta.operator],
                         ["CLIENT", meta.client],
                         ["SEAL", meta.seal],
+                        [app.chrome("mapData").uppercased(), "© OpenStreetMap contributors, ODbL 1.0"],
                         ["BUILD", "\(meta.version) (macOS)"],
                     ])
                 }

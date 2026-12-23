@@ -56,10 +56,72 @@ struct Desk: Codable, Equatable {
     let unread: Int
     let papers: Int
     let water: Water
+    let score: Score
+    let ahead: Ahead
 
     static let empty = Desk(closed: 0, total: 8, percent: 0, campaignClosed: 0, campaignTotal: 8,
                             log: 0, node: "—", operator: "—", contractsLoaded: false, tip: nil,
-                            unread: 0, papers: 0, water: Water(cm: 0, share: 0))
+                            unread: 0, papers: 0, water: Water(cm: 0, share: 0), score: .empty, ahead: Ahead(courier: nil, sinking: nil))
+}
+
+/// The windows a closed case has lit: one for each word of the BIP-39 list.
+struct Score: Codable, Equatable {
+    let windows: Int
+    let of: Int
+    let closed: Int
+    /// Closed without a hint.
+    let clean: Int
+    /// Closed, but the journal no longer has the words.
+    let dark: Int
+    let favours: Int
+    let pocket: Int
+
+    static let empty = Score(windows: 0, of: 2048, closed: 0, clean: 0, dark: 0, favours: 0, pocket: 3)
+}
+
+/// What the coming blocks are known to bring.
+struct Ahead: Codable, Equatable {
+    struct Courier: Codable, Equatable {
+        let inBlocks: String
+        let hurry: Bool
+    }
+
+    struct Sinking: Codable, Equatable {
+        let district: String
+        let blocks: Int
+        let inBlocks: String
+        /// Close enough to say so without being asked.
+        let near: Bool
+    }
+
+    let courier: Courier?
+    let sinking: Sinking?
+}
+
+/// What the map shows: the lit windows, and whoever keeps each district.
+struct CityState: Codable, Equatable {
+    /// A window's place on the word list, which is its address.
+    struct Window: Codable, Equatable {
+        let place: Int
+        let word: String
+    }
+
+    struct District: Codable, Equatable {
+        let slug: String
+        let client: String
+        let who: String
+        let person: String
+        let quote: String
+        let lit: Int
+        let solved: Int
+        let total: Int
+        let onLine: Bool
+        let courier: Ahead.Courier?
+        let sinking: Ahead.Sinking?
+    }
+
+    let windows: [Window]
+    let districts: [District]
 }
 
 /// How far the water has come up in the basements.

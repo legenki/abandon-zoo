@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// The pages: the web build's twelve under its ids, and the Mac's own three —
-/// the desk a session starts from, the line people are asked on, the puzzles.
+/// The pages: the web build's twelve under its ids, and the Mac's own four —
+/// the desk a session starts from, the line people are asked on, the city, the puzzles.
 ///
 /// Each has one glyph (Glyphs.swift), used everywhere the page is named, so a
 /// page always looks like itself.
 enum Panel: String, CaseIterable, Identifiable, Hashable {
-    case desk, line, games, cases, board, acta, terminal, decrypt, ledger, explorer, random, forge, archive, journal, about
+    case desk, line, city, games, cases, board, acta, terminal, decrypt, ledger, explorer, random, forge, archive, journal, about
 
     var id: String { rawValue }
 
@@ -20,7 +20,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
 
     var section: Section {
         switch self {
-        case .desk, .line, .games: return .now
+        case .desk, .line, .city, .games: return .now
         case .cases, .board, .acta: return .investigation
         case .terminal, .decrypt, .ledger, .explorer, .random, .forge: return .chain
         case .archive, .journal, .about: return .records
@@ -33,6 +33,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .desk: return "d"
         case .line: return "l"
+        case .city: return "c"
         case .games: return "g"
         case .terminal: return "1"
         case .cases: return "2"
@@ -55,6 +56,7 @@ enum Panel: String, CaseIterable, Identifiable, Hashable {
         let labels: [Panel: [String: String]] = [
             .desk: ["en": "Desk", "ru": "Стол", "es": "Escritorio", "pt": "Mesa", "it": "Scrivania"],
             .line: ["en": "The line", "ru": "Линия", "es": "La línea", "pt": "A linha", "it": "La linea"],
+            .city: ["en": "City", "es": "Ciudad", "it": "Città"],
             .games: ["en": "Puzzles", "es": "Acertijos", "it": "Rompicapi"],
             .terminal: ["en": "Terminal", "ru": "Терминал", "es": "Terminal", "pt": "Terminal", "it": "Terminale"],
             .cases: ["en": "Case files", "ru": "Дела", "es": "Casos", "pt": "Casos", "it": "Casi"],
@@ -146,6 +148,29 @@ enum Chrome {
         "gameSteer_down": ["en": "Down", "es": "Abajo", "it": "Giù"],
         "gameSteer_left": ["en": "Left", "es": "Izquierda", "it": "Sinistra"],
         "gameSteer_right": ["en": "Right", "es": "Derecha", "it": "Destra"],
+        "blockAhead": ["en": "Next block", "es": "Próximo bloque", "it": "Prossimo blocco"],
+        "everyTen": ["en": "about ten minutes apart", "es": "uno cada diez minutos, más o menos", "it": "uno ogni dieci minuti circa"],
+        "laloBack": ["en": "Lalo is coming back", "es": "Lalo está volviendo", "it": "Lalo sta tornando"],
+        "laloIn": ["en": "back in {n}", "es": "vuelve en {n}", "it": "torna tra {n}"],
+        "streetShuts": ["en": "under water in {n}", "es": "bajo el agua en {n}", "it": "sott'acqua tra {n}"],
+        "nobodyOut": ["en": "Nobody is on an errand. The block will still bring something.", "es": "Nadie salió a hacer un recado. Igual, algo va a traer el bloque.", "it": "Nessuno è fuori per una commissione. Il blocco porterà comunque qualcosa."],
+        "windows": ["en": "Windows lit", "es": "Ventanas encendidas", "it": "Finestre accese"],
+        "windowsHelp": ["en": "Each of the 2048 words on the list is a window. Closing a case lights the ones in its phrase, and they never go out.", "es": "Cada una de las 2048 palabras de la lista es una ventana. Al cerrar un caso se encienden las de su frase, y no se apagan nunca.", "it": "Ognuna delle 2048 parole dell'elenco è una finestra. Chiudere un caso accende quelle della sua frase, e non si spengono più."],
+        "cityLead": ["en": "Every word on the list is a window. A closed case lights its own.", "es": "Cada palabra de la lista es una ventana. Un caso cerrado enciende las suyas.", "it": "Ogni parola dell'elenco è una finestra. Un caso chiuso accende le sue."],
+        "cityOpen": ["en": "Open the city", "es": "Ver la ciudad", "it": "Apri la città"],
+        "cityCloser": ["en": "Look closer", "es": "Ver de cerca", "it": "Guarda da vicino"],
+        "cityWhole": ["en": "Whole city", "es": "Toda la ciudad", "it": "Tutta la città"],
+        "cityStreets": ["en": "All streets", "es": "Todas las calles", "it": "Tutte le strade"],
+        "cityWindows": ["en": "{a} of {b} windows lit", "es": "{a} de {b} ventanas encendidas", "it": "{a} finestre accese su {b}"],
+        "cityContracts": ["en": "Contracts closed", "es": "Contratos cerrados", "it": "Contratti chiusi"],
+        "cityHouse": ["en": "window {n}", "es": "ventana {n}", "it": "finestra {n}"],
+        "cityDark": ["en": "still dark", "es": "todavía a oscuras", "it": "ancora buia"],
+        "cityReal": ["en": "The streets and houses are real. The numbers are not addresses.", "es": "Las calles y las casas son reales. Los números no son direcciones.", "it": "Le strade e le case sono vere. I numeri non sono indirizzi."],
+        "mapData": ["en": "Map data", "es": "Datos del mapa", "it": "Dati della mappa"],
+        "casesClosed": ["en": "Cases closed", "es": "Casos cerrados", "it": "Casi chiusi"],
+        "casesClean": ["en": "Without a hint", "es": "Sin ninguna pista", "it": "Senza indizi"],
+        "windowsDark": ["en": "Closed before windows were counted: {n}. Put the phrase through Decrypt again and they light up.", "es": "Cerrados antes de contar ventanas: {n}. Volvé a pasar la frase por Descifrado y se encienden.", "it": "Chiusi prima che si contassero le finestre: {n}. Ripassa la frase in Decifra e si accendono."],
+        "wordsFound": ["en": "{a} of {b} words found", "es": "{a} de {b} palabras halladas", "it": "{a} parole trovate su {b}"],
         "favours": ["en": "Favours owed to you", "es": "Favores que te deben", "it": "Favori che ti devono"],
         "favoursHelp": ["en": "From the puzzle of the day and from clients. One strikes off a favour you owe for a hint, or brings Lalo home {n} blocks sooner without raising the water.", "es": "Del acertijo del día y de los clientes. Uno cancela un favor que debés por una pista, o trae a Lalo {n} bloques antes sin que suba el agua.", "it": "Dal rompicapo del giorno e dai clienti. Uno cancella un favore che devi per un indizio, o riporta Lalo {n} blocchi prima senza far salire l'acqua."],
         "favourDebt": ["en": "Strike one off · you owe {n}", "es": "Cancelar uno · debés {n}", "it": "Cancellane uno · ne devi {n}"],
