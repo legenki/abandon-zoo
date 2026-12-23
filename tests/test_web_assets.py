@@ -619,7 +619,7 @@ def test_the_title_no_longer_carries_the_specification_it_implements():
         if "vendor" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
-        if re.search(r"BIP.?39\s*[:—–-]\s*ENIGMA", text, re.IGNORECASE):
+        if re.search(r"BIP.?39\s*[:—–-]\s*(?:ENIGMA|ABANDON ZOO)", text, re.IGNORECASE):
             named.append(path.name)
     assert not named, f"these still title the game with the spec: {named}"
 

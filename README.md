@@ -1,6 +1,10 @@
-# ENIGMA TERMINAL
+# ABANDON ZOO
 
 **A detective quest played against the live Bitcoin network.**
+
+*Abandon* is the first of the 2048 words on the BIP-39 list and *zoo* is the last. In
+this game every one of them is a person. The game was called ENIGMA TERMINAL until
+December 2026; the repository, its address and the storage keys keep the old name.
 
 Buenos Aires, now — or a version of now. The sudestada has not let up in eighteen
 days, Microcentro is ankle-deep, and on Florida the *arbolitos* are quoting three
@@ -92,7 +96,7 @@ Or build and run the native macOS desktop application (macOS 26+):
 
 ```bash
 ./tools/build_macos_app.sh
-open "dist/Enigma Terminal.app"
+open "dist/Abandon Zoo.app"
 ```
 
 The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
@@ -324,7 +328,7 @@ rule the journal follows. An unknown phrase gets a stable icon and is stored now
 ## What it looks like
 
 ```
-nullsec@enigma:~$ DECRYPT abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+nullsec@zoo:~$ DECRYPT abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
 [~] decrypting master pre-image...
 [~] pbkdf2-hmac-sha512, 2048 rounds...
 [~] deriving public key coordinates (X, Y)...
@@ -336,7 +340,7 @@ PATH m/49'/0'/0'/0/0 (Nested SegWit)        : 37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf
 PATH m/84'/0'/0'/0/0 (Native SegWit)        : bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu
 ==================================================================
 
-nullsec@enigma:~$ SYNC_LEDGER
+nullsec@zoo:~$ SYNC_LEDGER
 [NET] ESTABLISHING ENCRYPTED PROXY TO BLOCKSTREAM NODE... OK
 [NET] QUERYING ADDR: 1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA
 [NET] PARSING DATA STREAMS... SUCCESS
@@ -352,7 +356,7 @@ TX COUNT          : 48
 A broken checksum looks like this, and is meant to:
 
 ```
-nullsec@enigma:~$ DECRYPT abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon
+nullsec@zoo:~$ DECRYPT abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon
 [FATAL] MNEMONIC CHECKSUM INVALID. DECRYPTION FAILED.
         THE LAST WORD CARRIES THE CHECKSUM. ONE WRONG WORD BREAKS IT.
 ```
@@ -459,7 +463,7 @@ tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     540 tests, including the Python ↔ JavaScript diff
+tests/                     541 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -469,7 +473,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 540 tests
+python -m pytest tests -v          # 541 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

@@ -356,7 +356,7 @@ export class Journal {
   toText(lang = 'en') {
     const caption = EXPORT_CAPTIONS[lang] || EXPORT_CAPTIONS.en;
     const header = [
-      `${caption.title} // ENIGMA TERMINAL`,
+      `${caption.title} // ABANDON ZOO`,
       `${caption.exported}: ${new Date().toISOString()}`,
       `${caption.entries}: ${this.entries.length}`,
       '',

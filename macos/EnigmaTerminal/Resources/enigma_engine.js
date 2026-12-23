@@ -611,7 +611,7 @@ __define("docs/js/campaign.js", function (__exports, __require, __resolveUrl) {
 
 const CAMPAIGN = {
   "meta": {
-    "title": "ENIGMA TERMINAL",
+    "title": "ABANDON ZOO",
     "subtitle": {
       "ru": "СИМУЛЯТОР ЦИФРОВОГО ДЕТЕКТИВА // REAL NET BUILD",
       "en": "DIGITAL DETECTIVE SIMULATOR // REAL NET BUILD",
@@ -17687,7 +17687,7 @@ class Journal {
   toText(lang = 'en') {
     const caption = EXPORT_CAPTIONS[lang] || EXPORT_CAPTIONS.en;
     const header = [
-      `${caption.title} // ENIGMA TERMINAL`,
+      `${caption.title} // ABANDON ZOO`,
       `${caption.exported}: ${new Date().toISOString()}`,
       `${caption.entries}: ${this.entries.length}`,
       '',
@@ -19613,7 +19613,7 @@ const HELP = {
 
 const ABOUT = {
   en: [
-    'ENIGMA TERMINAL — a detective quest played against the real network.',
+    'ABANDON ZOO — a detective quest played against the real network.',
     '',
     'Everything below the story is genuine:',
     '  * mnemonics are checked against the official BIP-39 English wordlist,',
@@ -19634,7 +19634,7 @@ const ABOUT = {
     'real funds into any program, this one included.',
   ],
   ru: [
-    'ENIGMA TERMINAL — детективный квест, играющий против настоящей сети.',
+    'ABANDON ZOO — детективный квест, играющий против настоящей сети.',
     '',
     'Всё, что находится под сюжетом, — подлинное:',
     '  * мнемоники проверяются по официальному словарю BIP-39,',
@@ -19655,7 +19655,7 @@ const ABOUT = {
     'включая эту — сид-фразу от кошелька с реальными деньгами.',
   ],
   es: [
-    'ENIGMA TERMINAL — una aventura de detectives contra la red real.',
+    'ABANDON ZOO — una aventura de detectives contra la red real.',
     '',
     'Todo lo que hay debajo de la historia es genuino:',
     '  * las mnemotécnicas se validan contra la lista oficial BIP-39 en inglés,',
@@ -19679,7 +19679,7 @@ const ABOUT = {
     'este.',
   ],
   pt: [
-    'ENIGMA TERMINAL — uma aventura de detetives jogada contra a rede',
+    'ABANDON ZOO — uma aventura de detetives jogada contra a rede',
     'real.',
     '',
     'Tudo abaixo da história é genuíno:',
@@ -19704,7 +19704,7 @@ const ABOUT = {
     'qualquer programa, este incluído.',
   ],
   it: [
-    "ENIGMA TERMINAL — un'avventura investigativa giocata contro la rete reale.",
+    "ABANDON ZOO — un'avventura investigativa giocata contro la rete reale.",
     '',
     'Sotto la storia, è tutto autentico:',
     '  * le frasi sono verificate sulla lista ufficiale BIP-39 in inglese,',
@@ -19890,7 +19890,7 @@ class Engine {
     term.locked = true;
     const wordlistOk = WORDLIST_SHA256 === OFFICIAL_WORDLIST_SHA256;
     const lines = [
-      `[BOOT] enigma-terminal ${this.campaign.meta.version}`,
+      `[BOOT] abandon-zoo ${this.campaign.meta.version}`,
       '[BOOT] loading BIP-39 english wordlist ... 2048 entries OK',
       `[BOOT] verifying wordlist checksum ... ${wordlistOk ? 'OK' : 'MODIFIED'}`,
       '[BOOT] secp256k1 curve parameters ... LOADED',

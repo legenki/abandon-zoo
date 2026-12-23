@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_SCRIPT = ROOT / "tools" / "build_macos_app.sh"
-APP_DIR = ROOT / "dist" / "Enigma Terminal.app"
+APP_DIR = ROOT / "dist" / "Abandon Zoo.app"
 MACOS_DIR = ROOT / "macos" / "EnigmaTerminal"
 
 
@@ -39,7 +39,7 @@ def test_macos_app_bundle_structure_and_plist(built_app):
         plist = plistlib.load(f)
 
     assert plist.get("CFBundleIdentifier") == "com.enigmaterminal.app"
-    assert plist.get("CFBundleName") == "Enigma Terminal"
+    assert plist.get("CFBundleName") == "Abandon Zoo"
     assert plist.get("CFBundlePackageType") == "APPL"
     assert plist.get("CFBundleExecutable") == "EnigmaTerminal"
     assert plist.get("LSMinimumSystemVersion") == "26.0"

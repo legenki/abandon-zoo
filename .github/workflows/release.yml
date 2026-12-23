@@ -70,5 +70,5 @@ jobs:
           tag="${{ inputs.tag || github.ref_name }}"
           gh release create "$tag" \
             --repo "${{ github.repository }}" \
-            --title "ENIGMA TERMINAL $tag" \
+            --title "ABANDON ZOO $tag" \
             --notes-file release-notes.md

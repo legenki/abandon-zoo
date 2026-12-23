@@ -857,7 +857,7 @@ export class GuiApp {
             const url = URL.createObjectURL(blob);
             const link = el('a', {
               href: url,
-              download: 'enigma-terminal-journal.txt',
+              download: 'abandon-zoo-journal.txt',
             });
             document.body.append(link);
             link.click();
@@ -3966,7 +3966,7 @@ export class GuiApp {
     const node = el(
       'div',
       {},
-      section('ENIGMA TERMINAL', META.version),
+      section('ABANDON ZOO', META.version),
       el(
         'div',
         { class: 'prose' },

@@ -51,7 +51,7 @@ const powerLed = document.getElementById('power-led');
 
 const terminal = new Terminal(termCanvas, {
   fontSize: window.innerWidth < 640 ? 10 : 14,
-  prompt: 'nullsec@enigma:~$ ',
+  prompt: 'nullsec@zoo:~$ ',
 });
 
 //: One explorer for the block clock and the opening. Sharing it means the two
