@@ -13,8 +13,8 @@ struct AboutView: View {
                 Text("Abandon Zoo").font(.system(size: 28, weight: .medium, design: .serif))
                 HelpText(text: app.chrome("native"))
                 HStack(spacing: 8) {
-                    Link(app.chrome("source"), destination: URL(string: "https://github.com/legenki/enigma-terminal")!)
-                    Link(app.chrome("web"), destination: URL(string: "https://legenki.github.io/enigma-terminal/")!)
+                    Link(app.chrome("source"), destination: URL(string: "https://github.com/legenki/abandon-zoo")!)
+                    Link(app.chrome("web"), destination: URL(string: "https://legenki.github.io/abandon-zoo/")!)
                 }
                 .buttonStyle(PillStyle())
             }

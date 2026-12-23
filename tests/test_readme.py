@@ -177,10 +177,11 @@ def test_nothing_still_points_at_the_pre_rename_name(readme):
 def test_no_screen_still_shows_the_old_title():
     """The game was ENIGMA TERMINAL before it was ABANDON ZOO.
 
-    The repository, the package, the storage keys, the answer salts, the sigil
-    seeds and the Mac bundle id keep the old name on purpose: an address, a save
-    and a filed answer hang on them. What is searched for is what a player reads:
-    the title, the prompt, the boot line and the name of a saved journal.
+    The package, the storage keys, the answer salts, the sigil seeds and the Mac
+    bundle id keep the old name on purpose: a save and a filed answer hang on
+    them. What is searched for is what a player reads: the title, the prompt, the
+    boot line and the name of a saved journal. Links are searched for too, since
+    the repository moved and GitHub Pages does not redirect the old address.
     """
     shown = re.compile(r"enigma\s+terminal|nullsec@enigma|<b>enigma</b>"
                        r"|\[boot\] enigma|enigma-terminal-journal", re.IGNORECASE)
@@ -194,6 +195,12 @@ def test_no_screen_still_shows_the_old_title():
     offenders = [str(f.relative_to(ROOT)) for f in files
                  if shown.search(f.read_text(encoding="utf-8"))]
     assert not offenders, f"these still show the old title: {offenders}"
+
+    moved = re.compile(r"legenki(?:\.github\.io)?/enigma-terminal")
+    linked = [*files, ROOT / "README.md", ROOT / "pyproject.toml"]
+    offenders = [str(f.relative_to(ROOT)) for f in linked
+                 if moved.search(f.read_text(encoding="utf-8"))]
+    assert not offenders, f"these still link to the old address: {offenders}"
 
 
 def test_every_place_that_states_a_version_states_the_same_one():
