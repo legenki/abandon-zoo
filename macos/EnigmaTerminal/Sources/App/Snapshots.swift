@@ -136,12 +136,16 @@ enum Snapshots {
             for type in [NSEvent.EventType.keyDown, .keyUp] {
                 if let event = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
                                                 windowNumber: window.windowNumber, context: nil, characters: text,
-                                                charactersIgnoringModifiers: text, isARepeat: false, keyCode: code) { window.sendEvent(event) }
+                                                charactersIgnoringModifiers: text, isARepeat: false, keyCode: code) { NSApp.postEvent(event, atStart: false) }
             }
             try? await Task.sleep(for: .seconds(0.25))
         }
         let right = String(UnicodeScalar(NSRightArrowFunctionKey)!), down = String(UnicodeScalar(NSDownArrowFunctionKey)!)
-        for kind in ["crossword", "cipher", "anagram", "boat"] {
+        // The same four keys under a Latin and under a Russian layout.
+        let latin: [(String, UInt16)] = [("a", 0), ("i", 34), ("e", 14), ("o", 31)]
+        let russian: [(String, UInt16)] = [("ф", 0), ("ш", 34), ("у", 14), ("щ", 31)]
+        for (kind, keys) in [("crossword", latin), ("crossword", russian), ("cipher", latin), ("cipher", russian),
+                             ("anagram", latin), ("anagram", russian), ("boat", latin)] {
             _ = try? await Engine.gameStart("free:\(kind)", again: true, lang: "en")
             app.open(.games)
             app.openGame("free:\(kind)")
@@ -150,11 +154,11 @@ enum Snapshots {
                 await key(right, 124)
                 await key(down, 125)
             } else {
-                for (letter, code) in [("a", UInt16(0)), ("i", 34), ("e", 14), ("o", 31)] { await key(letter, code) }
+                for (letter, code) in keys { await key(letter, code) }
             }
             capture("\(dir)/hand-\(kind).png")
             guard let after = try? await Engine.gameStart("free:\(kind)", lang: "en") else { continue }
-            print("hand", kind, after.crossword.map { $0.cells.compactMap(\.letter).joined() } ?? "",
+            print("hand", kind, keys[0].0, after.crossword.map { $0.cells.compactMap(\.letter).joined() } ?? "",
                   after.cipher.map { $0.codes.filter { !$0.fixed }.compactMap(\.letter).joined() } ?? "",
                   after.anagram.map { "\($0.placed)" } ?? "", after.boat.map { "\($0.moves) moves" } ?? "")
         }

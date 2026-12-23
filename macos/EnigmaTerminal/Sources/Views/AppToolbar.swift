@@ -1,13 +1,15 @@
 import SwiftUI
 
-/// The window's toolbar: the block clock in the middle; the light, the
-/// language, unread messages and the tools rail on the right.
+/// The window's toolbar: the way back on the left, the block clock in the
+/// middle, unread messages and the tools rail on the right. The light and the
+/// language are set once and left alone, so they live in Settings and the View menu.
+/// Hiding the sidebar is in View too.
 struct AppToolbar: ToolbarContent {
     @EnvironmentObject private var app: AppState
 
     var body: some ToolbarContent {
-        ToolbarItem(placement: .navigation) {
-            if !app.path.isEmpty {
+        if !app.path.isEmpty {
+            ToolbarItem(placement: .navigation) {
                 Button(action: app.back) {
                     Label(app.chrome("back"), systemImage: "chevron.left")
                 }
@@ -16,44 +18,11 @@ struct AppToolbar: ToolbarContent {
             }
         }
 
-        if app.path.isEmpty {
-            ToolbarItem(placement: .navigation) {
-                Text(app.panel.label(app.lang)).font(.headline).padding(.horizontal, 6)
-            }
-            .sharedBackgroundVisibility(.hidden)
-        }
-
         ToolbarItem(placement: .principal) {
             BlockPulse(clock: app.clock)
         }
 
         ToolbarItemGroup(placement: .primaryAction) {
-            Menu {
-                Picker(app.chrome("daylight"), selection: $app.daylight) {
-                    ForEach(DaylightMode.allCases) { mode in
-                        Label(app.chrome(mode.rawValue), systemImage: mode.symbol).tag(mode)
-                    }
-                }
-                .pickerStyle(.inline)
-            } label: {
-                Label(app.chrome(app.daylight.rawValue), systemImage: app.daylight.symbol)
-                    .labelStyle(.titleAndIcon)
-            }
-            .help(app.chrome("daylight"))
-
-            Menu {
-                Picker(app.chrome("language"), selection: $app.lang) {
-                    ForEach(Panel.languages, id: \.self) { code in
-                        Text(app.meta?.endonyms[code] ?? code.uppercased()).tag(code)
-                    }
-                }
-                .pickerStyle(.inline)
-            } label: {
-                Label(app.lang.uppercased(), systemImage: "globe")
-                    .labelStyle(.titleAndIcon)
-            }
-            .help(app.chrome("language"))
-
             Button {
                 app.openLine(nil)
             } label: {
