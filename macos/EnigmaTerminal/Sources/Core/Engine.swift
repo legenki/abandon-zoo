@@ -66,6 +66,21 @@ enum Engine {
         try await get("submitCase", id, phrase, lang)
     }
 
+    // MARK: A case walked on the map
+
+    static func trail(_ id: Int, _ lang: String) async throws -> Trail? { try await get("trail", id, lang) }
+    static func trailWalk(_ id: Int, _ lang: String) async throws -> Trail? { try await get("trailWalk", id, lang) }
+    static func trailLeave() async { await run("trailWalk", NSNull()) }
+    static func trailKnock(_ id: Int, _ stop: Int, _ place: Int, _ lang: String) async throws -> Knock {
+        try await get("trailKnock", id, stop, place, lang)
+    }
+    static func trailPut(_ id: Int, _ stop: Int, _ place: Int?, _ lang: String) async throws -> Trail? {
+        try await get("trailPut", id, stop, place ?? NSNull(), lang)
+    }
+    static func trailAsk(_ id: Int, _ stop: Int, _ street: Int, _ lang: String) async throws -> StreetAsked {
+        try await get("trailAsk", id, stop, street, lang)
+    }
+
     // MARK: Keys
 
     static func decrypt(_ phrase: String, _ lang: String) async throws -> DecryptResult {

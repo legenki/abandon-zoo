@@ -63,6 +63,7 @@ import {
   understand,
   wantsSolution,
 } from './scenes.js';
+import { readTrails, Trails } from './trails.js';
 import { CITY, CLOSED, count, FACES, fill, PEOPLE, TEXT } from './voices.js';
 
 const KEY = 'enigma-terminal/mac/play/v1';
@@ -149,6 +150,7 @@ function readState() {
       : [],
     door: readDoor(saved.door),
     lit: readLit(saved.lit),
+    trails: readTrails(saved.trails),
   };
 }
 
@@ -157,6 +159,7 @@ export class Play {
     this.progress = progress;
     this.state = readState();
     this.arcade = new Arcade();
+    this.trails = new Trails(this);
   }
 
   /**
@@ -235,6 +238,7 @@ export class Play {
   /** A contract closed: its client answers on the next block. */
   closed(caseFile) {
     this.dropDraft(caseFile.id);
+    this.trails.forget(caseFile.id);
     if (caseFile.client) {
       enqueue(this.state.beats, {
         kind: 'client',
@@ -246,6 +250,15 @@ export class Play {
   }
 
   // ---- the windows ----------------------------------------------------------
+
+  wordAt(place) {
+    return WORDLIST[place];
+  }
+
+  /** A phrase's windows in its own order, each once. */
+  phraseWindows(mnemonic) {
+    return [...new Set(mnemonic.split(' ').map((word) => PLACE.get(word)))];
+  }
 
   /** Light a closed case's words. Once a case; a word already lit stays lit. */
   light(id, mnemonic) {
@@ -309,7 +322,17 @@ export class Play {
     const out = errandOut(this.progress);
     const { courier, sinking } = this.ahead(lang);
     const wet = sinking && this.sinkingErrand();
+    const { scout } = this.trails.state;
+    // An errand comes first: he has the one bicycle.
+    const where = out ? at(out) : scout ? scout.street >> 4 : -1;
     return {
+      trail: this.trails.current(),
+      offers: this.trails.offers(lang),
+      // Two errands lead out of the eight districts, and he goes there too.
+      outside:
+        courier && where < 0
+          ? { name: pick(out.district, lang), courier }
+          : null,
       windows: lit.map((place) => ({ place, word: WORDLIST[place] })),
       districts: CLIENTS.map((client, i) => {
         const cases = casesForClient(client.slug);
@@ -317,15 +340,41 @@ export class Play {
           slug: client.slug,
           client: pick(client.name, lang),
           ...face(client.slug, lang),
+          ...this.lately(client.slug, lang),
           lit: lit.filter((place) => place >> 8 === i).length,
           solved: cases.filter((entry) => this.progress.isSolved(entry.id))
             .length,
           total: cases.length,
-          onLine: this.reachable(client.slug),
-          courier: courier && at(out) === i ? courier : null,
+          onLine:
+            this.reachable(client.slug) && !this.silent(FACES[client.slug]),
+          courier: courier && where === i ? courier : null,
           sinking: wet && at(wet) === i ? sinking : null,
         };
       }),
+    };
+  }
+
+  /** Nobody picks up any more. */
+  silent(who) {
+    return who === 'levene' && Boolean(this.progress.story.leveneFound);
+  }
+
+  /**
+   * What a client last said to the player, which is what they are known by from
+   * then on; their usual line until they have said anything.
+   */
+  lately(slug, lang) {
+    const who = FACES[slug];
+    if (this.silent(who)) return { silent: true, quote: '' };
+    const beat = this.state.beats.feed.find(
+      (item) =>
+        item.who === who &&
+        /^(closed|letter|city):/.test(item.key) &&
+        this.beatLines(item, lang).length === 1,
+    );
+    return {
+      silent: false,
+      ...(beat && { quote: this.beatLines(beat, lang)[0] }),
     };
   }
 
@@ -334,7 +383,7 @@ export class Play {
   /** Blocks until the courier is home, or null while he is. */
   courierLeft() {
     const errand = errandOut(this.progress);
-    if (!errand) return null;
+    if (!errand) return this.trails.left();
     const height = chainTip();
     const due = this.progress.story.errand.height;
     return height !== null && due !== null
@@ -454,6 +503,7 @@ export class Play {
   beatLines(beat, lang) {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
+    if (kind === 'scout') return this.trails.said(beat.key, lang);
     if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
     if (kind === 'game') {
       const offers = OFFERS[beat.who];
@@ -991,7 +1041,7 @@ export class Play {
           askable: open && witnesses.includes(id),
           door: false,
           chat: !(open && witnesses.includes(id)) && Boolean(CHAT[id]),
-          silent: id === 'levene' && Boolean(this.progress.story.leveneFound),
+          silent: this.silent(id),
           unread: unread(this.state.beats, id),
           height: last?.height ?? waiting?.height ?? null,
         };
@@ -1345,7 +1395,7 @@ export class Play {
 
   sendMove(lang, text, move) {
     const height = chainTip();
-    if (errandOut(this.progress)) return;
+    if (!this.trails.free()) return;
     const errand = STORY.errands.find(
       (entry) => errandStatus(this.progress, entry, { height }) === 'open',
     );
@@ -1365,11 +1415,12 @@ export class Play {
   /** The errand under way, and how long the boat still needs. */
   courier(lang) {
     const errand = errandOut(this.progress);
-    if (!errand) return null;
+    const what = errand ? pick(errand.label, lang) : this.trails.what(lang);
+    if (!what) return null;
     return {
       title: pick(TEXT.outTitle, lang),
       detail: fill(pick(TEXT.outDetail, lang), {
-        what: pick(errand.label, lang),
+        what,
         blocks: count('block', this.courierLeft(), lang),
       }),
       hurry: this.arcade.state.favours > 0,

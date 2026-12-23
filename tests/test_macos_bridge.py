@@ -79,6 +79,17 @@ def test_every_puzzle_is_a_valid_phrase_that_can_be_found():
     assert "games check passed" in done.stdout
 
 
+@needs_node
+def test_a_case_can_be_walked_on_the_map():
+    """The Mac app's clues on real streets: tools/check_trails.mjs."""
+    done = subprocess.run(
+        [NODE, "tools/check_trails.mjs"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]
+    assert "trails check passed" in done.stdout
+
+
 def test_the_model_never_hands_its_own_words_to_the_screen():
     """Only Wits.swift talks to the model, and it answers with choices."""
     sources = MACOS / "Sources"

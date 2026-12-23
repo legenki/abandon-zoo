@@ -24,6 +24,10 @@ enum Snapshots {
                 await runTop(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "city" {
                 await runCity(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "seeded" {
+                await runSeeded(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "trail" {
+                await runTrail(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
                 await runScenes(app, dir)
             } else if scenario {
@@ -92,6 +96,118 @@ enum Snapshots {
         }
         try? await Task.sleep(for: .seconds(1.5))
         print("after a double click", window.isKeyWindow, app.city.look)
+    }
+
+    /// The city of a save written by hand: every client's card, and a case
+    /// walked while some of its windows are lit already.
+    private static func runSeeded(_ app: AppState, _ dir: String) async {
+        app.daylight = .light
+        app.lang = "en"
+        await Engine.loadContracts()
+        app.open(.city)
+        try? await Task.sleep(for: .seconds(2))
+        guard let slugs = (try? await Engine.city(app.lang))?.districts.map(\.slug) else { return }
+        for (index, slug) in slugs.enumerated() {
+            app.city.look = CityLook(district: index)
+            try? await Task.sleep(for: .seconds(1))
+            app.digest = nil
+            app.banner = nil
+            app.sheet = nil
+            capture("\(dir)/city-\(index)-\(slug).png")
+        }
+        print("city seen", slugs)
+    }
+
+    /// A case walked from its first stop to its last window, with a wrong turn.
+    private static func runTrail(_ app: AppState, _ dir: String) async {
+        let words = "demand actor oil list hen pupil roast reopen faint square globe forward".split(separator: " ").map(String.init)
+        let stops = [465, 21, 1230, 1043, 857, 1391, 1496, 1459, 655, 1691, 794, 734]
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.toolbar != nil }) else { return }
+        let night = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_MODE"] == "dark"
+        app.daylight = night ? .dark : .light
+        app.lang = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_LANG"] ?? "en"
+        await Engine.loadContracts()
+        if let width = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_WIDTH"].flatMap(Double.init) {
+            window.setContentSize(NSSize(width: width, height: 820))
+        }
+        func shot(_ name: String, after wait: Double = 1.3) async {
+            try? await Task.sleep(for: .seconds(wait))
+            app.digest = nil
+            app.banner = nil
+            app.sheet = nil
+            capture("\(dir)/\(name).png")
+        }
+        app.open(.city)
+        await shot("trail-01-offer", after: 2.5)
+        app.openCase(73)
+        await shot("trail-02-case", after: 2)
+        app.walk(73)
+        await shot("trail-03-first", after: 2)
+        await app.city.knock(stops[0], app, still: false)
+        await shot("trail-04-second")
+        await app.city.knock(stops[1], app, still: false)
+        await app.city.knock(stops[2] & ~15, app, still: false)
+        await app.city.knock((stops[2] & ~15) + 8, app, still: false)
+        await app.city.knock(stops[2], app, still: false)
+        await shot("trail-05-riddle")
+        await app.city.take(app.lang, still: false)
+        app.city.turn(to: 4)
+        await shot("trail-06-which-street")
+        app.city.look.street = 4
+        await shot("trail-07-ask", after: 1)
+        // A real press: a house on the map, then a line on the sheet.
+        if window.frame.width == 1280 {
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            try? await Task.sleep(for: .seconds(0.5))
+            for at in [NSPoint(x: 594, y: 350), NSPoint(x: 1050, y: 411)] {
+                for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                    if let event = NSEvent.mouseEvent(with: type, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                                      windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1) {
+                        window.sendEvent(event)
+                    }
+                }
+                try? await Task.sleep(for: .seconds(0.8))
+                print("pressed", app.city.look.street ?? -1, app.city.reply.map { "\($0.place & 15) \($0.word) \($0.answer)" } ?? "nothing")
+            }
+        }
+        await app.city.ask(app.lang)
+        await shot("trail-08-lalo")
+        app.city.look.close = false
+        await shot("trail-09-lalo-from-afar")
+        _ = await Engine.caseDraft(73, Array(words.prefix(6)) + ["robot"] + words[7...10] + [""])
+        await app.city.walk(73, app.lang)
+        await shot("trail-10-last")
+        for door in [0, 8] { await app.city.knock((stops[11] & ~15) + door, app, still: false) }
+        await shot("trail-11-dark")
+        for door in 0..<16 {
+            await app.city.knock((stops[11] & ~15) + door, app, still: false)
+            if app.city.reply?.answer == "wrong" { break }
+        }
+        await shot("trail-12-not-ours")
+        _ = await Engine.caseDraft(73, Array(words.prefix(11)) + [""])
+        await app.city.walk(73, app.lang)
+        let end = stops[11]
+        Task { await app.city.knock(end, app, still: false) }
+        await shot("trail-13-lighting", after: 3)
+        await shot("trail-14-closed", after: 5)
+        app.city.put()
+        await shot("trail-15-after", after: 2)
+        // The same moment on a case page.
+        app.openCase(1)
+        try? await Task.sleep(for: .seconds(1.5))
+        _ = await Engine.caseDraft(1, vector.split(separator: " ").map(String.init))
+        app.open(.cases)
+        try? await Task.sleep(for: .seconds(0.5))
+        app.openCase(1)
+        try? await Task.sleep(for: .seconds(1.5))
+        if let enter = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command, timestamp: ProcessInfo.processInfo.systemUptime,
+                                        windowNumber: window.windowNumber, context: nil, characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: 36) {
+            print("case page submits", window.performKeyEquivalent(with: enter))
+        }
+        for _ in 0..<60 where app.desk.score.windows < 14 { try? await Task.sleep(for: .seconds(0.25)) }
+        await shot("trail-16-case-page", after: 1.6)
+        print("trail walked", app.desk.score.windows)
     }
 
     private static func runTop(_ app: AppState, _ dir: String) async {

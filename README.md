@@ -112,7 +112,9 @@ sixteen pages, each with its own icon, the block clock in the toolbar with what 
 blocks are known to bring, the wordlist and missing-word recovery in the inspector. The
 score is windows: each word of the BIP-39 list is one, and closing a case lights those in
 its phrase. The city page puts all 2048 on a map of Buenos Aires, eight districts of sixteen
-real streets, each window a real house. Other pages are the Mac's own too: the desk a
+real streets, each window a real house. One contract, RUSTED KEEL, is walked there: its
+clues are addresses, a knock on a window gives its word, and twelve stops make the phrase.
+Other pages are the Mac's own too: the desk a
 session starts from, the line, where clients write and can be answered and witnesses take
 questions, and the puzzles, five small games that each hide a real BIP-39 phrase of 12 to 24
 words. Each new block brings one message (`macos/EnigmaTerminal/Bridge/`), and case folders
@@ -473,7 +475,7 @@ tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     543 tests, including the Python ↔ JavaScript diff
+tests/                     544 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -483,7 +485,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 543 tests
+python -m pytest tests -v          # 544 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is
