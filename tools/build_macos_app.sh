@@ -56,13 +56,23 @@ if [ -d "${MACOS_DIR}/Resources/portraits" ]; then
     cp -R "${MACOS_DIR}/Resources/portraits" "${APP_DIR}/Contents/Resources/portraits"
 fi
 
+# 4e. The licences that ask to travel with every copy: the game's own, and that
+#     of minidenticons, whose port draws the sigils.
+mkdir -p "${APP_DIR}/Contents/Resources/licences"
+cp "${ROOT_DIR}/LICENSE" "${APP_DIR}/Contents/Resources/licences/abandon-zoo.txt"
+cp "${ROOT_DIR}/docs/js/vendor/LICENSE" "${APP_DIR}/Contents/Resources/licences/minidenticons.txt"
+
 # 5. Compile Native SwiftUI sources
 echo "==> Compiling Native SwiftUI sources targeting ${TARGET_TRIPLE}..."
-# Collected into an array, so a checkout path with spaces stays one argument.
+# Named from the repository root, not in full: #filePath and precondition write
+# the path they were given into the binary, and a full one says whose computer
+# built it.
+cd "${ROOT_DIR}"
+# Collected into an array, so a path with spaces stays one argument.
 SOURCES=()
 while IFS= read -r -d '' source; do
     SOURCES+=("${source}")
-done < <(find "${MACOS_DIR}/Sources" -name '*.swift' -print0 | sort -z)
+done < <(find "macos/EnigmaTerminal/Sources" -name '*.swift' -print0 | sort -z)
 swiftc \
     -target "${TARGET_TRIPLE}" \
     -O \

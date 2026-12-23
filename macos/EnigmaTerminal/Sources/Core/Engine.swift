@@ -24,7 +24,9 @@ enum Engine {
     static func lexicon(_ lang: String) async throws -> Lexicon { try await get("dictionary", lang) }
     static func desk(_ lang: String) async throws -> Desk { try await get("desk", lang) }
     static func city(_ lang: String) async throws -> CityState { try await get("city", lang) }
-    static func loadContracts() async { await run("contracts") }
+    /// How many the board holds; none when its file is missing.
+    @discardableResult
+    static func loadContracts() async -> Int { (try? await get("contracts")) ?? 0 }
     static func startClock() async { await run("startClock") }
 
     // MARK: The desk and the line

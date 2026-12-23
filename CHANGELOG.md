@@ -5,24 +5,71 @@ than a library, the major number is reserved for changes that invalidate a saved
 game or replace content a player already has; minor is new content and features;
 patch is fixes.
 
-One version number lives in three files — `pyproject.toml`, `data/cases.json`
-and `enigma_terminal/__init__.py` — and a test fails if they disagree.
+One version number lives in four files — `pyproject.toml`, `data/cases.json`,
+`enigma_terminal/__init__.py` and the Mac app's `Info.plist` — and a test fails if
+they disagree.
 
-Cutting a release is: bump those three, write the entry below, then push a tag
+Cutting a release is: bump those four, write the entry below, then push a tag
 (`git tag -a v2.1.0 -m "…" && git push origin v2.1.0`). The Release workflow
-refuses a tag that does not match the declared version and takes the published
-notes from the entry, so the tag, the code and these notes cannot drift apart.
+refuses a tag that does not match the declared version, takes the published
+notes from the entry and attaches the Mac app built from the tag, so the tag, the
+code, the app and these notes cannot drift apart.
 
-## Unreleased
+## 3.2.0
 
-- The game is called ABANDON ZOO, after the first and last words on the BIP-39
-  list. Saves carry over: the storage keys and the Mac bundle id are unchanged.
-  The Mac app now builds to `dist/Abandon Zoo.app`.
-- A new icon on the Mac and in the browser tab: the two Os of ZOO as eyes, half
-  under water.
-- The repository is now `legenki/abandon-zoo`, and the game is played at
-  <https://legenki.github.io/abandon-zoo/>. The old play address no longer opens.
-  Progress in the browser carries over, because the site's origin is the same.
+The game has a new name and an app for the Mac. ENIGMA TERMINAL is now ABANDON
+ZOO, after the first and the last word on the BIP-39 list. Saves from 3.1 still
+load.
+
+### The Mac app
+
+The first release with something to download: `Abandon-Zoo-3.2.0-macOS.zip`, for
+Macs with Apple silicon and macOS 26 or later.
+
+**Opening it the first time.** The app is not notarized by Apple, so macOS will not
+open it straight away:
+
+1. Unpack the archive and move Abandon Zoo to Applications.
+2. Open it. macOS says it could not check the app; close that window.
+3. Go to System Settings → Privacy & Security, find Abandon Zoo near the bottom
+   and press Open Anyway. This is needed once.
+
+It is the same game as in the browser: the cases, the rules and the chain are the
+web build's own code, behind a native interface. The app and the browser each keep
+their own progress. On the Mac there is also:
+
+- **The desk**, where a session starts: the case in hand, what can be done without
+  waiting, the case of the day and a feed of blocks.
+- **The line**, where clients write and can be answered, and witnesses take
+  questions. Each new block brings one message.
+- **The city.** Each of the 2048 words is a window of a real house on a map of
+  Buenos Aires, and closing a case lights the ones in its phrase.
+- **Five puzzles** — a crossword, a word search, an anagram, a cipher and a sliding
+  boat — each hiding a real phrase. Solving one earns a favour.
+- **Your own words.** Where Apple's on-device model is available, a witness can be
+  asked a question in a plain sentence and a finding can be written as one. The
+  model only picks from what the game offers it, and the game plays without it.
+- Notifications are off until you turn them on, at most three a day and none at
+  night.
+
+The app speaks English, Argentine Spanish and Italian. Russian and Brazilian
+Portuguese are in the browser only.
+
+### In the browser and on the Mac
+
+- Italian is the fifth language of the game.
+- The first of the three hints teaches the method on an example of its own. It used
+  to repeat the clue.
+- The Spanish is Argentine throughout.
+
+### Name, icon and address
+
+- The icon is the two Os of ZOO as eyes, half under water.
+- The game is played at <https://legenki.github.io/abandon-zoo/>, and the repository
+  is `legenki/abandon-zoo`. The old play address no longer opens. Progress in the
+  browser carries over, because the site's origin is the same.
+- The storage keys, the Mac bundle id and the Python package keep the old name, so
+  that no save is lost.
 
 ## 3.1.0
 

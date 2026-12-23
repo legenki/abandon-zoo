@@ -1,9 +1,11 @@
 name: Release
 
-# Cutting a release is: bump the version in the three files that state it, write
+# Cutting a release is: bump the version in the four files that state it, write
 # the CHANGELOG entry, then push a tag. This turns that tag into a GitHub
 # Release with the notes taken from the CHANGELOG, so the two can never say
-# different things about the same version.
+# different things about the same version, and attaches the Mac app built from
+# the same tag. Publishing is the last step: if the app does not build, there is
+# no release without it.
 #
 #   git tag -a v2.1.0 -m "…" && git push origin v2.1.0
 
@@ -21,7 +23,11 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # The Xcode the app is written against. CI builds with the same one.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,6 +69,16 @@ jobs:
           echo "notes written:"
           head -5 release-notes.md
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build and pack the Mac app
+        run: tools/package_macos_app.sh
+
+      - name: Check that the packed app starts
+        run: tools/check_macos_launch.sh dist/Abandon-Zoo-*-macOS.zip
+
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,4 +87,5 @@ jobs:
           gh release create "$tag" \
             --repo "${{ github.repository }}" \
             --title "ABANDON ZOO $tag" \
-            --notes-file release-notes.md
+            --notes-file release-notes.md \
+            dist/Abandon-Zoo-*-macOS.zip dist/Abandon-Zoo-*-macOS.zip.sha256

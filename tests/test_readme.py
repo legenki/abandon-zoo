@@ -10,6 +10,7 @@ does for every claim in it that is checkable at all.
 from __future__ import annotations
 
 import json
+import plistlib
 import re
 import shutil
 import subprocess
@@ -204,12 +205,13 @@ def test_no_screen_still_shows_the_old_title():
 
 
 def test_every_place_that_states_a_version_states_the_same_one():
-    """Three files carry it and nothing made them agree.
+    """Four files carry it and nothing made them agree.
 
     pyproject is what pip installs, cases.json meta is what the About panel and
-    the boot banner print, and __init__ is the fallback when the package is not
-    installed. A release that bumps one of them is a release that ships two
-    different version numbers to two different screens.
+    the boot banner print, __init__ is the fallback when the package is not
+    installed, and Info.plist is what macOS shows for the app and compares when
+    it finds two copies of it. A release that bumps one of them is a release that
+    ships two different version numbers to two different screens.
     """
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     packaged = re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE)
@@ -220,10 +222,15 @@ def test_every_place_that_states_a_version_states_the_same_one():
     fallback = re.search(r'__version__ = "([^"]+)"', init)
     assert fallback, "the version fallback is gone"
 
+    plist = plistlib.loads(
+        (ROOT / "macos" / "EnigmaTerminal" / "Resources" / "Info.plist").read_bytes())
+
     stated = {
         "pyproject.toml": packaged.group(1),
         "data/cases.json": meta["version"],
         "enigma_terminal/__init__.py": fallback.group(1),
+        "Info.plist": plist["CFBundleShortVersionString"],
+        "Info.plist, the build": plist["CFBundleVersion"],
     }
     assert len(set(stated.values())) == 1, f"the version has drifted apart: {stated}"
 

@@ -87,6 +87,11 @@ def test_macos_app_bundled_resources(built_app):
     for name in ("buenos-aires.json", "README.md"):
         assert (resources_dir / "city" / name).exists(), f"city/{name} is missing"
 
+    # The licences that ask to travel with every copy.
+    for name in ("abandon-zoo.txt", "minidenticons.txt"):
+        assert "Permission is hereby granted" in (
+            resources_dir / "licences" / name).read_text(encoding="utf-8")
+
     # AppIcon.icns check
     icon = resources_dir / "AppIcon.icns"
     assert icon.exists(), "Contents/Resources/AppIcon.icns is missing"
@@ -107,3 +112,24 @@ def test_macos_app_ships_without_review_tooling(built_app):
     """The snapshot walker is compiled only with -D SNAPSHOTS."""
     binary = built_app / "Contents" / "MacOS" / "EnigmaTerminal"
     assert b"ENIGMA_SNAPSHOT_DIR" not in binary.read_bytes(), "the snapshot hook shipped"
+
+
+def test_macos_app_does_not_say_whose_computer_built_it(built_app):
+    """#filePath and precondition write a source path into the binary."""
+    binary = (built_app / "Contents" / "MacOS" / "EnigmaTerminal").read_bytes()
+    for path in (Path.home(), ROOT):
+        assert str(path).encode() not in binary, f"the app carries the path {path}"
+
+
+def test_a_release_carries_the_app_and_ci_builds_it_the_same_way():
+    """A release that builds the app some other way than CI is a build nobody tried."""
+    release, ci = ((ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+                   for name in ("release.yml", "ci.yml"))
+    for shared in ("run: tools/package_macos_app.sh", "tools/check_macos_launch.sh dist/",
+                   "runs-on: xcode-27", "DEVELOPER_DIR: /Applications/Xcode_27.3.app"):
+        assert shared in release, f"release.yml lacks {shared}"
+        assert shared in ci, f"ci.yml lacks {shared}"
+    built = release.index("run: tools/package_macos_app.sh")
+    published = release.index("gh release create")
+    assert built < published, "the release is published before the app is built"
+    assert "dist/Abandon-Zoo-*-macOS.zip" in release[published:], "the app is not attached"
