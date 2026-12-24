@@ -196,6 +196,49 @@ const openPanel = async (name) => {
   return panel(name);
 };
 
+// A browser with no save is a newcomer's, so the film stands in front of it all.
+await step('watch the film and open the training folder', async () => {
+  const guide = page.locator('dialog.guide');
+  const title = () => guide.locator('.film__title').innerText();
+  const next = guide.locator('[data-act="next"]');
+  const first = await title();
+  const place = JSON.stringify(await next.boundingBox());
+  await page.waitForTimeout(3500);
+  if ((await title()) !== first) throw new Error('it goes on by itself');
+  // The arrows turn the pages, but not from inside the list of languages.
+  await guide.locator('select').focus();
+  await page.keyboard.press('ArrowRight');
+  await guide.locator('select').selectOption('it');
+  if (!(await title()).includes('sparito')) throw new Error('not in Italian');
+  await guide.locator('select').selectOption('en');
+  if ((await title()) !== first) throw new Error('the language turned a page');
+  await next.focus();
+  await page.keyboard.press('ArrowRight');
+  if ((await title()) === first) throw new Error('an arrow turns no page');
+  await page.keyboard.press('ArrowLeft');
+  for (let i = 0; i < 5; i++) {
+    if (JSON.stringify(await next.boundingBox()) !== place)
+      throw new Error(`the button moved on frame ${i + 1}`);
+    await next.click({ timeout: 3000 });
+  }
+  await guide.locator('[data-act="try"]').click({ timeout: 3000 });
+  await guide.locator('.guide__input').fill('river');
+  await guide.locator('.guide__input').press('Enter');
+  if ((await guide.locator('.train__wallet').count()) !== 2)
+    throw new Error('the right word opened nothing');
+  await page.keyboard.press('Escape');
+  if (await guide.isVisible()) throw new Error('Esc does not close it');
+  if (!(await page.locator('.pencil').count()))
+    throw new Error('no mark on the page it leaves a newcomer on');
+});
+
+await step('and is not shown them twice', async () => {
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1500);
+  if (await page.locator('dialog.guide').isVisible())
+    throw new Error('the film came again');
+});
+
 // Every panel: a key the dictionary has not got throws while the panel is
 // being built, which takes the whole panel with it.
 const items = page.locator('.nav__item');
@@ -342,7 +385,14 @@ await step('strike a stamp in any case', async () => {
 // The case file: the Decrypt panel closes a case, the paper lands in the folder,
 // the book answers, and a wrong Acta is refused rather than crashing anything.
 await step('a phrase in the Decrypt panel closes its case', async () => {
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+    // An empty save would bring the film back.
+    localStorage.setItem(
+      'enigma-terminal/onboarding/v1',
+      JSON.stringify({ film: true, trained: true, marks: false, seen: [] }),
+    );
+  });
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2000);
   await openPanel('DECRYPT');

@@ -29,6 +29,21 @@ enum Engine {
     static func loadContracts() async -> Int { (try? await get("contracts")) ?? 0 }
     static func startClock() async { await run("startClock") }
 
+    // MARK: The way in
+
+    static func filmWanted() async -> Bool { (try? await get("filmWanted")) ?? false }
+    static func film(_ lang: String) async throws -> Film { try await get("film", lang) }
+    static func filmDone() async { await run("filmDone") }
+    static func training(afresh: Bool, _ lang: String) async throws -> Lesson { try await get("training", afresh, lang) }
+    static func trainingDo(_ action: String, _ value: String, _ lang: String) async throws -> Lesson {
+        try await get("trainingDo", action, value, lang)
+    }
+    static func mark(_ place: String, _ page: [String: Any], _ lang: String) async -> Mark? {
+        try? await get("mark", place, page, lang)
+    }
+    static func markSeen(_ id: String) async { await run("markSeen", id) }
+    static func marksAgain() async { await run("marksAgain") }
+
     // MARK: The desk and the line
 
     static func today(_ lang: String) async throws -> Today { try await get("today", lang) }

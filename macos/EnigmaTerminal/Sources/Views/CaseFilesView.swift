@@ -215,12 +215,14 @@ struct CaseDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(palette.paper, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous).strokeBorder(palette.line, lineWidth: 1))
+            .marked("case", .top, only: ["paper"], caseID: caseID, filled: filled)
 
         if !detail.evidence.isEmpty {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 SectionTitle(text: app.t("evidence"))
                 monoBlock(detail.evidence)
             }
+            .marked("case", only: ["clue"], caseID: caseID, filled: filled)
         }
 
         if clues == nil && !detail.clues.isEmpty {
@@ -258,6 +260,9 @@ struct CaseDetailView: View {
             ForEach(clues?.notes ?? [], id: \.self) { HelpText(text: $0) }
             HelpText(text: app.chrome("slotsHelp"))
         }
+        .marked("case", .top, only: ["list"], caseID: caseID, filled: filled)
+        // The button is at the top of the page, so the pencil brings it along.
+        .marked("case", only: ["derive"], caseID: caseID, filled: filled, press: (app.t("derive"), submit))
 
         if detail.kind == "entropy" {
             BytesField { mnemonic in

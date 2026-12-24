@@ -138,6 +138,12 @@ Progress, the journal, the language and the daylight setting are kept under the 
 own keys. The sigils are the browser's too: minidenticons, ported so that an address looks
 the same in both.
 
+The first time the game is opened, a film of six short pages shows all of this, and a
+training folder lets you try it on a made-up wallet that is in no case. Pencil marks
+then stand beside each thing the first time it is of use. They say where to look and
+never what the answer is. A player with progress is shown none of it; About has all
+three.
+
 ## The interface
 
 The web build is one interface with twelve panels, reachable by clicking or by pressing
@@ -453,6 +459,7 @@ docs/                      the web build; GitHub Pages publishes from here
   js/daylight.js           the palette that follows the hour
   js/term.js               the canvas terminal
   js/engine.js             the command line and everything it dispatches
+  js/onboarding.js         the film, the training folder and the pencil marks, for both builds
   js/gui/                  the windowed interface over the same core (app.js, dom.js, text.js)
   js/journal.js            the journal, shared by both halves of the page
   js/story.js              the case file: closing a case, the book, the papers, the Acta
@@ -481,9 +488,10 @@ tools/package_macos_app.sh  builds it and packs the archive a release carries
 tools/check_macos_launch.sh  unpacks that archive and checks that the app starts
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
+tools/check_onboarding.mjs  plays the training folder and looks for answers it gives away
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     616 tests, including the Python ↔ JavaScript diff
+tests/                     621 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -493,7 +501,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 616 tests
+python -m pytest tests -v          # 621 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

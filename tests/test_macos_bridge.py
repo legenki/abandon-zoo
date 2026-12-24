@@ -120,6 +120,40 @@ def test_the_example_finding_is_not_an_answer():
     assert not [word for word in pages + years if re.search(rf"\b{word}\b", story)]
 
 
+@needs_node
+def test_the_film_stage_knows_every_shape():
+    """A shape, a movement, a colour or a face it does not know would draw nothing."""
+    script = (
+        "globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };"
+        "const { FILM, MARKS } = await import('./docs/js/onboarding.js');"
+        "const all = (key) => [...new Set(FILM.flatMap((f) => f.shapes.map((s) => s[key])).filter(Boolean))];"
+        "console.log(JSON.stringify({ k: all('k'), fx: all('fx'), font: all('font'), align: all('align'),"
+        " key: [...new Set(FILM.flatMap((f) => f.shapes.flatMap(Object.keys)))],"
+        " colour: [...new Set([...all('fill'), ...all('line'), ...all('lit'), ...all('color')])],"
+        " place: [...new Set(MARKS.map((m) => m.place))], go: MARKS.map((m) => m.go).filter(Boolean) }));"
+    )
+    done = subprocess.run(
+        [NODE, "--input-type=module", "-e", script],
+        cwd=ROOT, capture_output=True, text=True, timeout=60,
+    )
+    assert done.returncode == 0, done.stderr
+    used = json.loads(done.stdout)
+    views = MACOS / "Sources" / "Views"
+    stage = (views / "FilmStage.swift").read_text(encoding="utf-8")
+    known = set(re.findall(r'case "(\w+)"', stage)) | set(re.findall(r'case "\w+", "(\w+)"', stage))
+    for kind in ("k", "fx", "font", "align", "colour"):
+        assert set(used[kind]) <= known, f"{kind}: {set(used[kind]) - known}"
+    model = (MACOS / "Sources" / "Core" / "Models.swift").read_text(encoding="utf-8")
+    shape = model.split("struct Shape: Codable {")[1].split("}")[0]
+    # `d` and `smooth` are worked out into `curve` before a shape gets there.
+    assert set(used["key"]) - {"d", "smooth"} <= set(re.findall(r"let (\w+):", shape))
+    pages = "".join(path.read_text(encoding="utf-8") for path in views.glob("*.swift"))
+    assert set(used["place"]) == set(re.findall(r'\.marked\("(\w+)"', pages)), "every mark has its place"
+    state = (MACOS / "Sources" / "App" / "AppState.swift").read_text(encoding="utf-8")
+    follow = state.split("func follow(")[1].split("\n    }")[0]
+    assert set(used["go"]) <= set(re.findall(r'case "(\w+)"', follow))
+
+
 def test_the_bundle_carries_no_browser_only_module():
     """The panels and the canvas need a DOM; JavaScriptCore has none."""
     text = ENGINE.read_text(encoding="utf-8")

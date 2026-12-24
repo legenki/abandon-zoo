@@ -30,7 +30,7 @@ struct ActaView: View {
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .acta)
+            PanelHeader(panel: .acta).marked("acta")
         } content: {
             if let model {
                 // Once there is a name to write, the filed sheet is history.

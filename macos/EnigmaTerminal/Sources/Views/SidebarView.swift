@@ -40,6 +40,7 @@ struct SidebarView: View {
             .frame(height: 28)
             .background(selected ? palette.selection : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .contentShape(Rectangle())
+            .opacity(!selected && app.desk.quiet(panel) ? 0.5 : 1)
         }
         .buttonStyle(.plain)
         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))

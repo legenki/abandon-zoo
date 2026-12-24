@@ -59,6 +59,7 @@ struct LineView: View {
                 WorkingLine(text: app.t("working")).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .marked("line", .top, inset: 16)
         .background(palette.bg)
         .task(id: "\(app.lineWho ?? "")·\(app.lang)·\(app.revision)") {
             // Whoever is speaking loads the line when they are done.

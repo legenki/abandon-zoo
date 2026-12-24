@@ -182,15 +182,18 @@ struct StoryLines: View {
 /// The capsule the design uses for every action on a card.
 struct PillStyle: ButtonStyle {
     var prominent = false
+    /// As wide as its column, and taller: the one thing to press on a page.
+    var wide = false
     @Environment(\.palette) private var palette
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.weight(.medium))
+            .font(wide ? .system(size: 14, weight: .semibold) : .callout.weight(.medium))
             .lineLimit(1)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
+            .padding(.horizontal, wide ? 12 : 14)
+            .padding(.vertical, wide ? 0 : 6)
+            .frame(maxWidth: wide ? .infinity : nil, minHeight: wide ? 46 : nil)
             .foregroundStyle(prominent ? Color.white : palette.ink)
             .background(prominent ? palette.btn : palette.surface, in: Capsule())
             .overlay(Capsule().strokeBorder(prominent ? Color.clear : palette.line, lineWidth: 1))

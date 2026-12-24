@@ -81,6 +81,71 @@ check(
   'dictionary carries GUI and story strings',
 );
 
+// The way in, on a machine nobody has played on.
+check(
+  dict.guide.skip === 'Пропустить' && dict.guide.film,
+  'dictionary carries the words of the film and the training folder',
+);
+check(await call('filmWanted'), 'a newcomer is owed the film');
+const film = await call('film', 'es');
+check(
+  film.width > 0 &&
+    film.frames.length === 6 &&
+    film.frames.every(
+      ({ title, caption, shapes }) => title && caption && shapes.length,
+    ) &&
+    film.frames.some(({ caption }) => caption.includes('ventana')),
+  'the film comes whole, and its Mac captions speak of windows',
+);
+await call('filmDone');
+check(!(await call('filmWanted')), 'and is owed it once');
+check(
+  (await call('desk', 'en')).leading.join() === 'desk,cases,terminal,about',
+  'until a first case is closed the desk names the pages that lead to it',
+);
+const mark = (place, page = {}) => call('mark', place, page, 'it');
+check((await mark('desk'))?.id === 'desk', 'the desk has a mark');
+await call('markSeen', 'desk');
+check((await mark('desk')) === null, 'which goes once it is read');
+check(
+  (await mark('case', { caseId: 1, filled: 0 })).id === 'clue' &&
+    (await mark('acta')) === null,
+  'a case has one, a page with nothing on it has none',
+);
+let lesson = await call('training', true, 'es');
+check(
+  lesson.step === 'word' && lesson.wallets.length === 1 && !lesson.paper,
+  'the training folder opens at its first step',
+);
+for (const [action, value, step] of [
+  ['word', 'river', 'book'],
+  ['book', '69:2', 'owner'],
+  ['owner', 'second', 'row'],
+  ['form', 'receipt', 'row'],
+  ['year', '2019', 'row'],
+]) {
+  lesson = await call('trainingDo', action, value, 'es');
+  check(lesson.step === step, `training: ${action} leads to ${step}`);
+}
+check(
+  (await call('training', false, 'ru')).form === 'receipt',
+  'a change of language keeps the training folder where it was',
+);
+lesson = await call('trainingDo', 'file', '', 'es');
+check(
+  lesson.step === 'done' && lesson.reply.kind === 'ok',
+  'and it can be filed',
+);
+check(
+  (await mark('case', { caseId: 1, filled: 0 })) === null,
+  'whoever has been taught is not told again',
+);
+await call('marksAgain');
+check(
+  (await mark('case', { caseId: 1, filled: 0 })).id === 'clue',
+  'unless they ask',
+);
+
 const loaded = await call('contracts');
 check(loaded === 256, `contracts load from the bundled resource (${loaded})`);
 

@@ -13,7 +13,7 @@ struct TodayView: View {
         } content: {
             if let today {
                 if !app.recap.isEmpty { PreviouslyCard(events: app.recap) }
-                HeroCard(hero: today.hero)
+                HeroCard(hero: today.hero).marked("desk")
                 if let radio = today.radio {
                     WaterStrip {
                         Image(systemName: "radio").font(.title3).foregroundStyle(.secondary)

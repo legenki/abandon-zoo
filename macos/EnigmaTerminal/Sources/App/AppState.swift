@@ -38,6 +38,11 @@ enum ReadingSheet: Identifiable {
     }
 }
 
+/// The two things a newcomer is offered, one after the other in one sheet.
+enum GuidePage {
+    case film, training
+}
+
 /// The shell's state: where the player is, the language and light they chose,
 /// the chain's clock, and the per-panel models that keep a half-typed phrase
 /// alive across a trip to another page — as the web build caches its panels.
@@ -111,6 +116,10 @@ final class AppState: ObservableObject {
     @Published var banner: Beat?
     @Published var digest: Digest?
     @Published var sheet: ReadingSheet?
+    /// The film or the training folder, while one of them is open.
+    @Published var guide: GuidePage?
+    /// Bumped when a mark is put away, so the next one can come.
+    @Published private(set) var marksRead = 0
     @Published var notifyOn: Bool {
         didSet {
             guard notifyOn != oldValue else { return }
@@ -167,6 +176,7 @@ final class AppState: ObservableObject {
         meta = try? await Engine.meta()
         await loadLexicon()
         await refreshDesk()
+        if await Engine.filmWanted() { guide = .film }
         await Engine.startClock()
         let contracts = await Engine.loadContracts()
         // tools/check_macos_launch.sh waits for this line.
@@ -263,6 +273,11 @@ final class AppState: ObservableObject {
         guard let beats = try? await Engine.beats(event.ids, lang), let first = beats.first else { return }
         revision += 1
         await refreshDesk()
+        // One sheet at a time: what a block brings waits in the corner.
+        if guide != nil {
+            banner = first
+            return
+        }
         if event.missed > 1 {
             digest = Digest(missed: event.missed, beats: beats)
             return
@@ -316,6 +331,50 @@ final class AppState: ObservableObject {
             }
         default:
             if let id = Int(move.target) { openCase(id) }
+        }
+    }
+
+    // MARK: - The way in
+
+    /// A word on one of its buttons.
+    func say(guide key: String) -> String { lexicon.guide[key] ?? key }
+
+    /// Whether there is still a first case to send somebody to.
+    var firstOpen: Bool { desk.campaignClosed == 0 }
+
+    /// Close the film or the training folder, and open the first case if asked.
+    func leaveGuide(toCase: Bool = false) {
+        Task { await Engine.filmDone() }
+        guide = nil
+        if toCase { openCase(1) }
+    }
+
+    func putAway(_ mark: Mark) {
+        Task {
+            await Engine.markSeen(mark.id)
+            marksRead += 1
+        }
+    }
+
+    /// Where a mark points, when that is not where it stands.
+    func follow(_ mark: Mark) {
+        putAway(mark)
+        switch mark.go {
+        case "words":
+            showRail = true
+            rail.recall(tab: .words, value: "", lang: lang)
+        case "acta":
+            open(.acta)
+        default:
+            break
+        }
+    }
+
+    func markAgain() {
+        Task {
+            await Engine.marksAgain()
+            marksRead += 1
+            await refreshDesk()
         }
     }
 

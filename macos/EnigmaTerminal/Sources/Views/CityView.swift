@@ -20,6 +20,7 @@ struct CityView: View {
                     .accessibilityLabel(app.chrome("windows"))
                     .accessibilityValue("\(lit)")
             }
+            .marked("city")
             if let map, let city {
                 GeometryReader { proxy in
                     // Too narrow for a card on the river: it goes under the map.

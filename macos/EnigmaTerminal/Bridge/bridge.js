@@ -66,6 +66,11 @@ import {
   workerCount as nfWorkerCount,
 } from '../../../docs/js/nameforge.js';
 import {
+  words as guideWords,
+  Onboarding,
+  Training,
+} from '../../../docs/js/onboarding.js';
+import {
   blockReward,
   formatHashrate,
   formatSpan,
@@ -172,6 +177,8 @@ const errorText = (error) => String(error?.message || error || 'ERROR');
 
 const progress = new ProgressStore();
 const journal = new Journal();
+// Before anything here can write a save: it is how a newcomer is told apart.
+const onboarding = new Onboarding({ progress, journal });
 const play = new Play(progress);
 const chain = new ChainClient();
 //: The GUI's explorer client; its rate limit is its own, as in the browser.
@@ -232,6 +239,7 @@ function dictionary(lang) {
     story,
     tools,
     about: ABOUT[lang] || ABOUT.en,
+    guide: guideWords(lang),
   };
 }
 
@@ -273,7 +281,31 @@ function desk(lang = 'en') {
     water: play.water(),
     score: play.score(solved),
     ahead: play.ahead(lang),
+    leading: onboarding.leading(),
   };
+}
+
+// ---------------------------------------------------------------------------
+// The way in: the film, the training folder, the pencil marks
+// ---------------------------------------------------------------------------
+
+let lesson = new Training();
+
+/** The training folder as it stands, or from the beginning. */
+function training(afresh, lang) {
+  if (afresh) lesson = new Training();
+  return lesson.view(lang);
+}
+
+function trainingDo(action, value, lang) {
+  lesson.do(action, value);
+  if (lesson.step === 'done') onboarding.trained();
+  return lesson.view(lang);
+}
+
+function mark(place, page, lang) {
+  sync();
+  return onboarding.mark(place, page || {}, lang);
 }
 
 /** The map: what is lit, and who keeps each district. */
@@ -2357,6 +2389,14 @@ const API = {
   meta,
   dictionary,
   desk,
+  filmWanted: () => onboarding.wantsFilm(),
+  film: (lang) => onboarding.film(lang, 'mac'),
+  filmDone: () => onboarding.filmDone(),
+  training,
+  trainingDo,
+  mark,
+  markSeen: (id) => onboarding.seen(id),
+  marksAgain: () => onboarding.again(),
   city,
   status,
   startClock,
