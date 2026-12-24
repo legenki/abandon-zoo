@@ -619,7 +619,7 @@ const CAMPAIGN = {
       "pt": "SIMULADOR DE DETETIVE DIGITAL // REDE REAL",
       "it": "SIMULATORE DI INDAGINE DIGITALE // EDIZIONE RETE REALE"
     },
-    "version": "3.2.0",
+    "version": "3.3.0",
     "operator": "NULLSEC",
     "client": "ESCRIBANÍA CERO",
     "seal": "e8ee3d8a"
