@@ -46,6 +46,8 @@ struct ActaView: View {
             }
         }
         .task(id: "\(app.lang)·\(app.revision)") { await load() }
+        .onChange(of: drafts) { _, rows in Task { await Engine.actaKeep(rows, [:]) } }
+        .onChange(of: retiro) { _, rows in Task { await Engine.actaKeep([:], rows) } }
     }
 
     private func load() async {

@@ -220,3 +220,14 @@ def test_native_sigils_are_the_browser_sigils(tmp_path):
         assert swift["cells"] == js["cells"], f"cells differ for {seed!r}"
         if js["cells"]:
             assert swift["hue"] == js["hue"], f"hue differs for {seed!r}"
+
+
+def test_everybody_who_speaks_has_a_face():
+    """Two have none on purpose: a counter, and whoever writes in pencil."""
+    faces = {path.stem for path in (MACOS / "Resources" / "portraits").glob("*.jpg")}
+    voices = (MACOS / "Bridge" / "voices.js").read_text(encoding="utf-8")
+    people = set(re.findall(r"^  ([a-z]+): \{$", voices.split("export const PEOPLE")[1], re.M))
+    assert {"olmos", "nora", "yamila"} <= people
+    play = (MACOS / "Bridge" / "play.js").read_text(encoding="utf-8")
+    assert "id: 'doorman'" in play
+    assert (people | {"doorman", "trainee"}) - faces == {"mesa", "aleph"}

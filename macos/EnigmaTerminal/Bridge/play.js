@@ -67,6 +67,7 @@ import {
   retell,
   sameWord,
   TRAINEE,
+  tokens,
   understand,
   wantsSolution,
 } from './scenes.js';
@@ -120,6 +121,14 @@ function readLit(value) {
   };
 }
 
+/** A row of a sheet as it was typed: short strings, whatever they say. */
+const readRow = (row) =>
+  Object.fromEntries(
+    Object.entries(object(row))
+      .filter(([, value]) => typeof value === 'string')
+      .map(([field, value]) => [field, value.slice(0, 40)]),
+  );
+
 function readState() {
   let saved = {};
   try {
@@ -145,6 +154,12 @@ function readState() {
     beats: readBeats(saved.beats),
     drafts,
     threads,
+    sheets: Object.fromEntries(
+      Object.entries(object(saved.sheets)).map(([id, row]) => [
+        id,
+        readRow(row),
+      ]),
+    ),
     words: Array.isArray(saved.words)
       ? saved.words.filter((word) => STORY.word_labels[word])
       : [],
@@ -199,6 +214,30 @@ export class Play {
     this.state.last = Number(id);
     this.save();
     return this.filled(id);
+  }
+
+  /** Rows of a sheet by id, with whatever was written over them since. */
+  sheet(saved) {
+    const out = { ...saved };
+    for (const [id, row] of Object.entries(this.state.sheets))
+      out[id] = { ...saved[id], ...row };
+    return out;
+  }
+
+  keepSheet(rows) {
+    for (const [id, row] of Object.entries(rows))
+      this.state.sheets[id] = readRow(row);
+    this.save();
+  }
+
+  /** Forget the rows that the terminal has written, or erased, since. */
+  dropRows(before, after) {
+    const { sheets } = this.state;
+    const gone = Object.keys(sheets).filter(
+      (id) => JSON.stringify(before[id]) !== JSON.stringify(after[id]),
+    );
+    for (const id of gone) delete sheets[id];
+    if (gone.length) this.save();
   }
 
   dropDraft(id) {
@@ -743,6 +782,16 @@ export class Play {
       topic: owner(entry.word),
     }));
     const word = understand(said, { who, found, own });
+    // Said outright, and nothing to them: guessing at another topic would put
+    // a question in the player's mouth.
+    const spelled = new Set(tokens(said));
+    const stranger = found.some(
+      (entry) =>
+        entry.word === word &&
+        entry.topic === null &&
+        [entry.word, ...entry.also].some((key) => spelled.has(tokens(key)[0])),
+    );
+    if (stranger) return { kind: 'choose', word, choices: [] };
     // Naming a thing is asking about it, whatever else the sentence wants.
     if (!word && wantsSolution(said))
       return { kind: 'solution', word: null, choices: [] };
@@ -968,6 +1017,8 @@ export class Play {
     if (same(witness.intro)) return 'intro';
     if (same(witness.cite_nudge)) return 'nudge';
     if (same(witness.before_alibi)) return 'first';
+    for (const [id, last] of Object.entries(witness.after_end || {}))
+      if (same(last.text)) return `end.${id}`;
     for (const list of ['fallback', 'after_death']) {
       const i = (witness[list] || []).findIndex(same);
       if (i >= 0) return `${list}.${i}`;
@@ -1001,6 +1052,7 @@ export class Play {
       after_death: () => witness?.after_death?.[i],
       topic: () => witness?.topics[i]?.text,
       later: () => witness?.topics[i]?.after_found,
+      end: () => witness?.after_end?.[i]?.text,
       cite: () => STORY.cites[i]?.text,
     }[kind]?.();
     return entry ? pick(entry, lang) : [];

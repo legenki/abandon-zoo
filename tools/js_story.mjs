@@ -739,6 +739,9 @@ memory.set(
 }
 
 // --- the accusation ----------------------------------------------------------------
+const [paperOnAbel] = story.STORY.finale.suspects.find(
+  (person) => person.id === 'abel',
+).papers;
 const wrongName = { ...accusation, who: 'rocamora' };
 {
   const progress = fresh();
@@ -756,6 +759,17 @@ const wrongName = { ...accusation, who: 'rocamora' };
   seen.badLine = story.accuse(ready, { ...accusation, line: 'not-a-word' });
   seen.noLine = story.accuse(ready, { who: accusation.who });
   seen.decideBefore = story.decide(ready, 'sign').status;
+  // Two people of one surname: asked which, and nobody stays on file for it.
+  ready.story.read.push(paperOnAbel);
+  seen.twoOfThem = story.accuse(ready, { ...accusation, who: 'Funes' });
+  seen.plainName = story.whoIs(story.suspects(ready), ['ines', '3', '1']);
+  seen.fullName = story.whoIs(story.suspects(ready), [
+    'Lalo',
+    'Funes',
+    'memo',
+    '1',
+  ]);
+  seen.whichFunes = story.whoIs(story.suspects(ready), ['funes', '3']);
   seen.wrongName = story.accuse(ready, wrongName);
   seen.wrongPaper = story.accuse(ready, { ...accusation, paper: 'manifest' });
   seen.wrongLine = story.accuse(ready, { ...accusation, line: 1791 });
@@ -801,6 +815,16 @@ for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
       next: story.closeCase(kept, { id: 73 }, { height: 130 }).incoming,
       solved: new core.ProgressStore().solved.length,
       log: story.predecessorLog(kept, lang),
+      said: Object.fromEntries(
+        ['ines', 'abel', 'lalo', 'olmos', 'nora', 'yamila'].map((who) => [
+          who,
+          [0, 1].map(() => {
+            const { lines, status } = story.ask(kept, who, 'arrieta', { lang });
+            return { lines, status };
+          }),
+        ]),
+      ),
+      cited: story.cite(kept, 'lalo', 'memo', { lang }).lines,
     };
   }
 }
@@ -870,6 +894,15 @@ for (const body of [
   seen.lost = story.ask(progress, 'yamila', 'xylophone');
   seen.sent = story.sendErrand(progress, 'bis', { height: 200 }).status;
   seen.back = story.collectErrand(progress, { height: 201 }).newPapers;
+  {
+    // Before the drawing is found, one of the names is not on the list yet.
+    const early = fresh();
+    Object.assign(early.story, JSON.parse(JSON.stringify(progress.story)));
+    readAll(early);
+    writeRetiro(early, { ...retiro, witnessed: retiro.warned });
+    seen.rejectedEarly = story.fileRetiro(early, { height: 220 });
+    progress.save();
+  }
   seen.name = story.ask(progress, 'abel', 'name');
   seen.wrongNinth = story.openNinth(
     progress,
@@ -955,6 +988,7 @@ report.fingerprints = {
   plain: deriveWallet(phrases[8]).fingerprint,
 };
 
+const everyone = [...story.STORY.finale.suspects, ...story.STORY.retiro.people];
 report.terminal3 = {};
 for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   const { player, lines } = playerFor(lang);
@@ -982,6 +1016,10 @@ for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   seen.papers = await run('PAPERS NEW');
   seen.accuse = await run('ACCUSE');
   seen.bad = await run('ACCUSE nobody 1 1');
+  player.progress.story.read.push(paperOnAbel);
+  player.progress.save();
+  seen.twoOfThem = await run('ACCUSE funes 1 1');
+  seen.notNamed = [...new core.ProgressStore().story.accused];
   seen.wrong = await run(
     `ACCUSE rocamora ${accusation.paper} ${accusation.line}`,
   );
@@ -1009,9 +1047,12 @@ for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   seen.read = await run('PAPERS NEW');
   seen.retiro = await run('ACTA');
   seen.badRow = await run('ACTA 1 nobody 1 1');
+  seen.twoFerros = await run('ACTA 1 ferro 1 1');
+  seen.fullRow = await run('ACTA 1 yamila ferro 1 1');
   for (const row of Object.values(retiro).entries()) {
     const [at, { who, paper, movement }] = row;
-    seen.saved = await run(`ACTA ${at + 1} ${who} ${paper} ${movement}`);
+    const { name } = everyone.find((person) => person.id === who);
+    seen.saved = await run(`ACTA ${at + 1} ${name} ${paper} ${movement}`);
   }
   seen.filed = await run('ACTA FILE');
   seen.options = await run('DECIDE');

@@ -403,6 +403,10 @@ export function debtCall(progress, { lang = 'en' } = {}) {
   return pick(STORY.debt_call, lang);
 }
 
+/** That letter, for as long as she has the words: a page may be drawn twice. */
+export const debtLetter = (progress, lang) =>
+  progress.story.debtBorrowed ? pick(STORY.debt_call, lang) : null;
+
 export const moreActaHints = (progress) => {
   const act = hintsFor(progress);
   return Boolean(act) && hintsShownIn(progress, act) < act.hints.length;
@@ -626,20 +630,56 @@ const haveBeenRead = (progress, people) =>
     person.papers.some((id) => progress.story.read.includes(id)),
   );
 
-/** One of them, by id or by any part of the name as it is printed. */
+/** A name is a name with or without its accents: not every keyboard has them. */
+const nameParts = (text) =>
+  String(text ?? '')
+    .normalize('NFD')
+    .replace(/\p{Mark}/gu, '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+
+/** Everybody whose name has all of these words in it. */
+const calledSo = (people, words) =>
+  words.length
+    ? people.filter((person) => {
+        const parts = nameParts(person.name);
+        return words.every((word) => parts.includes(word));
+      })
+    : [];
+
+/**
+ * Whom a player means: an id, or any part of the name as it is printed. Two of
+ * them share a surname, and a guess would stay on file, so then it is `which`.
+ */
 const personIn = (people, who) => {
-  const wanted = String(who ?? '')
-    .trim()
-    .toLowerCase();
-  if (!wanted) return null;
-  return (
-    people.find((entry) => entry.id === wanted) ||
-    people.find((entry) =>
-      entry.name.toLowerCase().split(' ').includes(wanted),
-    ) ||
-    null
-  );
+  const byId = people.find((entry) => entry.id === who);
+  if (byId) return { person: byId };
+  const found = calledSo(people, nameParts(who));
+  return found.length > 1
+    ? { which: found.map((person) => person.name) }
+    : { person: found[0] ?? null };
 };
+
+/**
+ * The same out of a typed line, where a name may be one word or two and the rest
+ * of the line follows it. `{ id, used }`, or `{ names }` when it could be several,
+ * or null. An id is not enough here: `ferro` is an id and also two people.
+ */
+export function whoIs(people, words) {
+  let used = 0;
+  let found = [];
+  for (let n = 1; n <= words.length; n += 1) {
+    const next = calledSo(people, nameParts(words.slice(0, n).join(' ')));
+    if (!next.length) break;
+    used = n;
+    found = next;
+  }
+  if (found.length > 1) return { names: found.map((person) => person.name) };
+  if (found.length) return { id: found[0].id, used };
+  const byId = people.find((entry) => entry.id === words[0]?.toLowerCase());
+  return byId ? { id: byId.id, used: 1 } : null;
+}
 
 /** A paper by the number it has in the folder, or by its id. */
 const inFolder = (progress, reference) => {
@@ -664,7 +704,8 @@ export function accuse(
   const stage = finaleStage(progress);
   if (stage === 'shut') return { status: 'closed' };
   if (stage !== 'accuse') return { status: 'already' };
-  const suspect = personIn(suspects(progress), who);
+  const { person: suspect, which } = personIn(suspects(progress), who);
+  if (which) return { status: 'which', names: which };
   if (!suspect) return { status: 'invalid', field: 'who' };
   const sheet = inFolder(progress, paper);
   if (!sheet) return { status: 'invalid', field: 'paper' };
@@ -790,7 +831,8 @@ export function setRetiroRow(progress, reference, { who, paper, movement }) {
     (entry, i) => entry.id === wanted || String(i + 1) === wanted,
   );
   if (!row) return { status: 'invalid', field: 'row' };
-  const person = personIn(retiroPeople(progress), who);
+  const { person, which } = personIn(retiroPeople(progress), who);
+  if (which) return { status: 'which', names: which };
   if (!person) return { status: 'invalid', field: 'who' };
   const sheet = inFolder(progress, paper);
   if (!sheet) return { status: 'invalid', field: 'paper' };
@@ -835,6 +877,9 @@ export function fileRetiro(
       left: Math.max(0, RULES.attempts_per_block - window.count),
       reactions,
       noiseHigh,
+      // Whether somebody who was there has not been read about yet.
+      unnamed:
+        haveBeenRead(progress, RETIRO.people).length < RETIRO.people.length,
     };
   }
   story.filedActs.push(RETIRO.id);
@@ -919,6 +964,23 @@ export const topicsOf = (progress, who) => {
 
 const secondActOpen = (progress) => actaFiled(progress, 1);
 
+/**
+ * What a witness says once the case is decided. Everybody has heard: they bring
+ * it up first, and whoever the ending silenced says nothing else after it.
+ */
+const afterwards = (progress, key, lang) => {
+  // An ending from before the last sheet was written is not one yet.
+  const verdict = finaleStage(progress) === 'done' && verdictOf(progress);
+  const last = verdict && STORY.witnesses[key].after_end?.[verdict.id];
+  const { story } = progress;
+  if (!last || (!last.shut && story.endHeard.includes(key))) return null;
+  if (!story.endHeard.includes(key)) {
+    story.endHeard.push(key);
+    progress.save();
+  }
+  return { status: 'answer', lines: pick(last.text, lang) };
+};
+
 const rotated = (progress, list, lang) => {
   const entry = list[progress.story.askCount % list.length];
   progress.story.askCount += 1;
@@ -949,7 +1011,8 @@ const witnessFor = (progress, who, lang) => {
       },
     };
   }
-  return { witness };
+  const failed = afterwards(progress, key, lang);
+  return failed ? { failed } : { witness };
 };
 
 /**

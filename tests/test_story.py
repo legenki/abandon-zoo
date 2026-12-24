@@ -1013,6 +1013,7 @@ def test_the_first_hand_never_changes_its_habits():
     said += [entry for entry in STORY["witnesses"]["nora"]["fallback"]]
     said += [STORY["witnesses"]["nora"]["cite_nudge"]]
     said += [entry["text"] for entry in STORY["cites"] if entry["witness"] == "nora"]
+    said += [entry["text"] for entry in STORY["witnesses"]["nora"]["after_end"].values()]
     said += [PAPERS["note-4"]["body"], PAPERS["nora-page"]["body"]]
     said += [hint["text"] for hint in RETIRO["hints"]]
     for bundle in said:
@@ -1054,6 +1055,20 @@ def test_the_accusation_is_judged_whole_and_says_only_yes_or_no(played):
     assert seen["stage"] == "retiro" == seen["reloaded"]
     assert seen["again"] == "already" and seen["decideAfter"] == "closed"
     assert seen["hint"] is True
+
+
+def test_a_shared_surname_is_asked_about_and_not_guessed(played):
+    seen = played["accusation"]
+    assert seen["twoOfThem"] == {"status": "which", "names": ["Abel Funes", "Lalo Funes"]}
+    assert seen["plainName"] == {"id": "rocamora", "used": 1}
+    assert seen["fullName"] == {"id": "lalo", "used": 2}
+    assert seen["whichFunes"] == {"names": ["Abel Funes", "Lalo Funes"]}
+    for lang in ALL_LANGS:
+        said = played["terminal3"][lang]
+        assert "Abel Funes" in said["twoOfThem"] and "Lalo Funes" in said["twoOfThem"]
+        assert said["notNamed"] == []
+        assert "Damián Ferro" in said["twoFerros"] and "Yamila Ferro" in said["twoFerros"]
+        assert STORY["ui"]["retiroSaved"][lang].partition("{")[0] in said["fullRow"]
 
 
 def test_a_wrong_name_stays_on_file_once(played):
@@ -1229,7 +1244,10 @@ def test_the_last_acta_is_judged_whole(played):
         field: {"status": "invalid", "field": field}
         for field in ("row", "who", "paper", "movement")
     }
-    assert four["rejected"] == {"status": "rejected", "left": 1, "reactions": [], "noiseHigh": None}
+    assert four["rejected"] == {
+        "status": "rejected", "left": 1, "reactions": [], "noiseHigh": None, "unnamed": False,
+    }
+    assert four["rejectedEarly"]["unnamed"] is True, "nobody says that a name is still missing"
     assert four["rejectedTwice"]["left"] == 0 and four["wait"] == {"status": "wait"}
     assert set(four["kept"]) == set(RETIRO_SOLUTION)
     assert four["hints"] == [hint["id"] for hint in RETIRO["hints"]]
@@ -1332,6 +1350,39 @@ def test_the_terminal_plays_the_fourth_act(played, lang):
     assert ui["retiroSaved"][lang].partition("{")[0] in seen["saved"]
     assert ui["actaAccepted"][lang] in seen["filed"] and "DECIDE" in seen["filed"]
     assert "PASSPHRASE" in seen["help"]
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_everybody_knows_how_it_ended(played, lang):
+    for verdict, seen in played["endings"][lang].items():
+        for who, (first, second) in seen["said"].items():
+            entry = STORY["witnesses"][who]["after_end"][verdict]
+            assert first == {"status": "answer", "lines": entry["text"][lang]}, (who, verdict)
+            # Whoever has stopped talking stays that way; the rest go on as before.
+            assert (second == first) is bool(entry.get("shut")), (who, verdict)
+        if STORY["witnesses"]["lalo"]["after_end"][verdict].get("shut"):
+            assert seen["cited"] == STORY["witnesses"]["lalo"]["after_end"][verdict]["text"][lang]
+
+
+def test_the_ones_an_ending_silences_are_the_ones_its_scene_does():
+    shut = {
+        verdict["id"]: {
+            who for who, person in STORY["witnesses"].items()
+            if person.get("after_end", {}).get(verdict["id"], {}).get("shut")
+        }
+        for verdict in FINALE["verdicts"]
+    }
+    assert shut == {
+        "sign": {"abel", "lalo", "yamila"}, "publish": set(),
+        "give": {"lalo", "yamila"}, "reset": set(),
+    }
+
+
+def test_the_old_journal_agrees_with_the_sheet_about_the_year():
+    """The first act dates that renunciation: 1998 and twenty-three years."""
+    entry = next(item for item in RETIRO["log"] if item["height"] == 774205)
+    for lang in STORY_LANGS:
+        assert "1998" in entry["text"][lang] and "2021" in entry["text"][lang]
 
 
 def test_nothing_real_is_pinned_on_anybody():

@@ -80,6 +80,7 @@ import {
   currentAct,
   debt,
   debtCall,
+  debtLetter,
   decide,
   draft,
   ending,
@@ -1617,8 +1618,8 @@ export class GuiApp {
     });
 
     const paintHints = () => {
-      const called = debtCall(this.progress, { lang });
-      if (called) paintFolder();
+      if (debtCall(this.progress, { lang })) paintFolder();
+      const called = debtLetter(this.progress, lang);
       replace(
         hintBox,
         called ? notice('warn', '', ...called) : null,
@@ -1713,6 +1714,7 @@ export class GuiApp {
           ...item.lines,
         ),
       ),
+      ...(outcome.unnamed ? [notice('info', say('retiroUnnamed', lang))] : []),
       ...(outcome.noiseHigh ? [notice('warn', '', ...outcome.noiseHigh)] : []),
     ];
 
@@ -1829,6 +1831,48 @@ export class GuiApp {
       paintFinale();
     };
 
+    /** One way to end it. It is asked about once more, being for good. */
+    const decision = (verdict) => {
+      const label = pick(verdict.label, lang);
+      const row = el('div', { class: 'row' });
+      const button = (text, onClick, kind = '') =>
+        el('button', { class: `btn ${kind}`, type: 'button', text, onClick });
+      const offer = () =>
+        replace(
+          row,
+          button(label, confirm),
+          el('span', { class: 'hint-text', text: pick(verdict.detail, lang) }),
+        );
+      const confirm = () => {
+        const back = button(say('decideBack', lang), () => {
+          offer();
+          row.firstChild.focus();
+        });
+        replace(
+          row,
+          button(
+            label,
+            () => {
+              const end = decide(this.progress, verdict.id, { lang });
+              this.log('acta', end.label, { status: 'ok' });
+              paintFinale();
+            },
+            'btn--primary',
+          ),
+          back,
+          el('span', {
+            class: 'hint-text',
+            role: 'alert',
+            text: say('decideSure', lang, { label }),
+          }),
+        );
+        // The same key pressed twice does not decide it.
+        back.focus();
+      };
+      offer();
+      return row;
+    };
+
     /** The end: a name to write, then a decision, then the ending to reread. */
     const paintFinale = (...news) => {
       // Opening a sheet paints this again, and what was just said has to stay.
@@ -1858,26 +1902,7 @@ export class GuiApp {
           section(say('decideTitle', lang)),
           ...told,
           el('p', { class: 'hint-text', text: say('decideRule', lang) }),
-          ...VERDICTS.map((verdict) =>
-            el(
-              'div',
-              { class: 'row' },
-              el('button', {
-                class: 'btn',
-                type: 'button',
-                text: pick(verdict.label, lang),
-                onClick: () => {
-                  const end = decide(this.progress, verdict.id, { lang });
-                  this.log('acta', end.label, { status: 'ok' });
-                  paintFinale();
-                },
-              }),
-              el('span', {
-                class: 'hint-text',
-                text: pick(verdict.detail, lang),
-              }),
-            ),
-          ),
+          ...VERDICTS.map((verdict) => decision(verdict)),
         );
         return;
       }
@@ -2417,12 +2442,14 @@ export class GuiApp {
     });
     const result = el('div', { class: 'stack' });
     const open = () => {
-      if (!word.value) return;
-      const deeper = deriveWallet(wallet.mnemonic, { passphrase: word.value });
+      // A phone keyboard ends a word with a space, and nobody means the space.
+      const typed = word.value.trim();
+      if (!typed) return;
+      const deeper = deriveWallet(wallet.mnemonic, { passphrase: typed });
       this.wallet = deeper;
       const opened = openNinth(this.progress, deeper);
       if (opened?.newPapers.length) this.panels.delete('acta');
-      this.log(...passphraseEntry(deeper, word.value, Boolean(opened)));
+      this.log(...passphraseEntry(deeper, typed, Boolean(opened)));
       replace(
         result,
         notice(

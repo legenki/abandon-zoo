@@ -4468,6 +4468,13 @@ export const STORY = {
       "pt": "ISSO NÃO ESTÁ NA SUA PASTA: {field}",
       "it": "QUESTO NON È NELLA TUA CARTELLA: {field}"
     },
+    "accuseWhich": {
+      "en": "MORE THAN ONE ANSWERS TO THAT: {names}. NOTHING IS WRITTEN DOWN. SAY WHICH.",
+      "ru": "НА ЭТО ОТЗЫВАЮТСЯ НЕСКОЛЬКО ЧЕЛОВЕК: {names}. НИЧЕГО НЕ ЗАПИСАНО. УТОЧНИТЕ, КТО.",
+      "es": "HAY MÁS DE UNO CON ESE NOMBRE: {names}. NO SE ANOTÓ NADA. DIGA CUÁL.",
+      "pt": "MAIS DE UM ATENDE POR ESSE NOME: {names}. NADA FOI ANOTADO. DIGA QUAL.",
+      "it": "PIÙ DI UNO RISPONDE A QUEL NOME: {names}. NON È STATO SCRITTO NIENTE. DICA QUALE."
+    },
     "accuseRejected": {
       "en": "NOT PROVED. THE NAME, THE SHEET AND THE LINE DO NOT MEET. {who} STAYS ON FILE.",
       "ru": "НЕ ДОКАЗАНО. ИМЯ, ЛИСТ И СТРОКА НЕ СХОДЯТСЯ. {who} ОСТАЁТСЯ В ПАПКЕ.",
@@ -4538,6 +4545,20 @@ export const STORY = {
       "pt": "NÃO SE PODE DESFAZER. NA PASTA NÃO HÁ RESPOSTA CERTA.",
       "it": "NON SI PUÒ ANNULLARE. NELLA CARTELLA NON C'È UNA RISPOSTA GIUSTA."
     },
+    "decideSure": {
+      "en": "{label}. This cannot be undone.",
+      "ru": "{label}. Отменить это нельзя.",
+      "es": "{label}. No se puede deshacer.",
+      "pt": "{label}. Não dá para desfazer.",
+      "it": "{label}. Non si può annullare."
+    },
+    "decideBack": {
+      "en": "Not yet",
+      "ru": "Пока нет",
+      "es": "Todavía no",
+      "pt": "Ainda não",
+      "it": "Non ancora"
+    },
     "decideFirst": {
       "en": "NAME SOMEBODY FIRST: ACCUSE.",
       "ru": "СНАЧАЛА НАЗОВИТЕ ИМЯ: ACCUSE.",
@@ -4607,6 +4628,13 @@ export const STORY = {
       "es": "PRIMERO HAY QUE ESCRIBIR LAS TRES FILAS.",
       "pt": "PRIMEIRO É PRECISO ESCREVER AS TRÊS LINHAS.",
       "it": "PRIMA VANNO SCRITTE TUTTE E TRE LE RIGHE."
+    },
+    "retiroUnnamed": {
+      "en": "The list of names is still one short. Somebody was there whose name you have not read on any sheet.",
+      "ru": "В списке имён пока не хватает одного. Там был кто-то, чьего имени вы ещё не прочли ни на одном листе.",
+      "es": "A la lista de nombres todavía le falta uno. Allí hubo alguien cuyo nombre no leyó en ninguna hoja.",
+      "pt": "Na lista de nomes ainda falta um. Alguém esteve lá e o nome dele você não leu em nenhuma folha.",
+      "it": "All'elenco dei nomi ne manca ancora uno. C'era qualcuno il cui nome non ha letto su nessun foglio."
     },
     "retiroFirst": {
       "en": "SOMEBODY IS ON THE STAIRS AND NOT LEAVING: PAPERS NEW. THE DECISION WAITS UNTIL THE ACTA OF RETIRO IS FILED.",
@@ -7896,6 +7924,104 @@ export const STORY = {
           "Mi mostri ciò che ho scritto io, o le cifre del mio scantinato, o la regola del registro sulle pratiche respinte.",
           "Per gli ultimi due dovrà mandare il fattorino: SEND pump-log, SEND register."
         ]
+      },
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "Eight opinions, all in force. I have checked the signatures. They are yours, and they are correct.",
+              "I once told you why I hired you. I have nothing to add to it, and nothing to take back."
+            ],
+            "ru": [
+              "Восемь заключений, все в силе. Подписи я проверила. Они ваши, и они верны.",
+              "Однажды я сказала вам, зачем вас наняла. Добавить мне нечего. Взять назад тоже."
+            ],
+            "es": [
+              "Ocho dictámenes, todos vigentes. Verifiqué las firmas. Son suyas, y son correctas.",
+              "Una vez le dije por qué lo contraté. No tengo nada que agregar, ni nada que retirar."
+            ],
+            "pt": [
+              "Oito pareceres, todos em vigor. Conferi as assinaturas. São suas, e estão corretas.",
+              "Uma vez eu lhe disse por que fiz essa contratação. Não tenho nada a acrescentar, nem a retirar."
+            ],
+            "it": [
+              "Otto pareri, tutti in vigore. Ho controllato le firme. Sono sue, e sono corrette.",
+              "Una volta le ho detto perché mi sono rivolta a lei. Non ho nulla da aggiungere, e nulla da ritirare."
+            ]
+          }
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "They ask me about the valve every morning, and every morning I give the same answer. It is restful.",
+              "This line is recorded now, operator. For once I have nothing to leave out."
+            ],
+            "ru": [
+              "Каждое утро меня спрашивают про вентиль, и каждое утро я отвечаю одно и то же. Это успокаивает.",
+              "Эту линию теперь записывают, оператор. В кои-то веки мне нечего опустить."
+            ],
+            "es": [
+              "Todas las mañanas me preguntan por la válvula, y todas las mañanas respondo lo mismo. Es un descanso.",
+              "Esta línea ahora se graba, operador. Por una vez no tengo nada que omitir."
+            ],
+            "pt": [
+              "Todas as manhãs me perguntam da válvula, e todas as manhãs dou a mesma resposta. É um descanso.",
+              "Esta linha agora é gravada, operador. Pela primeira vez não tenho nada a omitir."
+            ],
+            "it": [
+              "Ogni mattina mi chiedono della valvola, e ogni mattina do la stessa risposta. È riposante.",
+              "Questa linea ora viene registrata, operatore. Per una volta non ho nulla da omettere."
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "The window opened at nine. I handed in two sheets. He thanked me, and I said good morning.",
+              "Something was left with somebody. Nobody has asked me about it, so I have not stated it."
+            ],
+            "ru": [
+              "Окошко открылось в девять. Я подала два листа. Он поблагодарил, я пожелала доброго утра.",
+              "Кому-то что-то оставили. Меня об этом не спрашивали, поэтому я этого не заявляла."
+            ],
+            "es": [
+              "La ventanilla abrió a las nueve. Presenté dos hojas. Él me agradeció, y yo le di los buenos días.",
+              "Algo quedó en manos de alguien. Nadie me lo preguntó, así que no lo declaré."
+            ],
+            "pt": [
+              "O guichê abriu às nove. Entreguei duas folhas. Ele agradeceu, e eu dei bom dia.",
+              "Algo ficou nas mãos de alguém. Ninguém me perguntou, então não declarei."
+            ],
+            "it": [
+              "Lo sportello ha aperto alle nove. Ho presentato due fogli. Lui ha ringraziato, io ho detto buongiorno.",
+              "Qualcosa è rimasto nelle mani di qualcuno. Nessuno me l'ha chiesto, quindi non l'ho dichiarato."
+            ]
+          }
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "The number has been issued to you. That is correct.",
+              "There were operators before you. This time I am saying so before I am asked."
+            ],
+            "ru": [
+              "Номер выдан вам. Это верно.",
+              "До вас были другие операторы. На этот раз я говорю об этом прежде, чем меня спросят."
+            ],
+            "es": [
+              "El número le fue asignado a usted. Eso es correcto.",
+              "Hubo operadores antes que usted. Esta vez lo digo antes de que me lo pregunten."
+            ],
+            "pt": [
+              "O número foi atribuído a você. Isso está correto.",
+              "Houve operadores antes de você. Desta vez digo isso antes que me perguntem."
+            ],
+            "it": [
+              "Il numero è stato assegnato a lei. Questo è corretto.",
+              "Ci sono stati operatori prima di lei. Stavolta lo dico prima che me lo chiedano."
+            ]
+          }
+        }
       }
     },
     "abel": {
@@ -9042,6 +9168,105 @@ export const STORY = {
           "Sono un guardiano notturno, non un notaio. Quello non mi dice niente.",
           "Mostrami qualcosa su quella notte, sugli articoli, o su un uomo che le carte danno per morto."
         ]
+      },
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "It rings the way a telephone rings in an empty kitchen.",
+              "Nobody says 'Eh?'."
+            ],
+            "ru": [
+              "Гудки такие, какие бывают в пустой кухне.",
+              "Никто не говорит «А?»."
+            ],
+            "es": [
+              "Suena como suena un teléfono en una cocina vacía.",
+              "Nadie dice '¿Eh?'."
+            ],
+            "pt": [
+              "Toca como toca um telefone numa cozinha vazia.",
+              "Ninguém diz 'Hein?'."
+            ],
+            "it": [
+              "Squilla come squilla un telefono in una cucina vuota.",
+              "Nessuno dice 'Eh?'."
+            ]
+          },
+          "shut": true
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "Eh? Alive. I've got it in writing. The boy put it up over the stove and now it curls.",
+              "The first came and nobody paid. So we have the old kettle. It was a good kettle."
+            ],
+            "ru": [
+              "А? Живой. Справка есть. Малец повесил её над плитой, теперь она скручивается.",
+              "Первое число пришло, а денег нет. Значит, чайник у нас старый. Хороший был чайник, он и есть."
+            ],
+            "es": [
+              "¿Eh? Vivo. Lo tengo por escrito. El pibe lo colgó arriba de la cocina y ahora se enrula.",
+              "Llegó el primero y no pagó nadie. Así que seguimos con la pava vieja. Era buena pava."
+            ],
+            "pt": [
+              "Hein? Vivo. Tenho por escrito. O menino pendurou em cima do fogão e agora enrola.",
+              "Chegou o dia primeiro e ninguém pagou. Então ficamos com a chaleira velha. Era boa chaleira."
+            ],
+            "it": [
+              "Eh? Vivo. Ce l'ho per iscritto. Il ragazzo l'ha appeso sopra il fornello e adesso si arriccia.",
+              "È arrivato il primo del mese e non ha pagato nessuno. Allora ci teniamo il bollitore vecchio. Era buono."
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "Eh? Wait, it's boiling. New one. Whole street can hear it.",
+              "The money came. To the coin. The boy puts his share on the table and doesn't touch it. I don't ask."
+            ],
+            "ru": [
+              "А? Погоди, кипит. Новый. Его вся улица слышит.",
+              "Деньги пришли. До монеты. Малец свою долю кладёт на стол и не трогает. Я не спрашиваю."
+            ],
+            "es": [
+              "¿Eh? Esperá, que hierve. Es nueva. La oye toda la cuadra.",
+              "La plata llegó. Hasta la última moneda. El pibe deja su parte en la mesa y no la toca. Yo no pregunto."
+            ],
+            "pt": [
+              "Hein? Espera, tá fervendo. É nova. A rua inteira ouve.",
+              "O dinheiro chegou. Até a última moeda. O menino deixa a parte dele na mesa e não toca. Eu não pergunto."
+            ],
+            "it": [
+              "Eh? Aspetta, bolle. È nuovo. Lo sente tutta la strada.",
+              "I soldi sono arrivati. Fino all'ultima moneta. Il ragazzo mette la sua parte sul tavolo e non la tocca. Io non chiedo."
+            ]
+          }
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "Eh? New voice. The last one used to wait till I'd finished.",
+              "Line 2038. Deceased. Don't write it down, they've got it."
+            ],
+            "ru": [
+              "А? Голос новый. Прежний ждал, пока я договорю.",
+              "Строка 2038. Покойный. Не записывай, у них есть."
+            ],
+            "es": [
+              "¿Eh? Voz nueva. La de antes esperaba a que yo terminara.",
+              "Línea 2038. Fallecido. No lo anotes, ya lo tienen."
+            ],
+            "pt": [
+              "Hein? Voz nova. A de antes esperava eu terminar.",
+              "Linha 2038. Falecido. Não anota, eles já têm."
+            ],
+            "it": [
+              "Eh? Voce nuova. Quella di prima aspettava che finissi.",
+              "Riga 2038. Defunto. Non scriverlo, ce l'hanno già."
+            ]
+          }
+        }
       }
     },
     "lalo": {
@@ -10078,6 +10303,106 @@ export const STORY = {
         "it": [
           "Perché lo mostri a me? L'ho portato io. Mostralo a qualcuno che mente."
         ]
+      },
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "It rings for a long time under some awning. Somebody picks up and lets you speak first.",
+              "'Delivery,' says a polite voice. 'What address?'"
+            ],
+            "ru": [
+              "Под каким-то навесом долго звонит. Кто-то берёт трубку и ждёт, пока ты заговоришь.",
+              "— Доставка, — говорит вежливый голос. — Какой адрес?"
+            ],
+            "es": [
+              "Suena un rato largo abajo de algún toldo. Alguien atiende y deja que hables primero.",
+              "'Mensajería', dice una voz amable. '¿Qué dirección?'"
+            ],
+            "pt": [
+              "Toca um bom tempo debaixo de algum toldo. Alguém atende e deixa você falar primeiro.",
+              "'Entregas', diz uma voz educada. 'Qual endereço?'"
+            ],
+            "it": [
+              "Squilla a lungo sotto qualche tenda. Qualcuno risponde e lascia parlare prima te.",
+              "'Consegne', dice una voce cortese. 'Che indirizzo?'"
+            ]
+          },
+          "shut": true
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "He's got it in writing. He reads it to people on the boat. They clap. He says he can't hear them.",
+              "I still don't know what to tell the others. I started with my own street. They gave me soup."
+            ],
+            "ru": [
+              "У него справка. Он читает её вслух в лодке. Люди хлопают. Он говорит, что не слышит.",
+              "Что сказать остальным, я так и не знаю. Начал со своей улицы. Накормили супом."
+            ],
+            "es": [
+              "Lo tiene por escrito. Se lo lee a la gente en la lancha. Aplauden. Él dice que no los oye.",
+              "Todavía no sé qué decirles a los demás. Empecé por mi cuadra. Me dieron sopa."
+            ],
+            "pt": [
+              "Ele tem por escrito. Lê pro pessoal no barco. Batem palma. Ele diz que não ouve.",
+              "Ainda não sei o que dizer pros outros. Comecei pela minha rua. Me deram sopa."
+            ],
+            "it": [
+              "Ce l'ha per iscritto. Lo legge alla gente sulla barca. Applaudono. Lui dice che non li sente.",
+              "Agli altri non so ancora cosa dire. Ho cominciato dalla mia via. Mi hanno dato la minestra."
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "He picks up. You can hear the water, and that he knows who it is.",
+              "'I've got a delivery,' he says. He hasn't. He stays on the line a little longer than he needs to."
+            ],
+            "ru": [
+              "Он берёт трубку. Слышно воду и слышно, что он узнал.",
+              "— У меня доставка, — говорит он. Доставки нет. Трубку он кладёт чуть позже, чем мог бы."
+            ],
+            "es": [
+              "Atiende. Se oye el agua, y se oye que sabe quién es.",
+              "'Tengo una entrega', dice. No tiene ninguna. Se queda en la línea un poco más de lo necesario."
+            ],
+            "pt": [
+              "Ele atende. Dá pra ouvir a água, e que ele sabe quem é.",
+              "'Tenho uma entrega', diz. Não tem. Fica na linha um pouco mais do que precisa."
+            ],
+            "it": [
+              "Risponde. Si sente l'acqua, e si sente che sa chi è.",
+              "'Ho una consegna', dice. Non ce l'ha. Resta in linea un po' più del necessario."
+            ]
+          },
+          "shut": true
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "You're the new one? There's a manual. Nobody's ever got lost by not reading it.",
+              "I brought bread for two. Habit. Have it. The chair goes up if you kick it."
+            ],
+            "ru": [
+              "Это ты теперь тут? Инструкция есть. Без неё ещё никто не пропал.",
+              "Я хлеба взял на двоих. Привычка. Ешь. Стул поднимается, если пнуть."
+            ],
+            "es": [
+              "¿Ahora estás vos? Hay un manual. Nunca nadie se perdió por no leerlo.",
+              "Traje pan para dos. Costumbre. Comé. La silla sube si la pateás."
+            ],
+            "pt": [
+              "Agora é você? Tem um manual. Ninguém nunca se perdeu por não ler.",
+              "Trouxe pão pra dois. Costume. Come. A cadeira sobe se você chutar."
+            ],
+            "it": [
+              "Adesso ci sei tu? C'è un manuale. Nessuno si è mai perso per non averlo letto.",
+              "Ho portato pane per due. Abitudine. Mangia. La sedia si alza se le dai un calcio."
+            ]
+          }
+        }
       }
     },
     "olmos": {
@@ -10449,6 +10774,104 @@ export const STORY = {
           "Gli occhi non mi sono ancora morti, ma su questo non li spreco.",
           "Mi porti il mio certificato, o quello che hanno annotato delle visite a Zulema Roth."
         ]
+      },
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "'They showed me your eight signatures. A steady hand. No tremor at all.'",
+              "'I used to worry about patients like that. Ask quickly.'"
+            ],
+            "ru": [
+              "— Мне показали ваши восемь подписей. Рука твёрдая. Никакой дрожи.",
+              "— Такие пациенты меня всегда беспокоили. Спрашивайте быстро."
+            ],
+            "es": [
+              "'Me mostraron sus ocho firmas. Pulso firme. Ni un temblor.'",
+              "'Esos pacientes siempre me preocuparon. Pregunte rápido.'"
+            ],
+            "pt": [
+              "'Me mostraram as suas oito assinaturas. Mão firme. Nenhum tremor.'",
+              "'Pacientes assim sempre me preocuparam. Pergunte depressa.'"
+            ],
+            "it": [
+              "'Mi hanno mostrato le sue otto firme. Mano ferma. Nessun tremore.'",
+              "'I pazienti così mi hanno sempre preoccupato. Chieda in fretta.'"
+            ]
+          }
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "'They would like to cancel my death. I asked if they had anything in writing.'",
+              "'The certificate for the engineer went through. A living doctor signed it. Me.'"
+            ],
+            "ru": [
+              "— Мою смерть хотят отменить. Я спросил, есть ли у них что-нибудь письменно.",
+              "— Свидетельство механика приняли. Его подписал живой врач. Я."
+            ],
+            "es": [
+              "'Quieren anular mi muerte. Les pregunté si tenían algo por escrito.'",
+              "'El certificado del maquinista salió. Lo firmó un médico vivo. Yo.'"
+            ],
+            "pt": [
+              "'Querem anular a minha morte. Perguntei se tinham alguma coisa por escrito.'",
+              "'A certidão do maquinista foi aceita. Quem assinou foi um médico vivo. Eu.'"
+            ],
+            "it": [
+              "'Vogliono annullare la mia morte. Ho chiesto se avevano qualcosa per iscritto.'",
+              "'Il certificato del macchinista è passato. L'ha firmato un medico vivo. Io.'"
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "'Paid on the first, like every dead man in good standing.'",
+              "'The certificate for the engineer is still in my drawer. I look at it when the kettle is on.'"
+            ],
+            "ru": [
+              "— Первого заплатили, как всякому покойнику на хорошем счету.",
+              "— Свидетельство механика так и лежит у меня в ящике. Смотрю на него, пока греется чайник."
+            ],
+            "es": [
+              "'Me pagaron el primero, como a todo muerto en regla.'",
+              "'El certificado del maquinista sigue en mi cajón. Lo miro mientras se calienta la pava.'"
+            ],
+            "pt": [
+              "'Me pagaram no dia primeiro, como a todo morto em situação regular.'",
+              "'A certidão do maquinista continua na minha gaveta. Olho para ela enquanto a chaleira esquenta.'"
+            ],
+            "it": [
+              "'Mi hanno pagato il primo del mese, come ogni morto in regola.'",
+              "'Il certificato del macchinista è ancora nel mio cassetto. Lo guardo mentre si scalda il bollitore.'"
+            ]
+          }
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "'Another living one. Good. Sit up straight, that chair is bad for the back.'",
+              "'The last one got up and walked out. As a doctor I can only recommend it.'"
+            ],
+            "ru": [
+              "— Ещё один живой человек. Хорошо. Сядьте прямо, этот стул вреден для спины.",
+              "— До вас отсюда встали и ушли своими ногами. Как врач могу только посоветовать."
+            ],
+            "es": [
+              "'Otra persona viva. Bien. Siéntese derecho, esa silla es mala para la espalda.'",
+              "'La última se levantó y se fue caminando. Como médico, no puedo más que recomendarlo.'"
+            ],
+            "pt": [
+              "'Mais uma pessoa viva. Ótimo. Sente direito, essa cadeira faz mal às costas.'",
+              "'A última se levantou e saiu andando. Como médico, só posso recomendar.'"
+            ],
+            "it": [
+              "'Un'altra persona viva. Bene. Stia dritto, quella sedia fa male alla schiena.'",
+              "'L'ultima si è alzata e se n'è andata camminando. Da medico non posso che consigliarlo.'"
+            ]
+          }
+        }
       }
     },
     "nora": {
@@ -11044,6 +11467,104 @@ export const STORY = {
         "it": [
           "di quello ho una copia. mostrami la lettera, o la pagina del giornale."
         ]
+      },
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "you signed. i had it as one chance in four, so i cannot say that i am surprised.",
+              "i have ruled no line through anybody. that is done at the window. i only see the total."
+            ],
+            "ru": [
+              "подпись стоит. я считала, что шанс один из четырёх, так что удивляться не могу.",
+              "я никого не вычёркивала. это делают в окошке. мне видна только сумма."
+            ],
+            "es": [
+              "firmaste. yo le daba una posibilidad en cuatro, así que no puedo decir que me sorprenda.",
+              "yo no taché a nadie. eso se hace en la ventanilla. yo solo veo el total."
+            ],
+            "pt": [
+              "você assinou. eu dava uma chance em quatro, então não posso dizer que me surpreende.",
+              "eu não risquei ninguém. isso se faz no guichê. eu só vejo o total."
+            ],
+            "it": [
+              "hai firmato. gli davo una possibilità su quattro, quindi non posso dire di essere sorpresa.",
+              "io non ho cancellato nessuno. quello si fa allo sportello. io vedo solo il totale."
+            ]
+          }
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "they took the lamp and the table. i still have the two thousand and forty eight. i know them by heart.",
+              "the first came and nobody was paid. i do not say you were wrong. i can only say by how much."
+            ],
+            "ru": [
+              "забрали лампу и стол. две тысячи сорок восемь остались у меня. я помню их наизусть.",
+              "первое число пришло, и никому не заплатили. я не говорю, что это ошибка. могу сказать только, на сколько."
+            ],
+            "es": [
+              "se llevaron la lámpara y la mesa. los dos mil cuarenta y ocho los sigo teniendo. me los sé de memoria.",
+              "llegó el primero y no se le pagó a nadie. no digo que hayas hecho mal. solo puedo decir por cuánto."
+            ],
+            "pt": [
+              "levaram a lâmpada e a mesa. os dois mil e quarenta e oito continuam comigo. sei todos de cor.",
+              "chegou o dia primeiro e ninguém recebeu. não digo que você errou. só posso dizer por quanto."
+            ],
+            "it": [
+              "hanno portato via la lampada e il tavolo. i duemilaquarantotto li ho ancora. li so a memoria.",
+              "è arrivato il primo del mese e nessuno è stato pagato. non dico che hai sbagliato. posso dire solo di quanto."
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "the envelope is here. i counted the pages twice. they are all there.",
+              "he numbers very straight now. i check every morning. it is not justice. it is a column that adds up."
+            ],
+            "ru": [
+              "конверт у меня. страницы я пересчитала дважды. все на месте.",
+              "он теперь нумерует очень ровно. я проверяю каждое утро. это не справедливость. это столбик, который сходится."
+            ],
+            "es": [
+              "el sobre está acá. conté las páginas dos veces. están todas.",
+              "ahora él numera muy derecho. lo reviso cada mañana. no es justicia. es una columna que cierra."
+            ],
+            "pt": [
+              "o envelope está aqui. contei as páginas duas vezes. estão todas.",
+              "agora ele numera muito reto. confiro toda manhã. não é justiça. é uma coluna que fecha."
+            ],
+            "it": [
+              "la busta è qui. ho contato le pagine due volte. ci sono tutte.",
+              "adesso lui numera molto dritto. controllo ogni mattina. non è giustizia. è una colonna che torna."
+            ]
+          }
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "the chair is taken again. good. there is a manual. it leaves a few things out.",
+              "ask the terminal for the whole journal some night. there is no hurry. it was written for whoever sits down next."
+            ],
+            "ru": [
+              "стул снова занят. хорошо. инструкция есть. кое о чём она молчит.",
+              "попроси как нибудь ночью у терминала весь журнал. спешить некуда. он написан для того, кто сядет следующим."
+            ],
+            "es": [
+              "la silla está ocupada otra vez. bien. hay un manual. se calla un par de cosas.",
+              "pedile alguna noche a la terminal el diario entero. no hay apuro. lo escribieron para quien se sentara después."
+            ],
+            "pt": [
+              "a cadeira está ocupada de novo. bom. existe um manual. ele deixa algumas coisas de fora.",
+              "peça ao terminal alguma noite o diário inteiro. não há pressa. foi escrito para quem se sentasse depois."
+            ],
+            "it": [
+              "la sedia è di nuovo occupata. bene. c'è un manuale. tace un paio di cose.",
+              "una notte chiedi al terminale tutto il diario. non c'è fretta. è stato scritto per chi si sarebbe seduto dopo."
+            ]
+          }
+        }
       }
     },
     "yamila": {
@@ -11522,7 +12043,107 @@ export const STORY = {
           "it_from": 9,
           "after_alibi": true
         }
-      ]
+      ],
+      "after_end": {
+        "sign": {
+          "text": {
+            "en": [
+              "She answers. You hear a page being turned.",
+              "'The number I have,' she says. 'Spell the name.' She writes it down and hangs up."
+            ],
+            "ru": [
+              "Она отвечает. Слышно, как переворачивают страницу.",
+              "— Номер у меня есть, — говорит она. — Имя по буквам. Записывает и кладёт трубку."
+            ],
+            "es": [
+              "Atiende. Se oye que pasan una hoja.",
+              "'El número lo tengo', dice. 'Deletreame el nombre.' Lo anota y corta."
+            ],
+            "pt": [
+              "Ela atende. Dá para ouvir uma página sendo virada.",
+              "'O número eu tenho', diz. 'Soletre o nome.' Anota e desliga."
+            ],
+            "it": [
+              "Risponde. Si sente voltare una pagina.",
+              "'Il numero ce l'ho', dice. 'Il nome, lettera per lettera.' Lo scrive e riattacca."
+            ]
+          },
+          "shut": true
+        },
+        "publish": {
+          "text": {
+            "en": [
+              "'The plate says what he did. Four words. I counted the letters, they charge by the letter.'",
+              "'I took him a coffee. I told him it was soup.'"
+            ],
+            "ru": [
+              "— На табличке теперь написано, что он сделал. Четыре слова. Берут за букву, я считала.",
+              "— Отнесла ему кофе. Сказала, что это суп."
+            ],
+            "es": [
+              "'La placa dice lo que hizo. Cuatro palabras. Conté las letras, cobran por letra.'",
+              "'Le llevé un café. Le dije que era sopa.'"
+            ],
+            "pt": [
+              "'A placa diz o que ele fez. Quatro palavras. Contei as letras, cobram por letra.'",
+              "'Levei um café para ele. Disse que era sopa.'"
+            ],
+            "it": [
+              "'La targa dice quello che ha fatto. Quattro parole. Ho contato le lettere, si paga a lettera.'",
+              "'Gli ho portato un caffè. Gli ho detto che era minestra.'"
+            ]
+          }
+        },
+        "give": {
+          "text": {
+            "en": [
+              "She picks up. She doesn't say good morning.",
+              "You both listen to the line for a while. She hangs up first."
+            ],
+            "ru": [
+              "Она берёт трубку. Доброго утра не желает.",
+              "Какое-то время вы оба слушаете линию. Первой трубку кладёт она."
+            ],
+            "es": [
+              "Atiende. No dice buen día.",
+              "Los dos escuchan la línea un rato. Ella corta primero."
+            ],
+            "pt": [
+              "Ela atende. Não diz bom dia.",
+              "Vocês dois escutam a linha por um tempo. Ela desliga primeiro."
+            ],
+            "it": [
+              "Risponde. Non dice buongiorno.",
+              "Ascoltate la linea tutti e due per un po'. Riattacca prima lei."
+            ]
+          },
+          "shut": true
+        },
+        "reset": {
+          "text": {
+            "en": [
+              "'You're in my brother's chair. That's not a complaint. I like to know who's in it.'",
+              "'If something there looks in order, ring me.'"
+            ],
+            "ru": [
+              "— Ты на стуле моего брата. Я не жалуюсь. Просто хочу знать, кто на нём сидит.",
+              "— Если там что-то покажется в порядке, позвони мне."
+            ],
+            "es": [
+              "'Estás en la silla de mi hermano. No es una queja. Me gusta saber quién la ocupa.'",
+              "'Si algo ahí parece en orden, llamame.'"
+            ],
+            "pt": [
+              "'Você está na cadeira do meu irmão. Não é reclamação. Gosto de saber quem está nela.'",
+              "'Se alguma coisa aí parecer em ordem, me ligue.'"
+            ],
+            "it": [
+              "'Sei sulla sedia di mio fratello. Non è una lamentela. Mi piace sapere chi c'è sopra.'",
+              "'Se lì qualcosa sembra in regola, chiamami.'"
+            ]
+          }
+        }
+      }
     }
   },
   "cites": [
@@ -14505,11 +15126,11 @@ export const STORY = {
       {
         "height": 774205,
         "text": {
-          "en": "A man renounced his line this month. He died in 1998. I queried it. Reply: 'It is in order.'",
-          "ru": "В этом месяце человек отказался от своей строки. Он умер в 1998-м. Запросил. Ответ: «Всё в порядке».",
-          "es": "Este mes un hombre renunció a su línea. Murió en 1998. Lo consulté. Respuesta: 'Está en orden.'",
-          "pt": "Este mês um homem renunciou à sua linha. Morreu em 1998. Consultei. Resposta: 'Está em ordem.'",
-          "it": "Questo mese un uomo ha rinunciato alla sua riga. È morto nel 1998. Ho chiesto. Risposta: 'È in regola.'"
+          "en": "Found a man who renounced his line in 2021. He died in 1998. I queried it. Reply: 'It is in order.'",
+          "ru": "Нашёлся человек, который отказался от своей строки в 2021-м. Умер он в 1998-м. Запросил. Ответ: «Всё в порядке».",
+          "es": "Encontré a un hombre que renunció a su línea en 2021. Murió en 1998. Lo consulté. Respuesta: 'Está en orden.'",
+          "pt": "Achei um homem que renunciou à sua linha em 2021. Morreu em 1998. Consultei. Resposta: 'Está em ordem.'",
+          "it": "Ho trovato un uomo che ha rinunciato alla sua riga nel 2021. È morto nel 1998. Ho chiesto. Risposta: 'È in regola.'"
         }
       },
       {

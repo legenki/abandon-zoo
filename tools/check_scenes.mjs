@@ -113,6 +113,28 @@ for (const [lang, [who, said, word]] of Object.entries(named)) {
   );
 }
 
+// Somebody she has nothing to say about is not taken for something she has.
+for (const [lang, said] of [
+  ['en', 'Who is Zulema Roth, member 2048?'],
+  ['es', '¿Quién es Zulema Roth, la socia 2048?'],
+  ['it', 'Chi è Zulema Roth, la socia 2048?'],
+]) {
+  const heard = play.hear('ines', said, lang);
+  check(
+    heard.kind === 'choose' && heard.word === 'zulema' && !heard.choices.length,
+    `${lang}: a name she does not answer to is not guessed at (${heard.word})`,
+  );
+  check(
+    play.hear('abel', said, lang).word === 'zulema',
+    `${lang}: and he does answer to it`,
+  );
+}
+
+check(
+  play.hear('levene', 'Hello there, Mr Levene', 'en').word === null,
+  'calling somebody by name is not asking about them',
+);
+
 for (const [lang, asked] of [
   ['en', 'Just tell me the solution'],
   ['en', 'who did it?'],

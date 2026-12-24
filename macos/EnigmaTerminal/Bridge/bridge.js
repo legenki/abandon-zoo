@@ -87,6 +87,7 @@ import {
   currentAct,
   debt,
   debtCall,
+  debtLetter,
   decide,
   draft,
   ending,
@@ -639,10 +640,11 @@ function decrypt(phrase, lang) {
 /** One more word on top of a phrase that is open. No word is refused. */
 function passphrase(phrase, word, lang) {
   sync();
-  const wallet = deriveWallet(phrase, { passphrase: String(word) });
+  const typed = String(word).trim();
+  const wallet = deriveWallet(phrase, { passphrase: typed });
   app.wallet = wallet;
   const opened = openNinth(progress, wallet);
-  log(...passphraseEntry(wallet, word, Boolean(opened)));
+  log(...passphraseEntry(wallet, typed, Boolean(opened)));
   if (opened) emit('changed', { progress: true });
   return {
     notices: [
@@ -1611,7 +1613,9 @@ function reportReturn(outcome, lang) {
 }
 
 function actaHintsView(lang) {
-  const called = debtCall(progress, { lang });
+  // The page is read again whenever anything changes, so the letter is not a one-off.
+  debtCall(progress, { lang });
+  const called = debtLetter(progress, lang);
   return {
     called: called ? note('warn', '', ...called) : null,
     lines: shownActaHints(progress).flatMap((hint) => pick(hint.text, lang)),
@@ -1623,7 +1627,7 @@ function actaHintsView(lang) {
 function acta(lang) {
   sync();
   const act = sheetAct(progress);
-  const saved = draft(progress);
+  const saved = play.sheet(draft(progress));
   const filed = actaFiled(progress);
   return {
     folder: papers(progress).map((paper) => ({
@@ -1677,12 +1681,10 @@ function finaleView(lang) {
   const stage = finaleStage(progress);
   const end = stage === 'done' ? ending(progress, lang) : null;
   const known = { accuse: suspects, retiro: retiroPeople }[stage];
-  const saved = retiroDraft(progress);
+  const saved = play.sheet(retiroDraft(progress));
   return {
     stage,
-    names: known
-      ? known(progress).map(({ id, name }) => ({ id, name }))
-      : [],
+    names: known ? known(progress).map(({ id, name }) => ({ id, name })) : [],
     rows:
       stage === 'retiro'
         ? RETIRO_ROWS.map(({ id, label }) => ({
@@ -1763,6 +1765,7 @@ const refusal = (outcome, lang) => ({
         ...item.lines,
       ),
     ),
+    ...(outcome.unnamed ? [note('info', say('retiroUnnamed', lang))] : []),
     ...(outcome.noiseHigh ? [note('warn', '', ...outcome.noiseHigh)] : []),
   ],
   wait: () => [note('warn', say('actaWait', lang))],
@@ -1893,6 +1896,11 @@ function actaFile(rows, payFavour, lang) {
     notices: (views[outcome.status] || (() => []))(),
     canPay: outcome.status === 'wait',
   };
+}
+
+/** What is written on a sheet so far, right or not, kept until it is filed. */
+function actaKeep(rows, retiro) {
+  play.keepSheet({ ...rows, ...retiro });
 }
 
 function actaHint(lang) {
@@ -2116,7 +2124,12 @@ async function termBoot(lang) {
 
 async function termRun(line, lang) {
   engine.lang = lang;
+  const rows = () => ({ ...draft(progress), ...retiroDraft(progress) });
+  sync();
+  const before = rows();
   await engine.run(String(line || ''));
+  sync();
+  play.dropRows(before, rows());
   emit('changed', { progress: true, journal: true, lang: engine.lang });
   return { lang: engine.lang };
 }
@@ -2404,6 +2417,7 @@ const API = {
   actaBook,
   actaFile,
   actaHint,
+  actaKeep,
   actaAccuse,
   actaDecide,
   actaRetiro,

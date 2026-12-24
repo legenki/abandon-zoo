@@ -33,6 +33,7 @@ import { deriveWallet } from './crypto/wallet.js';
 import { KINDS } from './mempool.js';
 import {
   ACTA_WALLETS,
+  ALIBI,
   accuse,
   actaFiled,
   addNote,
@@ -80,6 +81,7 @@ import {
   suspects,
   useActaHint,
   VERDICTS,
+  whoIs,
   witnessIds,
 } from './story.js';
 import { WORDLIST_SHA256 } from './wordlist.js';
@@ -1269,8 +1271,23 @@ export class Engine {
     term.blank();
   }
 
-  writeRetiroRow(row, [who, paper, movement]) {
+  /** Two people answer to it: say who, and write nothing down. */
+  askWhich(named) {
+    if (!named?.names) return false;
+    const names = named.names.join(', ');
+    this.term.print(
+      `[WARN] ${say('accuseWhich', this.lang, { names })}`,
+      'amber',
+    );
+    return true;
+  }
+
+  writeRetiroRow(row, words) {
     const { term, lang } = this;
+    const named = whoIs(retiroPeople(this.progress), words);
+    if (this.askWhich(named)) return;
+    const who = named?.id ?? words[0];
+    const [paper, movement] = words.slice(named?.used ?? 1);
     const result = setRetiroRow(this.progress, row, { who, paper, movement });
     if (result.status === 'saved') {
       term.print(`[ OK ] ${say('retiroSaved', lang, { row })}`, 'green');
@@ -1311,6 +1328,9 @@ export class Engine {
         `[FATAL] ${say('actaRejected', lang, { left: result.left })}`,
         'red',
       );
+      if (result.unnamed) {
+        term.print(`  ${say('retiroUnnamed', lang)}`, 'amber');
+      }
       if (result.noiseHigh) this.printEvent({ lines: result.noiseHigh });
       return;
     }
@@ -1543,7 +1563,8 @@ export class Engine {
     const sheet = papers(this.progress).find(
       (entry, i) => entry.id === paper || String(i + 1) === paper,
     );
-    if (sheet) this.heard?.(who, { paper: sheet.id }, result, lang);
+    const shown = result.alibi ? ALIBI : sheet?.id;
+    if (shown) this.heard?.(who, { paper: shown }, result, lang);
     if (this.witnessFailure(result, who)) return;
     if (result.status === 'nudge') {
       term.printLines(result.lines, 'white');
@@ -1678,11 +1699,15 @@ export class Engine {
       term.print(`[INFO] ${say(key, lang)}`, 'cyan');
       return;
     }
-    const [who = '', paper = '', ...line] = argument.trim().split(/\s+/);
-    if (!who) {
+    const words = argument.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) {
       this.printAccusation();
       return;
     }
+    const named = whoIs(suspects(this.progress), words);
+    if (this.askWhich(named)) return;
+    const who = named?.id ?? words[0];
+    const [paper = '', ...line] = words.slice(named?.used ?? 1);
     const result = accuse(
       this.progress,
       { who, paper, line: line.join(' ') },
@@ -2734,7 +2759,6 @@ export class Engine {
     if (everything) this.printPredecessor();
   }
 
-  /** Replay a journal entry in the tool that produced it. */
   /** What the operator before you wrote down. Nothing you can purge or pin. */
   printPredecessor() {
     const { term, lang } = this;
@@ -2752,6 +2776,7 @@ export class Engine {
     term.blank();
   }
 
+  /** Replay a journal entry in the tool that produced it. */
   async cmdRecall(argument) {
     const position = parseInt(argument.trim(), 10);
     if (Number.isNaN(position)) {

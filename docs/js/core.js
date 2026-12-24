@@ -133,6 +133,8 @@ const readStory = (value) => {
     debtCalled: source.debtCalled === true,
     debtBorrowed: source.debtBorrowed === true,
     accused: strings(source.accused),
+    // Who has already said what they think of the ending.
+    endHeard: strings(source.endHeard),
     // How many acts there were when the case was proved, and when it was closed.
     proved: count(source.proved),
     // The fourth act: whether she believed you, whether the page is out, the sheet.

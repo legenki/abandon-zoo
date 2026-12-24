@@ -113,13 +113,13 @@ export function understand(text, { who, found, own }) {
       );
     if (hit) add(hit);
   }
-  // Names call somebody; the question is about the other thing.
-  const things = hits.filter((hit) => !NAMES.has(plain(hit.word)));
-  const about = things.length
-    ? things
-    : hits.filter((hit) => !sameWord(plain(hit.word), who));
+  // Their own name only calls them. Another's may do the same, so a thing they
+  // can answer comes first, then a person, then whatever was named first.
+  const about = hits.filter((hit) => !sameWord(plain(hit.word), who));
+  const known = about.filter((hit) => hit.topic !== null);
+  const thing = known.find((hit) => !NAMES.has(plain(hit.word)));
   // Spelling alone is a guess: "the man with the hammer" is not about hammers.
-  return about[0]?.word ?? null;
+  return (thing ?? known[0] ?? about[0])?.word ?? null;
 }
 
 /**

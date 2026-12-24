@@ -483,7 +483,7 @@ tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     607 tests, including the Python ↔ JavaScript diff
+tests/                     616 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -493,7 +493,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 607 tests
+python -m pytest tests -v          # 616 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

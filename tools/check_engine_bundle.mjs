@@ -345,9 +345,16 @@ check(
     );
     await call('actaAsk', 'yamila', 'night', 'en', '');
     const shown = await call('actaCite', 'yamila', 'filing', 'en');
+    const kept = (await messages('yamila')).length;
+    await call('termRun', 'CITE yamila filing', 'en');
+    const typed = (await messages('yamila')).slice(kept);
+    check(
+      typed.length === 2 && typed[0].me && typed[0].ask && typed[1].note,
+      'and typed in the terminal it is in the same conversation',
+    );
     check(shown[0].lines.join().includes('930000'), 'the player’s own filing');
     const after = await call('line', 'yamila', 'es');
-    const [first, , mine, answer] = after.messages.slice(-4);
+    const [first, , mine, answer] = after.messages.slice(-6);
     check(
       !after.alibi &&
         first.me &&
@@ -396,7 +403,7 @@ check(
         wrongWord.wallet.fingerprint !== opened.wallet.fingerprint,
       'any word is a wallet',
     );
-    const sealed = await call('passphrase', phrase, seal, 'en');
+    const sealed = await call('passphrase', phrase, ` ${seal} `, 'en');
     check(
       sealed.notices[0].kind === 'ok' &&
         sealed.wallet.fingerprint === (await call('meta')).seal,
@@ -446,6 +453,33 @@ check(
     check((await finale()).stage === 'decide', 'and leave a decision');
   }
 
+  // The letter about the third favour has to outlast the page being read again.
+  load({ filedActs: [1, 2], leveneFound: null });
+  for (let i = 0; i < 3; i += 1) await call('actaHint', 'en');
+  const letters = [];
+  for (let i = 0; i < 2; i += 1)
+    letters.push((await call('acta', 'en')).hints.called);
+  check(
+    letters.every((letter) => letter?.lines.length > 2),
+    'the letter about the third favour stays until clean copies come',
+  );
+
+  // A sheet that was left half written is found as it was.
+  await call('actaKeep', { 7: { employer: '', member: '121:9' } }, {});
+  await call('actaKeep', {}, { warned: { who: 'arrieta', paper: 7 } });
+  vm.runInContext(readFileSync(BUNDLE, 'utf8'), context, { filename: BUNDLE });
+  const half = (await call('acta', 'en')).rows.find((row) => row.id === 7);
+  check(half.saved.member === '121:9', 'a half written row is kept');
+  const rowNow = async (id) =>
+    (await call('acta', 'en')).rows.find((row) => row.id === id).saved;
+  await call('termRun', 'ACTA HINT', 'en');
+  check((await rowNow(7)).member === '121:9', 'asking for a hint keeps it too');
+  await call('termRun', 'ACTA 7 bajofondo loss-certificate 1 2020', 'en');
+  check(
+    (await rowNow(7)).employer === 'bajofondo',
+    'a row written in the terminal is the one on the sheet',
+  );
+
   load({ proved: 3, verdict: { id: 'sign', acts: 3, after: 8 } });
   check(
     (await finale()).stage === 'retiro',
@@ -464,6 +498,12 @@ check(
     check(
       told.stage === 'done' && told.ending.lines.length > 8,
       `${id}: the ending is there to be read again`,
+    );
+    await call('actaAsk', 'nora', 'letter', 'es', '');
+    const heard = (await call('line', 'nora', 'it')).messages.at(-1).lines;
+    check(
+      heard.length && heard.join() !== '' && /[a-z]/.test(heard.join()),
+      `${id}: and she knows it`,
     );
     await call('actaDecide', 'sign', 'es');
     check(
