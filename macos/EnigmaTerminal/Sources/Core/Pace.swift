@@ -18,6 +18,11 @@ enum Pace {
         "mesa": (1.8, 1.0),
         "soledad": (1.9, 0.7),
         "aleph": (1.2, 0.9),
+        "olmos": (0.9, 1.1),
+        // She counts first.
+        "nora": (1.6, 1.2),
+        // Short questions, short answers, and no hurry between them.
+        "yamila": (1.3, 1.0),
         "doorman": (0.6, 1.0),
     ]
 

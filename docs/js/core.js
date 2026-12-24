@@ -132,6 +132,24 @@ const readStory = (value) => {
     floodAdvance: count(source.floodAdvance),
     debtCalled: source.debtCalled === true,
     debtBorrowed: source.debtBorrowed === true,
+    accused: strings(source.accused),
+    // How many acts there were when the case was proved, and when it was closed.
+    proved: count(source.proved),
+    // The fourth act: whether she believed you, whether the page is out, the sheet.
+    alibi: source.alibi === true,
+    ninth: source.ninth === true,
+    retiro: entries(source.retiro, isRecord),
+    verdict:
+      isRecord(source.verdict) &&
+      typeof source.verdict.id === 'string' &&
+      Number.isInteger(source.verdict.acts) &&
+      Number.isInteger(source.verdict.after)
+        ? {
+            id: source.verdict.id,
+            acts: source.verdict.acts,
+            after: source.verdict.after,
+          }
+        : null,
   };
 };
 

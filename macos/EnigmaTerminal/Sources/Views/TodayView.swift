@@ -185,6 +185,7 @@ private struct MoveCard: View {
         case "ask": return "kindAsk"
         case "send": return "kindSend"
         case "read": return "kindRead"
+        case "walk": return "kindWalk"
         default: return "kindCase"
         }
     }
@@ -201,6 +202,7 @@ private struct MoveCard: View {
         switch move.kind {
         case "ask", "send": return .line
         case "read": return .acta
+        case "walk": return .city
         case "contract": return .board
         default: return .cases
         }

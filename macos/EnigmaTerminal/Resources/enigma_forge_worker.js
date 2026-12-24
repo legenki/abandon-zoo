@@ -1405,6 +1405,8 @@ function deriveWallet(
   return {
     mnemonic: normalize(mnemonic),
     seed: toHex(seed),
+    //: What tells two wallets apart when only a passphrase does.
+    fingerprint: toHex(master.fingerprint),
     masterXprv: master.toExtended(new Uint8Array([0x04, 0x88, 0xad, 0xe4])),
     addresses,
     primary: addresses.find((entry) => entry.purpose === 44),

@@ -143,6 +143,7 @@ struct ReadingView: View {
                         .font(.system(size: 20, weight: .semibold, design: .serif))
                         .padding(.bottom, 6)
                     StoryLines(lines: lines)
+                    CommandLinks(lines: lines) { dismiss() }
                 }
                 .padding(32)
                 .frame(maxWidth: .infinity, alignment: .leading)

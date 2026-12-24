@@ -1277,27 +1277,27 @@
       },
       "epilogue": {
         "ru": [
-          "«Кассандра» затонула в прошлом марте. Журнал кто-то вынес до того, как вода дошла до мостика.",
+          "«Кассандра» затонула. Журнал кто-то вынес до того, как вода дошла до мостика.",
           "Legacy-адрес этого сида не тронут ни разу, зато по Nested SegWit прошли девять транзакций.",
           "Остался один кошелёк. И одно имя, которое ORACLE так и не написал целиком."
         ],
         "en": [
-          "The 'Cassandra' sank last March. Someone carried the log out before the water reached the bridge.",
+          "The 'Cassandra' sank. Someone carried the log out before the water reached the bridge.",
           "This seed's legacy address was never touched, yet its Nested SegWit path saw nine transactions.",
           "One wallet remains. And one name ORACLE never wrote out in full."
         ],
         "es": [
-          "El 'Cassandra' se hundió el pasado marzo. Alguien sacó el registro antes de que el agua llegara al puente.",
+          "El 'Cassandra' se hundió. Alguien sacó el registro antes de que el agua llegara al puente.",
           "La dirección Legacy de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
           "Solo queda una billetera. Y un nombre que ORACLE nunca escribió por completo."
         ],
         "pt": [
-          "O 'Cassandra' afundou em março passado. Alguém levou o registro antes que a água chegasse à ponte.",
+          "O 'Cassandra' afundou. Alguém levou o registro antes que a água chegasse à ponte.",
           "O endereço legado desta seed nunca foi tocado, mas seu caminho Nested SegWit registrou nove transações.",
           "Uma carteira permanece. E um nome que o ORACLE nunca escreveu por completo."
         ],
         "it": [
-          "Il 'Cassandra' è affondato lo scorso marzo. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
+          "Il 'Cassandra' è affondato. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
           "L'indirizzo legacy di questo seed non è mai stato toccato, eppure il percorso Nested SegWit ha visto nove transazioni.",
           "Resta un wallet. E un nome che ORACLE non ha mai scritto per intero."
         ]

@@ -569,10 +569,18 @@ const MOVES = {
   search(game, board, action, value) {
     const found = list(game.input.found);
     if (action === 'hint') {
-      const next = board.words.findIndex((_, n) => !found.some((f) => f.n === n));
-      if (next < 0) return null;
+      // First where a word begins, then all of it, then another word.
+      const shown = object(game.input.shown);
+      const left = board.spots
+        .map((cells, n) => ({ cells, n, step: whole(shown[n]) }))
+        .filter(({ n }) => !found.some((f) => f.n === n));
+      const next = left.find(({ step }) => step < 2) ?? left[0];
+      if (!next) return null;
+      const { cells, n, step } = next;
+      if (step === 2) return { lit: [cells[0], cells.at(-1)] };
+      game.input.shown = { ...shown, [n]: step + 1 };
       game.hints += 1;
-      return { lit: board.spots[next][0] };
+      return { lit: step ? [cells[0], cells.at(-1)] : [cells[0]] };
     }
     if (action !== 'pick') return null;
     const cells = lineOf(board.side, value?.from, value?.to);
@@ -751,7 +759,7 @@ const VIEWS = {
         letters: board.letters,
         found: found.map(({ n, cells }) => ({ number: n + 1, cells })),
         clues: board.words.map((word) => ({ first: word[0], length: word.length })),
-        lit: flash.lit ?? null,
+        lit: flash.lit ?? [],
       },
     };
   },

@@ -74,8 +74,18 @@ for (const [id, trail] of Object.entries(TRAILS)) {
       trail.stops[11].at.length === 2,
     `${id}: it opens with a whole address and ends on a street`,
   );
+  check(
+    [trail.evidence, trail.ending].every(
+      (lines) =>
+        lines.es.length === lines.en.length &&
+        lines.it.length === lines.en.length &&
+        [...lines.en, ...lines.es, ...lines.it].every(Boolean),
+    ),
+    `${id}: its beginning and its end are told line for line in every language`,
+  );
   const texts = [
     trail.hint,
+    trail.thanks,
     ...trail.stops.map((stop) => stop.text),
     ...[0, 1].map((i) => ({
       en: trail.evidence.en[i],
@@ -168,7 +178,8 @@ for (const [id, trail] of Object.entries(TRAILS)) {
 const storage = new Map();
 const errors = [];
 const beats = [];
-const height = 981_400;
+const blocks = [];
+let height = 981_400;
 const context = {
   __nativeLog: (level, message) => level === 'error' && errors.push(message),
   __nativeNow: () => performance.now(),
@@ -183,6 +194,14 @@ const context = {
       const local = 'enigma-resource:';
       if (url.startsWith(local)) {
         context.__fetchDone(id, 200, read(url.slice(local.length)), null);
+      } else if (url.endsWith('/v1/blocks')) {
+        const tip = {
+          height,
+          id: `block-${height}`,
+          timestamp: 1,
+          tx_count: 1,
+        };
+        context.__fetchDone(id, 200, JSON.stringify([tip]), null);
       } else if (/tip\/height|blocks\/tip|latestblock|\/blocks/.test(url)) {
         context.__fetchDone(id, 200, String(height), null);
       } else {
@@ -191,8 +210,10 @@ const context = {
     });
   },
   __nativeFetchCancel: () => {},
-  __nativeEmit: (channel, json) =>
-    channel === 'beat' && beats.push(JSON.parse(json)),
+  __nativeEmit: (channel, json) => {
+    if (channel === 'beat') beats.push(JSON.parse(json));
+    if (channel === 'block') blocks.push(JSON.parse(json).height);
+  },
   __nativeCopy: () => {},
   __nativeOpen: () => {},
   __nativeWorkerSpawn: () => {},
@@ -232,7 +253,21 @@ check(
   calm.trail === null && calm.offers.map((offer) => offer.id).join() === '73',
   'the map offers the walk and does not begin it unasked',
 );
+check(
+  /coffee machine/.test(calm.offers[0].brief),
+  'and says what the walk is about',
+);
+const { moves } = await call('today', 'en');
+check(
+  moves.some((move) => move.kind === 'walk' && move.target === '73') &&
+    moves.filter((move) => move.target === '73').length === 1,
+  'the desk points to it, once',
+);
 let trail = await call('trailWalk', 73, 'en');
+check(
+  trail.brief.some((line) => /delivery sheet/.test(line)),
+  'the walk begins with the sheet, not with the first stop',
+);
 check(
   trail.stops.every((stop) => stop.place === null) && !trail.ready,
   'a new trail is empty',
@@ -250,6 +285,7 @@ check(
   'the window a clue names is the stop at once',
 );
 await call('trailKnock', 73, 1, right[1], 'en');
+await call('trailPut', 73, 1, right[1], 'en');
 knock = await call('trailKnock', 73, 2, right[2], 'en');
 check(
   knock.answer === 'word' && knock.trail.stops[2].place === null,
@@ -323,12 +359,14 @@ const street = Array.from({ length: 16 }, (_, d) => (right[11] & ~15) + d);
 const answersOn = async () => {
   const out = [];
   for (const door of street) {
-    const { answer } = await call('trailKnock', 73, 11, door, 'en');
+    const { answer, ending } = await call('trailKnock', 73, 11, door, 'en');
     out.push(answer);
+    told.push(ending.length);
     if (answer === 'lit') break;
   }
   return out;
 };
+const told = [];
 let heardThere = await answersOn();
 check(
   heardThere.filter((a) => a === 'wrong').length === 1 &&
@@ -352,6 +390,10 @@ check(
     heardThere.length === (right[11] & 15) + 1,
   'with the right eleven the right window closes the case',
 );
+check(
+  told.at(-1) === 3 && told.slice(0, -1).every((lines) => lines === 0),
+  'the last window tells how it ended, and no window before it does',
+);
 const closed = await call('openCase', 73, 'en');
 city = await call('city', 'en');
 check(
@@ -360,6 +402,36 @@ check(
     city.offers.length === 0 &&
     city.windows.length === 12,
   'the case is closed, its windows lit and the map is free again',
+);
+const omar = () => city.districts.find((d) => d.slug === 'bajofondo').quote;
+check(
+  /dives for coffee/.test(omar()),
+  'the client answers for this very case, before the next block',
+);
+/** Ten minutes later, by the clock the app itself keeps. */
+const nextBlock = async () => {
+  height += 1;
+  vm.runInContext(
+    `{ const at = Date.now() + 600_000; Date.now = () => at; }`,
+    context,
+  );
+  for (let i = 0; i < 200 && blocks.at(-1) !== height; i++)
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  check(blocks.at(-1) === height, `block ${height} is heard`);
+};
+await call('startClock');
+for (let i = 0; i < 3; i++) await nextBlock();
+check(
+  (await call('today', 'it')).feed.some((beat) =>
+    beat.lines.some((line) => /caffè/.test(line)),
+  ),
+  'his own words come with a block',
+);
+city = await call('city', 'it');
+check(/caffè/.test(omar()), 'and after it, in the language being read');
+check(
+  !(await call('today', 'en')).moves.some((move) => move.kind === 'walk'),
+  'a walk that is over leaves the desk',
 );
 check(
   !Object.keys(

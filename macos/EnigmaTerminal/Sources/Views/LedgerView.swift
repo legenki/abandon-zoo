@@ -132,7 +132,10 @@ struct LedgerView: View {
                     HStack(spacing: 10) {
                         SigilView(seed: path.sigil, size: 24)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(path.path).font(.caption.monospaced()).foregroundStyle(.secondary)
+                            HStack(spacing: 6) {
+                                Text(path.label).font(.callout.weight(.medium))
+                                Text(path.path).font(.caption.monospaced()).foregroundStyle(.secondary)
+                            }
                             Text(path.address)
                                 .font(.callout.monospaced())
                                 .lineLimit(1)

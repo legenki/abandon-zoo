@@ -16,7 +16,13 @@ import { sha256, toHex } from './crypto/hash.js';
 import { STORY } from './story-data.js';
 import { WORDLIST } from './wordlist.js';
 
-const { acts: ACTS, acta_rules: RULES } = STORY;
+const {
+  acts: ACTS,
+  acta_rules: RULES,
+  finale: FINALE,
+  //: The fourth act: people and not wallets, between the name and the decision.
+  retiro: RETIRO,
+} = STORY;
 //: A block is about ten minutes, which is what the registry falls back on when
 //: there is no chain to read.
 const BLOCK_MS = RULES.offline_window_ms;
@@ -32,12 +38,16 @@ export { STORY };
 /** Every wallet the case file covers: hints on these are the informant's. */
 export const ACTA_WALLETS = ACTS.flatMap((act) => act.wallets);
 
-/** A line of interface text, in any language, with its fields filled in. */
-export const say = (key, lang, fields = {}) =>
+/** A line of text with its `{fields}` filled in. */
+const fill = (line, fields) =>
   Object.entries(fields).reduce(
     (text, [name, value]) => text.replaceAll(`{${name}}`, value),
-    pick(STORY.ui[key], lang),
+    line,
   );
+
+/** A line of interface text, in any language, with its fields filled in. */
+export const say = (key, lang, fields = {}) =>
+  fill(pick(STORY.ui[key], lang), fields);
 
 // --------------------------------------------------------------------------
 // The chain's clock
@@ -102,9 +112,30 @@ const closedIn = (progress, act) =>
 
 const actById = (id) => ACTS.find((act) => act.id === id);
 
+/** The name is written and it held. What the fourth act waits for. */
+const isProved = (progress) => progress.story.proved >= ACTS.length;
+
+/** Whether something belongs to the fourth act, by what it waits for. */
+const isLast = ({ after_proof, after_alibi, after_ninth }) =>
+  Boolean(after_proof || after_alibi || after_ninth);
+
+/**
+ * Whether a witness, a topic or an errand is part of the story yet: once an act
+ * is filed, once a paper is in the folder, or from the start. The fourth act has
+ * gates of its own, and all of them stand behind the name.
+ */
+const isOpen = (progress, entry) =>
+  (!entry.after_act || actaFiled(progress, entry.after_act)) &&
+  (!entry.after_paper || progress.story.arrived.includes(entry.after_paper)) &&
+  (!isLast(entry) || isProved(progress)) &&
+  (!entry.after_alibi || progress.story.alibi) &&
+  (!entry.after_ninth || progress.story.ninth);
+
 const eligible = (progress, paper) => {
   if (progress.story.granted.includes(paper.id)) return true;
-  if (paper.after === null) return false;
+  // What nobody was sent for comes by itself once its act is filed.
+  if (paper.after_act && actaFiled(progress, paper.after_act)) return true;
+  if (paper.after === null) return isLast(paper) && isOpen(progress, paper);
   const act = actById(paper.act);
   const previous = actById(paper.act - 1);
   if (previous && !actaFiled(progress, previous.id)) return false;
@@ -119,13 +150,14 @@ const eligible = (progress, paper) => {
  */
 const syncFolder = (progress) => {
   const { arrived } = progress.story;
-  const fresh = STORY.papers
-    .filter((paper) => !arrived.includes(paper.id) && eligible(progress, paper))
-    .map((paper) => paper.id);
-  if (fresh.length) {
-    arrived.push(...fresh);
-    progress.save();
+  const fresh = [];
+  // In the order the story wrote, so one sheet can bring the next with it.
+  for (const paper of STORY.papers) {
+    if (arrived.includes(paper.id) || !eligible(progress, paper)) continue;
+    arrived.push(paper.id);
+    fresh.push(paper.id);
   }
+  if (fresh.length) progress.save();
   return fresh;
 };
 
@@ -207,9 +239,15 @@ export const filingLine = (filing, lang) =>
     operator: META.operator,
   });
 
-/** The registry's mark under a filing: an incoming number and nothing more. */
-export const filedLine = (number, lang) =>
-  say('filedBy', lang, { n: String(number).padStart(4, '0') });
+/**
+ * The registry's mark under a filing: an incoming number and nothing more. Whose
+ * window it went through is the player's doing, once the case has ended.
+ */
+export const filedLine = (progress, number, lang) =>
+  pick(verdictOf(progress)?.stamp ?? STORY.ui.filedBy, lang).replace(
+    '{n}',
+    String(number).padStart(4, '0'),
+  );
 
 /**
  * The auctioneer is found once. What lies in his file depends on what the player
@@ -244,10 +282,7 @@ const leveneEvent = (progress, lang) => {
   return {
     variant,
     lines: pick(STORY.levene_found[variant], lang).map((line) =>
-      Object.entries(fields).reduce(
-        (text, [name, value]) => text.replaceAll(`{${name}}`, value),
-        line,
-      ),
+      fill(line, fields),
     ),
   };
 };
@@ -256,6 +291,12 @@ const actaIsReady = (progress) => {
   const act = currentAct(progress);
   return Boolean(act) && closedIn(progress, act) === act.wallets.length;
 };
+
+/** The last line of the case took a number too, so later filings step over it. */
+const incomingNumber = (story, filing) =>
+  FIRST_INCOMING +
+  filing +
+  (story.verdict && filing > story.verdict.after ? 1 : 0);
 
 /**
  * Close a case. The one way anything is marked solved.
@@ -286,11 +327,14 @@ export function closeCase(
   return {
     first,
     incoming: filings[caseFile.id]
-      ? FIRST_INCOMING + filings[caseFile.id].number
+      ? incomingNumber(story, filings[caseFile.id].number)
       : null,
     filing: filings[caseFile.id] || null,
     newPapers: first ? syncFolder(progress) : [],
-    campaignDone: CAMPAIGN_CASES.every((entry) => progress.isSolved(entry.id)),
+    // A contract closed after the eighth case does not end the campaign again.
+    campaignDone:
+      CAMPAIGN_CASES.some((entry) => entry.id === caseFile.id) &&
+      CAMPAIGN_CASES.every((entry) => progress.isSolved(entry.id)),
     actaReady:
       first &&
       Boolean(act) &&
@@ -334,8 +378,14 @@ export function repay(progress) {
 
 const hintsShownIn = (progress, act) => progress.story.actaHints[act.id] || 0;
 
+/** What the informant can still talk about: a sheet, or the accusation. */
+const hintsFor = (progress) =>
+  currentAct(progress) ||
+  { accuse: FINALE, retiro: RETIRO }[finaleStage(progress)] ||
+  null;
+
 export const shownActaHints = (progress) => {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   return act ? act.hints.slice(0, hintsShownIn(progress, act)) : [];
 };
 
@@ -354,13 +404,13 @@ export function debtCall(progress, { lang = 'en' } = {}) {
 }
 
 export const moreActaHints = (progress) => {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   return Boolean(act) && hintsShownIn(progress, act) < act.hints.length;
 };
 
 /** The next hint on the Acta, or null when she has nothing left to say. */
 export function useActaHint(progress) {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   if (!act) return null;
   const shown = hintsShownIn(progress, act);
   const next = act.hints[shown];
@@ -422,15 +472,18 @@ export function setRow(progress, wallet, row) {
   return { status: 'saved' };
 }
 
-const digestOf = (act, rows) => {
-  const body = act.wallets
-    .map((id) => {
-      const row = rows[id];
-      return `${id}:${row.employer}:${row.form}:${row.member}:${row.year}`;
-    })
-    .join('|');
-  return toHex(sha256(encoder.encode(`${act.salt}|${body}`)));
-};
+const digest = (salt, body) => toHex(sha256(encoder.encode(`${salt}|${body}`)));
+
+const digestOf = (act, rows) =>
+  digest(
+    act.salt,
+    act.wallets
+      .map((id) => {
+        const row = rows[id];
+        return `${id}:${row.employer}:${row.form}:${row.member}:${row.year}`;
+      })
+      .join('|'),
+  );
 
 /**
  * The window a filing counts against: this block, or, with no chain to read,
@@ -453,6 +506,16 @@ const openWindow = (progress, height, now) => {
   return window;
 };
 
+/** One try at the registry, or null while it is shut and nobody has paid. */
+const attempt = (progress, { height, now, payFavour }) => {
+  const window = openWindow(progress, height, now);
+  if (window.count >= RULES.attempts_per_block) {
+    if (!payFavour) return null;
+    progress.story.favours += 1;
+  }
+  return window;
+};
+
 /**
  * A rejected filing stays on file. Every employer it names hears about it, right
  * or wrong: a letter only from the wrong ones would be the oracle the batch exists
@@ -460,8 +523,9 @@ const openWindow = (progress, height, now) => {
  */
 const recordRejection = (progress, act, lang) => {
   const { story } = progress;
+  // The last sheet names no client, so nobody writes in about it.
   const employers = [
-    ...new Set(act.wallets.map((id) => story.draft[id].employer)),
+    ...new Set((act.wallets || []).map((id) => story.draft[id].employer)),
   ];
   story.rejected.push({ act: act.id, employers });
   const reactions = employers
@@ -500,11 +564,8 @@ export function fileActa(
   ) {
     return { status: 'needs-statute', dead: Boolean(story.leveneFound) };
   }
-  const window = openWindow(progress, height, now);
-  if (window.count >= RULES.attempts_per_block) {
-    if (!payFavour) return { status: 'wait' };
-    story.favours += 1;
-  }
+  const window = attempt(progress, { height, now, payFavour });
+  if (!window) return { status: 'wait' };
   if (digestOf(act, story.draft) === act.answer) {
     story.filedActs.push(act.id);
     story.debtBorrowed = false;
@@ -532,10 +593,329 @@ export function fileActa(
 }
 
 // --------------------------------------------------------------------------
+// The end: a name, and what to do with it
+// --------------------------------------------------------------------------
+
+/**
+ * How far the end has got: a name, then the platform at Retiro, then a decision.
+ * A case decided before the fourth act was written is open again, and a name
+ * that was proved stays proved.
+ */
+export const finaleStage = (progress) => {
+  const { verdict } = progress.story;
+  if (currentAct(progress)) return 'shut';
+  if (!isProved(progress)) return 'accuse';
+  if (!actaFiled(progress, RETIRO.id)) return 'retiro';
+  if (verdictById(verdict?.id) && verdict.acts >= RETIRO.id) return 'done';
+  return 'decide';
+};
+
+const verdictById = (id) =>
+  FINALE.verdicts.find((entry) => entry.id === id) || null;
+
+/** The decision in force, or null while there is none. */
+const verdictOf = (progress) => verdictById(progress.story.verdict?.id);
+
+export const VERDICTS = FINALE.verdicts;
+
+/** Everybody the player has read of. A name nobody has seen is not on the list. */
+export const suspects = (progress) => haveBeenRead(progress, FINALE.suspects);
+
+const haveBeenRead = (progress, people) =>
+  people.filter((person) =>
+    person.papers.some((id) => progress.story.read.includes(id)),
+  );
+
+/** One of them, by id or by any part of the name as it is printed. */
+const personIn = (people, who) => {
+  const wanted = String(who ?? '')
+    .trim()
+    .toLowerCase();
+  if (!wanted) return null;
+  return (
+    people.find((entry) => entry.id === wanted) ||
+    people.find((entry) =>
+      entry.name.toLowerCase().split(' ').includes(wanted),
+    ) ||
+    null
+  );
+};
+
+/** A paper by the number it has in the folder, or by its id. */
+const inFolder = (progress, reference) => {
+  const folder = papers(progress);
+  const wanted = String(reference ?? '').trim();
+  return (
+    (/^\d+$/.test(wanted)
+      ? folder[Number(wanted) - 1]
+      : folder.find((entry) => entry.id === wanted)) || null
+  );
+};
+
+/**
+ * Accuse somebody: who, proved by which sheet, for which line of the book. Judged
+ * whole, like the Acta. A wrong name can be taken back; it cannot be unfiled.
+ */
+export function accuse(
+  progress,
+  { who, paper, line } = {},
+  { lang = 'en' } = {},
+) {
+  const stage = finaleStage(progress);
+  if (stage === 'shut') return { status: 'closed' };
+  if (stage !== 'accuse') return { status: 'already' };
+  const suspect = personIn(suspects(progress), who);
+  if (!suspect) return { status: 'invalid', field: 'who' };
+  const sheet = inFolder(progress, paper);
+  if (!sheet) return { status: 'invalid', field: 'paper' };
+  const member = bookLookup(line ?? '')?.number;
+  if (!member) return { status: 'invalid', field: 'line' };
+  const { story } = progress;
+  const said = `${suspect.id}:${sheet.id}:${member}`;
+  if (digest(FINALE.salt, said) !== FINALE.answer) {
+    if (!story.accused.includes(suspect.id)) story.accused.push(suspect.id);
+    progress.save();
+    return { status: 'rejected', who: suspect.name };
+  }
+  story.proved = ACTS.length;
+  progress.save();
+  return {
+    status: 'accepted',
+    lines: pick(FINALE.accepted, lang),
+    newPapers: syncFolder(progress),
+  };
+}
+
+// --------------------------------------------------------------------------
+// The fourth act: whoever sat here before you
+// --------------------------------------------------------------------------
+
+/** Her brother's block. Whoever signed after it was not on that platform. */
+const RETIRO_HEIGHT = STORY.anchors.w6_native.height;
+
+/**
+ * The player's own first filing, held up against the block of the platform. It is
+ * a different number in every save, which is what makes it worth anything. Cases
+ * closed with no chain to read carry no height, and then a date has to do.
+ */
+const showAlibi = (progress, { height, now, lang }) => {
+  const { story } = progress;
+  const own = Object.values(story.filings)
+    .sort((a, b) => a.number - b.number)
+    .find((filing) => Number.isInteger(filing.height));
+  const block = own?.height ?? height;
+  story.alibi = true;
+  progress.save();
+  const shown = { block, date: new Date(now).toISOString().slice(0, 10) };
+  return {
+    status: 'answer',
+    lines: alibiLines(shown, lang),
+    alibi: shown,
+    newPapers: syncFolder(progress),
+    reveal: null,
+    word: null,
+  };
+};
+
+/** The scene again, from what was shown: a conversation is read in any language. */
+export const alibiLines = ({ block, date }, lang) =>
+  pick(RETIRO.alibi[block === null ? 'dated' : 'block'], lang).map((line) =>
+    fill(line, { height: block, retiro: RETIRO_HEIGHT, date }),
+  );
+
+/** What a player holds up to be believed, where a paper number would go. */
+export const ALIBI = 'filing';
+
+/** Whether this witness is still waiting for it. */
+export const alibiWanted = (progress, who) =>
+  Boolean(STORY.witnesses[String(who).toLowerCase()]?.wants_alibi) &&
+  isProved(progress) &&
+  !progress.story.alibi;
+
+/**
+ * The journal of the operator who had this number before, or null while nobody
+ * has a reason to look. It is not the player's, so nothing here can purge it.
+ * Whoever stays at the desk, or walks away from it, is the last entry.
+ */
+export function predecessorLog(progress, lang) {
+  if (!isProved(progress) || !progress.story.alibi) return null;
+  const entries = RETIRO.log.map((entry) => ({
+    height: entry.height,
+    text: pick(entry.text, lang),
+  }));
+  const { verdict } = progress.story;
+  const mine = RETIRO.own_entry[verdict?.id];
+  if (finaleStage(progress) === 'done' && mine) {
+    const last = Object.values(progress.story.filings).reduce(
+      (top, filing) => Math.max(top, filing.height ?? 0),
+      0,
+    );
+    entries.push({ height: last || null, text: pick(mine, lang) });
+  }
+  return entries;
+}
+
+/** Whether she has said where the last page is. */
+export const passphraseWanted = (progress) =>
+  progress.story.arrived.includes('nora-page');
+
+/**
+ * Compare a wallet with the seal the terminal has printed since the first line of
+ * the first session. There is no answer stored to check against: a passphrase is
+ * never wrong, it only opens somebody else's empty wallet.
+ */
+export function openNinth(progress, wallet) {
+  if (wallet.fingerprint !== META.seal) return null;
+  const first = !progress.story.ninth;
+  progress.story.ninth = true;
+  progress.save();
+  return { first, newPapers: syncFolder(progress) };
+}
+
+export const RETIRO_ROWS = RETIRO.rows;
+export const RETIRO_MOVEMENTS = RETIRO.movements;
+
+/** Everybody read of so far, the platform included. */
+export const retiroPeople = (progress) =>
+  haveBeenRead(progress, [...FINALE.suspects, ...RETIRO.people]);
+
+export const retiroDraft = (progress) => progress.story.retiro;
+
+/** Write one row of the last sheet: who, by which paper, on which movement. */
+export function setRetiroRow(progress, reference, { who, paper, movement }) {
+  const wanted = String(reference ?? '')
+    .trim()
+    .toLowerCase();
+  const row = RETIRO.rows.find(
+    (entry, i) => entry.id === wanted || String(i + 1) === wanted,
+  );
+  if (!row) return { status: 'invalid', field: 'row' };
+  const person = personIn(retiroPeople(progress), who);
+  if (!person) return { status: 'invalid', field: 'who' };
+  const sheet = inFolder(progress, paper);
+  if (!sheet) return { status: 'invalid', field: 'paper' };
+  const at = Number(movement);
+  if (!Number.isInteger(at) || at < 1 || at > RETIRO.movements) {
+    return { status: 'invalid', field: 'movement' };
+  }
+  progress.story.retiro[row.id] = {
+    who: person.id,
+    paper: sheet.id,
+    movement: at,
+  };
+  progress.save();
+  return { status: 'saved', row: row.id };
+}
+
+/** File it: three rows judged together, under the rules of every other Acta. */
+export function fileRetiro(
+  progress,
+  { height = null, now = Date.now(), payFavour = false, lang = 'en' } = {},
+) {
+  const { story } = progress;
+  if (actaFiled(progress, RETIRO.id)) return { status: 'already' };
+  if (finaleStage(progress) !== 'retiro') return { status: 'closed' };
+  if (!RETIRO.rows.every(({ id }) => story.retiro[id])) {
+    return { status: 'incomplete' };
+  }
+  const window = attempt(progress, { height, now, payFavour });
+  if (!window) return { status: 'wait' };
+  const told = RETIRO.rows
+    .map(({ id }) => {
+      const row = story.retiro[id];
+      return `${id}:${row.who}:${row.paper}:${row.movement}`;
+    })
+    .join('|');
+  if (digest(RETIRO.salt, told) !== RETIRO.answer) {
+    window.count += 1;
+    const { reactions, noiseHigh } = recordRejection(progress, RETIRO, lang);
+    progress.save();
+    return {
+      status: 'rejected',
+      left: Math.max(0, RULES.attempts_per_block - window.count),
+      reactions,
+      noiseHigh,
+    };
+  }
+  story.filedActs.push(RETIRO.id);
+  story.debtBorrowed = false;
+  progress.save();
+  return {
+    status: 'accepted',
+    lines: pick(RETIRO.accepted, lang),
+    newPapers: syncFolder(progress),
+  };
+}
+
+// --------------------------------------------------------------------------
+// The end
+// --------------------------------------------------------------------------
+
+/**
+ * The end as it was decided, to be read again: the scene, whoever was accused for
+ * nothing, and the line the case closes on.
+ */
+export function ending(progress, lang) {
+  const verdict = verdictOf(progress);
+  if (!verdict) return null;
+  const { after } = progress.story.verdict;
+  const wronged = FINALE.suspects.filter((suspect) =>
+    progress.story.accused.includes(suspect.id),
+  );
+  return {
+    id: verdict.id,
+    label: pick(verdict.label, lang),
+    lines: [
+      ...pick(verdict.scene, lang),
+      ...wronged.flatMap((suspect, i) => [
+        ...(i ? [] : ['', pick(FINALE.on_file, lang)]),
+        ...pick(suspect.remembers, lang),
+      ]),
+      '',
+      ...pick(verdict.last, lang),
+      filedLine(progress, FIRST_INCOMING + after + 1, lang),
+    ],
+  };
+}
+
+/** Decide what happens to it. Once: the desk takes one answer. */
+export function decide(progress, id, { lang = 'en' } = {}) {
+  const stage = finaleStage(progress);
+  if (stage === 'done') return { status: 'already' };
+  if (stage !== 'decide') return { status: 'closed' };
+  const verdict = verdictById(String(id ?? '').toLowerCase());
+  if (!verdict) return { status: 'unknown' };
+  const { story } = progress;
+  story.verdict = {
+    id: verdict.id,
+    acts: RETIRO.id,
+    // An earlier decision keeps the number it was filed under.
+    after: story.verdict?.after ?? Object.keys(story.filings).length,
+  };
+  progress.save();
+  return { status: 'decided', ...ending(progress, lang) };
+}
+
+// --------------------------------------------------------------------------
 // Witnesses
 // --------------------------------------------------------------------------
 
-export const witnessIds = () => Object.keys(STORY.witnesses);
+/** Who can be asked: everybody the story has, or only who has turned up. */
+export const witnessIds = (progress = null) =>
+  Object.keys(STORY.witnesses).filter(
+    (id) => !progress || isOpen(progress, STORY.witnesses[id]),
+  );
+
+/** What a witness will talk about at this point of the story. */
+export const topicsOf = (progress, who) => {
+  const open = (STORY.witnesses[who]?.topics || []).filter((topic) =>
+    isOpen(progress, topic),
+  );
+  // What they have only just agreed to talk about comes before the old answer.
+  const rank = (topic) =>
+    isLast(topic) ? 2 : Number(Boolean(topic.after_act || topic.after_paper));
+  return open.sort((a, b) => rank(b) - rank(a));
+};
 
 const secondActOpen = (progress) => actaFiled(progress, 1);
 
@@ -559,7 +939,8 @@ const witnessFor = (progress, who, lang) => {
   if (!secondActOpen(progress)) return { failed: { status: 'closed' } };
   const key = String(who ?? '').toLowerCase();
   const witness = STORY.witnesses[key];
-  if (!witness) return { failed: { status: 'unknown' } };
+  if (!witness || !isOpen(progress, witness))
+    return { failed: { status: 'unknown' } };
   if (witness.after_death && progress.story.leveneFound) {
     return {
       failed: {
@@ -594,11 +975,15 @@ export function ask(progress, who, word, { lang = 'en' } = {}) {
     progress.story.leveneSpoke += 1;
     progress.save();
   }
+  if (witness.wants_alibi && !progress.story.alibi) {
+    return { status: 'fallback', lines: pick(witness.before_alibi, lang) };
+  }
   const has = (matches) => (entry) =>
     entry.keys.some((candidate) => matches(candidate.toLowerCase(), text));
+  const topics = topicsOf(progress, key);
   const topic =
-    witness.topics.find(has((candidate, word) => candidate === word)) ||
-    witness.topics.find(has(sameWord));
+    topics.find(has((candidate, word) => candidate === word)) ||
+    topics.find(has(sameWord));
   if (!topic) {
     return {
       status: 'fallback',
@@ -613,16 +998,31 @@ export function ask(progress, who, word, { lang = 'en' } = {}) {
   };
 }
 
-/** Show a witness a paper from the folder, by its number there or its id. */
-export function cite(progress, who, reference, { lang = 'en' } = {}) {
+/**
+ * Show a witness a paper from the folder, by its number there or its id. One of
+ * them wants to see something else first: the player's own first filing.
+ */
+export function cite(
+  progress,
+  who,
+  reference,
+  { lang = 'en', height = null, now = Date.now() } = {},
+) {
   const { witness, failed } = witnessFor(progress, who, lang);
   if (failed) return failed;
-  const folder = papers(progress);
-  const wanted = String(reference ?? '').trim();
-  const paper = /^\d+$/.test(wanted)
-    ? folder[Number(wanted) - 1]
-    : folder.find((entry) => entry.id === wanted);
-  if (!wanted)
+  if (
+    witness.wants_alibi &&
+    String(reference ?? '')
+      .trim()
+      .toLowerCase() === ALIBI
+  ) {
+    return showAlibi(progress, { height, now, lang });
+  }
+  if (witness.wants_alibi && !progress.story.alibi) {
+    return { status: 'nudge', lines: pick(witness.before_alibi, lang) };
+  }
+  const paper = inFolder(progress, reference);
+  if (!String(reference ?? '').trim())
     return { status: 'nudge', lines: pick(witness.cite_nudge, lang) };
   if (!paper) return { status: 'no-paper' };
   const key = String(who).toLowerCase();
@@ -646,6 +1046,10 @@ export function cite(progress, who, reference, { lang = 'en' } = {}) {
 
 export const errandById = (id) =>
   STORY.errands.find((entry) => entry.id === id) || null;
+
+/** The errands there are to run at this point of the story. */
+export const errandsFor = (progress) =>
+  STORY.errands.filter((errand) => isOpen(progress, errand));
 
 /**
  * Blocks until the water reaches a district, or null where it never will. The
@@ -698,7 +1102,7 @@ export function sendErrand(
 ) {
   if (!secondActOpen(progress)) return { status: 'closed' };
   const errand = errandById(String(id ?? '').toLowerCase());
-  if (!errand) return { status: 'unknown' };
+  if (!errand || !isOpen(progress, errand)) return { status: 'unknown' };
   const { story } = progress;
   if (story.errand) return { status: 'busy', errand: errandOut(progress) };
   if (

@@ -6,14 +6,24 @@ final class DecryptModel: ObservableObject {
     @Published var result: DecryptResult?
     @Published var warning: Notice?
     @Published var working = false
+    @Published var deeper: PassphraseResult?
+    @Published var wanted = false
 
     func run(lang: String) async {
         let text = phrase.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         working = true
         warning = nil
+        deeper = nil
         result = try? await Engine.decrypt(text, lang)
+        wanted = result?.passphrase ?? false
         working = false
+    }
+
+    /// One more word on top of the phrase that is open.
+    func add(_ word: String, lang: String) async {
+        guard let phrase = result?.wallet?.mnemonic, !word.isEmpty else { return }
+        deeper = try? await Engine.passphrase(phrase, word, lang)
     }
 }
 
@@ -24,13 +34,22 @@ struct DecryptView: View {
     @Environment(\.palette) private var palette
     @State private var askingEntropy = false
     @State private var entropy = ""
+    @State private var word = ""
 
     var body: some View {
         PanelPage {
             EmptyView()
         } content: {
             HeroPanel(art: "key") {
-                Text("BIP-39 · BIP-32 · BIP-44/49/84").font(.caption).foregroundStyle(.secondary)
+                HStack {
+                    Text("BIP-39 · BIP-32 · BIP-44/49/84")
+                    Spacer()
+                    if let meta = app.meta {
+                        Text("\(meta.operator) // \(app.say("sealLabel")) \(meta.seal)").monospaced().textSelection(.enabled)
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
                 Text(app.chrome("oneKey")).font(.system(size: 26, weight: .medium, design: .serif))
                 PhraseEditor(text: $model.phrase, placeholder: app.t("seedPlaceholder"))
                 HStack {
@@ -59,11 +78,42 @@ struct DecryptView: View {
                 if let hex = result.entropy {
                     Card { PairsView(rows: [["ENTROPY", hex]]) }
                 }
-                if let wallet = result.wallet { WalletView(wallet: wallet) }
+                if let wallet = result.wallet {
+                    WalletView(wallet: wallet)
+                    if model.wanted { passphrase }
+                }
             }
             WaterNote(symbol: "lock", text: app.chrome("neverReal"))
         }
         .onHandoff(.decrypt, perform: receive)
+        // It can be asked for after the phrase was opened.
+        .task(id: app.revision) { model.wanted = await Engine.passphraseWanted() }
+    }
+
+    private var passphrase: some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: app.say("passTitle"))
+            HelpText(text: app.say("passWarning"))
+            HStack {
+                TextField(app.say("passField"), text: $word)
+                    .modifier(FieldStyle())
+                    .font(.body.monospaced())
+                    .autocorrectionDisabled()
+                    .onSubmit(addWord)
+                Button(app.say("passButton"), action: addWord)
+                    .buttonStyle(PillStyle(prominent: true))
+                    .disabled(word.isEmpty)
+            }
+            if let deeper = model.deeper {
+                NoticeStack(notices: deeper.notices)
+                WalletView(wallet: deeper.wallet)
+            }
+        }
+    }
+
+    private func addWord() {
+        let text = word
+        Task { await model.add(text, lang: app.lang) }
     }
 
     /// The road from words to an address; it lights once a phrase has walked it.

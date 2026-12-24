@@ -23,7 +23,11 @@ const core = await load('docs/js/core.js');
 const story = await load('docs/js/story.js');
 const { Engine } = await load('docs/js/engine.js');
 
-const { solution, phrases } = JSON.parse(process.argv[2]);
+const { deriveWallet } = await load('docs/js/crypto/wallet.js');
+
+const { solution, phrases, accusation, retiro, seal } = JSON.parse(
+  process.argv[2],
+);
 const STORAGE_KEY = 'enigma-terminal/progress/v1';
 const caseFile = (id) => core.caseById(id);
 const fresh = () => {
@@ -42,6 +46,48 @@ const finishActOne = (progress) => {
 };
 const close = (progress, id, height = null) =>
   story.closeCase(progress, caseFile(id), { height });
+const finishActTwo = (progress) => {
+  finishActOne(progress);
+  story.ask(progress, 'levene', 'lot');
+  for (const id of [4, 5, 6]) close(progress, id, 101);
+  rowsFor(progress, [4, 5, 6]);
+  return story.fileActa(progress, { height: 110 });
+};
+const finishActThree = (progress) => {
+  finishActTwo(progress);
+  for (const id of [7, 8]) close(progress, id, 111);
+  rowsFor(progress, [7, 8]);
+  return story.fileActa(progress, { height: 120 });
+};
+const readAll = (progress) => {
+  for (const paper of story.papers(progress)) story.markRead(progress, paper);
+};
+const ids = (list) => list.map((entry) => entry.id);
+const ninthWallet = deriveWallet(phrases[8], { passphrase: seal });
+const proveIt = (progress) => {
+  finishActThree(progress);
+  readAll(progress);
+  return story.accuse(progress, accusation);
+};
+/** Everything the fourth act hands over, in the order it hands it over. */
+const gatherRetiro = (progress) => {
+  proveIt(progress);
+  story.cite(progress, 'yamila', 'filing', { height: 974219 });
+  story.sendErrand(progress, 'bis', { height: 200 });
+  story.collectErrand(progress, { height: 210 });
+  story.ask(progress, 'abel', 'name');
+  story.openNinth(progress, ninthWallet);
+  readAll(progress);
+};
+const writeRetiro = (progress, rows = retiro) => {
+  for (const [id, row] of Object.entries(rows))
+    story.setRetiroRow(progress, id, row);
+};
+const finishRetiro = (progress) => {
+  gatherRetiro(progress);
+  writeRetiro(progress);
+  return story.fileRetiro(progress, { height: 220 });
+};
 
 // --- the book ---------------------------------------------------------------
 report.book = {
@@ -65,6 +111,18 @@ report.book = {
     first,
     solved: progress.solved,
     papers: story.papers(progress).map((paper) => paper.id),
+  };
+}
+
+// --- the end of the campaign, which a contract closed later is not ------------
+{
+  const progress = fresh();
+  const done = (id) =>
+    story.closeCase(progress, { id }, { height: 900001 }).campaignDone;
+  report.campaignDone = {
+    seven: [1, 2, 3, 4, 5, 6, 7].some(done),
+    eighth: done(8),
+    contract: done(73),
   };
 }
 
@@ -254,7 +312,8 @@ report.book = {
   const progress = fresh();
   progress.useHint(1);
   progress.useHint(2);
-  progress.useHint(8);
+  // A contract's hint is somebody else's favour.
+  progress.useHint(73);
   const shown = story.useActaHint(progress);
   report.debt = { total: story.debt(progress), shown: Boolean(shown) };
   for (let i = 0; i < 5; i++) story.useActaHint(progress);
@@ -613,6 +672,361 @@ for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
   seen.end = await run('ACTA FILE');
   seen.after = await run('ACTA');
   report.terminal2[lang] = seen;
+}
+
+// --- the third act ----------------------------------------------------------------
+{
+  const progress = fresh();
+  const three = {};
+  finishActOne(progress);
+  three.errandsInTwo = ids(story.errandsFor(progress));
+  three.witnessesInTwo = story.witnessIds(progress);
+  three.sendEarly = story.sendErrand(progress, 'visitors', { height: 1 });
+  three.askEarly = story.ask(progress, 'olmos', 'truco').status;
+  three.topicEarly = story.ask(progress, 'ines', 'honest').status;
+  const open = fresh();
+  three.acceptedTwo = finishActTwo(open);
+  three.current = story.currentAct(open)?.id ?? null;
+  three.errands = ids(story.errandsFor(open));
+  three.witnesses = story.witnessIds(open);
+  three.topicOpen = story.ask(open, 'ines', 'honest').status;
+  three.afterSeven = close(open, 7, 111).newPapers;
+  three.afterEight = close(open, 8, 112).newPapers;
+  rowsFor(open, [7, 8]);
+  // Nobody was sent anywhere and nobody was asked anything in this act.
+  three.accepted = story.fileActa(open, { height: 120 });
+  three.stage = story.finaleStage(open);
+  three.witnessesAfter = story.witnessIds(open);
+  report.actThree = three;
+}
+{
+  // Both cases closed while the second Acta was still open.
+  const progress = fresh();
+  finishActOne(progress);
+  story.ask(progress, 'levene', 'lot');
+  for (const id of [4, 5, 6, 7, 8]) close(progress, id, 101);
+  report.closedAhead = {
+    before: ids(story.papers(progress)),
+    accepted: (() => {
+      rowsFor(progress, [4, 5, 6]);
+      return story.fileActa(progress, { height: 110 });
+    })(),
+  };
+}
+{
+  const progress = fresh();
+  finishActTwo(progress);
+  story.sendErrand(progress, 'window', { height: 111 });
+  const back = story.collectErrand(progress, { height: 113 });
+  report.window = {
+    papers: back.newPapers,
+    witnesses: story.witnessIds(progress),
+    olmos: story.ask(progress, 'olmos', 'truco').status,
+  };
+}
+memory.clear();
+memory.set(
+  STORAGE_KEY,
+  '{"solved":[1,2,3,4,5,6],"story":{"filedActs":[1,2],"leveneFound":"b"}}',
+);
+{
+  const progress = new core.ProgressStore();
+  report.oldTwoActs = {
+    current: story.currentAct(progress)?.id ?? null,
+    papers: ids(story.papers(progress)),
+    stage: story.finaleStage(progress),
+  };
+}
+
+// --- the accusation ----------------------------------------------------------------
+const wrongName = { ...accusation, who: 'rocamora' };
+{
+  const progress = fresh();
+  const seen = {};
+  finishActTwo(progress);
+  seen.early = story.accuse(progress, accusation).status;
+  seen.decideEarly = story.decide(progress, 'sign').status;
+  const ready = fresh();
+  finishActThree(ready);
+  seen.unread = ids(story.suspects(ready));
+  seen.unreadName = story.accuse(ready, accusation);
+  readAll(ready);
+  seen.names = ids(story.suspects(ready));
+  seen.badPaper = story.accuse(ready, { ...accusation, paper: 'nothing' });
+  seen.badLine = story.accuse(ready, { ...accusation, line: 'not-a-word' });
+  seen.noLine = story.accuse(ready, { who: accusation.who });
+  seen.decideBefore = story.decide(ready, 'sign').status;
+  seen.wrongName = story.accuse(ready, wrongName);
+  seen.wrongPaper = story.accuse(ready, { ...accusation, paper: 'manifest' });
+  seen.wrongLine = story.accuse(ready, { ...accusation, line: 1791 });
+  seen.wrongTwice = story.accuse(ready, wrongName).status;
+  seen.hint = Boolean(story.useActaHint(ready));
+  seen.named = ready.story.accused;
+  const folder = story.papers(ready);
+  const at = folder.findIndex((paper) => paper.id === accusation.paper) + 1;
+  // The folder number, a name as it is printed and the word on the line all do.
+  seen.right = story.accuse(ready, {
+    who: 'Arrieta',
+    paper: String(at),
+    line: 'zoo',
+  });
+  seen.stage = story.finaleStage(ready);
+  seen.again = story.accuse(ready, accusation).status;
+  seen.decideAfter = story.decide(ready, 'sign').status;
+  seen.reloaded = story.finaleStage(new core.ProgressStore());
+  report.accusation = seen;
+}
+
+// --- the three ends ------------------------------------------------------------------
+report.endings = {};
+for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
+  report.endings[lang] = {};
+  for (const { id } of story.STORY.finale.verdicts) {
+    const progress = fresh();
+    finishActThree(progress);
+    readAll(progress);
+    const clean = id === 'publish';
+    if (!clean) story.accuse(progress, wrongName);
+    finishRetiro(progress);
+    const before = story.filedLine(progress, 425, lang);
+    const end = story.decide(progress, id, { lang });
+    const kept = new core.ProgressStore();
+    report.endings[lang][id] = {
+      before,
+      end,
+      again: story.decide(progress, 'sign', { lang }).status,
+      reread: story.ending(kept, lang),
+      stage: story.finaleStage(kept),
+      stamp: story.filedLine(kept, 500, lang),
+      next: story.closeCase(kept, { id: 73 }, { height: 130 }).incoming,
+      solved: new core.ProgressStore().solved.length,
+      log: story.predecessorLog(kept, lang),
+    };
+  }
+}
+report.badFinale = {};
+for (const body of [
+  '{"story":{"filedActs":[1,2,3],"accused":7,"verdict":"sign","proved":"x"}}',
+  '{"story":{"filedActs":[1,2,3],"verdict":{"id":"nothing","after":1,"acts":3}}}',
+  '{"story":{"filedActs":[1,2,3],"accused":[1,"rocamora"],"proved":3,"verdict":{"id":"sign"}}}',
+]) {
+  memory.clear();
+  memory.set(STORAGE_KEY, body);
+  const progress = new core.ProgressStore();
+  report.badFinale[body] = {
+    stage: story.finaleStage(progress),
+    ending: story.ending(progress, 'en'),
+    stamp: story.filedLine(progress, 1, 'en'),
+  };
+}
+{
+  // The case as it was closed before the fourth act was written.
+  const progress = fresh();
+  proveIt(progress);
+  progress.story.verdict = { id: 'sign', acts: 3, after: 8 };
+  progress.save();
+  const reopened = new core.ProgressStore();
+  report.reopened = {
+    stage: story.finaleStage(reopened),
+    papers: ids(story.papers(reopened)).includes('yamila-copy'),
+  };
+  gatherRetiro(reopened);
+  writeRetiro(reopened);
+  story.fileRetiro(reopened, { height: 220 });
+  const end = story.decide(reopened, 'publish');
+  report.reopened.after = reopened.story.verdict;
+  report.reopened.last = end.lines.at(-1);
+}
+
+// --- the fourth act ------------------------------------------------------------------
+{
+  const seen = {};
+  const early = fresh();
+  finishActThree(early);
+  seen.early = {
+    papers: ids(story.papers(early)),
+    witnesses: story.witnessIds(early),
+    errands: ids(story.errandsFor(early)),
+    cite: story.cite(early, 'yamila', 'filing').status,
+    log: story.predecessorLog(early, 'en'),
+    file: story.fileRetiro(early, { height: 1 }).status,
+    people: ids(story.retiroPeople(early)),
+    name: story.ask(early, 'abel', 'name').lines,
+  };
+  const progress = fresh();
+  seen.proved = proveIt(progress);
+  seen.stage = story.finaleStage(progress);
+  seen.decide = story.decide(progress, 'sign').status;
+  seen.witnesses = story.witnessIds(progress);
+  seen.beforeAlibi = {
+    log: story.predecessorLog(progress, 'en'),
+    errand: story.sendErrand(progress, 'bis', { height: 1 }).status,
+    topic: story.ask(progress, 'yamila', 'damián').status,
+  };
+  seen.alibi = story.cite(progress, 'yamila', 'filing', { height: 974219 });
+  seen.alibiAgain = story.cite(progress, 'yamila', 'filing', { height: 5 });
+  seen.log = story.predecessorLog(progress, 'en');
+  seen.topic = story.ask(progress, 'yamila', 'damián').status;
+  seen.lost = story.ask(progress, 'yamila', 'xylophone');
+  seen.sent = story.sendErrand(progress, 'bis', { height: 200 }).status;
+  seen.back = story.collectErrand(progress, { height: 201 }).newPapers;
+  seen.name = story.ask(progress, 'abel', 'name');
+  seen.wrongNinth = story.openNinth(
+    progress,
+    deriveWallet(phrases[8], { passphrase: 'Ismael' }),
+  );
+  seen.plainNinth = story.openNinth(progress, deriveWallet(phrases[8]));
+  seen.ninth = story.openNinth(progress, ninthWallet);
+  seen.ninthAgain = story.openNinth(progress, ninthWallet);
+  seen.unread = ids(story.retiroPeople(progress));
+  readAll(progress);
+  seen.people = ids(story.retiroPeople(progress));
+  seen.incomplete = story.fileRetiro(progress, { height: 220 }).status;
+  seen.bad = {
+    row: story.setRetiroRow(progress, 'nobody', retiro.warned),
+    who: story.setRetiroRow(progress, 'warned', { ...retiro.warned, who: 'x' }),
+    paper: story.setRetiroRow(progress, 'warned', {
+      ...retiro.warned,
+      paper: 'x',
+    }),
+    movement: story.setRetiroRow(progress, 'warned', {
+      ...retiro.warned,
+      movement: 5,
+    }),
+  };
+  writeRetiro(progress, {
+    ...retiro,
+    witnessed: { ...retiro.witnessed, movement: 2 },
+  });
+  seen.rejected = story.fileRetiro(progress, { height: 220 });
+  seen.rejectedTwice = story.fileRetiro(progress, { height: 220 });
+  seen.wait = story.fileRetiro(progress, { height: 220 });
+  seen.kept = Object.keys(new core.ProgressStore().story.retiro);
+  seen.hints = [];
+  for (let hint = story.useActaHint(progress); hint; ) {
+    seen.hints.push(hint.id);
+    hint = story.useActaHint(progress);
+  }
+  // By number, by the name as it is printed and by the folder number.
+  const folder = story.papers(progress);
+  story.setRetiroRow(progress, '3', {
+    who: 'Ismael',
+    paper: String(folder.findIndex(({ id }) => id === 'testimony') + 1),
+    movement: '4',
+  });
+  seen.accepted = story.fileRetiro(progress, { height: 221 });
+  seen.after = story.finaleStage(progress);
+  seen.again = story.fileRetiro(progress, { height: 222 }).status;
+  seen.nora = story.cite(progress, 'nora', 'testimony').status;
+  report.actFour = seen;
+}
+{
+  // Cases closed with no network carry no height, and the alibi still has to hold.
+  const progress = fresh();
+  for (const id of [1, 2, 3]) close(progress, id);
+  progress.story.filedActs = [1, 2, 3];
+  progress.story.proved = 3;
+  const said = story.cite(progress, 'yamila', 'filing', {
+    now: Date.UTC(2026, 11, 24),
+  });
+  report.offlineAlibi = { status: said.status, lines: said.lines };
+}
+{
+  // The seal found before anybody asked for it waits for its page.
+  const progress = fresh();
+  finishActThree(progress);
+  const ahead = story.openNinth(progress, ninthWallet);
+  const before = ids(story.papers(progress)).includes('testimony');
+  readAll(progress);
+  story.accuse(progress, accusation);
+  story.cite(progress, 'yamila', 'filing', { height: 974219 });
+  story.sendErrand(progress, 'bis', { height: 200 });
+  report.ninthAhead = {
+    ahead: ahead.newPapers,
+    before,
+    after: story.collectErrand(progress, { height: 201 }).newPapers,
+  };
+}
+report.fingerprints = {
+  right: ninthWallet.fingerprint,
+  capital: deriveWallet(phrases[8], { passphrase: 'Ismael' }).fingerprint,
+  spaced: deriveWallet(phrases[8], { passphrase: `${seal} ` }).fingerprint,
+  empty: deriveWallet(phrases[8], { passphrase: '' }).fingerprint,
+  plain: deriveWallet(phrases[8]).fingerprint,
+};
+
+report.terminal3 = {};
+for (const lang of ['en', 'ru', 'es', 'pt', 'it']) {
+  const { player, lines } = playerFor(lang);
+  const run = async (line) => {
+    lines.length = 0;
+    await player.run(line);
+    return lines.join('\n');
+  };
+  const seen = {};
+  finishActTwo(new core.ProgressStore());
+  seen.accuseEarly = await run('ACCUSE');
+  seen.decideEarly = await run('DECIDE SIGN');
+  seen.errands = await run('SEND');
+  seen.close7 = await run(`DECRYPT ${phrases[7]}`);
+  seen.close8 = await run(`DECRYPT ${phrases[8]}`);
+  seen.acta = await run('ACTA');
+  for (const id of [7, 8]) {
+    const row = solution[id];
+    await run(
+      `ACTA ${id} ${row.employer} ${row.form} ${row.member} ${row.year}`,
+    );
+  }
+  seen.accepted = await run('ACTA FILE');
+  seen.nobodyRead = await run('ACCUSE');
+  seen.papers = await run('PAPERS NEW');
+  seen.accuse = await run('ACCUSE');
+  seen.bad = await run('ACCUSE nobody 1 1');
+  seen.wrong = await run(
+    `ACCUSE rocamora ${accusation.paper} ${accusation.line}`,
+  );
+  seen.hint = await run('ACTA HINT');
+  seen.right = await run(
+    `ACCUSE ${accusation.who} ${accusation.paper} ${accusation.line}`,
+  );
+  seen.decideFirst = await run('DECIDE');
+  seen.knock = await run('ACTA');
+  seen.logEarly = await run('JOURNAL --ALL');
+  seen.nudge = await run('CITE yamila');
+  seen.alibi = await run('CITE yamila filing');
+  seen.log = await run('JOURNAL --ALL');
+  seen.purge = await run('PURGE ALL');
+  seen.logAfter = await run('JOURNAL --ALL');
+  seen.sent = await run('SEND bis');
+  seen.back = await run('SEND NOW');
+  seen.name = await run('ASK abel name');
+  seen.noWallet = await run('PASSPHRASE Ismael');
+  await run(`DECRYPT ${phrases[8]}`);
+  seen.noWord = await run('PASSPHRASE');
+  seen.capital = await run('PASSPHRASE Ismael');
+  seen.ninth = await run(`PASSPHRASE ${seal}`);
+  seen.journal = JSON.stringify(player.journal.all());
+  seen.read = await run('PAPERS NEW');
+  seen.retiro = await run('ACTA');
+  seen.badRow = await run('ACTA 1 nobody 1 1');
+  for (const row of Object.values(retiro).entries()) {
+    const [at, { who, paper, movement }] = row;
+    seen.saved = await run(`ACTA ${at + 1} ${who} ${paper} ${movement}`);
+  }
+  seen.filed = await run('ACTA FILE');
+  seen.options = await run('DECIDE');
+  seen.unknown = await run('DECIDE nothing');
+  seen.reset = await run('RESET');
+  seen.keptAfterReset = new core.ProgressStore().solved.length;
+  seen.ask = await run('ASK nora');
+  seen.end = await run('DECIDE SIGN');
+  seen.after = await run('DECIDE');
+  seen.accuseAfter = await run('ACCUSE');
+  seen.help = await run('HELP');
+  seen.resetAfter = await run('RESET');
+  seen.resetNow = await run('RESET ERASE');
+  seen.erased = new core.ProgressStore().solved.length;
+  report.terminal3[lang] = seen;
 }
 
 // What the screen says before anyone has typed anything.

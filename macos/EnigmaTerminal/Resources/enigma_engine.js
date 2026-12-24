@@ -1888,27 +1888,27 @@ const CAMPAIGN = {
       },
       "epilogue": {
         "ru": [
-          "«Кассандра» затонула в прошлом марте. Журнал кто-то вынес до того, как вода дошла до мостика.",
+          "«Кассандра» затонула. Журнал кто-то вынес до того, как вода дошла до мостика.",
           "Legacy-адрес этого сида не тронут ни разу, зато по Nested SegWit прошли девять транзакций.",
           "Остался один кошелёк. И одно имя, которое ORACLE так и не написал целиком."
         ],
         "en": [
-          "The 'Cassandra' sank last March. Someone carried the log out before the water reached the bridge.",
+          "The 'Cassandra' sank. Someone carried the log out before the water reached the bridge.",
           "This seed's legacy address was never touched, yet its Nested SegWit path saw nine transactions.",
           "One wallet remains. And one name ORACLE never wrote out in full."
         ],
         "es": [
-          "El 'Cassandra' se hundió el pasado marzo. Alguien sacó el registro antes de que el agua llegara al puente.",
+          "El 'Cassandra' se hundió. Alguien sacó el registro antes de que el agua llegara al puente.",
           "La dirección Legacy de esta semilla nunca fue tocada, pero su ruta Nested SegWit registró nueve transacciones.",
           "Solo queda una billetera. Y un nombre que ORACLE nunca escribió por completo."
         ],
         "pt": [
-          "O 'Cassandra' afundou em março passado. Alguém levou o registro antes que a água chegasse à ponte.",
+          "O 'Cassandra' afundou. Alguém levou o registro antes que a água chegasse à ponte.",
           "O endereço legado desta seed nunca foi tocado, mas seu caminho Nested SegWit registrou nove transações.",
           "Uma carteira permanece. E um nome que o ORACLE nunca escreveu por completo."
         ],
         "it": [
-          "Il 'Cassandra' è affondato lo scorso marzo. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
+          "Il 'Cassandra' è affondato. Qualcuno ha portato via il giornale prima che l'acqua arrivasse al ponte.",
           "L'indirizzo legacy di questo seed non è mai stato toccato, eppure il percorso Nested SegWit ha visto nove transazioni.",
           "Resta un wallet. E un nome che ORACLE non ha mai scritto per intero."
         ]
@@ -6784,6 +6784,24 @@ const readStory = (value) => {
     floodAdvance: count(source.floodAdvance),
     debtCalled: source.debtCalled === true,
     debtBorrowed: source.debtBorrowed === true,
+    accused: strings(source.accused),
+    // How many acts there were when the case was proved, and when it was closed.
+    proved: count(source.proved),
+    // The fourth act: whether she believed you, whether the page is out, the sheet.
+    alibi: source.alibi === true,
+    ninth: source.ninth === true,
+    retiro: entries(source.retiro, isRecord),
+    verdict:
+      isRecord(source.verdict) &&
+      typeof source.verdict.id === 'string' &&
+      Number.isInteger(source.verdict.acts) &&
+      Number.isInteger(source.verdict.after)
+        ? {
+            id: source.verdict.id,
+            acts: source.verdict.acts,
+            after: source.verdict.after,
+          }
+        : null,
   };
 };
 
@@ -7690,6 +7708,8 @@ function deriveWallet(
   return {
     mnemonic: normalize(mnemonic),
     seed: toHex(seed),
+    //: What tells two wallets apart when only a passphrase does.
+    fingerprint: toHex(master.fingerprint),
     masterXprv: master.toExtended(new Uint8Array([0x04, 0x88, 0xad, 0xe4])),
     addresses,
     primary: addresses.find((entry) => entry.purpose === 44),
@@ -7995,44 +8015,75 @@ const STORY = {
     "w1_nested": {
       "address": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
       "movement": "first",
-      "first_height": 510222,
-      "first_date": "2018-02-21",
+      "height": 510222,
+      "date": "2018-02-21",
       "txid_prefix": "fade64c0cf51"
     },
     "w2_legacy": {
       "address": "1EBuf21icKTE5m3HWVndKx2bTxvqrWCqV6",
       "movement": "first",
-      "first_height": 672212,
-      "first_date": "2021-02-26",
+      "height": 672212,
+      "date": "2021-02-26",
       "txid_prefix": "0a64803aee76"
     },
     "w2_native": {
       "address": "bc1qgkju4yvvtuz0s8vqn837q396jezu2h8ex7gk98",
       "movement": "first",
-      "first_height": 720813,
-      "first_date": "2022-01-28",
+      "height": 720813,
+      "date": "2022-01-28",
       "txid_prefix": "f8f3eb093dc3"
     },
     "w4_native": {
       "address": "bc1qk0a9hr7wjfxeenz9nwenw9flhq0tmsf6vsgnn2",
       "movement": "first",
-      "first_height": 582826,
-      "first_date": "2019-06-28",
+      "height": 582826,
+      "date": "2019-06-28",
       "txid_prefix": "af6d22c38306"
     },
     "w4_legacy": {
       "address": "1EjnS13zBgN6tUgy6U64qFeh53fyAeUsqE",
       "movement": "first",
-      "first_height": 584971,
-      "first_date": "2019-07-11",
+      "height": 584971,
+      "date": "2019-07-11",
       "txid_prefix": "191563421b9c"
     },
     "w6_native": {
       "address": "bc1qp9cfwk986xqjwstvh95pyy8pm599jm6qfe8he5",
       "movement": "first",
-      "first_height": 809588,
-      "first_date": "2023-09-27",
+      "height": 809588,
+      "date": "2023-09-27",
       "txid_prefix": "337aee1caf08"
+    },
+    "w7_nested": {
+      "address": "3EHbT6Do5HfXriY7Pn5wT8fynzHTJmWa6L",
+      "movement": "second",
+      "height": 756887,
+      "date": "2022-10-03",
+      "time": "16:16",
+      "txid_prefix": "e3eeb9beb39d"
+    },
+    "w7_native": {
+      "address": "bc1qrptq4565m0d3lhrsfrpw0n27y3xrkhs2f3zdza",
+      "movement": "first",
+      "height": 838523,
+      "date": "2024-04-10",
+      "txid_prefix": "f99c27cd002c"
+    },
+    "w6_native_third": {
+      "address": "bc1qp9cfwk986xqjwstvh95pyy8pm599jm6qfe8he5",
+      "movement": "third",
+      "height": 809622,
+      "date": "2023-09-27",
+      "time": "20:03",
+      "txid_prefix": "7299cc034974"
+    },
+    "w6_native_fourth": {
+      "address": "bc1qp9cfwk986xqjwstvh95pyy8pm599jm6qfe8he5",
+      "movement": "fourth",
+      "height": 812514,
+      "date": "2023-10-16",
+      "time": "22:17",
+      "txid_prefix": "a6133d50666a"
     }
   },
   "papers": [
@@ -8182,7 +8233,7 @@ const STORY = {
           "Patient: member of the Caja Mutual del Puerto, book, p. 33:3.",
           "Date, in pencil: the day of the first movement on the Native address of SEVEN-EFF.",
           "",
-          "Filed: in. 0405/T"
+          "Filed: in. 0411/T"
         ],
         "ru": [
           "Оборот бланка информированного согласия. К нему приколота опись личных вещей пациента.",
@@ -8192,7 +8243,7 @@ const STORY = {
           "Пациент: член Caja Mutual del Puerto, книга, стр. 33:3.",
           "Дата, карандашом: в день первого движения на Native-адресе СЕМЬ-ЭФ.",
           "",
-          "Подшито: вх. 0405/Т"
+          "Подшито: вх. 0411/Т"
         ],
         "es": [
           "El dorso de un consentimiento informado. Abrochado, un inventario de pertenencias.",
@@ -8202,7 +8253,7 @@ const STORY = {
           "Paciente: miembro de la Caja Mutual del Puerto, libro, p. 33:3.",
           "Fecha, a lápiz: el día del primer movimiento en la dirección Native de SIETE-EFF.",
           "",
-          "Archivado: ent. 0405/T"
+          "Archivado: ent. 0411/T"
         ],
         "pt": [
           "O verso de um termo de consentimento informado. Preso a ele, um inventário de pertences.",
@@ -8212,7 +8263,7 @@ const STORY = {
           "Paciente: sócio da Caja Mutual del Puerto, livro, p. 33:3.",
           "Data, a lápis: o dia do primeiro movimento no endereço Native de SETE-EFF.",
           "",
-          "Arquivado: ent. 0405/T"
+          "Arquivado: ent. 0411/T"
         ],
         "it": [
           "Il retro di un modulo di consenso informato. C'è appuntato l'inventario degli effetti di un paziente.",
@@ -8222,7 +8273,7 @@ const STORY = {
           "Paziente: socio della Caja Mutual del Puerto, libro, p. 33:3.",
           "Data, a matita: il giorno del primo movimento sull'indirizzo Native di SETTE-EFFE.",
           "",
-          "Archiviato: ent. 0405/T"
+          "Archiviato: ent. 0411/T"
         ]
       },
       "act": 1
@@ -8301,7 +8352,7 @@ const STORY = {
           "I, member of the Caja Mutual del Puerto, book, p. 1:1, renounce my ██████ in favour of the legal successor.",
           "Date, in pencil: the day of the first movement on the Legacy address of SEVEN-EFF.",
           "",
-          "Filed: in. 0411/T"
+          "Filed: in. 0405/T"
         ],
         "ru": [
           "Лист из особой папки. Входящий номер есть, шапки нет, одно слово вымарано.",
@@ -8310,7 +8361,7 @@ const STORY = {
           "Я, член Caja Mutual del Puerto, книга, стр. 1:1, отказываюсь от ██████ в пользу правопреемника.",
           "Дата, карандашом: в день первого движения на Legacy-адресе СЕМЬ-ЭФ.",
           "",
-          "Подшито: вх. 0411/Т"
+          "Подшито: вх. 0405/Т"
         ],
         "es": [
           "Una hoja de una carpeta especial.",
@@ -8321,7 +8372,7 @@ const STORY = {
           "en favor del sucesor legal.",
           "Fecha, a lápiz: el día del primer movimiento en la dirección Legacy de SIETE-EFF.",
           "",
-          "Archivado: ent. 0411/T"
+          "Archivado: ent. 0405/T"
         ],
         "pt": [
           "Uma folha de uma pasta especial. Um número de entrada, sem timbre, e uma palavra riscada.",
@@ -8331,7 +8382,7 @@ const STORY = {
           "renuncio à minha ██████ em favor do sucessor legal.",
           "Data, a lápis: o dia do primeiro movimento no endereço Legacy de SETE-EFF.",
           "",
-          "Arquivado: ent. 0411/T"
+          "Arquivado: ent. 0405/T"
         ],
         "it": [
           "Un foglio di una cartella speciale. Un numero d'entrata, nessuna intestazione e una parola cancellata.",
@@ -8340,7 +8391,7 @@ const STORY = {
           "Io, socio della Caja Mutual del Puerto, libro, p. 1:1, rinuncio alla mia ██████ in favore del successore legale.",
           "Data, a matita: il giorno del primo movimento sull'indirizzo Legacy di SETTE-EFFE.",
           "",
-          "Archiviato: ent. 0411/T"
+          "Archiviato: ent. 0405/T"
         ]
       },
       "act": 1
@@ -9564,6 +9615,1054 @@ const STORY = {
         ]
       },
       "act": 2
+    },
+    {
+      "id": "note-4",
+      "after": 0,
+      "title": {
+        "en": "Unsigned note",
+        "ru": "Записка без подписи",
+        "es": "Nota sin firma",
+        "pt": "Bilhete sem assinatura",
+        "it": "Appunto senza firma"
+      },
+      "act": 3,
+      "body": {
+        "en": [
+          "lower case. no signature. this one was on top.",
+          "",
+          "the seventh is paid. i paid for it, so for once you may ask what i wanted.",
+          "not the key. you have seen what the keys are worth.",
+          "i wanted one page read by somebody who swears to what they read.",
+          "when it comes, read the hours on it. then read the hours on the chain.",
+          "the chain keeps them to the minute. so do i."
+        ],
+        "ru": [
+          "строчные буквы. без подписи. эта лежала сверху.",
+          "",
+          "седьмое оплачено. плачу за него я, так что на этот раз можешь спросить, чего я хочу.",
+          "не ключ. ты видишь, чего стоят ключи.",
+          "мне нужно, чтобы одну страницу прочёл тот, кто клянётся в том, что читает.",
+          "когда она придёт, прочти на ней часы. потом прочти часы в цепи.",
+          "цепь хранит их с точностью до минуты. я тоже."
+        ],
+        "es": [
+          "minúsculas. sin firma. esta estaba arriba de todo.",
+          "",
+          "la séptima está paga. la pagué yo, así que por una vez podés preguntar qué quería.",
+          "la llave no. ya viste lo que valen las llaves.",
+          "quería que una página la leyera alguien que jura por lo que lee.",
+          "cuando llegue, leé las horas que trae. después leé las horas en la cadena.",
+          "la cadena las guarda al minuto. yo también."
+        ],
+        "pt": [
+          "minúsculas. sem assinatura. este estava por cima.",
+          "",
+          "a sétima está paga. quem pagou fui eu, então desta vez você pode perguntar o que eu queria.",
+          "a chave não. você já viu quanto valem as chaves.",
+          "eu queria que uma página fosse lida por alguém que jura pelo que lê.",
+          "quando ela chegar, leia as horas que traz. depois leia as horas na cadeia.",
+          "a cadeia guarda tudo ao minuto. eu também."
+        ],
+        "it": [
+          "minuscole. nessuna firma. questo stava in cima.",
+          "",
+          "la settima è pagata. pago io, quindi per una volta puoi chiedere che cosa volevo.",
+          "non la chiave. hai visto quanto valgono le chiavi.",
+          "volevo che una pagina la leggesse qualcuno che giura su quello che legge.",
+          "quando arriva, leggi le ore che porta. poi leggi le ore sulla catena.",
+          "la catena le tiene al minuto. anch'io."
+        ]
+      }
+    },
+    {
+      "id": "carry-sheet-3",
+      "after": 0,
+      "title": {
+        "en": "Courier's expense sheet",
+        "ru": "Расходный лист посыльного",
+        "es": "Planilla de gastos del cadete",
+        "pt": "Folha de despesas do mensageiro",
+        "it": "Nota spese del fattorino"
+      },
+      "act": 3,
+      "body": {
+        "en": [
+          "L. Funes. You'll notice I itemise now.",
+          "",
+          "Item: one envelope, dry, eighth floor, Reconquista. Charge: standard.",
+          "Item: one question, carried back. She asked me. Her, first. In all this time.",
+          "'Does the operator read everything before signing?'",
+          "I said you read it twice and then you sign it anyway. She wrote that down.",
+          "Tally of her lies: still zero. Tally of her questions: one.",
+          "Charge for the question: I don't know what you charge for that."
+        ],
+        "ru": [
+          "Л. Фунес. Обрати внимание, теперь я всё расписываю.",
+          "",
+          "Позиция: один конверт, сухой, восьмой этаж, Реконкиста. Плата: обычная.",
+          "Позиция: один вопрос, доставлен обратно. Спросила она. Первая. За всё это время.",
+          "«Оператор читает всё, прежде чем подписать?»",
+          "Я сказал, что ты читаешь дважды, а потом всё равно подписываешь. Она записала.",
+          "Счёт её вранья: по-прежнему ноль. Счёт её вопросов: один.",
+          "Плата за вопрос: не знаю, сколько за такое берут."
+        ],
+        "es": [
+          "L. Funes. Fijate que ahora detallo todo.",
+          "",
+          "Ítem: un sobre, seco, octavo piso, Reconquista. Cargo: normal.",
+          "Ítem: una pregunta, traída de vuelta. Me la hizo ella. Ella, primero. En todo este tiempo.",
+          "'¿El operador lee todo antes de firmar?'",
+          "Le dije que leés todo dos veces y después firmás igual. Lo anotó.",
+          "Cuenta de sus mentiras: sigue en cero. Cuenta de sus preguntas: una.",
+          "Cargo por la pregunta: no sé cuánto se cobra eso."
+        ],
+        "pt": [
+          "L. Funes. Repare que agora eu discrimino tudo.",
+          "",
+          "Item: um envelope, seco, oitavo andar, Reconquista. Taxa: normal.",
+          "Item: uma pergunta, trazida de volta. Foi ela que fez. Ela, primeiro. Em todo esse tempo.",
+          "'O operador lê tudo antes de assinar?'",
+          "Eu disse que você lê duas vezes e depois assina do mesmo jeito. Ela anotou.",
+          "Conta das mentiras dela: continua zero. Conta das perguntas dela: uma.",
+          "Taxa pela pergunta: não sei quanto se cobra por isso."
+        ],
+        "it": [
+          "L. Funes. Noterai che adesso metto tutte le voci.",
+          "",
+          "Voce: una busta, asciutta, ottavo piano, Reconquista. Tariffa: normale.",
+          "Voce: una domanda, riportata indietro. L'ha fatta lei. Lei, per prima. In tutto questo tempo.",
+          "'L'operatore legge tutto prima di firmare?'",
+          "Ho detto che leggi due volte e poi firmi lo stesso. L'ha scritto.",
+          "Conto delle sue bugie: ancora zero. Conto delle sue domande: una.",
+          "Tariffa per la domanda: non so quanto si chieda per una cosa così."
+        ]
+      }
+    },
+    {
+      "id": "loss-certificate",
+      "after": 1,
+      "act": 3,
+      "form": "loss-certificate",
+      "anchor": "w7_nested",
+      "title": {
+        "en": "Wet sheet: certificate of loss",
+        "ru": "Мокрый лист: акт о гибели судна",
+        "es": "Hoja mojada: certificado de naufragio",
+        "pt": "Folha molhada: certidão de naufrágio",
+        "it": "Foglio bagnato: certificato di naufragio"
+      },
+      "body": {
+        "en": [
+          "The back of a sector chart, ruled into a grid in pencil. It smells of diesel, not of river.",
+          "",
+          "CERTIFICATE OF LOSS. Motor vessel 'Cassandra', with one crate. Lost by water in the engine room.",
+          "Depth at the position: a hundred and ninety metres. No salvage is asked for.",
+          "Declared by: member of the Caja Mutual del Puerto, book, p. 121:9.",
+          "Date, in pencil: the day of the second movement on the Nested address of VESSEL.",
+          "Taken in at the window in the very minute of that movement.",
+          "",
+          "Filed: in. 0412/T"
+        ],
+        "ru": [
+          "Оборот карты секторов, расчерченной карандашом в сетку. Пахнет соляркой, а не рекой.",
+          "",
+          "АКТ О ГИБЕЛИ СУДНА. Теплоход «Кассандра» и один ящик. Причина: вода в машинном отделении.",
+          "Глубина в точке гибели: сто девяносто метров. Подъём не запрашивается.",
+          "Заявитель: член Caja Mutual del Puerto, книга, стр. 121:9.",
+          "Дата, карандашом: в день второго движения на Nested-адресе СОСУД.",
+          "Принято в окошке минута в минуту с этим движением.",
+          "",
+          "Подшито: вх. 0412/Т"
+        ],
+        "es": [
+          "El reverso de una carta de sectores, cuadriculada a lápiz. Huele a gasoil, no a río.",
+          "",
+          "CERTIFICADO DE NAUFRAGIO. Motonave 'Cassandra' y un cajón. Causa: agua en la sala de máquinas.",
+          "Profundidad en la posición: ciento noventa metros. No se pide rescate.",
+          "Declara: miembro de la Caja Mutual del Puerto, libro, p. 121:9.",
+          "Fecha, a lápiz: el día del segundo movimiento en la dirección Nested de RECIPIENTE.",
+          "Recibido en la ventanilla en el minuto exacto de ese movimiento.",
+          "",
+          "Archivado: ent. 0412/T"
+        ],
+        "pt": [
+          "O verso de uma carta de setores, quadriculada a lápis. Cheira a diesel, não a rio.",
+          "",
+          "CERTIDÃO DE NAUFRÁGIO. Navio 'Cassandra' e um caixote. Causa: água na casa de máquinas.",
+          "Profundidade na posição: cento e noventa metros. Não se pede resgate.",
+          "Declarante: sócio da Caja Mutual del Puerto, livro, p. 121:9.",
+          "Data, a lápis: o dia do segundo movimento no endereço Nested de RECIPIENTE.",
+          "Recebido no guichê no minuto exato desse movimento.",
+          "",
+          "Arquivado: ent. 0412/T"
+        ],
+        "it": [
+          "Il retro di una carta dei settori, quadrettata a matita. Sa di gasolio, non di fiume.",
+          "",
+          "CERTIFICATO DI NAUFRAGIO. Motonave 'Cassandra', con una cassa. Perduta per acqua in sala macchine.",
+          "Profondità nella posizione: centonovanta metri. Non si chiede recupero.",
+          "Dichiarante: socio della Caja Mutual del Puerto, libro, p. 121:9.",
+          "Data, a matita: il giorno del secondo movimento sull'indirizzo Nested di VASCELLO.",
+          "Ricevuto allo sportello nel minuto esatto di quel movimento.",
+          "",
+          "Archiviato: ent. 0412/T"
+        ]
+      }
+    },
+    {
+      "id": "log-page",
+      "after": 1,
+      "act": 3,
+      "title": {
+        "en": "Page from a ship's log",
+        "ru": "Страница судового журнала",
+        "es": "Página de un libro de a bordo",
+        "pt": "Página de um diário de bordo",
+        "it": "Pagina di un giornale di bordo"
+      },
+      "body": {
+        "en": [
+          "Torn out of the log of the 'Cassandra'. A round, patient hand. Whole sentences.",
+          "",
+          "Monday, 3 October. Ship's time, which is GMT: the sea does not keep office hours.",
+          "16:00. I have the watch. Bilges dry. The engine and I are on speaking terms.",
+          "16:45. Bilges dry. I write it down again because it is a pleasure to write.",
+          "17:20. Water in the engine room. It comes in by a valve I greased myself this morning.",
+          "17:40. The pumps are losing politely. The captain counts heads and gets to four, which is all of us.",
+          "17:55. The crate went first. It was the only passenger with papers.",
+          "Somebody will say it was a wave. There was no wave. I am taking this page with me."
+        ],
+        "ru": [
+          "Вырвана из журнала «Кассандры». Круглый терпеливый почерк. Полные фразы.",
+          "",
+          "Понедельник, 3 октября. Время судовое, то есть GMT: море не знает часов приёма.",
+          "16:00. Вахта моя. В льялах сухо. Мы с двигателем разговариваем.",
+          "16:45. В льялах сухо. Пишу второй раз, потому что писать это приятно.",
+          "17:20. Вода в машинном отделении. Идёт через клапан, который я сам смазал утром.",
+          "17:40. Насосы вежливо проигрывают. Капитан считает головы и доходит до четырёх. Это мы все.",
+          "17:55. Ящик ушёл первым. Из всех пассажиров только у него были документы.",
+          "Кто-нибудь скажет, что была волна. Волны не было. Эту страницу я забираю с собой."
+        ],
+        "es": [
+          "Arrancada del libro del 'Cassandra'. Letra redonda, paciente. Frases enteras.",
+          "",
+          "Lunes, 3 de octubre. Hora de a bordo, o sea GMT: el mar no tiene horario de atención.",
+          "16:00. Tengo la guardia. Sentinas secas. El motor y yo nos hablamos.",
+          "16:45. Sentinas secas. Lo anoto otra vez porque da gusto escribirlo.",
+          "17:20. Agua en la sala de máquinas. Entra por una válvula que engrasé yo mismo esta mañana.",
+          "17:40. Las bombas pierden con educación. El capitán cuenta cabezas y llega a cuatro: somos todos.",
+          "17:55. El cajón se fue primero. Era el único pasajero con papeles.",
+          "Alguien va a decir que fue una ola. No hubo ola. Esta página me la llevo."
+        ],
+        "pt": [
+          "Arrancada do diário do 'Cassandra'. Letra redonda, paciente. Frases inteiras.",
+          "",
+          "Segunda-feira, 3 de outubro. Hora de bordo, ou seja, GMT: o mar não tem horário de atendimento.",
+          "16:00. O quarto é meu. Porões secos. O motor e eu estamos nos falando.",
+          "16:45. Porões secos. Anoto de novo porque dá gosto escrever isso.",
+          "17:20. Água na casa de máquinas. Entra por uma válvula que eu mesmo engraxei hoje de manhã.",
+          "17:40. As bombas perdem com educação. O capitão conta cabeças e chega a quatro: somos todos.",
+          "17:55. O caixote foi primeiro. Era o único passageiro com documentos.",
+          "Alguém vai dizer que foi uma onda. Não houve onda. Esta página eu levo comigo."
+        ],
+        "it": [
+          "Strappata dal giornale del 'Cassandra'. Grafia tonda, paziente. Frasi intere.",
+          "",
+          "Lunedì 3 ottobre. Ora di bordo, cioè GMT: il mare non ha orari di sportello.",
+          "16:00. La guardia è mia. Sentine asciutte. Il motore e io ci parliamo.",
+          "16:45. Sentine asciutte. Lo riscrivo perché è un piacere scriverlo.",
+          "17:20. Acqua in sala macchine. Entra da una valvola che ho ingrassato io stesso stamattina.",
+          "17:40. Le pompe perdono con educazione. Il capitano conta le teste: quattro, cioè tutti.",
+          "17:55. La cassa è andata per prima. Era l'unico passeggero con i documenti.",
+          "Qualcuno dirà che è stata un'onda. Nessuna onda. Questa pagina me la porto via."
+        ]
+      }
+    },
+    {
+      "id": "manifest",
+      "after": 1,
+      "act": 3,
+      "title": {
+        "en": "Cargo manifest, carbon copy",
+        "ru": "Грузовой манифест, копия",
+        "es": "Manifiesto de carga, copia carbónica",
+        "pt": "Manifesto de carga, cópia carbono",
+        "it": "Manifesto di carico, copia carbone"
+      },
+      "body": {
+        "en": [
+          "Folded in four behind the log page. The stamp on it is dry and perfectly square.",
+          "",
+          "MOTOR VESSEL 'CASSANDRA'. Cargo: one crate, nailed.",
+          "Contents: registers of the Caja Mutual del Puerto. The originals. No copies are known.",
+          "Shipper: left blank.",
+          "Consignee: MESA DE ENTRADAS, calle Rincón, first floor. Incoming desk, T. Arrieta.",
+          "Insured: no.",
+          "Remarks, in good ink: 'Need not be hurried.'"
+        ],
+        "ru": [
+          "Сложен вчетверо за страницей журнала. Печать на нём сухая и идеально ровная.",
+          "",
+          "ТЕПЛОХОД «КАССАНДРА». Груз: один ящик, заколочен.",
+          "Содержимое: реестры Caja Mutual del Puerto. Подлинники. О копиях неизвестно.",
+          "Отправитель: графа пуста.",
+          "Получатель: MESA DE ENTRADAS, улица Ринкон, второй этаж. Стол входящих, Т. Аррьета.",
+          "Страховка: нет.",
+          "Примечание, хорошими чернилами: «Спешить не обязательно»."
+        ],
+        "es": [
+          "Doblado en cuatro detrás de la página del libro. El sello está seco y perfectamente derecho.",
+          "",
+          "MOTONAVE 'CASSANDRA'. Carga: un cajón, clavado.",
+          "Contenido: registros de la Caja Mutual del Puerto. Los originales. No se conocen copias.",
+          "Remitente: en blanco.",
+          "Destinatario: MESA DE ENTRADAS, calle Rincón, primer piso. Mostrador de ingresos, T. Arrieta.",
+          "Seguro: no.",
+          "Observaciones, en tinta buena: 'No hace falta apurarse.'"
+        ],
+        "pt": [
+          "Dobrado em quatro atrás da página do diário. O carimbo está seco e perfeitamente reto.",
+          "",
+          "NAVIO A MOTOR 'CASSANDRA'. Carga: um caixote, pregado.",
+          "Conteúdo: registros da Caja Mutual del Puerto. Os originais. Não se conhecem cópias.",
+          "Remetente: em branco.",
+          "Destinatário: MESA DE ENTRADAS, calle Rincón, primeiro andar. Balcão de entradas, T. Arrieta.",
+          "Seguro: não.",
+          "Observações, em tinta boa: 'Não é preciso ter pressa.'"
+        ],
+        "it": [
+          "Piegato in quattro dietro la pagina del giornale. Il timbro è asciutto e perfettamente dritto.",
+          "",
+          "MOTONAVE 'CASSANDRA'. Carico: una cassa, inchiodata.",
+          "Contenuto: registri della Caja Mutual del Puerto. Gli originali. Non si conoscono copie.",
+          "Mittente: in bianco.",
+          "Destinatario: MESA DE ENTRADAS, calle Rincón, primo piano. Banco degli ingressi, T. Arrieta.",
+          "Assicurazione: no.",
+          "Osservazioni, in inchiostro buono: 'Non occorre affrettarsi.'"
+        ]
+      }
+    },
+    {
+      "id": "letter-8",
+      "after": 2,
+      "act": 3,
+      "form": "letter",
+      "anchor": "w7_native",
+      "title": {
+        "en": "Wet sheet: letter",
+        "ru": "Мокрый лист: письмо",
+        "es": "Hoja mojada: carta",
+        "pt": "Folha molhada: carta",
+        "it": "Foglio bagnato: lettera"
+      },
+      "body": {
+        "en": [
+          "The back of an old postcard, off a stall on Defensa. Nobody has asked a fee for it.",
+          "",
+          "LETTER, to be passed on to whoever opened the other seven.",
+          "I chose three of those phrases by ear. Numbers I leave to those who can count.",
+          "A forgotten wallet is a forgotten person. Kindly remember one of us.",
+          "Should anybody tell you I am dead, ask them for the certificate.",
+          "Signed, for want of a better line: member of the Caja Mutual del Puerto, book, p. 14:1.",
+          "Date, in pencil: the day of the first movement on the Native address of VESSEL.",
+          "",
+          "Filed: in. 0414/T"
+        ],
+        "ru": [
+          "Оборот старой открытки с лотка на улице Дефенса. Денег за неё никто не попросил.",
+          "",
+          "ПИСЬМО. Передать тому, кто открыл остальные семь.",
+          "Три из этих фраз я подобрал на слух. Числа оставляю тем, кто умеет считать.",
+          "Забытый кошелёк это забытый человек. Вспомните, пожалуйста, хотя бы одного из нас.",
+          "Если вам скажут, что я умер, попросите показать свидетельство.",
+          "Подпись, за неимением строки получше: член Caja Mutual del Puerto, книга, стр. 14:1.",
+          "Дата, карандашом: в день первого движения на Native-адресе СОСУД.",
+          "",
+          "Подшито: вх. 0414/Т"
+        ],
+        "es": [
+          "El reverso de una postal vieja, de un puesto de la calle Defensa. Nadie pidió nada por ella.",
+          "",
+          "CARTA, para entregar a quien haya abierto las otras siete.",
+          "Tres de esas frases las elegí de oído. Los números se los dejo a quien sabe contar.",
+          "Una billetera olvidada es una persona olvidada. Tenga la bondad de recordar a uno de nosotros.",
+          "Si alguien le dice que estoy muerto, pídale el certificado.",
+          "Firmado, a falta de una línea mejor: miembro de la Caja Mutual del Puerto, libro, p. 14:1.",
+          "Fecha, a lápiz: el día del primer movimiento en la dirección Native de RECIPIENTE.",
+          "",
+          "Archivado: ent. 0414/T"
+        ],
+        "pt": [
+          "O verso de um postal velho, de uma banca da rua Defensa. Ninguém cobrou nada por ele.",
+          "",
+          "CARTA, para entregar a quem abriu as outras sete.",
+          "Três dessas frases eu escolhi de ouvido. Os números deixo para quem sabe contar.",
+          "Uma carteira esquecida é uma pessoa esquecida. Tenha a bondade de lembrar um de nós.",
+          "Se alguém lhe disser que morri, peça a certidão.",
+          "Assinado, na falta de linha melhor: sócio da Caja Mutual del Puerto, livro, p. 14:1.",
+          "Data, a lápis: o dia do primeiro movimento no endereço Native de RECIPIENTE.",
+          "",
+          "Arquivado: ent. 0414/T"
+        ],
+        "it": [
+          "Il retro di una vecchia cartolina, da una bancarella di via Defensa. Nessuno ha chiesto un compenso.",
+          "",
+          "LETTERA, da consegnare a chi ha aperto le altre sette.",
+          "Tre di quelle frasi le ho scelte a orecchio. I numeri li lascio a chi sa contare.",
+          "Un portafoglio dimenticato è una persona dimenticata. Abbia la cortesia di ricordare uno di noi.",
+          "Se qualcuno le dice che sono morto, chieda il certificato.",
+          "Firmato, in mancanza di una riga migliore: socio della Caja Mutual del Puerto, libro, p. 14:1.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di VASCELLO.",
+          "",
+          "Archiviato: ent. 0414/T"
+        ]
+      }
+    },
+    {
+      "id": "consultation-slip",
+      "after": 2,
+      "act": 3,
+      "title": {
+        "en": "Slip from between two folders",
+        "ru": "Закладка между двумя папками",
+        "es": "Ficha entre dos carpetas",
+        "pt": "Ficha entre duas pastas",
+        "it": "Scheda tra due cartelle"
+      },
+      "body": {
+        "en": [
+          "MESA DE ENTRADAS leaves one of these in the gap whenever a sheet is taken out.",
+          "",
+          "SHEET: opinion of the operator, one page. Your number is on it.",
+          "Taken by: the desk itself. Signed out: T. Arrieta.",
+          "For: consultation by an interested party.",
+          "Where: Quintana, Recoleta. After hours, by hand.",
+          "Returned: the box is empty.",
+          "Remark, in good ink: 'The party looked at it for an hour and rang someone.'"
+        ],
+        "ru": [
+          "Такую оставляет MESA DE ENTRADAS в просвете, когда из папки забирают лист.",
+          "",
+          "ЛИСТ: заключение оператора, одна страница. На нём твой номер.",
+          "Кто взял: сам стол. Выдано под подпись: Т. Аррьета.",
+          "Цель: ознакомление заинтересованного лица.",
+          "Куда: Кинтана, Реколета. После закрытия, из рук в руки.",
+          "Возвращено: графа пуста.",
+          "Примечание, хорошими чернилами: «Лицо смотрело на лист час, потом кому-то позвонило»."
+        ],
+        "es": [
+          "MESA DE ENTRADAS deja una de estas en el hueco cada vez que alguien saca una hoja.",
+          "",
+          "HOJA: dictamen del operador, una página. Lleva tu número.",
+          "Retirada por: la propia mesa. Firma de salida: T. Arrieta.",
+          "Motivo: consulta de una parte interesada.",
+          "Destino: Quintana, Recoleta. Fuera de horario, en mano.",
+          "Devuelta: el casillero está vacío.",
+          "Observación, en tinta buena: 'La parte la miró una hora y llamó a alguien.'"
+        ],
+        "pt": [
+          "MESA DE ENTRADAS deixa uma destas no vão sempre que alguém retira uma folha.",
+          "",
+          "FOLHA: parecer do operador, uma página. Traz o seu número.",
+          "Retirada por: a própria mesa. Assinatura de saída: T. Arrieta.",
+          "Motivo: consulta de uma parte interessada.",
+          "Destino: Quintana, Recoleta. Fora do expediente, em mãos.",
+          "Devolvida: o campo está vazio.",
+          "Observação, em tinta boa: 'A parte olhou para ela por uma hora e ligou para alguém.'"
+        ],
+        "it": [
+          "MESA DE ENTRADAS ne lascia una nel vuoto ogni volta che si toglie un foglio.",
+          "",
+          "FOGLIO: perizia dell'operatore, una pagina. Porta il tuo numero.",
+          "Prelevato da: il banco stesso. Firma in uscita: T. Arrieta.",
+          "Motivo: consultazione di una parte interessata.",
+          "Dove: Quintana, Recoleta. Fuori orario, a mano.",
+          "Restituito: la casella è vuota.",
+          "Osservazione, in inchiostro buono: 'La parte lo ha guardato per un'ora e ha telefonato a qualcuno.'"
+        ]
+      }
+    },
+    {
+      "id": "olmos-note",
+      "after": null,
+      "after_act": 3,
+      "act": 3,
+      "title": {
+        "en": "Two sheets of a prescription pad",
+        "ru": "Два рецептурных бланка",
+        "es": "Dos hojas de recetario",
+        "pt": "Duas folhas de receituário",
+        "it": "Due fogli di ricettario"
+      },
+      "body": {
+        "en": [
+          "A doctor's hand, for once legible.",
+          "",
+          "R. Olmos, line 515. On paper I am dead, so kindly do not quote me.",
+          "They brought me an engineer from the platform at Retiro, with a wound I could name and not close.",
+          "He died on my kitchen table on Monday the 16th of October. He was making a joke about boats.",
+          "I wrote the certificate. The desk refused it: a certificate must be signed by a living doctor.",
+          "So he is alive and I am dead, and only one of us was asked.",
+          "There was another man on that platform. That one was found, and named. Nobody came to me about him.",
+          "The engineer has family. They answered me without a single capital letter."
+        ],
+        "ru": [
+          "Почерк врача, в кои-то веки разборчивый.",
+          "",
+          "Р. Ольмос, строка 515. По бумагам я мёртв, так что прошу на меня не ссылаться.",
+          "Мне привезли механика с платформы Ретиро, с раной, которую я мог назвать, но не закрыть.",
+          "Он умер у меня на кухонном столе в понедельник, 16 октября. Он как раз шутил про пароходы.",
+          "Я написал свидетельство. Стол его не принял: свидетельство должен подписать живой врач.",
+          "Так что он жив, а мёртв я, и спросили из нас только одного.",
+          "На платформе был ещё один человек. Того нашли и назвали по имени. Ко мне о нём никто не пришёл.",
+          "У механика есть родные. Они ответили мне без единой заглавной буквы."
+        ],
+        "es": [
+          "Letra de médico, legible por una vez.",
+          "",
+          "R. Olmos, línea 515. En los papeles estoy muerto, así que tenga a bien no citarme.",
+          "Me trajeron a un maquinista del andén de Retiro, con una herida que supe nombrar y no cerrar.",
+          "Murió en la mesa de mi cocina el lunes 16 de octubre. Estaba haciendo un chiste de barcos.",
+          "Hice el certificado. La mesa lo rechazó: un certificado lo tiene que firmar un médico vivo.",
+          "Así que él está vivo y yo estoy muerto, y a uno solo de los dos le preguntaron.",
+          "Había otro hombre en ese andén. A ese lo encontraron, y con nombre. Nadie vino a verme por él.",
+          "El maquinista tiene familia. Me contestaron sin una sola mayúscula."
+        ],
+        "pt": [
+          "Letra de médico, legível por uma vez.",
+          "",
+          "R. Olmos, linha 515. No papel estou morto, então faça o favor de não me citar.",
+          "Trouxeram da plataforma de Retiro um maquinista com uma ferida que eu soube nomear e não fechar.",
+          "Morreu na mesa da minha cozinha na segunda, 16 de outubro. Estava fazendo uma piada de navios.",
+          "Escrevi a certidão. A mesa recusou: uma certidão precisa da assinatura de um médico vivo.",
+          "Então ele está vivo e eu estou morto, e só um de nós dois foi consultado.",
+          "Havia outro homem naquela plataforma. Esse foi achado, e com nome. Ninguém veio me ver por ele.",
+          "O maquinista tem família. Responderam sem uma única maiúscula."
+        ],
+        "it": [
+          "Grafia da medico, per una volta leggibile.",
+          "",
+          "R. Olmos, riga 515. Sulla carta sono morto, quindi abbia la cortesia di non citarmi.",
+          "Mi hanno portato un macchinista dal binario di Retiro, con una ferita che non sapevo chiudere.",
+          "È morto sul tavolo della mia cucina lunedì 16 ottobre. Stava facendo una battuta sulle navi.",
+          "Ho scritto il certificato. Il banco lo ha respinto: un certificato deve firmarlo un medico vivo.",
+          "Quindi lui è vivo e io sono morto, e a uno solo dei due l'hanno chiesto.",
+          "C'era un altro uomo su quel binario. Quello l'hanno trovato, con un nome. Da me nessuno è venuto.",
+          "Il macchinista ha famiglia. Mi hanno risposto senza una sola maiuscola."
+        ]
+      }
+    },
+    {
+      "id": "visitors",
+      "after": null,
+      "after_act": 3,
+      "act": 3,
+      "title": {
+        "en": "Visitors' sheet, SANATORIO NORTE",
+        "ru": "Лист посещений, SANATORIO NORTE",
+        "es": "Planilla de visitas, SANATORIO NORTE",
+        "pt": "Folha de visitas, SANATORIO NORTE",
+        "it": "Foglio delle visite, SANATORIO NORTE"
+      },
+      "body": {
+        "en": [
+          "Copied at the ward desk, between two visits. Somebody has watered the plant beside it.",
+          "",
+          "Patient: Zulema Roth. Bed by the window.",
+          "Visitors: one. Relation: son. Every first Tuesday, at four, for exactly an hour.",
+          "Signs: T. Arrieta. He goes by his father's name.",
+          "He brings his own ink. The ward pen is on a chain, and he has never touched it.",
+          "Ward sister's remark: 'He reads her the newspaper and leaves out the deaths.'",
+          "Bill: paid ahead. Forty years ahead."
+        ],
+        "ru": [
+          "Списано на посту отделения между двумя посещениями. Цветок рядом кто-то полил.",
+          "",
+          "Пациентка: Сулема Рот. Койка у окна.",
+          "Посетители: один. Кем приходится: сын. Каждый первый вторник, в четыре, ровно на час.",
+          "Расписывается: Т. Аррьета. Фамилия у него отцовская.",
+          "Чернила приносит свои. Ручка отделения висит на цепочке, он к ней ни разу не притронулся.",
+          "Замечание старшей сестры: «Читает ей газету и пропускает некрологи».",
+          "Счёт: оплачен вперёд. На сорок лет."
+        ],
+        "es": [
+          "Copiada en el mostrador de la sala, entre dos visitas. Alguien regó la planta de al lado.",
+          "",
+          "Paciente: Zulema Roth. Cama de la ventana.",
+          "Visitas: una. Parentesco: hijo. Todos los primeros martes, a las cuatro, una hora justa.",
+          "Firma: T. Arrieta. Usa el apellido del padre.",
+          "Trae su propia tinta. La lapicera de la sala está con cadenita y nunca la tocó.",
+          "Nota de la jefa de sala: 'Le lee el diario y se saltea los fallecimientos.'",
+          "Cuenta: paga por adelantado. Cuarenta años."
+        ],
+        "pt": [
+          "Copiada no balcão da ala, entre duas visitas. Alguém regou a planta ao lado.",
+          "",
+          "Paciente: Zulema Roth. Leito da janela.",
+          "Visitas: uma. Parentesco: filho. Toda primeira terça, às quatro, uma hora exata.",
+          "Assina: T. Arrieta. Usa o sobrenome do pai.",
+          "Traz a própria tinta. A caneta da ala fica presa numa correntinha e ele nunca tocou nela.",
+          "Nota da enfermeira-chefe: 'Lê o jornal para ela e pula os falecimentos.'",
+          "Conta: paga adiantada. Quarenta anos."
+        ],
+        "it": [
+          "Copiato al banco della corsia, tra due visite. Qualcuno ha annaffiato la pianta lì accanto.",
+          "",
+          "Paziente: Zulema Roth. Letto alla finestra.",
+          "Visite: una. Parentela: figlio. Ogni primo martedì, alle quattro, un'ora esatta.",
+          "Firma: T. Arrieta. Porta il cognome del padre.",
+          "L'inchiostro se lo porta da casa. La penna della corsia ha la catenella e lui non l'ha mai toccata.",
+          "Nota della caposala: 'Le legge il giornale e salta i necrologi.'",
+          "Conto: pagato in anticipo. Quarant'anni."
+        ]
+      }
+    },
+    {
+      "id": "yamila-copy",
+      "after": null,
+      "act": 4,
+      "after_proof": true,
+      "title": {
+        "en": "A photocopy, pushed under the door",
+        "ru": "Ксерокопия, просунутая под дверь",
+        "es": "Una fotocopia, pasada por debajo de la puerta",
+        "pt": "Uma fotocópia, passada por baixo da porta",
+        "it": "Una fotocopia, infilata sotto la porta"
+      },
+      "body": {
+        "en": [
+          "No envelope. By the time you reach the door there is only the stair light, going out.",
+          "",
+          "OPINION OF THE OPERATOR. The custody release is in order. Signed: NULLSEC.",
+          "Date, in pencil: the day of the first movement on the Native address of CHURN.",
+          "",
+          "Under it, in ballpoint, pressed hard enough to feel from the back:",
+          "My brother went to Retiro that night. The next day at noon they rang me to read out his name.",
+          "Damián Ferro. And this is your number, on the last sheet signed before he died.",
+          "I have been taking your contracts to see what you do when you lose. You read. That annoyed me.",
+          "I'm on your stairs. Show me where you were. Yamila Ferro."
+        ],
+        "ru": [
+          "Конверта нет. Пока ты доходишь до двери, на лестнице остаётся только свет, и он гаснет.",
+          "",
+          "ЗАКЛЮЧЕНИЕ ОПЕРАТОРА. Выдача из хранения оформлена верно. Подпись: NULLSEC.",
+          "Дата, карандашом: в день первого движения на Native-адресе ОТТОКА.",
+          "",
+          "Ниже шариковой ручкой, с таким нажимом, что буквы прощупываются с изнанки:",
+          "Мой брат в тот вечер поехал на Ретиро. Назавтра в полдень мне позвонили и прочли вслух его имя.",
+          "Дамиан Ферро. А это твой номер: он стоит под последней бумагой, подписанной перед его смертью.",
+          "Я забирала твои контракты: смотрела, что ты делаешь, когда проигрываешь. Ты читаешь. Это злит.",
+          "Я у тебя на лестнице. Покажи, с какого дня ты здесь. Ямила Ферро."
+        ],
+        "es": [
+          "Sin sobre. Cuando llegás a la puerta queda solo la luz de la escalera, apagándose.",
+          "",
+          "DICTAMEN DEL OPERADOR. La liberación de custodia está en orden. Firmado: NULLSEC.",
+          "Fecha, a lápiz: el día del primer movimiento en la dirección Native de MAQUINARIA.",
+          "",
+          "Abajo, en birome, apretada tan fuerte que se siente del otro lado:",
+          "Mi hermano fue a Retiro esa noche. Al otro día, al mediodía, me llamaron para leerme su nombre.",
+          "Damián Ferro. Y este es tu número, en la última hoja firmada antes de que él muriera.",
+          "Te vengo sacando contratos para ver qué hacés cuando perdés. Leés. Me dio bronca.",
+          "Estoy en tu escalera. Mostrame dónde estabas. Yamila Ferro."
+        ],
+        "pt": [
+          "Sem envelope. Quando você chega à porta só resta a luz da escada, se apagando.",
+          "",
+          "PARECER DO OPERADOR. A liberação de custódia está em ordem. Assinado: NULLSEC.",
+          "Data, a lápis: o dia do primeiro movimento no endereço Native de MOAGEM.",
+          "",
+          "Embaixo, a caneta, com tanta força que dá para sentir pelo verso:",
+          "Meu irmão foi a Retiro naquela noite. No dia seguinte, ao meio-dia, me ligaram para ler o nome dele.",
+          "Damián Ferro. E este é o seu número, na última folha assinada antes de ele morrer.",
+          "Venho pegando os seus contratos para ver o que você faz quando perde. Você lê. Me deu raiva.",
+          "Estou na sua escada. Me mostre onde você estava. Yamila Ferro."
+        ],
+        "it": [
+          "Nessuna busta. Quando arrivi alla porta resta solo la luce delle scale, che si spegne.",
+          "",
+          "PERIZIA DELL'OPERATORE. Lo svincolo della custodia è in regola. Firmato: NULLSEC.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di CHURN.",
+          "",
+          "Sotto, a biro, calcata tanto che si sente dal retro:",
+          "Mio fratello è andato a Retiro quella sera. L'indomani mi hanno chiamata per leggermi il suo nome.",
+          "Damián Ferro. E questo è il tuo numero, sull'ultimo foglio firmato prima che lui morisse.",
+          "Ti porto via i contratti per vedere che cosa fai quando perdi. Leggi. Mi ha fatto rabbia.",
+          "Sono sulle tue scale. Fammi vedere dov'eri. Yamila Ferro."
+        ]
+      }
+    },
+    {
+      "id": "ferro-warning",
+      "after": null,
+      "act": 4,
+      "title": {
+        "en": "Sheet from the window, its number has a tail",
+        "ru": "Лист из окошка, у номера хвост",
+        "es": "Hoja de la ventanilla, con cola en el número",
+        "pt": "Folha do guichê, com rabo no número",
+        "it": "Foglio dello sportello, il numero ha la coda"
+      },
+      "body": {
+        "en": [
+          "A clean hand. Every box is filled in, and the ones that do not apply say 'does not apply'.",
+          "",
+          "NOTICE OF DANGER TO PERSONS. Submitted by: the operator, NULLSEC.",
+          "Two people will meet on the platform side of Retiro tonight at 21:00, Buenos Aires time.",
+          "I have reason to believe that somebody will come for what they are carrying.",
+          "I request that a person be sent. If nobody can be sent, I will go and tell them to leave.",
+          "Reason for using this window: it is the correct window.",
+          "Date, in pencil: the day of the first movement on the Native address of CHURN.",
+          "",
+          "Stamped: for consultation by interested parties.",
+          "Filed: in. 0413 bis/T"
+        ],
+        "ru": [
+          "Чистый почерк. Заполнена каждая графа, а в лишних стоит «не применимо».",
+          "",
+          "УВЕДОМЛЕНИЕ ОБ ОПАСНОСТИ ДЛЯ ЛЮДЕЙ. Подаёт: оператор, NULLSEC.",
+          "Сегодня в 21:00 по Буэнос-Айресу на Ретиро, со стороны платформ, встретятся двое.",
+          "Имею основания полагать, что за тем, что у них с собой, кто-то придёт.",
+          "Прошу направить человека. Если направить некого, пойду сам и скажу им, чтобы уходили.",
+          "Почему подано в это окошко: потому что это правильное окошко.",
+          "Дата, карандашом: в день первого движения на Native-адресе ОТТОКА.",
+          "",
+          "Штамп: для ознакомления заинтересованными лицами.",
+          "Подшито: вх. 0413 bis/Т"
+        ],
+        "es": [
+          "Letra limpia. Están llenas todas las casillas, y las que no van dicen 'no corresponde'.",
+          "",
+          "AVISO DE PELIGRO PARA PERSONAS. Presentado por: el operador, NULLSEC.",
+          "Esta noche a las 21:00, hora de Buenos Aires, dos personas se van a encontrar en Retiro, del lado",
+          "de los andenes. Tengo motivos para creer que alguien va a ir por lo que llevan.",
+          "Solicito que se envíe a una persona. Si no hay a quién enviar, voy yo y les digo que se vayan.",
+          "Motivo por el que uso esta ventanilla: es la ventanilla correcta.",
+          "Fecha, a lápiz: el día del primer movimiento en la dirección Native de MAQUINARIA.",
+          "",
+          "Sellado: para consulta de las partes interesadas.",
+          "Archivado: ent. 0413 bis/T"
+        ],
+        "pt": [
+          "Letra limpa. Todos os campos estão preenchidos, e os que não cabem dizem 'não se aplica'.",
+          "",
+          "AVISO DE PERIGO PARA PESSOAS. Apresentado por: o operador, NULLSEC.",
+          "Hoje às 21:00, hora de Buenos Aires, duas pessoas vão se encontrar em Retiro, do lado das",
+          "plataformas. Tenho motivos para crer que alguém irá atrás do que elas levam.",
+          "Solicito que enviem uma pessoa. Se não houver quem enviar, vou eu e digo a eles que saiam.",
+          "Motivo do uso deste guichê: é o guichê correto.",
+          "Data, a lápis: o dia do primeiro movimento no endereço Native de MOAGEM.",
+          "",
+          "Carimbado: para consulta das partes interessadas.",
+          "Arquivado: ent. 0413 bis/T"
+        ],
+        "it": [
+          "Grafia pulita. Ogni casella è compilata, e quelle che non servono dicono 'non applicabile'.",
+          "",
+          "AVVISO DI PERICOLO PER PERSONE. Presentato da: l'operatore, NULLSEC.",
+          "Stasera alle 21:00, ora di Buenos Aires, due persone si incontreranno a Retiro, dal lato dei",
+          "binari. Ho motivo di credere che qualcuno verrà a prendere quello che portano.",
+          "Chiedo che si mandi una persona. Se non c'è nessuno da mandare, vado io e dico loro di andarsene.",
+          "Motivo per cui uso questo sportello: è lo sportello giusto.",
+          "Data, a matita: il giorno del primo movimento sull'indirizzo Native di CHURN.",
+          "",
+          "Timbrato: per consultazione delle parti interessate.",
+          "Archiviato: ent. 0413 bis/T"
+        ]
+      }
+    },
+    {
+      "id": "vacancy",
+      "after": null,
+      "act": 4,
+      "after_alibi": true,
+      "after_paper": "ferro-warning",
+      "title": {
+        "en": "Notice of vacancy",
+        "ru": "Извещение о вакансии",
+        "es": "Aviso de vacante",
+        "pt": "Aviso de vaga",
+        "it": "Avviso di posto vacante"
+      },
+      "body": {
+        "en": [
+          "Good ink, very straight. It was in the same drawer, one sheet further down.",
+          "",
+          "VACANCY. The operator's number, NULLSEC, is free and may be issued again.",
+          "Reason: the holder has ceased.",
+          "Certificate of death: to follow.",
+          "Entered, in pencil: at the third movement on the Native address of CHURN.",
+          "",
+          "Beside it, in Lalo's pencil: 'Ceased what?'",
+          "Filed: in. 0413 ter/T"
+        ],
+        "ru": [
+          "Хорошие чернила, очень ровно. Лежал в том же ящике, на лист ниже.",
+          "",
+          "ВАКАНСИЯ. Номер оператора, NULLSEC, свободен и может быть выдан повторно.",
+          "Основание: владелец прекратился.",
+          "Свидетельство о смерти: будет приложено.",
+          "Внесено, карандашом: на третьем движении на Native-адресе ОТТОКА.",
+          "",
+          "Рядом карандаш Лало: «Что он прекратил?»",
+          "Подшито: вх. 0413 ter/Т"
+        ],
+        "es": [
+          "Tinta buena, bien derecho. Estaba en el mismo cajón, una hoja más abajo.",
+          "",
+          "VACANTE. El número de operador, NULLSEC, queda libre y puede volver a otorgarse.",
+          "Motivo: el titular ha cesado.",
+          "Certificado de defunción: se adjuntará.",
+          "Asentado, a lápiz: en el tercer movimiento en la dirección Native de MAQUINARIA.",
+          "",
+          "Al lado, el lápiz de Lalo: '¿Cesado de qué?'",
+          "Archivado: ent. 0413 ter/T"
+        ],
+        "pt": [
+          "Tinta boa, bem reto. Estava na mesma gaveta, uma folha mais abaixo.",
+          "",
+          "VAGA. O número do operador, NULLSEC, está livre e pode ser concedido de novo.",
+          "Motivo: o titular cessou.",
+          "Certidão de óbito: será anexada.",
+          "Lançado, a lápis: no terceiro movimento no endereço Native de MOAGEM.",
+          "",
+          "Ao lado, o lápis do Lalo: 'Cessou o quê?'",
+          "Arquivado: ent. 0413 ter/T"
+        ],
+        "it": [
+          "Inchiostro buono, molto dritto. Era nello stesso cassetto, un foglio più sotto.",
+          "",
+          "POSTO VACANTE. Il numero dell'operatore, NULLSEC, è libero e può essere riassegnato.",
+          "Motivo: il titolare è cessato.",
+          "Certificato di morte: seguirà.",
+          "Registrato, a matita: al terzo movimento sull'indirizzo Native di CHURN.",
+          "",
+          "Accanto, la matita di Lalo: 'Cessato di fare che cosa?'",
+          "Archiviato: ent. 0413 ter/T"
+        ]
+      }
+    },
+    {
+      "id": "nora-page",
+      "after": null,
+      "act": 4,
+      "after_alibi": true,
+      "after_paper": "vacancy",
+      "title": {
+        "en": "A page, and this time a name",
+        "ru": "Страница, и на этот раз с именем",
+        "es": "Una página, y esta vez con nombre",
+        "pt": "Uma página, e desta vez com nome",
+        "it": "Una pagina, e questa volta con un nome"
+      },
+      "body": {
+        "en": [
+          "lower case, signed. it was in the folder before you opened it.",
+          "",
+          "now you know who sat there before you. i gave him that number. i gave it to you after.",
+          "there is one page left. my brother wrote it in the doctor's kitchen and told me where to put it.",
+          "it is behind the eighth phrase, under one more word. that word is on no list. it is his name.",
+          "any word will open something. that is how these things are made. nothing will say you are wrong.",
+          "i set the seal on your terminal myself, so you would know it when you saw it.",
+          "i have not read the page. i cannot write the name either. a night watchman is keeping it for you.",
+          "nora"
+        ],
+        "ru": [
+          "строчные буквы, подпись. лежало в папке раньше, чем ты её открываешь.",
+          "",
+          "теперь ты знаешь, кто сидел там до тебя. этот номер дала ему я. потом дала тебе.",
+          "осталась одна страница. брат написал её на кухне у врача и сказал, куда положить.",
+          "она за восьмой фразой, ещё под одним словом. этого слова нет ни в одном списке. это его имя.",
+          "любое слово что нибудь откроет. так эти вещи устроены. никто не скажет, что ты ошибаешься.",
+          "печать на твоём терминале ставила я сама, чтобы ты узнал её, когда увидишь.",
+          "страницу я не читала. имя написать тоже не могу. его бережёт для тебя ночной сторож.",
+          "нора"
+        ],
+        "es": [
+          "minúsculas, firmado. estaba en la carpeta antes de que la abrieras.",
+          "",
+          "ahora sabés quién se sentaba ahí antes. ese número se lo di yo. después te lo di a vos.",
+          "queda una página. mi hermano la escribió en la cocina del médico y me dijo dónde ponerla.",
+          "está detrás de la octava frase, bajo una palabra más. no figura en ninguna lista. es su nombre.",
+          "cualquier palabra abre algo. estas cosas son así. nadie te va a decir que te equivocaste.",
+          "el sello de tu terminal lo puse yo misma, para que lo reconocieras al verlo.",
+          "la página no la leí. el nombre tampoco lo puedo escribir. te lo guarda un sereno.",
+          "nora"
+        ],
+        "pt": [
+          "minúsculas, assinado. estava na pasta antes de você abrir.",
+          "",
+          "agora você sabe quem se sentava aí antes. esse número fui eu que dei a ele. depois dei a você.",
+          "resta uma página. meu irmão a escreveu na cozinha do médico e me disse onde pôr.",
+          "está atrás da oitava frase, sob mais uma palavra. ela não está em lista nenhuma. é o nome dele.",
+          "qualquer palavra abre alguma coisa. é assim que isso é feito. ninguém vai dizer que você errou.",
+          "o selo do seu terminal fui eu que pus, para você reconhecer quando visse.",
+          "a página eu não li. o nome também não consigo escrever. um vigia noturno guarda ele para você.",
+          "nora"
+        ],
+        "it": [
+          "minuscole, firmato. era nella cartella prima che tu l'aprissi.",
+          "",
+          "adesso sai chi stava seduto lì prima di te. quel numero gliel'ho dato io. poi l'ho dato a te.",
+          "resta una pagina. mio fratello l'ha scritta nella cucina del medico e mi ha detto dove metterla.",
+          "è dietro l'ottava frase, sotto un'altra parola. non sta in nessuna lista. è il suo nome.",
+          "qualunque parola apre qualcosa. queste cose sono fatte così. nessuno ti dirà che sbagli.",
+          "il sigillo del tuo terminale l'ho messo io, perché lo riconoscessi vedendolo.",
+          "la pagina non l'ho letta. nemmeno il nome riesco a scrivere. te lo tiene un guardiano notturno.",
+          "nora"
+        ]
+      }
+    },
+    {
+      "id": "drawing",
+      "after": null,
+      "act": 4,
+      "title": {
+        "en": "A boat, in crayon",
+        "ru": "Пароход, восковым мелком",
+        "es": "Un barco, en crayón",
+        "pt": "Um navio, a giz de cera",
+        "it": "Una nave, a pastello"
+      },
+      "body": {
+        "en": [
+          "The back of a Caja receipt, folded in four so often that it has nearly become four.",
+          "",
+          "A boat with one funnel and far too much smoke. The sea is three lines.",
+          "Somebody else has counted the portholes in the margin, and got eleven.",
+          "In the corner, large and careful, the S the right way round at the second attempt:",
+          "",
+          "Ismael",
+          "",
+          "On the fold, Abel's pencil: 'For the lamp. I said he didn't owe me. He said it wasn't a payment.'"
+        ],
+        "ru": [
+          "Оборот квитанции Caja, который так часто складывали вчетверо, что их почти стало четыре.",
+          "",
+          "Пароход с одной трубой, и дыма слишком много. Море в три линии.",
+          "На полях кто-то другой пересчитал иллюминаторы. Вышло одиннадцать.",
+          "В углу, крупно и старательно, буква S со второй попытки повёрнута куда надо:",
+          "",
+          "Ismael",
+          "",
+          "На сгибе карандаш Абеля: «За лампу. Я сказал, что он не должен. Он сказал, что это не плата»."
+        ],
+        "es": [
+          "El dorso de un recibo de la Caja, doblado en cuatro tantas veces que ya casi son cuatro.",
+          "",
+          "Un barco con una chimenea y muchísimo humo de más. El mar son tres rayas.",
+          "Otra persona contó los ojos de buey en el margen. Le dieron once.",
+          "En el rincón, grande y con cuidado, la S para el lado correcto al segundo intento:",
+          "",
+          "Ismael",
+          "",
+          "En el doblez, el lápiz de Abel: 'Por la lámpara. Le dije que no me debía. Dijo que no era un pago.'"
+        ],
+        "pt": [
+          "O verso de um recibo da Caja, dobrado em quatro tantas vezes que já são quase quatro.",
+          "",
+          "Um navio com uma chaminé e fumaça demais. O mar são três riscos.",
+          "Outra pessoa contou as escotilhas na margem. Deram onze.",
+          "No canto, grande e caprichado, o S virado para o lado certo na segunda tentativa:",
+          "",
+          "Ismael",
+          "",
+          "Na dobra, o lápis do Abel: 'Pela lâmpada. Falei que ele não me devia. Ele disse que não era paga.'"
+        ],
+        "it": [
+          "Il retro di una ricevuta della Caja, piegato in quattro così spesso che ormai sono quasi quattro.",
+          "",
+          "Una nave con un fumaiolo e troppo fumo. Il mare sono tre righe.",
+          "Qualcun altro ha contato gli oblò a margine. Gli sono venuti undici.",
+          "Nell'angolo, grande e con cura, la S girata dal verso giusto al secondo tentativo:",
+          "",
+          "Ismael",
+          "",
+          "Sulla piega, la matita di Abel: 'Per la lampada. Non mi doveva niente. Non è una paga, fa.'"
+        ]
+      }
+    },
+    {
+      "id": "testimony",
+      "after": null,
+      "act": 4,
+      "after_ninth": true,
+      "after_paper": "nora-page",
+      "title": {
+        "en": "The last page",
+        "ru": "Последняя страница",
+        "es": "La última página",
+        "pt": "A última página",
+        "it": "L'ultima pagina"
+      },
+      "body": {
+        "en": [
+          "A round, patient hand, a little less patient towards the end. Whole sentences.",
+          "",
+          "Monday, 16 October. The doctor says I may write for as long as I can keep a straight line.",
+          "I went to Retiro at nine with my sister's papers under my coat, feeling rather important.",
+          "A man I had never met came running at us, shouting, 'Not here.' He had very clean shoes.",
+          "Behind him came another, who had been paid, and who did not shout. The first one stood between us.",
+          "He had no reason to. I have turned it over ever since, and he simply had no reason to.",
+          "Nobody in this file moved that money, by the way. We only used it as a clock.",
+          "To whoever sits there now: never give your words to a page that asks for them. Including this one.",
+          "The doctor asks who is winning at truco. I have told him that I am.",
+          "Sister, you may stop counting. There were two of us. That was always the right answer."
+        ],
+        "ru": [
+          "Круглый терпеливый почерк, к концу чуть менее терпеливый. Полные фразы.",
+          "",
+          "Понедельник, 16 октября. Врач говорит, что мне можно писать, пока строчка идёт ровно.",
+          "В девять я приехал на Ретиро с бумагами сестры под пальто и чувствовал себя важной птицей.",
+          "Навстречу нам бежал незнакомый человек и кричал: «Не сюда». У него были очень чистые ботинки.",
+          "За ним шёл другой, которому заплатили, и он не кричал. Первый встал между нами.",
+          "Причин у него не было. Я с тех пор всё перебрал, и причин у него просто не было.",
+          "Денег этих, кстати, никто из нас не двигал. Они нам были вместо часов.",
+          "Тому, кто сидит там теперь: не отдавай свои слова странице, которая их просит. Включая эту.",
+          "Врач спрашивает, кто выигрывает в труко. Я сказал, что я.",
+          "Сестра, можешь больше не считать. Нас было двое. Это всегда и был правильный ответ."
+        ],
+        "es": [
+          "Letra redonda, paciente, un poco menos paciente hacia el final. Frases enteras.",
+          "",
+          "Lunes, 16 de octubre. El médico dice que puedo escribir mientras el renglón me salga derecho.",
+          "Fui a Retiro a las nueve con los papeles de mi hermana bajo el saco, sintiéndome importante.",
+          "Un hombre al que no conocía vino corriendo y gritaba: 'Acá no.' Tenía los zapatos muy limpios.",
+          "Atrás venía otro, al que le habían pagado, y ese no gritaba. El primero se puso en el medio.",
+          "No tenía por qué. Le di vueltas desde entonces, y sencillamente no tenía por qué.",
+          "Esa plata, dicho sea de paso, no la movió nadie de este expediente. La usábamos de reloj.",
+          "A quien se siente ahí ahora: nunca le des tus palabras a una página que las pide. Incluida esta.",
+          "El médico pregunta quién va ganando al truco. Le dije que yo.",
+          "Hermana, podés dejar de contar. Éramos dos. Esa fue siempre la respuesta correcta."
+        ],
+        "pt": [
+          "Letra redonda, paciente, um pouco menos paciente perto do fim. Frases inteiras.",
+          "",
+          "Segunda-feira, 16 de outubro. O médico diz que posso escrever enquanto a linha sair reta.",
+          "Fui a Retiro às nove com os papéis da minha irmã sob o casaco, me sentindo importante.",
+          "Um homem que eu não conhecia veio correndo e gritava: 'Aqui não.' Tinha os sapatos muito limpos.",
+          "Atrás vinha outro, a quem tinham pagado, e esse não gritava. O primeiro ficou entre nós.",
+          "Não tinha motivo. Pensei nisso desde então, e ele simplesmente não tinha motivo.",
+          "Esse dinheiro, aliás, ninguém deste arquivo moveu. Nós só o usávamos como relógio.",
+          "A quem se senta aí agora: nunca dê suas palavras a uma página que as pede. Inclusive esta.",
+          "O médico pergunta quem está ganhando no truco. Eu disse que sou eu.",
+          "Irmã, pode parar de contar. Éramos dois. Essa sempre foi a resposta certa."
+        ],
+        "it": [
+          "Grafia tonda, paziente, un po' meno paziente verso la fine. Frasi intere.",
+          "",
+          "Lunedì 16 ottobre. Il dottore dice che posso scrivere finché la riga mi viene dritta.",
+          "Sono andato a Retiro alle nove con le carte di mia sorella sotto il cappotto, sentendomi importante.",
+          "Un uomo che non conoscevo ci correva incontro gridando: 'Non qui.' Aveva le scarpe pulitissime.",
+          "Dietro ne veniva un altro, che era stato pagato, e non gridava. Il primo si è messo in mezzo.",
+          "Non ne aveva motivo. Ci ho pensato da allora, e semplicemente non ne aveva motivo.",
+          "Quei soldi, sia detto, non li ha mossi nessuno di questo fascicolo. Li usavamo come orologio.",
+          "A chi siede lì adesso: non dare mai le tue parole a una pagina che le chiede. Compresa questa.",
+          "Il dottore chiede chi sta vincendo a truco. Gli ho detto che vinco io.",
+          "Sorella, puoi smettere di contare. Eravamo in due. È sempre stata la risposta giusta."
+        ]
+      }
     }
   ],
   "book": {
@@ -10331,6 +11430,414 @@ const STORY = {
         "pt": "Contribuições param em 2001.",
         "it": "I versamenti si fermano nel 2001."
       }
+    },
+    "1945": {
+      "name": "Tito Amaya",
+      "trade": {
+        "en": "deckhand",
+        "ru": "матрос",
+        "es": "marinero de cubierta",
+        "pt": "marinheiro de convés",
+        "it": "marinaio di coperta"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "996": {
+      "name": "Berta Lozano",
+      "trade": {
+        "en": "lamp trimmer",
+        "ru": "фонарщица",
+        "es": "farolera",
+        "pt": "lampionista",
+        "it": "lampionaia"
+      },
+      "note": {
+        "en": "Died 2005.",
+        "ru": "Умерла в 2005 году.",
+        "es": "Murió en 2005.",
+        "pt": "Morreu em 2005.",
+        "it": "Morta nel 2005."
+      }
+    },
+    "60": {
+      "name": "Emilio Correa",
+      "trade": {
+        "en": "tailor of uniforms",
+        "ru": "портной, форменная одежда",
+        "es": "sastre de uniformes",
+        "pt": "alfaiate de uniformes",
+        "it": "sarto di uniformi"
+      },
+      "note": {
+        "en": "Left the Caja in 1998.",
+        "ru": "Вышел из Caja в 1998 году.",
+        "es": "Se fue de la Caja en 1998.",
+        "pt": "Saiu da Caja em 1998.",
+        "it": "Uscito dalla Caja nel 1998."
+      }
+    },
+    "615": {
+      "name": "Nilda Paz",
+      "trade": {
+        "en": "proofreader, tide tables",
+        "ru": "корректор таблиц приливов",
+        "es": "correctora, tablas de mareas",
+        "pt": "revisora, tábuas de marés",
+        "it": "correttrice, tavole di marea"
+      },
+      "note": {
+        "en": "Contributions stop in 2001. Found one mistake in 1987. It was hers.",
+        "ru": "Взносы обрываются в 2001 году. В 1987 году нашла одну ошибку. Свою.",
+        "es": "Los aportes se cortan en 2001. En 1987 encontró un error. Era suyo.",
+        "pt": "Contribuições param em 2001. Em 1987 achou um erro. Era dela.",
+        "it": "I versamenti si fermano nel 2001. Nel 1987 trovò un errore. Era suo."
+      }
+    },
+    "676": {
+      "name": "Osvaldo Brun",
+      "trade": {
+        "en": "customs inspector",
+        "ru": "таможенный инспектор",
+        "es": "inspector de aduana",
+        "pt": "fiscal da alfândega",
+        "it": "ispettore doganale"
+      },
+      "note": {
+        "en": "Died 2010.",
+        "ru": "Умер в 2010 году.",
+        "es": "Murió en 2010.",
+        "pt": "Morreu em 2010.",
+        "it": "Morto nel 2010."
+      }
+    },
+    "1598": {
+      "name": "Irma Sosa",
+      "trade": {
+        "en": "cashier, second window",
+        "ru": "кассир, второе окно",
+        "es": "cajera, segunda ventanilla",
+        "pt": "caixa, segundo guichê",
+        "it": "cassiera, secondo sportello"
+      },
+      "note": {
+        "en": "Left the Caja in 1999. Sister of line 4. Same day, same pen.",
+        "ru": "Вышла из Caja в 1999 году. Сестра строки 4. В тот же день, той же ручкой.",
+        "es": "Se fue de la Caja en 1999. Hermana de la línea 4. El mismo día, la misma lapicera.",
+        "pt": "Saiu da Caja em 1999. Irmã da linha 4. No mesmo dia, com a mesma caneta.",
+        "it": "Uscita dalla Caja nel 1999. Sorella della riga 4. Stesso giorno, stessa penna."
+      }
+    },
+    "311": {
+      "name": "Coco Villar",
+      "trade": {
+        "en": "switchboard operator",
+        "ru": "телефонист коммутатора",
+        "es": "telefonista del conmutador",
+        "pt": "telefonista da central",
+        "it": "centralinista"
+      },
+      "note": {
+        "en": "Contributions stop in 2001. Owes A. Funes at truco. Denies it at length.",
+        "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко. Долго отрицает.",
+        "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco. Lo niega con detalle.",
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco. Nega com detalhes.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco. Lo nega a lungo."
+      }
+    },
+    "2": {
+      "name": "Rosario Ledo",
+      "trade": {
+        "en": "harbour office typist",
+        "ru": "машинистка портовой конторы",
+        "es": "dactilógrafa de la oficina del puerto",
+        "pt": "datilógrafa do escritório do porto",
+        "it": "dattilografa dell'ufficio del porto"
+      },
+      "note": {
+        "en": "Died 2008.",
+        "ru": "Умерла в 2008 году.",
+        "es": "Murió en 2008.",
+        "pt": "Morreu em 2008.",
+        "it": "Morta nel 2008."
+      }
+    },
+    "1739": {
+      "name": "Santos Molina",
+      "trade": {
+        "en": "rope maker",
+        "ru": "канатчик",
+        "es": "cordelero",
+        "pt": "cordoeiro",
+        "it": "cordaio"
+      },
+      "note": {
+        "en": "Died 2003.",
+        "ru": "Умер в 2003 году.",
+        "es": "Murió en 2003.",
+        "pt": "Morreu em 2003.",
+        "it": "Morto nel 2003."
+      }
+    },
+    "792": {
+      "name": "Amelia Crespo",
+      "trade": {
+        "en": "lens grinder, lighthouse service",
+        "ru": "шлифовщица линз, маячная служба",
+        "es": "pulidora de lentes, servicio de faros",
+        "pt": "polidora de lentes, serviço de faróis",
+        "it": "molatrice di lenti, servizio fari"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "1929": {
+      "name": "Cosme Herrán",
+      "trade": {
+        "en": "valve fitter, dry dock",
+        "ru": "слесарь по клапанам, сухой док",
+        "es": "ajustador de válvulas, dique seco",
+        "pt": "ajustador de válvulas, dique seco",
+        "it": "aggiustatore di valvole, bacino di carenaggio"
+      },
+      "note": {
+        "en": "Died 2004. Never sailed. Said water was for looking at.",
+        "ru": "Умер в 2004 году. Ни разу не выходил в море. Говорил, что на воду надо смотреть.",
+        "es": "Murió en 2004. Nunca navegó. Decía que el agua era para mirarla.",
+        "pt": "Morreu em 2004. Nunca navegou. Dizia que água era para olhar.",
+        "it": "Morto nel 2004. Mai salito a bordo. Diceva che l'acqua è fatta per guardarla."
+      }
+    },
+    "1315": {
+      "name": "Lidia Franco",
+      "trade": {
+        "en": "identity photographer",
+        "ru": "фотограф на документы",
+        "es": "fotógrafa de documentos",
+        "pt": "fotógrafa de documentos",
+        "it": "fotografa per documenti"
+      },
+      "note": {
+        "en": "Left the Caja in 2000.",
+        "ru": "Вышла из Caja в 2000 году.",
+        "es": "Se fue de la Caja en 2000.",
+        "pt": "Saiu da Caja em 2000.",
+        "it": "Uscita dalla Caja nel 2000."
+      }
+    },
+    "1542": {
+      "name": "Gerardo Pinto",
+      "trade": {
+        "en": "draughtsman",
+        "ru": "чертёжник",
+        "es": "dibujante técnico",
+        "pt": "desenhista técnico",
+        "it": "disegnatore tecnico"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "1687": {
+      "name": "Mónica Achával",
+      "trade": {
+        "en": "cargo checker",
+        "ru": "тальман",
+        "es": "apuntadora de carga",
+        "pt": "conferente de carga",
+        "it": "spuntatrice di carico"
+      },
+      "note": {
+        "en": "Died 2016.",
+        "ru": "Умерла в 2016 году.",
+        "es": "Murió en 2016.",
+        "pt": "Morreu em 2016.",
+        "it": "Morta nel 2016."
+      }
+    },
+    "1310": {
+      "name": "Víctor Nieva",
+      "trade": {
+        "en": "darkroom hand",
+        "ru": "лаборант фотолаборатории",
+        "es": "laboratorista de fotografía",
+        "pt": "laboratorista de fotografia",
+        "it": "addetto alla camera oscura"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "277": {
+      "name": "Pascual Lima",
+      "trade": {
+        "en": "time clerk",
+        "ru": "табельщик",
+        "es": "apuntador de horarios",
+        "pt": "apontador de ponto",
+        "it": "addetto alle presenze"
+      },
+      "note": {
+        "en": "Contributions stop in 2001. Owes A. Funes at truco, in instalments.",
+        "ru": "Взносы обрываются в 2001 году. Должен А. Фунесу в труко, в рассрочку.",
+        "es": "Los aportes se cortan en 2001. Le debe a A. Funes al truco, en cuotas.",
+        "pt": "Contribuições param em 2001. Deve a A. Funes no truco, em prestações.",
+        "it": "I versamenti si fermano nel 2001. Deve ad A. Funes una partita di truco, a rate."
+      }
+    },
+    "137": {
+      "name": "Elvira Rojas",
+      "trade": {
+        "en": "port nursery cook",
+        "ru": "повар портовых яслей",
+        "es": "cocinera del jardín del puerto",
+        "pt": "cozinheira da creche do porto",
+        "it": "cuoca dell'asilo del porto"
+      },
+      "note": {
+        "en": "Died 2012.",
+        "ru": "Умерла в 2012 году.",
+        "es": "Murió en 2012.",
+        "pt": "Morreu em 2012.",
+        "it": "Morta nel 2012."
+      }
+    },
+    "1157": {
+      "name": "Anselmo Quispe",
+      "trade": {
+        "en": "crane driver",
+        "ru": "крановщик",
+        "es": "gruista",
+        "pt": "guindasteiro",
+        "it": "gruista"
+      },
+      "note": {
+        "en": "Left the Caja in 1996. Went home to Jujuy. Said the port was too flat.",
+        "ru": "Вышел из Caja в 1996 году. Уехал домой в Жужуй. Сказал, что в порту слишком плоско.",
+        "es": "Se fue de la Caja en 1996. Se volvió a Jujuy. Dijo que el puerto era muy chato.",
+        "pt": "Saiu da Caja em 1996. Voltou para Jujuy. Disse que o porto era plano demais.",
+        "it": "Uscito dalla Caja nel 1996. Tornato a Jujuy. Diceva che il porto era troppo piatto."
+      }
+    },
+    "486": {
+      "name": "Delfina Arias",
+      "trade": {
+        "en": "instrument repairer",
+        "ru": "мастер по приборам",
+        "es": "reparadora de instrumentos",
+        "pt": "técnica de instrumentos",
+        "it": "riparatrice di strumenti"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "978": {
+      "name": "Nicanor Vega",
+      "trade": {
+        "en": "stevedore, club goalkeeper",
+        "ru": "грузчик, вратарь клуба",
+        "es": "estibador, arquero del club",
+        "pt": "estivador, goleiro do clube",
+        "it": "stivatore, portiere del circolo"
+      },
+      "note": {
+        "en": "Died 2007.",
+        "ru": "Умер в 2007 году.",
+        "es": "Murió en 2007.",
+        "pt": "Morreu em 2007.",
+        "it": "Morto nel 2007."
+      }
+    },
+    "400": {
+      "name": "Fermín Duarte",
+      "trade": {
+        "en": "shipwright, launching cradles",
+        "ru": "корабел, спусковые салазки",
+        "es": "carpintero de ribera, cunas de botadura",
+        "pt": "carpinteiro naval, berços de lançamento",
+        "it": "maestro d'ascia, invasature da varo"
+      },
+      "note": {
+        "en": "Died 2002.",
+        "ru": "Умер в 2002 году.",
+        "es": "Murió en 2002.",
+        "pt": "Morreu em 2002.",
+        "it": "Morto nel 2002."
+      }
+    },
+    "1270": {
+      "name": "Leonor Santa",
+      "trade": {
+        "en": "union delegate",
+        "ru": "профсоюзный делегат",
+        "es": "delegada gremial",
+        "pt": "delegada sindical",
+        "it": "delegata sindacale"
+      },
+      "note": {
+        "en": "Left the Caja in 1997.",
+        "ru": "Вышла из Caja в 1997 году.",
+        "es": "Se fue de la Caja en 1997.",
+        "pt": "Saiu da Caja em 1997.",
+        "it": "Uscita dalla Caja nel 1997."
+      }
+    },
+    "962": {
+      "name": "Isidro Campos",
+      "trade": {
+        "en": "boiler welder",
+        "ru": "сварщик котлов",
+        "es": "soldador de calderas",
+        "pt": "soldador de caldeiras",
+        "it": "saldatore di caldaie"
+      },
+      "note": {
+        "en": "Contributions stop in 2001.",
+        "ru": "Взносы обрываются в 2001 году.",
+        "es": "Los aportes se cortan en 2001.",
+        "pt": "Contribuições param em 2001.",
+        "it": "I versamenti si fermano nel 2001."
+      }
+    },
+    "209": {
+      "name": "Tomás Quiroga",
+      "trade": {
+        "en": "port librarian",
+        "ru": "портовый библиотекарь",
+        "es": "bibliotecario del puerto",
+        "pt": "bibliotecário do porto",
+        "it": "bibliotecario del porto"
+      },
+      "note": {
+        "en": "Died 2006. Eleven books never returned, all of them his own.",
+        "ru": "Умер в 2006 году. Не вернул одиннадцать книг. Все одиннадцать его собственные.",
+        "es": "Murió en 2006. Once libros sin devolver, todos suyos.",
+        "pt": "Morreu em 2006. Onze livros não devolvidos, todos dele.",
+        "it": "Morto nel 2006. Undici libri mai restituiti, tutti suoi."
+      }
     }
   },
   "ui": {
@@ -10635,13 +12142,6 @@ const STORY = {
       "pt": "{count} TX, AS NOVAS PRIMEIRO. PODE HAVER MOVIMENTOS ANTERIORES; O EXPLORADOR OS PAGINA.",
       "it": "{count} TX, DALLA PIÙ RECENTE. IL PRIMO MOVIMENTO PUÒ ESSERE PIÙ VECCHIO DI QUESTO ELENCO; IL PANNELLO EXPLORER VA PIÙ INDIETRO."
     },
-    "actEnd": {
-      "en": "THE SECOND ACT ENDS HERE. THE NEXT ONE IS NOT WRITTEN YET.",
-      "ru": "ЗДЕСЬ ВТОРОЙ АКТ ЗАКАНЧИВАЕТСЯ. СЛЕДУЮЩИЙ ЕЩЁ НЕ НАПИСАН.",
-      "es": "AQUÍ TERMINA EL SEGUNDO ACTO. EL SIGUIENTE AÚN NO ESTÁ ESCRITO.",
-      "pt": "AQUI TERMINA O SEGUNDO ATO. O PRÓXIMO AINDA NÃO FOI ESCRITO.",
-      "it": "IL SECONDO ATTO FINISCE QUI. IL PROSSIMO NON È ANCORA SCRITTO."
-    },
     "askUsage": {
       "en": "USAGE: ASK <who> <word>  ·  WHO: {who}",
       "ru": "ФОРМАТ: ASK <кто> <слово>  ·  КТО: {who}",
@@ -10921,6 +12421,342 @@ const STORY = {
       "es": "EL REGISTRO NO ADMITE ESTA ACTA SIN LOS ESTATUTOS DE LA CAJA. LEVENE YA NO PUEDE DARLOS: SEND STATUTE.",
       "pt": "O REGISTRO NÃO ACEITA ESTA ATA SEM O ESTATUTO DA CAJA. LEVENE JÁ NÃO PODE ENTREGÁ-LO: SEND STATUTE.",
       "it": "IL REGISTRO NON ACCETTA QUESTA ACTA SENZA LO STATUTO DELLA CAJA. LEVENE NON PUÒ PIÙ CONSEGNARLO: SEND STATUTE."
+    },
+    "accuseOpen": {
+      "en": "THE SHEETS ARE ALL IN. THERE IS A NAME LEFT TO WRITE: RUN ACCUSE.",
+      "ru": "ВСЕ ЛИСТЫ НА МЕСТЕ. ОСТАЛОСЬ ВПИСАТЬ ИМЯ: НАБЕРИТЕ ACCUSE.",
+      "es": "ESTÁN TODAS LAS HOJAS. FALTA ESCRIBIR UN NOMBRE: ACCUSE.",
+      "pt": "TODAS AS FOLHAS ESTÃO AQUI. FALTA ESCREVER UM NOME: ACCUSE.",
+      "it": "I FOGLI CI SONO TUTTI. RESTA DA SCRIVERE UN NOME: ACCUSE."
+    },
+    "accuseClosed": {
+      "en": "THERE IS NOBODY TO NAME YET. FILE EVERY ACTA FIRST.",
+      "ru": "НАЗЫВАТЬ ПОКА НЕКОГО. СНАЧАЛА ПОДАЙТЕ ВСЕ АКТЫ.",
+      "es": "TODAVÍA NO HAY A QUIÉN NOMBRAR. PRIMERO PRESENTÁ TODAS LAS ACTAS.",
+      "pt": "AINDA NÃO HÁ QUEM NOMEAR. PRIMEIRO APRESENTE TODAS AS ATAS.",
+      "it": "NON C'È ANCORA NESSUNO DA NOMINARE. PRIMA DEPOSITA TUTTI GLI ATTI."
+    },
+    "accuseTitle": {
+      "en": "THE ACCUSATION // WHO, PROVED BY WHAT, FOR WHOSE LINE",
+      "ru": "ОБВИНЕНИЕ // КТО, ЧЕМ ДОКАЗАНО, РАДИ ЧЬЕЙ СТРОКИ",
+      "es": "LA ACUSACIÓN // QUIÉN, CON QUÉ PRUEBA, POR QUÉ LÍNEA",
+      "pt": "A ACUSAÇÃO // QUEM, COM QUE PROVA, POR QUAL LINHA",
+      "it": "L'ACCUSA // CHI, PROVATO DA CHE COSA, PER QUALE RIGA"
+    },
+    "accuseRule": {
+      "en": "ONE NAME, THE ONE SHEET THAT PROVES IT, AND THE LINE OF THE BOOK IT WAS DONE FOR. JUDGED TOGETHER. A WRONG NAME CAN BE TAKEN BACK, BUT IT STAYS ON FILE.",
+      "ru": "ОДНО ИМЯ, ОДИН ЛИСТ, КОТОРЫЙ ЭТО ДОКАЗЫВАЕТ, И СТРОКА КНИГИ, РАДИ КОТОРОЙ ВСЁ ДЕЛАЛОСЬ. ОТВЕТ СРАЗУ НА ТРИ. НЕВЕРНОЕ ИМЯ МОЖНО ВЗЯТЬ НАЗАД, НО В ПАПКЕ ОНО ОСТАНЕТСЯ.",
+      "es": "UN NOMBRE, LA ÚNICA HOJA QUE LO PRUEBA Y LA LÍNEA DEL LIBRO POR LA QUE SE HIZO. SE JUZGA TODO JUNTO. UN NOMBRE EQUIVOCADO SE PUEDE RETIRAR, PERO QUEDA EN LA CARPETA.",
+      "pt": "UM NOME, A ÚNICA FOLHA QUE O PROVA E A LINHA DO LIVRO PELA QUAL FOI FEITO. JULGA-SE TUDO JUNTO. UM NOME ERRADO PODE SER RETIRADO, MAS FICA NA PASTA.",
+      "it": "UN NOME, L'UNICO FOGLIO CHE LO PROVA E LA RIGA DEL LIBRO PER CUI È STATO FATTO. SI GIUDICA TUTTO INSIEME. UN NOME SBAGLIATO SI PUÒ RITIRARE, MA RESTA NELLA CARTELLA."
+    },
+    "accuseNames": {
+      "en": "NAMES YOU HAVE READ: {names}",
+      "ru": "ИМЕНА, КОТОРЫЕ ВЫ ПРОЧЛИ: {names}",
+      "es": "NOMBRES QUE LEÍSTE: {names}",
+      "pt": "NOMES QUE VOCÊ LEU: {names}",
+      "it": "NOMI CHE HAI LETTO: {names}"
+    },
+    "accuseUnread": {
+      "en": "THERE ARE SHEETS YOU HAVE NOT READ. A NAME COUNTS ONLY ONCE YOU HAVE SEEN IT: PAPERS NEW.",
+      "ru": "ЕСТЬ НЕПРОЧИТАННЫЕ ЛИСТЫ. ИМЯ ПОЯВИТСЯ, КОГДА ВЫ ЕГО УВИДИТЕ: PAPERS NEW.",
+      "es": "HAY HOJAS SIN LEER. UN NOMBRE CUENTA RECIÉN CUANDO LO VISTE: PAPERS NEW.",
+      "pt": "HÁ FOLHAS SEM LER. UM NOME SÓ CONTA DEPOIS QUE VOCÊ O VIU: PAPERS NEW.",
+      "it": "CI SONO FOGLI NON LETTI. UN NOME CONTA SOLO DOPO CHE L'HAI VISTO: PAPERS NEW."
+    },
+    "accuseUsage": {
+      "en": "ACCUSE <name> <paper number> <line: number, page:line or word>",
+      "ru": "ACCUSE <имя> <номер листа> <строка: номер, страница:строка или слово>",
+      "es": "ACCUSE <nombre> <número de hoja> <línea: número, página:línea o palabra>",
+      "pt": "ACCUSE <nome> <número da folha> <linha: número, página:linha ou palavra>",
+      "it": "ACCUSE <nome> <numero del foglio> <riga: numero, pagina:riga o parola>"
+    },
+    "accuseInvalid": {
+      "en": "THAT IS NOT IN YOUR FOLDER: {field}",
+      "ru": "ЭТОГО В ПАПКЕ НЕТ: {field}",
+      "es": "ESO NO ESTÁ EN TU CARPETA: {field}",
+      "pt": "ISSO NÃO ESTÁ NA SUA PASTA: {field}",
+      "it": "QUESTO NON È NELLA TUA CARTELLA: {field}"
+    },
+    "accuseRejected": {
+      "en": "NOT PROVED. THE NAME, THE SHEET AND THE LINE DO NOT MEET. {who} STAYS ON FILE.",
+      "ru": "НЕ ДОКАЗАНО. ИМЯ, ЛИСТ И СТРОКА НЕ СХОДЯТСЯ. {who} ОСТАЁТСЯ В ПАПКЕ.",
+      "es": "NO PROBADO. EL NOMBRE, LA HOJA Y LA LÍNEA NO SE JUNTAN. {who} QUEDA EN LA CARPETA.",
+      "pt": "NÃO PROVADO. O NOME, A FOLHA E A LINHA NÃO SE ENCONTRAM. {who} FICA NA PASTA.",
+      "it": "NON PROVATO. IL NOME, IL FOGLIO E LA RIGA NON SI INCONTRANO. {who} RESTA NELLA CARTELLA."
+    },
+    "accuseAccepted": {
+      "en": "PROVED.",
+      "ru": "ДОКАЗАНО.",
+      "es": "PROBADO.",
+      "pt": "PROVADO.",
+      "it": "PROVATO."
+    },
+    "accuseAlready": {
+      "en": "THE NAME IS PROVED. WHAT HAPPENS NOW IS DECIDE.",
+      "ru": "ИМЯ ДОКАЗАНО. ДАЛЬШЕ ТОЛЬКО DECIDE.",
+      "es": "EL NOMBRE ESTÁ PROBADO. LO QUE SIGUE ES DECIDE.",
+      "pt": "O NOME ESTÁ PROVADO. O QUE VEM AGORA É DECIDE.",
+      "it": "IL NOME È PROVATO. QUELLO CHE VIENE ORA È DECIDE."
+    },
+    "accuseWho": {
+      "en": "who",
+      "ru": "кто",
+      "es": "quién",
+      "pt": "quem",
+      "it": "chi"
+    },
+    "accusePaper": {
+      "en": "proved by",
+      "ru": "чем доказано",
+      "es": "con qué prueba",
+      "pt": "com que prova",
+      "it": "provato da"
+    },
+    "accuseLine": {
+      "en": "for line",
+      "ru": "ради строки",
+      "es": "por la línea",
+      "pt": "pela linha",
+      "it": "per la riga"
+    },
+    "accuseButton": {
+      "en": "Accuse",
+      "ru": "Обвинить",
+      "es": "Acusar",
+      "pt": "Acusar",
+      "it": "Accusare"
+    },
+    "decideOpen": {
+      "en": "ONE THING IS LEFT, AND IT IS YOURS: RUN DECIDE.",
+      "ru": "ОСТАЛОСЬ ОДНО, И РЕШАТЬ ВАМ: НАБЕРИТЕ DECIDE.",
+      "es": "QUEDA UNA COSA, Y ES TUYA: DECIDE.",
+      "pt": "FALTA UMA COISA, E ELA É SUA: DECIDE.",
+      "it": "RESTA UNA COSA SOLA, ED È TUA: DECIDE."
+    },
+    "decideTitle": {
+      "en": "THE LAST SHEET // WHAT HAPPENS TO ALL THIS",
+      "ru": "ПОСЛЕДНИЙ ЛИСТ // ЧТО СО ВСЕМ ЭТИМ БУДЕТ",
+      "es": "LA ÚLTIMA HOJA // QUÉ PASA CON TODO ESTO",
+      "pt": "A ÚLTIMA FOLHA // O QUE ACONTECE COM TUDO ISTO",
+      "it": "L'ULTIMO FOGLIO // CHE COSA SUCCEDE A TUTTO QUESTO"
+    },
+    "decideRule": {
+      "en": "IT CANNOT BE UNDONE. THERE IS NO CORRECT ANSWER ON FILE.",
+      "ru": "ОТМЕНИТЬ НЕЛЬЗЯ. ПРАВИЛЬНОГО ОТВЕТА В ПАПКЕ НЕТ.",
+      "es": "NO SE PUEDE DESHACER. EN LA CARPETA NO HAY RESPUESTA CORRECTA.",
+      "pt": "NÃO SE PODE DESFAZER. NA PASTA NÃO HÁ RESPOSTA CERTA.",
+      "it": "NON SI PUÒ ANNULLARE. NELLA CARTELLA NON C'È UNA RISPOSTA GIUSTA."
+    },
+    "decideFirst": {
+      "en": "NAME SOMEBODY FIRST: ACCUSE.",
+      "ru": "СНАЧАЛА НАЗОВИТЕ ИМЯ: ACCUSE.",
+      "es": "PRIMERO NOMBRÁ A ALGUIEN: ACCUSE.",
+      "pt": "PRIMEIRO NOMEIE ALGUÉM: ACCUSE.",
+      "it": "PRIMA FAI UN NOME: ACCUSE."
+    },
+    "decideUnknown": {
+      "en": "THE CHOICES ARE: {options}",
+      "ru": "ВЫБРАТЬ МОЖНО ИЗ: {options}",
+      "es": "LAS OPCIONES SON: {options}",
+      "pt": "AS OPÇÕES SÃO: {options}",
+      "it": "LE SCELTE SONO: {options}"
+    },
+    "decideDone": {
+      "en": "HOW IT ENDED: {label}",
+      "ru": "ЧЕМ КОНЧИЛОСЬ: {label}",
+      "es": "CÓMO TERMINÓ: {label}",
+      "pt": "COMO TERMINOU: {label}",
+      "it": "COM'È FINITA: {label}"
+    },
+    "retiroTitle": {
+      "en": "THE ACTA OF RETIRO // WHO, BY WHICH SHEET, ON WHICH MOVEMENT",
+      "ru": "АКТ О РЕТИРО // КТО, КАКИМ ЛИСТОМ, НА КАКОМ ДВИЖЕНИИ",
+      "es": "EL ACTA DE RETIRO // QUIÉN, CON QUÉ HOJA, EN QUÉ MOVIMIENTO",
+      "pt": "A ATA DE RETIRO // QUEM, COM QUE FOLHA, EM QUE MOVIMENTO",
+      "it": "L'ACTA DI RETIRO // CHI, CON QUALE FOGLIO, SU QUALE MOVIMENTO"
+    },
+    "retiroRule": {
+      "en": "COUNT THE MOVEMENTS OF THE NATIVE ADDRESS OF CHURN FROM THE OLDEST. THE CHAIN GIVES THEIR HOURS, IN UTC. THE THREE ROWS ARE JUDGED TOGETHER.",
+      "ru": "ДВИЖЕНИЯ СЧИТАЮТСЯ НА NATIVE-АДРЕСЕ ОТТОКА, С САМОГО СТАРОГО. ИХ ЧАСЫ ЕСТЬ В ЦЕПИ, ПО UTC. ОТВЕТ СРАЗУ НА ТРИ СТРОКИ.",
+      "es": "LOS MOVIMIENTOS SE CUENTAN EN LA DIRECCIÓN NATIVE DE MAQUINARIA, DESDE EL MÁS VIEJO. LAS HORAS ESTÁN EN LA CADENA, EN UTC. LAS TRES FILAS SE JUZGAN JUNTAS.",
+      "pt": "OS MOVIMENTOS SE CONTAM NO ENDEREÇO NATIVE DE MOAGEM, A PARTIR DO MAIS ANTIGO. AS HORAS ESTÃO NA CADEIA, EM UTC. AS TRÊS LINHAS SÃO JULGADAS JUNTAS.",
+      "it": "I MOVIMENTI SI CONTANO SULL'INDIRIZZO NATIVE DI CHURN, DAL PIÙ VECCHIO. LE ORE SONO SULLA CATENA, IN UTC. LE TRE RIGHE SI GIUDICANO INSIEME."
+    },
+    "retiroUsage": {
+      "en": "ACTA <row 1..3> <name> <paper number> <movement 1..4> · ACTA FILE · ACTA HINT",
+      "ru": "ACTA <строка 1..3> <имя> <номер листа> <движение 1..4> · ACTA FILE · ACTA HINT",
+      "es": "ACTA <fila 1..3> <nombre> <número de hoja> <movimiento 1..4> · ACTA FILE · ACTA HINT",
+      "pt": "ACTA <linha 1..3> <nome> <número da folha> <movimento 1..4> · ACTA FILE · ACTA HINT",
+      "it": "ACTA <riga 1..3> <nome> <numero del foglio> <movimento 1..4> · ACTA FILE · ACTA HINT"
+    },
+    "retiroRow": {
+      "en": "row",
+      "ru": "строка",
+      "es": "fila",
+      "pt": "linha",
+      "it": "riga"
+    },
+    "retiroMovement": {
+      "en": "movement",
+      "ru": "движение",
+      "es": "movimiento",
+      "pt": "movimento",
+      "it": "movimento"
+    },
+    "retiroSaved": {
+      "en": "ROW {row} WRITTEN, NOT CHECKED. ACTA FILE WHEN ALL THREE ARE DONE.",
+      "ru": "СТРОКА {row} ЗАПИСАНА, НО НЕ ПРОВЕРЕНА. КОГДА ГОТОВЫ ВСЕ ТРИ: ACTA FILE.",
+      "es": "FILA {row} ESCRITA, SIN COMPROBAR. ACTA FILE CUANDO ESTÉN LAS TRES.",
+      "pt": "LINHA {row} ESCRITA, SEM VERIFICAR. ACTA FILE QUANDO AS TRÊS ESTIVEREM PRONTAS.",
+      "it": "RIGA {row} SCRITTA, NON VERIFICATA. ACTA FILE QUANDO SONO PRONTE TUTTE E TRE."
+    },
+    "retiroIncomplete": {
+      "en": "ALL THREE ROWS HAVE TO BE WRITTEN FIRST.",
+      "ru": "СНАЧАЛА НУЖНО ЗАПИСАТЬ ВСЕ ТРИ СТРОКИ.",
+      "es": "PRIMERO HAY QUE ESCRIBIR LAS TRES FILAS.",
+      "pt": "PRIMEIRO É PRECISO ESCREVER AS TRÊS LINHAS.",
+      "it": "PRIMA VANNO SCRITTE TUTTE E TRE LE RIGHE."
+    },
+    "retiroFirst": {
+      "en": "SOMEBODY IS ON THE STAIRS AND NOT LEAVING: PAPERS NEW. THE DECISION WAITS UNTIL THE ACTA OF RETIRO IS FILED.",
+      "ru": "НА ЛЕСТНИЦЕ КТО-ТО СИДИТ И НЕ УХОДИТ: PAPERS NEW. РЕШЕНИЕ ПОДОЖДЁТ, ПОКА НЕ ПРИНЯТ АКТ О РЕТИРО.",
+      "es": "HAY ALGUIEN EN LA ESCALERA Y NO SE VA: PAPERS NEW. LA DECISIÓN ESPERA HASTA QUE ESTÉ PRESENTADA EL ACTA DE RETIRO.",
+      "pt": "HÁ ALGUÉM NA ESCADA E NÃO VAI EMBORA: PAPERS NEW. A DECISÃO ESPERA ATÉ A ATA DE RETIRO SER ACEITA.",
+      "it": "C'È QUALCUNO SULLE SCALE E NON SE NE VA: PAPERS NEW. LA DECISIONE ASPETTA FINCHÉ L'ACTA DI RETIRO NON È ACCETTATA."
+    },
+    "retiroKnock": {
+      "en": "Somebody is on the stairs and not leaving. The decision waits until this sheet is filed.",
+      "ru": "На лестнице кто-то сидит и не уходит. Решение подождёт, пока не принят этот лист.",
+      "es": "Hay alguien en la escalera y no se va. La decisión espera hasta que esta hoja esté presentada.",
+      "pt": "Há alguém na escada e não vai embora. A decisão espera até esta folha ser aceita.",
+      "it": "C'è qualcuno sulle scale e non se ne va. La decisione aspetta finché questo foglio non è accettato."
+    },
+    "alibiButton": {
+      "en": "Show your first filing",
+      "ru": "Предъявить первую подачу",
+      "es": "Mostrar tu primera presentación",
+      "pt": "Mostrar sua primeira entrega",
+      "it": "Mostra il tuo primo deposito"
+    },
+    "logOpen": {
+      "en": "THERE IS AN OLDER JOURNAL UNDER YOURS: JOURNAL --ALL. LALO KNOWS THE WAY TO THE WINDOW: SEND BIS.",
+      "ru": "ПОД ВАШИМ ЖУРНАЛОМ ЛЕЖИТ ДРУГОЙ, СТАРШЕ: JOURNAL --ALL. ДОРОГУ К ОКОШКУ ЛАЛО ЗНАЕТ: SEND BIS.",
+      "es": "DEBAJO DE TU DIARIO HAY OTRO, MÁS VIEJO: JOURNAL --ALL. LALO CONOCE EL CAMINO A LA VENTANILLA: SEND BIS.",
+      "pt": "DEBAIXO DO SEU DIÁRIO HÁ OUTRO, MAIS VELHO: JOURNAL --ALL. LALO SABE O CAMINHO ATÉ O GUICHÊ: SEND BIS.",
+      "it": "SOTTO IL TUO DIARIO CE N'È UN ALTRO, PIÙ VECCHIO: JOURNAL --ALL. LALO SA LA STRADA PER LO SPORTELLO: SEND BIS."
+    },
+    "logOpenPanel": {
+      "en": "There is an older journal under yours. Open the journal and scroll to the bottom. Lalo knows the way to the window.",
+      "ru": "Под вашим журналом лежит другой, старше. Он в самом низу журнала. Дорогу к окошку Лало знает.",
+      "es": "Debajo de tu diario hay otro, más viejo. Está al final del diario. Lalo conoce el camino a la ventanilla.",
+      "pt": "Debaixo do seu diário há outro, mais velho. Está no fim do diário. Lalo sabe o caminho até o guichê.",
+      "it": "Sotto il tuo diario ce n'è un altro, più vecchio. È in fondo al diario. Lalo sa la strada per lo sportello."
+    },
+    "logTitle": {
+      "en": "BEFORE YOU // THE SAME NUMBER, ANOTHER HAND",
+      "ru": "ДО ВАС // ТОТ ЖЕ НОМЕР, ДРУГАЯ РУКА",
+      "es": "ANTES QUE VOS // EL MISMO NÚMERO, OTRA MANO",
+      "pt": "ANTES DE VOCÊ // O MESMO NÚMERO, OUTRA MÃO",
+      "it": "PRIMA DI TE // LO STESSO NUMERO, UN'ALTRA MANO"
+    },
+    "passTitle": {
+      "en": "A WORD ON TOP",
+      "ru": "СЛОВО СВЕРХУ",
+      "es": "UNA PALABRA MÁS",
+      "pt": "UMA PALAVRA A MAIS",
+      "it": "UNA PAROLA IN PIÙ"
+    },
+    "passField": {
+      "en": "a word on top of the phrase",
+      "ru": "слово сверх фразы",
+      "es": "una palabra además de la frase",
+      "pt": "uma palavra além da frase",
+      "it": "una parola oltre alla frase"
+    },
+    "passButton": {
+      "en": "Try the word",
+      "ru": "Приложить слово",
+      "es": "Probar la palabra",
+      "pt": "Testar a palavra",
+      "it": "Prova la parola"
+    },
+    "passPrint": {
+      "en": "Key fingerprint",
+      "ru": "Отпечаток ключа",
+      "es": "Huella de la clave",
+      "pt": "Impressão da chave",
+      "it": "Impronta della chiave"
+    },
+    "sealLabel": {
+      "en": "seal",
+      "ru": "печать",
+      "es": "sello",
+      "pt": "selo",
+      "it": "sigillo"
+    },
+    "passUsage": {
+      "en": "PASSPHRASE <word> PUTS A WORD ON TOP OF THE PHRASE THAT IS OPEN. EVERY LETTER COUNTS, AND ITS SIZE.",
+      "ru": "PASSPHRASE <слово> ДОБАВЛЯЕТ СЛОВО К ОТКРЫТОЙ ФРАЗЕ. ВАЖНА КАЖДАЯ БУКВА, И ЕЁ РАЗМЕР ТОЖЕ.",
+      "es": "PASSPHRASE <palabra> SUMA UNA PALABRA A LA FRASE ABIERTA. CUENTA CADA LETRA, Y SU TAMAÑO.",
+      "pt": "PASSPHRASE <palavra> SOMA UMA PALAVRA À FRASE ABERTA. CADA LETRA CONTA, E O TAMANHO DELA TAMBÉM.",
+      "it": "PASSPHRASE <parola> AGGIUNGE UNA PAROLA ALLA FRASE APERTA. OGNI LETTERA CONTA, E ANCHE LA SUA MISURA."
+    },
+    "passWarning": {
+      "en": "Never a real passphrase, and never on top of a real phrase.",
+      "ru": "Никогда не вводите настоящий пароль и не добавляйте слово к настоящей фразе.",
+      "es": "Nunca una contraseña real, y nunca sobre una frase real.",
+      "pt": "Nunca uma senha real, e nunca sobre uma frase real.",
+      "it": "Mai una password vera, e mai sopra una frase vera."
+    },
+    "passNoWallet": {
+      "en": "OPEN A PHRASE FIRST: DECRYPT <12 words>.",
+      "ru": "СНАЧАЛА ОТКРОЙТЕ ФРАЗУ: DECRYPT <12 слов>.",
+      "es": "PRIMERO ABRÍ UNA FRASE: DECRYPT <12 palabras>.",
+      "pt": "PRIMEIRO ABRA UMA FRASE: DECRYPT <12 palavras>.",
+      "it": "PRIMA APRI UNA FRASE: DECRYPT <12 parole>."
+    },
+    "passSeal": {
+      "en": "THE FINGERPRINT IS THE SEAL YOUR TERMINAL HAS SHOWN SINCE THE FIRST DAY.",
+      "ru": "ОТПЕЧАТОК СОВПАЛ С ПЕЧАТЬЮ, КОТОРУЮ ТЕРМИНАЛ ПОКАЗЫВАЕТ С ПЕРВОГО ДНЯ.",
+      "es": "LA HUELLA ES EL SELLO QUE TU TERMINAL MUESTRA DESDE EL PRIMER DÍA.",
+      "pt": "A IMPRESSÃO É O SELO QUE O SEU TERMINAL MOSTRA DESDE O PRIMEIRO DIA.",
+      "it": "L'IMPRONTA È IL SIGILLO CHE IL TUO TERMINALE MOSTRA DAL PRIMO GIORNO."
+    },
+    "passOther": {
+      "en": "A REAL WALLET. NO WORD IS EVER WRONG HERE. ONLY THE FINGERPRINT SAYS WHOSE IT IS.",
+      "ru": "НАСТОЯЩИЙ КОШЕЛЁК. НЕВЕРНЫХ СЛОВ ЗДЕСЬ НЕ БЫВАЕТ. ЧЕЙ ОН, СКАЖЕТ ТОЛЬКО ОТПЕЧАТОК.",
+      "es": "UNA BILLETERA REAL. ACÁ NINGUNA PALABRA ESTÁ MAL. DE QUIÉN ES, LO DICE SOLO LA HUELLA.",
+      "pt": "UMA CARTEIRA REAL. AQUI NENHUMA PALAVRA ESTÁ ERRADA. DE QUEM ELA É, SÓ A IMPRESSÃO DIZ.",
+      "it": "UN WALLET VERO. QUI NESSUNA PAROLA È SBAGLIATA. DI CHI SIA, LO DICE SOLO L'IMPRONTA."
+    },
+    "passEarly": {
+      "en": "NOTHING HAS BEEN PUT BEHIND IT YET, OR NOBODY HAS TOLD YOU WHAT.",
+      "ru": "ЗА НИМ ПОКА НИЧЕГО НЕ ЛЕЖИТ, ИЛИ ВАМ ЕЩЁ НЕ СКАЗАЛИ ЧТО.",
+      "es": "TODAVÍA NO HAY NADA DETRÁS, O NADIE TE DIJO QUÉ.",
+      "pt": "AINDA NÃO HÁ NADA ATRÁS DELA, OU NINGUÉM LHE DISSE O QUÊ.",
+      "it": "DIETRO NON C'È ANCORA NIENTE, O NESSUNO TI HA DETTO CHE COSA."
+    },
+    "resetAsk": {
+      "en": "THIS ERASES EVERYTHING YOU HAVE DONE. IF THAT IS WHAT YOU MEAN: RESET ERASE.",
+      "ru": "ЭТО СОТРЁТ ВСЁ, ЧТО ВЫ СДЕЛАЛИ. ЕСЛИ ВЫ ИМЕННО ЭТОГО ХОТИТЕ: RESET ERASE.",
+      "es": "ESTO BORRA TODO LO QUE HICISTE. SI ES LO QUE QUERÉS: RESET ERASE.",
+      "pt": "ISTO APAGA TUDO O QUE VOCÊ FEZ. SE É O QUE VOCÊ QUER: RESET ERASE.",
+      "it": "QUESTO CANCELLA TUTTO QUELLO CHE HAI FATTO. SE È QUELLO CHE VUOI: RESET ERASE."
+    },
+    "resetEnding": {
+      "en": "IF YOU MEAN THE END OF THE CASE: DECIDE RESET. IT LEAVES YOUR PROGRESS ALONE.",
+      "ru": "ЕСЛИ ВЫ О КОНЦЕ ДЕЛА: DECIDE RESET. ВАШ ПРОГРЕСС ОН НЕ ТРОНЕТ.",
+      "es": "SI HABLÁS DEL FINAL DEL CASO: DECIDE RESET. NO TOCA TU PROGRESO.",
+      "pt": "SE VOCÊ FALA DO FIM DO CASO: DECIDE RESET. ELE NÃO MEXE NO SEU PROGRESSO.",
+      "it": "SE PARLI DELLA FINE DEL CASO: DECIDE RESET. NON TOCCA I TUOI PROGRESSI."
+    },
+    "alibiUsage": {
+      "en": "SHE WANTS TO SEE WHERE YOU WERE: CITE YAMILA FILING HOLDS UP YOUR FIRST FILING.",
+      "ru": "ОНА ХОЧЕТ ЗНАТЬ, С КАКОГО ДНЯ ВЫ ЗДЕСЬ: CITE YAMILA FILING ПРЕДЪЯВИТ ВАШУ ПЕРВУЮ ПОДАЧУ.",
+      "es": "QUIERE VER DÓNDE ESTABAS: CITE YAMILA FILING MUESTRA TU PRIMERA PRESENTACIÓN.",
+      "pt": "ELA QUER VER ONDE VOCÊ ESTAVA: CITE YAMILA FILING MOSTRA A SUA PRIMEIRA ENTREGA.",
+      "it": "VUOLE VEDERE DOV'ERI: CITE YAMILA FILING MOSTRA IL TUO PRIMO DEPOSITO."
     }
   },
   "acts": [
@@ -11608,6 +13444,332 @@ const STORY = {
         ]
       },
       "requires_paper": "statute"
+    },
+    {
+      "id": 3,
+      "wallets": [
+        7,
+        8
+      ],
+      "salt": "enigma-terminal/acta/act-three",
+      "answer": "4e5a8af35fa29783fc4cb01e23e4ab866f39f9c0f4032b2dd3a3cd75118aad62",
+      "forms": [
+        {
+          "id": "loss-certificate",
+          "label": {
+            "en": "certificate of loss",
+            "ru": "акт о гибели судна",
+            "es": "certificado de naufragio",
+            "pt": "certidão de naufrágio",
+            "it": "certificato di naufragio"
+          }
+        },
+        {
+          "id": "letter",
+          "label": {
+            "en": "letter from the dead",
+            "ru": "письмо покойного",
+            "es": "carta de un muerto",
+            "pt": "carta de um morto",
+            "it": "lettera di un morto"
+          }
+        },
+        {
+          "id": "salvage-claim",
+          "label": {
+            "en": "salvage claim",
+            "ru": "требование о спасении груза",
+            "es": "reclamo de salvamento",
+            "pt": "pedido de salvamento",
+            "it": "richiesta di recupero"
+          }
+        },
+        {
+          "id": "will",
+          "label": {
+            "en": "last will",
+            "ru": "завещание",
+            "es": "testamento",
+            "pt": "testamento",
+            "it": "testamento"
+          }
+        },
+        {
+          "id": "power-of-attorney",
+          "label": {
+            "en": "power of attorney",
+            "ru": "доверенность",
+            "es": "poder notarial",
+            "pt": "procuração",
+            "it": "procura"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "id": "h7",
+          "text": {
+            "en": [
+              "two clients, two ways of being paid. one keeps an office by the docks and files everything on a grid.",
+              "the other has no office and no fee, and is said to meet among the postcards on a sunday.",
+              "clients lists what they say about themselves. put each sheet next to that."
+            ],
+            "ru": [
+              "два заказчика, и платят они каждый на свой лад. у одного контора у доков, и всё он раскладывает по сетке.",
+              "у другого ни конторы, ни гонорара, и собираются там, говорят, по воскресеньям среди открыток.",
+              "clients покажет, что они говорят о себе сами. приложи к этому каждый лист."
+            ],
+            "es": [
+              "dos clientes, dos maneras de pagar. uno tiene oficina en los muelles y archiva todo en una cuadrícula.",
+              "el otro no tiene oficina ni honorarios, y dicen que se junta los domingos entre las postales.",
+              "clients muestra lo que dicen de sí mismos. poné cada hoja al lado de eso."
+            ],
+            "pt": [
+              "dois clientes, dois jeitos de pagar. um tem escritório nas docas e arquiva tudo em uma grade.",
+              "o outro não tem escritório nem honorários, e dizem que se reúne aos domingos entre os postais.",
+              "clients mostra o que eles dizem de si mesmos. ponha cada folha ao lado disso."
+            ],
+            "it": [
+              "due clienti, due modi di pagare. uno ha un ufficio ai moli e archivia tutto su una griglia.",
+              "l'altro non ha ufficio né compenso, e si dice che si riunisca la domenica tra le cartoline.",
+              "clients mostra che cosa dicono di se stessi. metti ogni foglio accanto a quello."
+            ]
+          }
+        },
+        {
+          "id": "h8",
+          "text": {
+            "en": [
+              "a page and a line make a number, and the number makes a word. book will turn it over for you.",
+              "the word has to be in the phrase of the wallet whose row you are writing.",
+              "both of these members were buried long before they signed."
+            ],
+            "ru": [
+              "страница и строка дают число, а число даёт слово. book переведёт одно в другое.",
+              "слово должно быть во фразе того кошелька, чью строку ты заполняешь.",
+              "обоих этих членов похоронили задолго до того, как они подписались."
+            ],
+            "es": [
+              "una página y una línea dan un número, y el número da una palabra. book te lo da vuelta.",
+              "la palabra tiene que estar en la frase de la billetera cuya fila estás escribiendo.",
+              "a estos dos socios los enterraron mucho antes de que firmaran."
+            ],
+            "pt": [
+              "uma página e uma linha dão um número, e o número dá uma palavra. book faz a conversão.",
+              "a palavra tem que estar na frase da carteira cuja fila você está escrevendo.",
+              "estes dois sócios foram enterrados muito antes de assinar."
+            ],
+            "it": [
+              "una pagina e una riga danno un numero, e il numero dà una parola. book fa la conversione.",
+              "la parola deve stare nella frase del portafoglio di cui scrivi la riga.",
+              "questi due soci li hanno sepolti molto prima che firmassero."
+            ]
+          }
+        },
+        {
+          "id": "h9",
+          "text": {
+            "en": [
+              "both dates are in the seventh wallet. txlog, the address, then all.",
+              "count from the oldest. one sheet says first movement and the other says second.",
+              "they are different addresses and different years."
+            ],
+            "ru": [
+              "обе даты в седьмом кошельке. txlog, адрес, потом all.",
+              "считай от самого старого. на одном листе первое движение, на другом второе.",
+              "это разные адреса и разные годы."
+            ],
+            "es": [
+              "las dos fechas están en la séptima billetera. txlog, la dirección, después all.",
+              "contá desde la más vieja. una hoja dice primer movimiento y la otra dice segundo.",
+              "son direcciones distintas y años distintos."
+            ],
+            "pt": [
+              "as duas datas estão na sétima carteira. txlog, o endereço, depois all.",
+              "conte a partir da mais antiga. uma folha diz primeiro movimento e a outra diz segundo.",
+              "são endereços diferentes e anos diferentes."
+            ],
+            "it": [
+              "tutte e due le date sono nel settimo portafoglio. txlog, l'indirizzo, poi all.",
+              "conta dalla più vecchia. un foglio dice primo movimento e l'altro dice secondo.",
+              "sono indirizzi diversi e anni diversi."
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "id": "employer:7",
+          "clues": [
+            "paper:loss-certificate",
+            "creed:bajofondo",
+            "hint:h7"
+          ]
+        },
+        {
+          "id": "employer:8",
+          "clues": [
+            "paper:letter-8",
+            "creed:aleph",
+            "hint:h7"
+          ]
+        },
+        {
+          "id": "form:7",
+          "clues": [
+            "paper:loss-certificate",
+            "paper:log-page",
+            "phrase:7",
+            "witness:lalo"
+          ]
+        },
+        {
+          "id": "form:8",
+          "clues": [
+            "paper:letter-8",
+            "book:209",
+            "hint:h8",
+            "creed:aleph"
+          ]
+        },
+        {
+          "id": "member:7",
+          "clues": [
+            "paper:loss-certificate",
+            "phrase:7",
+            "book:1929",
+            "hint:h8"
+          ]
+        },
+        {
+          "id": "member:8",
+          "clues": [
+            "paper:letter-8",
+            "phrase:8",
+            "book:209",
+            "hint:h8"
+          ]
+        },
+        {
+          "id": "year:7",
+          "clues": [
+            "paper:loss-certificate",
+            "anchor:w7_nested",
+            "hint:h9",
+            "paper:log-page"
+          ]
+        },
+        {
+          "id": "year:8",
+          "clues": [
+            "paper:letter-8",
+            "anchor:w7_native",
+            "hint:h9"
+          ]
+        }
+      ],
+      "accepted": {
+        "en": [
+          "Two more sheets, two more lines of the book.",
+          "Member 1929 fitted valves and died in 2004. In 2022 he certified a shipwreck.",
+          "Member 209 died in 2006, and in 2024 he wrote you a letter.",
+          "The hand is not his. It is the hand from the ship's log, down to the commas.",
+          "And that man died in October 2023, on R. Olmos's kitchen table.",
+          "He dated things by the calendar. The letter is dated by a movement on a chain, half a year after him.",
+          "Only one person in your folder tells the time like that.",
+          "",
+          "Lalo comes in, and he has remembered to shut the door behind him. He never does.",
+          "'So somebody finished his letter for him,' he says. 'In his voice.'",
+          "He puts two more sheets on the desk, and for once he has nothing to say about the charge.",
+          "",
+          "lower case. and this time, a signature:",
+          "he chose the words. i liked the numbers. when he stopped, i went on for one page.",
+          "the page from the log is real. i could not be the one to say so.",
+          "read it next to the certificate. read the hours, both of them on the same clock.",
+          "then tell me whose window it went through. i want to hear it from somebody who swore.",
+          "nora"
+        ],
+        "ru": [
+          "Ещё два листа, ещё две строки книги.",
+          "Член №1929 чинил клапаны и умер в 2004 году. В 2022-м он удостоверил кораблекрушение.",
+          "Член №209 умер в 2006-м, а в 2024-м написал тебе письмо.",
+          "Почерк не его. Это почерк из судового журнала, вплоть до запятых.",
+          "А тот человек умер в октябре 2023 года, на кухонном столе у Р. Ольмоса.",
+          "Он ставил даты по календарю. Письмо датировано движением в цепи, через полгода после него.",
+          "Во всей папке так считает время только один человек.",
+          "",
+          "Входит Лало и не забывает закрыть за собой дверь. Обычно забывает.",
+          "— Выходит, кто-то дописал за него письмо, — говорит он. — Его голосом.",
+          "Он кладёт на стол ещё два листа и в кои-то веки ничего не говорит о плате.",
+          "",
+          "строчные буквы. и на этот раз подпись:",
+          "он выбирал слова. мне нравились числа. когда он замолчал, я продолжила на одну страницу.",
+          "страница журнала настоящая. сказать это самой мне было нельзя.",
+          "прочти её рядом с актом. прочти часы, они там по одному времени.",
+          "а потом скажи мне, через чьё окошко это прошло. я хочу услышать это от того, кто клялся.",
+          "нора"
+        ],
+        "es": [
+          "Dos hojas más, dos líneas más del libro.",
+          "El socio 1929 ajustaba válvulas y murió en 2004. En 2022 certificó un naufragio.",
+          "El socio 209 murió en 2006, y en 2024 te escribió una carta.",
+          "La letra no es suya. Es la letra del libro de a bordo, hasta en las comas.",
+          "Y ese hombre murió en octubre de 2023, en la mesa de la cocina de R. Olmos.",
+          "Él fechaba por el calendario. La carta está fechada por un movimiento en la cadena, medio año después de él.",
+          "En toda la carpeta hay una sola persona que lee la hora así.",
+          "",
+          "Entra Lalo, y se acordó de cerrar la puerta. Nunca se acuerda.",
+          "'Entonces alguien le terminó la carta', dice. 'Con la voz de él.'",
+          "Deja otras dos hojas en el escritorio, y por una vez no dice nada del cargo.",
+          "",
+          "minúsculas. y esta vez, una firma:",
+          "él elegía las palabras. a mí me gustaban los números. cuando él paró, seguí yo por una página.",
+          "la página del libro es verdadera. no podía ser yo la que lo dijera.",
+          "leela al lado del certificado. leé las horas, las dos en el mismo reloj.",
+          "después decime por qué ventanilla pasó. quiero oírlo de alguien que juró.",
+          "nora"
+        ],
+        "pt": [
+          "Mais duas folhas, mais duas linhas do livro.",
+          "O sócio 1929 ajustava válvulas e morreu em 2004. Em 2022 atestou um naufrágio.",
+          "O sócio 209 morreu em 2006, e em 2024 escreveu uma carta para você.",
+          "A letra não é dele. É a letra do diário de bordo, até nas vírgulas.",
+          "E esse homem morreu em outubro de 2023, na mesa da cozinha de R. Olmos.",
+          "Ele datava pelo calendário. A carta está datada por um movimento na cadeia, meio ano depois dele.",
+          "Em toda a pasta só uma pessoa lê as horas assim.",
+          "",
+          "Lalo entra, e se lembrou de fechar a porta. Ele nunca se lembra.",
+          "'Então alguém terminou a carta por ele', diz. 'Com a voz dele.'",
+          "Põe mais duas folhas na mesa, e por uma vez não fala nada da taxa.",
+          "",
+          "minúsculas. e desta vez, uma assinatura:",
+          "ele escolhia as palavras. eu gostava dos números. quando ele parou, segui por uma página.",
+          "a página do diário é verdadeira. não podia ser eu a dizer isso.",
+          "leia ao lado da certidão. leia as horas, as duas no mesmo relógio.",
+          "depois me diga por qual guichê passou. quero ouvir de alguém que jurou.",
+          "nora"
+        ],
+        "it": [
+          "Altri due fogli, altre due righe del libro.",
+          "Il socio 1929 aggiustava valvole ed è morto nel 2004. Nel 2022 ha certificato un naufragio.",
+          "Il socio 209 è morto nel 2006, e nel 2024 ti ha scritto una lettera.",
+          "La grafia non è la sua. È quella del giornale di bordo, virgole comprese.",
+          "E quell'uomo è morto nell'ottobre 2023, sul tavolo della cucina di R. Olmos.",
+          "Lui datava con il calendario. La lettera è datata da un movimento sulla catena, mezzo anno dopo di lui.",
+          "In tutta la cartella una sola persona legge l'ora così.",
+          "",
+          "Entra Lalo, e si è ricordato di chiudere la porta. Non se ne ricorda mai.",
+          "'Quindi qualcuno gli ha finito la lettera', dice. 'Con la sua voce.'",
+          "Posa altri due fogli sulla scrivania, e per una volta non dice niente della tariffa.",
+          "",
+          "minuscole. e questa volta, una firma:",
+          "lui sceglieva le parole. a me piacevano i numeri. quando si è fermato, ho continuato per una pagina.",
+          "la pagina del giornale è vera. non potevo essere io a dirlo.",
+          "leggila accanto al certificato. leggi le ore, tutte e due sullo stesso orologio.",
+          "poi dimmi da quale sportello è passato. voglio sentirlo da qualcuno che ha giurato.",
+          "nora"
+        ]
+      }
     }
   ],
   "acta_rules": {
@@ -13484,6 +15646,236 @@ const STORY = {
             ]
           },
           "it_from": 24
+        },
+        {
+          "keys": [
+            "valve",
+            "opened",
+            "sluice",
+            "клапан",
+            "клапана",
+            "вентиль",
+            "вентиля",
+            "шлюз",
+            "шлюзе",
+            "открыла",
+            "válvula",
+            "valvula",
+            "válvulas",
+            "valvulas",
+            "abrió",
+            "abrio",
+            "compuerta",
+            "abriu",
+            "comporta",
+            "valvola",
+            "valvole",
+            "aperto",
+            "aprì",
+            "apri"
+          ],
+          "text": {
+            "en": [
+              "On the night of the sudestada I went down to the basement and opened the valve. With this hand.",
+              "There was a protocol there with my signature on it, eight times. I wished there not to be.",
+              "You are the first person to ask me in that word. I have been waiting for someone to use it."
+            ],
+            "ru": [
+              "В ночь судестады я спустилась в подвал и открыла вентиль. Вот этой рукой.",
+              "Там лежал протокол, и на нём восемь раз моя подпись. Я хотела, чтобы его не было.",
+              "Вы первый человек, который спросил меня этим словом. Я ждала, кто его произнесёт."
+            ],
+            "es": [
+              "La noche de la sudestada bajé al sótano y abrí la válvula. Con esta mano.",
+              "Había un protocolo con mi firma, ocho veces. Quise que dejara de haberlo.",
+              "Usted es la primera persona que me lo pregunta con esa palabra. Estaba esperando que alguien la usara."
+            ],
+            "pt": [
+              "Na noite da sudestada desci ao porão e abri a válvula. Com esta mão.",
+              "Havia ali um protocolo com a minha assinatura, oito vezes. Quis que deixasse de haver.",
+              "O senhor é a primeira pessoa que me pergunta com essa palavra. Eu esperava que alguém a usasse."
+            ],
+            "it": [
+              "La notte della sudestada sono scesa nello scantinato e ho aperto la valvola. Con questa mano.",
+              "C'era un protocollo con la mia firma, otto volte. Ho voluto che non ci fosse più.",
+              "Lei è la prima persona che me lo chiede con quella parola. Aspettavo che qualcuno la usasse."
+            ]
+          },
+          "it_from": 19,
+          "after_act": 2
+        },
+        {
+          "keys": [
+            "witness",
+            "honest",
+            "hired",
+            "swears",
+            "question",
+            "свидетель",
+            "свидетеля",
+            "честный",
+            "честного",
+            "наняли",
+            "вопрос",
+            "клянётся",
+            "testigo",
+            "honesto",
+            "honesta",
+            "contrató",
+            "contrato",
+            "jura",
+            "pregunta",
+            "testemunha",
+            "contratou",
+            "pergunta",
+            "testimone",
+            "onesto",
+            "onesta",
+            "incaricata",
+            "domanda",
+            "giura"
+          ],
+          "text": {
+            "en": [
+              "The opinions had to be signed again. I could have engaged somebody who does not read.",
+              "I engaged one who does. If you found nothing, I was clear of it. If you found it, it was over.",
+              "I can attest that I did not know which of the two I was hoping for."
+            ],
+            "ru": [
+              "Заключения надо было подписать заново. Я могла пригласить того, кто не читает.",
+              "Я пригласила того, кто читает. Не нашли бы ничего, я чиста. Нашли бы, всему этому конец.",
+              "Могу заверить: я сама не знала, на что из двух надеюсь."
+            ],
+            "es": [
+              "Había que firmar los dictámenes otra vez. Pude contratar a alguien que no leyera.",
+              "Contraté a alguien que lee. Si no encontraba nada, yo quedaba limpia. Si lo encontraba, se terminaba.",
+              "Puedo dar fe de que no sabía cuál de las dos cosas esperaba."
+            ],
+            "pt": [
+              "Era preciso assinar os pareceres de novo. Eu podia ter contratado alguém que não lê.",
+              "Contratei alguém que lê. Se não achasse nada, eu estava limpa. Se achasse, tudo acabava.",
+              "Posso atestar que não sabia por qual das duas coisas eu torcia."
+            ],
+            "it": [
+              "Le perizie andavano firmate di nuovo. Potevo incaricare qualcuno che non legge.",
+              "Ho incaricato qualcuno che legge. Se non trovava nulla, ne uscivo pulita. Se trovava, era finita.",
+              "Posso attestare che non sapevo in quale delle due sperassi."
+            ]
+          },
+          "it_from": 22,
+          "after_act": 2
+        },
+        {
+          "keys": [
+            "arrieta",
+            "mesa",
+            "rincón",
+            "clerk",
+            "window",
+            "аррьета",
+            "аррьеты",
+            "меса",
+            "ринкон",
+            "клерк",
+            "окошко",
+            "rincon",
+            "mostrador",
+            "empleado",
+            "ventanilla",
+            "balcão",
+            "balcao",
+            "escrevente",
+            "guichê",
+            "guiche",
+            "banco",
+            "impiegato",
+            "sportello"
+          ],
+          "text": {
+            "en": [
+              "Tobías Arrieta. Incoming desk. I have filed with him for nineteen years.",
+              "He has never lost a sheet, never raised his voice, and never asked me what I was signing.",
+              "I took that for manners."
+            ],
+            "ru": [
+              "Тобиас Аррьета. Стол входящих. Я подаю через него девятнадцать лет.",
+              "Он ни разу не потерял листа, ни разу не повысил голоса и ни разу не спросил, что я подписываю.",
+              "Я принимала это за воспитание."
+            ],
+            "es": [
+              "Tobías Arrieta. Mostrador de ingresos. Hace diecinueve años que presento papeles con él.",
+              "Nunca perdió una hoja, nunca levantó la voz y nunca me preguntó qué estaba firmando.",
+              "Yo lo tomaba por buena educación."
+            ],
+            "pt": [
+              "Tobías Arrieta. Balcão de entradas. Há dezenove anos apresento papéis com ele.",
+              "Nunca perdeu uma folha, nunca levantou a voz e nunca me perguntou o que eu estava assinando.",
+              "Eu tomava isso por boa educação."
+            ],
+            "it": [
+              "Tobías Arrieta. Banco degli ingressi. Da diciannove anni deposito da lui.",
+              "Non ha mai perso un foglio, mai alzato la voce, mai chiesto che cosa stessi firmando.",
+              "Io la prendevo per buona educazione."
+            ]
+          },
+          "it_from": 20,
+          "after_paper": "manifest"
+        },
+        {
+          "keys": [
+            "ferro",
+            "damián",
+            "damian",
+            "nullsec",
+            "operator",
+            "number",
+            "predecessor",
+            "before",
+            "ферро",
+            "дамиан",
+            "оператор",
+            "номер",
+            "предшественник",
+            "раньше",
+            "operador",
+            "número",
+            "numero",
+            "antecesor",
+            "antes",
+            "antecessor",
+            "operatore",
+            "predecessore",
+            "prima"
+          ],
+          "text": {
+            "en": [
+              "There was an operator before you. I have never stated otherwise.",
+              "I stated that the number had been issued to you. It had.",
+              "I was told that he had ceased. I did not ask what. I should like that noted."
+            ],
+            "ru": [
+              "До вас был другой оператор. Обратного я никогда не утверждала.",
+              "Я сказала, что номер выдан вам. Он был выдан.",
+              "Мне сообщили, что он прекратился. Я не спросила, что именно. Прошу это отметить."
+            ],
+            "es": [
+              "Hubo un operador antes que usted. Nunca afirmé lo contrario.",
+              "Afirmé que el número le había sido otorgado. Le había sido otorgado.",
+              "Me informaron que había cesado. No pregunté en qué. Quisiera que conste."
+            ],
+            "pt": [
+              "Houve um operador antes do senhor. Nunca afirmei o contrário.",
+              "Afirmei que o número lhe tinha sido concedido. Tinha sido.",
+              "Informaram-me que ele cessara. Não perguntei o quê. Gostaria que constasse."
+            ],
+            "it": [
+              "C'è stato un operatore prima di lei. Non ho mai affermato il contrario.",
+              "Ho affermato che il numero le era stato assegnato. Lo era.",
+              "Mi è stato detto che era cessato. Non ho chiesto che cosa. Vorrei che fosse messo a verbale."
+            ]
+          },
+          "it_from": 20,
+          "after_alibi": true
         }
       ],
       "cite_nudge": {
@@ -14226,6 +16618,7 @@ const STORY = {
             "соседи",
             "соседей",
             "water",
+            "flood",
             "вода",
             "bomba",
             "bombas",
@@ -14282,7 +16675,7 @@ const STORY = {
               "ogni cantina alla stessa ora, come la gente a messa. Chiedi al ragazzo. L'esame l'ha fallito."
             ]
           },
-          "it_from": 29
+          "it_from": 30
         },
         {
           "keys": [
@@ -14424,6 +16817,217 @@ const STORY = {
             ]
           },
           "it_from": 13
+        },
+        {
+          "keys": [
+            "floor",
+            "floors",
+            "пол",
+            "полу",
+            "пола",
+            "piso",
+            "pisos",
+            "suelo",
+            "chão",
+            "chao",
+            "assoalho",
+            "pavimento",
+            "pavimenti"
+          ],
+          "text": {
+            "en": [
+              "Forty years we looked at each other, that floor and I. From down there it sees everything.",
+              "It doesn't talk either. That's why they kept the two of us."
+            ],
+            "ru": [
+              "Сорок лет мы с этим полом смотрели друг на друга. Снизу ему всё видно.",
+              "Он тоже молчит. Потому нас обоих и держали."
+            ],
+            "es": [
+              "Cuarenta años nos miramos, ese piso y yo. Desde ahí abajo lo ve todo.",
+              "Él tampoco habla. Por eso nos dejaron a los dos."
+            ],
+            "pt": [
+              "Quarenta anos a gente se olhou, aquele chão e eu. Lá de baixo ele vê tudo.",
+              "Ele também não fala. Por isso ficaram com nós dois."
+            ],
+            "it": [
+              "Quarant'anni ci siamo guardati, quel pavimento e io. Da laggiù vede tutto.",
+              "Neanche lui parla. Per questo ci hanno tenuti tutti e due."
+            ]
+          },
+          "it_from": 11
+        },
+        {
+          "keys": [
+            "engineer",
+            "brother",
+            "name",
+            "cassandra",
+            "log",
+            "механик",
+            "механика",
+            "брат",
+            "имя",
+            "имени",
+            "кассандра",
+            "журнал",
+            "журнала",
+            "maquinista",
+            "hermano",
+            "nombre",
+            "libro",
+            "irmão",
+            "irmao",
+            "nome",
+            "diário",
+            "diario",
+            "macchinista",
+            "fratello",
+            "giornale"
+          ],
+          "text": {
+            "en": [
+              "The engineer? Héctor's boy. Did his homework on my stairs, by my light. Drew boats in the margins.",
+              "There were two of them on that step. One drew and one counted.",
+              "The boy's name I'll keep hold of. Ask me when you need it. You'll know when."
+            ],
+            "ru": [
+              "Механик? Мальчишка Эктора. Уроки делал у меня на лестнице, при моей лампе. На полях рисовал пароходы.",
+              "Их там на ступеньке сидело двое. Один рисовал, другой считал.",
+              "Имя мальчика я придержу. Спросишь, когда понадобится. Сам поймёшь когда."
+            ],
+            "es": [
+              "¿El maquinista? El pibe de Héctor. Hacía los deberes en mi escalera, con mi luz. Dibujaba barcos al margen.",
+              "Eran dos en ese escalón. Uno dibujaba y el otro contaba.",
+              "El nombre del pibe me lo guardo. Preguntámelo cuando te haga falta. Te vas a dar cuenta."
+            ],
+            "pt": [
+              "O maquinista? O menino do Héctor. Fazia a lição na minha escada, com a minha luz. Desenhava navios na margem.",
+              "Eram dois naquele degrau. Um desenhava e o outro contava.",
+              "O nome do menino eu guardo. Me pergunte quando precisar. Você vai saber quando."
+            ],
+            "it": [
+              "Il macchinista? Il figlio di Héctor. Faceva i compiti sulla mia scala, alla mia luce. Disegnava navi a margine.",
+              "Erano in due su quel gradino. Uno disegnava e l'altro contava.",
+              "Il nome del ragazzo me lo tengo. Chiedimelo quando ti serve. Lo capirai da te."
+            ]
+          },
+          "it_from": 22,
+          "after_act": 2
+        },
+        {
+          "keys": [
+            "arrieta",
+            "clerk",
+            "desk",
+            "аррьета",
+            "аррьеты",
+            "клерк",
+            "стол",
+            "mostrador",
+            "empleado",
+            "balcão",
+            "balcao",
+            "banco",
+            "impiegato"
+          ],
+          "text": {
+            "en": [
+              "Eh? Arrieta. Good coat. Said good evening to a night watchman, which is how you remember one.",
+              "Took his own pen out to sign my sheet. In, five to two. Out, twenty past.",
+              "I'm not naming anybody. You named him. I'm just telling you the hours."
+            ],
+            "ru": [
+              "А? Аррьета. Хорошее пальто. Поздоровался с ночным сторожем, такого и запоминаешь.",
+              "Расписался у меня своей ручкой. Вошёл без пяти два. Вышел в двадцать минут третьего.",
+              "Я никого не называю. Это ты назвал. Я тебе просто говорю часы."
+            ],
+            "es": [
+              "¿Eh? Arrieta. Buen sobretodo. Le dijo buenas noches al sereno, y de uno así te acordás.",
+              "Sacó su propia lapicera para firmarme la planilla. Entró dos menos cinco. Salió dos y veinte.",
+              "Yo no nombro a nadie. Lo nombraste vos. Yo nomás te digo las horas."
+            ],
+            "pt": [
+              "Hein? Arrieta. Bom sobretudo. Deu boa noite ao vigia, e de um assim a gente lembra.",
+              "Tirou a própria caneta para assinar a minha folha. Entrou às cinco para as duas. Saiu às duas e vinte.",
+              "Eu não dou nome a ninguém. Quem deu foi você. Eu só digo as horas."
+            ],
+            "it": [
+              "Eh? Arrieta. Bel cappotto. Ha detto buonasera al guardiano, e uno così te lo ricordi.",
+              "Ha tirato fuori la sua penna per firmarmi il foglio. Entrato alle due meno cinque. Uscito alle due e venti.",
+              "Io non faccio nomi. L'hai fatto tu. Io ti dico solo le ore."
+            ]
+          },
+          "it_from": 11,
+          "after_paper": "manifest"
+        },
+        {
+          "keys": [
+            "name",
+            "boy",
+            "brother",
+            "engineer",
+            "drawing",
+            "boat",
+            "имя",
+            "имени",
+            "мальчик",
+            "мальчика",
+            "брат",
+            "механик",
+            "рисунок",
+            "пароход",
+            "nombre",
+            "pibe",
+            "chico",
+            "hermano",
+            "maquinista",
+            "dibujo",
+            "barco",
+            "nome",
+            "menino",
+            "irmão",
+            "irmao",
+            "desenho",
+            "navio",
+            "ragazzo",
+            "fratello",
+            "macchinista",
+            "disegno",
+            "nave"
+          ],
+          "text": {
+            "en": [
+              "Now you need it. I can hear that you do.",
+              "I'm not saying it down a telephone. He wrote it himself once, and gave it to me.",
+              "It's in with the truco cards. The boy will bring it up. Mind the folds."
+            ],
+            "ru": [
+              "Вот теперь понадобилось. Мне слышно.",
+              "По телефону я его говорить не стану. Он сам его однажды написал и отдал мне.",
+              "Лежит с картами для труко. Малец принесёт. С краями поосторожнее, протёрлись."
+            ],
+            "es": [
+              "Ahora sí te hace falta. Se te oye.",
+              "Por teléfono no lo digo. Una vez lo escribió él mismo, y me lo dio.",
+              "Está con las cartas del truco. El pibe te lo sube. Cuidado con los dobleces."
+            ],
+            "pt": [
+              "Agora sim você precisa. Dá pra ouvir.",
+              "Por telefone eu não digo. Uma vez ele mesmo escreveu, e me deu.",
+              "Está com o baralho do truco. O menino leva. Cuidado com as dobras."
+            ],
+            "it": [
+              "Adesso ti serve. Si sente.",
+              "Al telefono non lo dico. Una volta l'ha scritto lui, e me l'ha dato.",
+              "È con le carte del truco. Te lo porta il ragazzo. Attento alle pieghe."
+            ]
+          },
+          "it_from": 27,
+          "gives": "drawing",
+          "after_alibi": true,
+          "after_paper": "nora-page"
         }
       ],
       "cite_nudge": {
@@ -15292,6 +17896,180 @@ const STORY = {
             ]
           },
           "it_from": 23
+        },
+        {
+          "keys": [
+            "cassandra",
+            "ship",
+            "log",
+            "valve",
+            "wave",
+            "loss",
+            "insured",
+            "кассандра",
+            "судно",
+            "судна",
+            "гибель",
+            "гибели",
+            "журнал",
+            "журнала",
+            "клапан",
+            "волна",
+            "barco",
+            "naufragio",
+            "válvula",
+            "valvula",
+            "ola",
+            "libro",
+            "navio",
+            "naufrágio",
+            "onda",
+            "diário",
+            "diario",
+            "nave",
+            "giornale",
+            "valvola"
+          ],
+          "text": {
+            "en": [
+              "Failed hydraulics twice, so weigh this: water doesn't come in by a greased valve on its own.",
+              "And I've known one person file the accident report before the accident. Me. Second resit.",
+              "They caught it by the time on the form."
+            ],
+            "ru": [
+              "Я дважды завалил гидравлику, так что делай поправку: сама вода через смазанный клапан не идёт.",
+              "И я знаю одного человека, который сдал объяснительную раньше, чем всё случилось. Это я. Вторая пересдача.",
+              "Поймали по времени на бланке."
+            ],
+            "es": [
+              "Me bocharon dos veces en hidráulica, así que tomalo con pinzas: por una válvula engrasada el agua no entra sola.",
+              "Y conozco a uno que presentó el parte del accidente antes del accidente. Yo. Segundo recuperatorio.",
+              "Me agarraron por la hora del formulario."
+            ],
+            "pt": [
+              "Levei pau duas vezes em hidráulica, então dá o desconto: por válvula engraxada a água não entra sozinha.",
+              "E conheço um que entregou o relatório do acidente antes do acidente. Eu. Segunda repescagem.",
+              "Me pegaram pela hora no formulário."
+            ],
+            "it": [
+              "Bocciato due volte in idraulica, quindi fai la tara: da una valvola ingrassata l'acqua non entra da sola.",
+              "E conosco uno che ha consegnato il verbale dell'incidente prima dell'incidente. Io. Secondo appello.",
+              "Mi hanno beccato dall'ora sul modulo."
+            ]
+          },
+          "it_from": 27,
+          "after_act": 2
+        },
+        {
+          "keys": [
+            "arrieta",
+            "clerk",
+            "mesa",
+            "desk",
+            "courtyard",
+            "аррьета",
+            "аррьеты",
+            "клерк",
+            "меса",
+            "двор",
+            "двора",
+            "дверь",
+            "empleado",
+            "mostrador",
+            "patio",
+            "balcão",
+            "balcao",
+            "pátio",
+            "impiegato",
+            "banco",
+            "cortile"
+          ],
+          "text": {
+            "en": [
+              "The one with the pen? He opens the window himself and says 'thank you, young man'.",
+              "He asked me once what time I knock off at Quintana. I told him. I thought he was being nice.",
+              "I've been doing that sum ever since. Don't tell my grandfather."
+            ],
+            "ru": [
+              "Тот, с ручкой? Он сам открывает окошко и говорит: «Благодарю, молодой человек».",
+              "Как-то спросил, во сколько я ухожу с Кинтаны. Я сказал. Думал, он из вежливости.",
+              "С тех пор всё считаю и считаю. Деду не говори."
+            ],
+            "es": [
+              "¿El de la lapicera? Abre él mismo la ventanilla y te dice 'gracias, joven'.",
+              "Una vez me preguntó a qué hora salía yo de Quintana. Le dije. Pensé que era amable.",
+              "Desde entonces vengo haciendo esa cuenta. No le digas a mi abuelo."
+            ],
+            "pt": [
+              "O da caneta? Ele mesmo abre o guichê e diz 'obrigado, jovem'.",
+              "Uma vez me perguntou a que horas eu saía da Quintana. Eu disse. Achei que era gentileza.",
+              "Desde então faço essa conta. Não conta pro meu avô."
+            ],
+            "it": [
+              "Quello della penna? Lo sportello lo apre lui e ti dice 'grazie, giovanotto'.",
+              "Una volta mi ha chiesto a che ora stacco da Quintana. Gliel'ho detto. Pensavo fosse gentile.",
+              "Da allora rifaccio quel conto. Non dirlo a mio nonno."
+            ]
+          },
+          "it_from": 18,
+          "after_paper": "consultation-slip"
+        },
+        {
+          "keys": [
+            "yamila",
+            "rival",
+            "operator",
+            "ferro",
+            "tip",
+            "stairs",
+            "оператор",
+            "ямила",
+            "ямилу",
+            "ферро",
+            "чаевые",
+            "лестница",
+            "лестнице",
+            "operador",
+            "operadora",
+            "propina",
+            "escalera",
+            "gorjeta",
+            "escada",
+            "rivale",
+            "operatore",
+            "operatrice",
+            "mancia",
+            "scale"
+          ],
+          "text": {
+            "en": [
+              "That's her. Tips to the coin. I told her you dripped. I'm sorry about that now.",
+              "I carried her sheets for months and never looked at the name on them.",
+              "I read everything. I'd have read that."
+            ],
+            "ru": [
+              "Это она. Чаевые ровно по тарифу. Я ей сказал, что ты мокрый. Теперь стыдно.",
+              "Я ей месяцами бумаги возил и ни разу не посмотрел, какая там фамилия.",
+              "А ведь я всё читаю. Мог бы и это прочесть."
+            ],
+            "es": [
+              "Es ella. Propina justa, a la moneda. Le dije que goteabas. Ahora me da cosa.",
+              "Le llevé hojas durante meses y nunca miré el apellido.",
+              "Yo leo todo. Eso también lo tendría que haber leído."
+            ],
+            "pt": [
+              "É ela. Gorjeta certinha, até a moeda. Eu falei que você pingava. Agora me arrependo.",
+              "Levei folha pra ela por meses e nunca olhei o sobrenome.",
+              "Eu leio tudo. Isso eu também devia ter lido."
+            ],
+            "it": [
+              "È lei. Mancia esatta, fino alla moneta. Le ho detto che eri bagnato. Adesso mi spiace.",
+              "Le ho portato fogli per mesi e non ho mai guardato il cognome.",
+              "Io leggo tutto. Quello potevo leggerlo."
+            ]
+          },
+          "it_from": 19,
+          "after_alibi": true
         }
       ],
       "cite_nudge": {
@@ -15311,6 +18089,1450 @@ const STORY = {
           "Perché lo mostri a me? L'ho portato io. Mostralo a qualcuno che mente."
         ]
       }
+    },
+    "olmos": {
+      "name": {
+        "en": "Ramiro Olmos",
+        "ru": "Рамиро Ольмос",
+        "es": "Ramiro Olmos",
+        "pt": "Ramiro Olmos",
+        "it": "Ramiro Olmos"
+      },
+      "after_paper": "olmos-note",
+      "intro": {
+        "en": [
+          "Dársena Sur, second floor, since the first one is river. A chain, then a door, then a kettle.",
+          "'You are the living one? Good. Ask quickly. Officially you are talking to yourself.'"
+        ],
+        "ru": [
+          "Дарсена-Сур, третий этаж, потому что второй уже река. Цепочка, потом дверь, потом чайник.",
+          "— Это вы живой? Хорошо. Спрашивайте быстро. Официально вы разговариваете сами с собой."
+        ],
+        "es": [
+          "Dársena Sur, segundo piso, porque el primero ya es río. Una cadena, después una puerta, después una pava.",
+          "'¿Usted es el vivo? Bien. Pregunte rápido. Oficialmente está hablando solo.'"
+        ],
+        "pt": [
+          "Dársena Sur, segundo andar, porque o primeiro já é rio. Uma corrente, depois uma porta, depois uma chaleira.",
+          "'O senhor é o vivo? Ótimo. Pergunte depressa. Oficialmente está falando sozinho.'"
+        ],
+        "it": [
+          "Dársena Sur, secondo piano, perché il primo è già fiume. Una catena, poi una porta, poi un bollitore.",
+          "'Il vivo è lei? Bene. Chieda in fretta. Ufficialmente sta parlando da solo.'"
+        ]
+      },
+      "fallback": [
+        {
+          "en": [
+            "That is not a symptom I recognise. Give me a word off the pad."
+          ],
+          "ru": [
+            "Такого симптома я не знаю. Назовите слово с моего бланка."
+          ],
+          "es": [
+            "Ese síntoma no lo conozco. Deme una palabra del recetario."
+          ],
+          "pt": [
+            "Esse sintoma eu não conheço. Me dê uma palavra do receituário."
+          ],
+          "it": [
+            "Questo sintomo non lo conosco. Mi dia una parola del ricettario."
+          ]
+        },
+        {
+          "en": [
+            "I treat what is in front of me. Ask me about the engineer, or the certificate, or the cards."
+          ],
+          "ru": [
+            "Я лечу то, что вижу. Спросите про механика, про свидетельство или про карты."
+          ],
+          "es": [
+            "Yo trato lo que tengo delante. Pregunte por el maquinista, por el certificado o por las cartas."
+          ],
+          "pt": [
+            "Eu trato o que está na minha frente. Pergunte do maquinista, da certidão ou das cartas."
+          ],
+          "it": [
+            "Io curo quello che ho davanti. Chieda del macchinista, del certificato o delle carte."
+          ]
+        },
+        {
+          "en": [
+            "A dead man may decline to answer. It is one of the few benefits."
+          ],
+          "ru": [
+            "Мёртвый имеет право не отвечать. Одна из немногих льгот."
+          ],
+          "es": [
+            "Un muerto puede negarse a contestar. Es de los pocos beneficios."
+          ],
+          "pt": [
+            "Um morto pode se recusar a responder. É um dos poucos benefícios."
+          ],
+          "it": [
+            "Un morto può rifiutarsi di rispondere. È uno dei pochi vantaggi."
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "keys": [
+            "truco",
+            "abel",
+            "funes",
+            "cards",
+            "card",
+            "труко",
+            "абель",
+            "фунес",
+            "карты",
+            "открытка",
+            "cartas",
+            "carta",
+            "postal",
+            "mano",
+            "baralho",
+            "cartão",
+            "cartao",
+            "carte",
+            "cartolina"
+          ],
+          "text": {
+            "en": [
+              "Tell Abel I have the hand of my life and nobody to lay it down to.",
+              "I sent him a card. A losing one, so he would know it was not from anyone who wanted something."
+            ],
+            "ru": [
+              "Передайте Абелю: у меня расклад всей жизни, а выложить не перед кем.",
+              "Я послал ему открытку. С проигрышем, чтобы он понял, что она не от просителя."
+            ],
+            "es": [
+              "Dígale a Abel que tengo la mano de mi vida y nadie a quien mostrársela.",
+              "Le mandé una postal. Con una mano perdedora, para que supiera que no venía de alguien que quería algo."
+            ],
+            "pt": [
+              "Diga ao Abel que tenho a mão da minha vida e ninguém para quem mostrar.",
+              "Mandei um cartão. Com uma mão perdedora, para ele saber que não vinha de quem queria alguma coisa."
+            ],
+            "it": [
+              "Dica ad Abel che ho la mano della mia vita e nessuno a cui calarla.",
+              "Gli ho mandato una cartolina. Con una mano perdente, così capiva che non veniva da chi voleva qualcosa."
+            ]
+          },
+          "it_from": 17
+        },
+        {
+          "keys": [
+            "engineer",
+            "wound",
+            "table",
+            "joke",
+            "boats",
+            "october",
+            "механик",
+            "механика",
+            "механике",
+            "рана",
+            "рану",
+            "раной",
+            "стол",
+            "столе",
+            "октября",
+            "пароходы",
+            "maquinista",
+            "herida",
+            "mesa",
+            "chiste",
+            "barcos",
+            "octubre",
+            "ferida",
+            "piada",
+            "navios",
+            "outubro",
+            "macchinista",
+            "ferita",
+            "tavolo",
+            "battuta",
+            "navi",
+            "ottobre"
+          ],
+          "text": {
+            "en": [
+              "He talked the whole time. Whole sentences, with commas in them. I have never had a politer patient.",
+              "He asked what day it was, and wrote it on his cuff. He said someone would want the date.",
+              "Then he asked who was winning at truco."
+            ],
+            "ru": [
+              "Говорил не переставая. Полными фразами, с запятыми. Вежливее пациента у меня не было.",
+              "Спросил, какой сегодня день, и записал на манжете. Сказал, что дата кому-то понадобится.",
+              "Потом спросил, кто выигрывает в труко."
+            ],
+            "es": [
+              "Habló todo el tiempo. Frases enteras, con comas. Nunca tuve un paciente más educado.",
+              "Preguntó qué día era y se lo anotó en el puño. Dijo que a alguien le iba a hacer falta la fecha.",
+              "Después preguntó quién iba ganando al truco."
+            ],
+            "pt": [
+              "Falou o tempo todo. Frases inteiras, com vírgulas. Nunca tive paciente mais educado.",
+              "Perguntou que dia era e anotou no punho da camisa. Disse que alguém ia precisar da data.",
+              "Depois perguntou quem estava ganhando no truco."
+            ],
+            "it": [
+              "Ha parlato tutto il tempo. Frasi intere, con le virgole. Mai avuto un paziente più educato.",
+              "Ha chiesto che giorno era e se l'è scritto sul polsino. Diceva che a qualcuno sarebbe servita la data.",
+              "Poi ha chiesto chi stava vincendo a truco."
+            ]
+          },
+          "it_from": 26
+        },
+        {
+          "keys": [
+            "retiro",
+            "platform",
+            "man",
+            "named",
+            "ретиро",
+            "платформа",
+            "платформе",
+            "платформы",
+            "человек",
+            "andén",
+            "anden",
+            "hombre",
+            "plataforma",
+            "homem",
+            "binario",
+            "uomo"
+          ],
+          "text": {
+            "en": [
+              "Two men went down those steps. I was given one of them.",
+              "The other they found by morning, and there was a name for him by noon. That is quick, for this city.",
+              "I did not ask who was in such a hurry to know him."
+            ],
+            "ru": [
+              "По той лестнице спустились двое. Мне достался один.",
+              "Второго нашли к утру, а к полудню у него уже было имя. Для этого города быстро.",
+              "Я не спросил, кто так спешил его опознать."
+            ],
+            "es": [
+              "Por esa escalera bajaron dos hombres. A mí me dieron uno.",
+              "Al otro lo encontraron a la mañana, y al mediodía ya tenía nombre. Para esta ciudad es rápido.",
+              "No pregunté quién tenía tanto apuro por reconocerlo."
+            ],
+            "pt": [
+              "Por aquela escada desceram dois homens. A mim entregaram um.",
+              "O outro acharam de manhã, e ao meio-dia ele já tinha nome. Para esta cidade é rápido.",
+              "Não perguntei quem tinha tanta pressa de reconhecê-lo."
+            ],
+            "it": [
+              "Da quella scala sono scesi in due. A me ne hanno dato uno.",
+              "L'altro l'hanno trovato al mattino, e a mezzogiorno aveva già un nome. Per questa città è presto.",
+              "Non ho chiesto chi avesse tanta fretta di riconoscerlo."
+            ]
+          },
+          "it_from": 14
+        },
+        {
+          "keys": [
+            "certificate",
+            "dead",
+            "refused",
+            "desk",
+            "arrieta",
+            "doctor",
+            "свидетельство",
+            "свидетельства",
+            "мёртв",
+            "мертв",
+            "врач",
+            "аррьета",
+            "отказ",
+            "certificado",
+            "muerto",
+            "rechazó",
+            "rechazo",
+            "médico",
+            "medico",
+            "certidão",
+            "certidao",
+            "morto",
+            "recusou",
+            "certificato",
+            "respinto",
+            "banco"
+          ],
+          "text": {
+            "en": [
+              "I certified deaths in this port for thirty years. Then somebody filed mine, with the stamp the right way up.",
+              "I went to the window to object. A very civil man. 'I quite see it, doctor. Have you anything in writing?'"
+            ],
+            "ru": [
+              "Тридцать лет я в этом порту удостоверял чужую смерть. Потом кто-то подшил мою, и печать стояла ровно.",
+              "Я пошёл к окошку возражать. Очень учтивый человек. «Я вас прекрасно понимаю, доктор. А письменно у вас что-нибудь есть?»"
+            ],
+            "es": [
+              "Treinta años certifiqué muertes en este puerto. Después alguien archivó la mía, con el sello bien derecho.",
+              "Fui a la ventanilla a protestar. Un hombre muy atento. 'Lo entiendo, doctor. ¿Tiene algo por escrito?'"
+            ],
+            "pt": [
+              "Trinta anos atestei mortes neste porto. Depois alguém arquivou a minha, com o carimbo bem reto.",
+              "Fui ao guichê protestar. Um homem muito atencioso. 'Entendo perfeitamente, doutor. Tem algo por escrito?'"
+            ],
+            "it": [
+              "Per trent'anni ho certificato i morti di questo porto. Poi qualcuno ha archiviato me, col timbro ben dritto.",
+              "Sono andato allo sportello a protestare. Un uomo molto cortese. 'La capisco, dottore. Ha qualcosa di scritto?'"
+            ]
+          },
+          "it_from": 23
+        },
+        {
+          "keys": [
+            "ferro",
+            "damián",
+            "damian",
+            "yamila",
+            "man",
+            "other",
+            "ферро",
+            "дамиан",
+            "ямила",
+            "второй",
+            "человек",
+            "другой",
+            "hombre",
+            "otro",
+            "homem",
+            "outro",
+            "uomo",
+            "altro"
+          ],
+          "text": {
+            "en": [
+              "Ferro. So that was his name. The engineer asked me for it every morning.",
+              "I had none to give him. He wanted to write it down.",
+              "Nineteen days, and that was the only thing he asked me for that I didn't have."
+            ],
+            "ru": [
+              "Ферро. Значит, вот как его звали. Механик спрашивал меня об этом каждое утро.",
+              "Ответить мне было нечего. Он хотел записать.",
+              "За девятнадцать дней это единственное, чего он просил, а у меня не нашлось."
+            ],
+            "es": [
+              "Ferro. Así que ese era el nombre. El maquinista me lo preguntaba todas las mañanas.",
+              "Yo no tenía ninguno para darle. Lo quería anotar.",
+              "En diecinueve días fue lo único que me pidió y no tuve."
+            ],
+            "pt": [
+              "Ferro. Então era esse o nome. O maquinista me perguntava toda manhã.",
+              "Eu não tinha nenhum para lhe dar. Ele queria anotar.",
+              "Em dezenove dias foi a única coisa que me pediu e eu não tive."
+            ],
+            "it": [
+              "Ferro. Dunque si chiamava così. Il macchinista me lo chiedeva ogni mattina.",
+              "Non ne avevo uno da dargli. Voleva scriverlo.",
+              "In diciannove giorni è l'unica cosa che mi ha chiesto e che non avevo."
+            ]
+          },
+          "it_from": 16,
+          "after_alibi": true
+        }
+      ],
+      "cite_nudge": {
+        "en": [
+          "My eyes are not dead yet, but I will not waste them on that.",
+          "Bring me my own certificate, or whatever they wrote about Zulema Roth's visits."
+        ],
+        "ru": [
+          "Глаза у меня ещё не умерли, но на это я их тратить не стану.",
+          "Принесите моё собственное свидетельство или то, что пишут о посещениях Сулемы Рот."
+        ],
+        "es": [
+          "Los ojos todavía no se me murieron, pero en eso no los gasto.",
+          "Tráigame mi propio certificado, o lo que hayan anotado de las visitas a Zulema Roth."
+        ],
+        "pt": [
+          "Meus olhos ainda não morreram, mas nisso eu não gasto.",
+          "Traga a minha própria certidão, ou o que anotaram das visitas a Zulema Roth."
+        ],
+        "it": [
+          "Gli occhi non mi sono ancora morti, ma su questo non li spreco.",
+          "Mi porti il mio certificato, o quello che hanno annotato delle visite a Zulema Roth."
+        ]
+      }
+    },
+    "nora": {
+      "name": {
+        "en": "Nora",
+        "ru": "Нора",
+        "es": "Nora",
+        "pt": "Nora",
+        "it": "Nora"
+      },
+      "after_act": 3,
+      "intro": {
+        "en": [
+          "the line opens before it rings. no greeting. somebody is counting under their breath, and stops.",
+          "ask. i will answer in order. i do not do it often, so forgive the format."
+        ],
+        "ru": [
+          "линия открывается раньше гудка. без приветствия. слышно, как считают вполголоса. счёт обрывается.",
+          "спрашивай. отвечу по порядку. я делаю это редко, так что прости за формат."
+        ],
+        "es": [
+          "la línea se abre antes de sonar. sin saludo. alguien cuenta por lo bajo, y para.",
+          "preguntá. contesto en orden. no lo hago seguido, así que perdoná el formato."
+        ],
+        "pt": [
+          "a linha abre antes de tocar. sem saudação. alguém conta baixinho, e para.",
+          "pergunte. respondo em ordem. não faço isso sempre, então perdoe o formato."
+        ],
+        "it": [
+          "la linea si apre prima di squillare. nessun saluto. qualcuno conta sottovoce, e smette.",
+          "chiedi. rispondo in ordine. non lo faccio spesso, quindi perdona il formato."
+        ]
+      },
+      "fallback": [
+        {
+          "en": [
+            "that is not on any of my lists. give me a word that is on a sheet."
+          ],
+          "ru": [
+            "этого нет ни в одном моём списке. дай слово, которое есть на листе."
+          ],
+          "es": [
+            "eso no está en ninguna de mis listas. dame una palabra que esté en una hoja."
+          ],
+          "pt": [
+            "isso não está em nenhuma das minhas listas. me dê uma palavra que esteja em uma folha."
+          ],
+          "it": [
+            "questo non è in nessuna delle mie liste. dammi una parola che sia su un foglio."
+          ]
+        },
+        {
+          "en": [
+            "i would be guessing. i do not mind being wrong, i mind not knowing by how much."
+          ],
+          "ru": [
+            "я бы гадала. ошибаться не страшно. страшно не знать, на сколько."
+          ],
+          "es": [
+            "estaría adivinando. equivocarme no me molesta, me molesta no saber por cuánto."
+          ],
+          "pt": [
+            "eu estaria adivinhando. errar não me incomoda, me incomoda não saber por quanto."
+          ],
+          "it": [
+            "tirerei a indovinare. sbagliare non mi pesa, mi pesa non sapere di quanto."
+          ]
+        },
+        {
+          "en": [
+            "ask about the letter, the log, or the desk. those i have counted twice."
+          ],
+          "ru": [
+            "спроси про письмо, про журнал или про стол. это я пересчитала дважды."
+          ],
+          "es": [
+            "preguntá por la carta, por el libro o por la mesa. eso lo conté dos veces."
+          ],
+          "pt": [
+            "pergunte da carta, do diário ou da mesa. isso eu contei duas vezes."
+          ],
+          "it": [
+            "chiedi della lettera, del giornale o del banco. quelli li ho contati due volte."
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "keys": [
+            "letter",
+            "brother",
+            "engineer",
+            "voice",
+            "words",
+            "письмо",
+            "письма",
+            "брат",
+            "брата",
+            "механик",
+            "голос",
+            "голосом",
+            "слова",
+            "carta",
+            "hermano",
+            "maquinista",
+            "voz",
+            "palabras",
+            "irmão",
+            "irmao",
+            "palavras",
+            "lettera",
+            "fratello",
+            "macchinista",
+            "voce",
+            "parole"
+          ],
+          "text": {
+            "en": [
+              "he left half a letter. i finished it. i know how he put his commas.",
+              "two of us wrote as one person for years. he did the jokes and i did the arithmetic.",
+              "the date is mine. i forgot that he would have used a calendar."
+            ],
+            "ru": [
+              "он оставил половину письма. я дописала. я знаю, как он ставил запятые.",
+              "мы годами писали вдвоём за одного. шутки были его, арифметика моя.",
+              "дата моя. я забыла, что он взял бы календарь."
+            ],
+            "es": [
+              "dejó media carta. la terminé yo. sé cómo ponía las comas.",
+              "durante años escribimos dos como si fuéramos uno. los chistes eran de él y las cuentas mías.",
+              "la fecha es mía. me olvidé de que él habría usado un calendario."
+            ],
+            "pt": [
+              "ele deixou meia carta. eu terminei. sei como ele punha as vírgulas.",
+              "por anos escrevemos dois como se fôssemos um. as piadas eram dele e as contas, minhas.",
+              "a data é minha. esqueci que ele teria usado um calendário."
+            ],
+            "it": [
+              "ha lasciato mezza lettera. l'ho finita io. so come metteva le virgole.",
+              "per anni abbiamo scritto in due come fossimo uno. le battute erano sue e i conti miei.",
+              "la data è mia. ho dimenticato che lui avrebbe usato un calendario."
+            ]
+          },
+          "it_from": 21
+        },
+        {
+          "keys": [
+            "log",
+            "seventh",
+            "paid",
+            "hours",
+            "page",
+            "valve",
+            "журнал",
+            "журнала",
+            "седьмое",
+            "седьмой",
+            "оплачено",
+            "часы",
+            "страница",
+            "страницу",
+            "libro",
+            "séptima",
+            "septima",
+            "paga",
+            "horas",
+            "página",
+            "pagina",
+            "válvula",
+            "valvula",
+            "diário",
+            "diario",
+            "sétima",
+            "setima",
+            "giornale",
+            "settima",
+            "pagata",
+            "ore",
+            "valvola"
+          ],
+          "text": {
+            "en": [
+              "i have had that page since he came off the boat. i can read a clock. so can anyone.",
+              "but i am the treasurer's daughter, and they would have read my name before the hours.",
+              "you have no reason to care. that is what i paid for."
+            ],
+            "ru": [
+              "эта страница у меня с тех пор, как он сошёл на берег. часы я читать умею. как и все.",
+              "но я дочь казначея, и моё имя прочли бы раньше, чем часы.",
+              "у тебя нет причин в это лезть. за это я и заплатила."
+            ],
+            "es": [
+              "tengo esa página desde que él bajó del barco. sé leer un reloj. cualquiera sabe.",
+              "pero soy la hija del tesorero, y habrían leído mi nombre antes que las horas.",
+              "vos no tenés ningún motivo para que te importe. eso es lo que pagué."
+            ],
+            "pt": [
+              "tenho essa página desde que ele desceu do navio. sei ler um relógio. qualquer um sabe.",
+              "mas sou a filha do tesoureiro, e leriam o meu nome antes das horas.",
+              "você não tem motivo nenhum para se importar. foi por isso que paguei."
+            ],
+            "it": [
+              "ho quella pagina da quando lui è sceso dalla nave. so leggere un orologio. chiunque sa.",
+              "ma sono la figlia del tesoriere, e avrebbero letto il mio nome prima delle ore.",
+              "tu non hai nessun motivo per tenerci. ho pagato per quello."
+            ]
+          },
+          "it_from": 27
+        },
+        {
+          "keys": [
+            "treasurer",
+            "father",
+            "héctor",
+            "hector",
+            "bentancur",
+            "thank",
+            "books",
+            "казначей",
+            "казначея",
+            "отец",
+            "отца",
+            "эктор",
+            "бентанкур",
+            "реестр",
+            "реестры",
+            "tesorero",
+            "padre",
+            "gracias",
+            "registros",
+            "tesoureiro",
+            "pai",
+            "obrigado",
+            "obrigada",
+            "tesoriere",
+            "grazie",
+            "registri"
+          ],
+          "text": {
+            "en": [
+              "bentancur, yes. he balanced those books to the coin, and then they were taken from him.",
+              "i was good at numbers. he used to check his sums against mine.",
+              "people say he got it wrong. the originals went down in a crate, so now nobody can say otherwise."
+            ],
+            "ru": [
+              "бентанкур, да. у него эти книги сходились до монеты, а потом их у него забрали.",
+              "мне числа давались. он сверял свои суммы с моими.",
+              "говорят, он ошибся. подлинники утонули в ящике, и теперь никто не докажет обратного."
+            ],
+            "es": [
+              "bentancur, sí. esos libros le cerraban a la moneda, y después se los sacaron.",
+              "yo era buena con los números. él comparaba sus cuentas con las mías.",
+              "dicen que se equivocó. los originales se hundieron en un cajón, y ahora nadie puede decir otra cosa."
+            ],
+            "pt": [
+              "bentancur, sim. com ele aqueles livros fechavam na moeda, e depois tiraram dele.",
+              "eu era boa com números. ele conferia as contas dele com as minhas.",
+              "dizem que ele errou. os originais afundaram em um caixote, e agora ninguém pode dizer o contrário."
+            ],
+            "it": [
+              "bentancur, sì. con lui quei libri tornavano alla moneta, e poi glieli hanno tolti.",
+              "io ero brava con i numeri. lui confrontava le sue somme con le mie.",
+              "dicono che ha sbagliato. gli originali sono andati a fondo in una cassa, e adesso nessuno può dire altro."
+            ]
+          },
+          "it_from": 23
+        },
+        {
+          "keys": [
+            "arrieta",
+            "desk",
+            "clerk",
+            "window",
+            "crate",
+            "ink",
+            "аррьета",
+            "аррьеты",
+            "клерк",
+            "стол",
+            "стола",
+            "окошко",
+            "ящик",
+            "чернила",
+            "mesa",
+            "empleado",
+            "ventanilla",
+            "cajón",
+            "cajon",
+            "tinta",
+            "guichê",
+            "guiche",
+            "caixote",
+            "banco",
+            "impiegato",
+            "sportello",
+            "cassa",
+            "inchiostro"
+          ],
+          "text": {
+            "en": [
+              "he does not break rules. he is the only one who has read them.",
+              "look at whose line is last, and at who visits her.",
+              "i know what i think. i want to know what you can prove."
+            ],
+            "ru": [
+              "он не нарушает правил. он единственный, кто их прочёл.",
+              "посмотри, чья строка последняя и кто к ней ходит.",
+              "что думаю я, мне известно. я хочу знать, что можешь доказать ты."
+            ],
+            "es": [
+              "él no rompe reglas. es el único que las leyó.",
+              "mirá de quién es la última línea, y quién la visita.",
+              "yo sé lo que pienso. quiero saber qué podés probar vos."
+            ],
+            "pt": [
+              "ele não quebra regras. é o único que leu todas.",
+              "veja de quem é a última linha, e quem a visita.",
+              "eu sei o que penso. quero saber o que você consegue provar."
+            ],
+            "it": [
+              "lui le regole non le infrange. è l'unico che le ha lette.",
+              "guarda di chi è l'ultima riga, e chi va a trovarla.",
+              "io so che cosa penso. voglio sapere che cosa puoi provare tu."
+            ]
+          },
+          "it_from": 23
+        },
+        {
+          "keys": [
+            "money",
+            "payments",
+            "old",
+            "members",
+            "pays",
+            "деньги",
+            "денег",
+            "выплаты",
+            "выплат",
+            "старики",
+            "платит",
+            "plata",
+            "dinero",
+            "pagos",
+            "viejos",
+            "socios",
+            "pagamentos",
+            "velhos",
+            "sócios",
+            "soldi",
+            "denaro",
+            "pagamenti",
+            "vecchi",
+            "soci"
+          ],
+          "text": {
+            "en": [
+              "the caja still pays. first of the month, to whoever is left. i move it, one line at a time.",
+              "it is not legal. it is correct. those are two columns.",
+              "if the window shuts, so does mine. i thought you should have that figure before you add up."
+            ],
+            "ru": [
+              "caja всё ещё платит. первого числа, тем, кто остался. деньги двигаю я, по одной строке.",
+              "это не законно. это верно. тут два разных столбца.",
+              "закроется его окошко, закроется и моё. эта цифра нужна тебе до того, как начнёшь складывать."
+            ],
+            "es": [
+              "la caja todavía paga. el primero de cada mes, a los que quedan. la plata la muevo yo, línea por línea.",
+              "legal no es. correcto sí. son dos columnas.",
+              "si se cierra la ventanilla, se cierra la mía. pensé que te hacía falta esa cifra antes de sumar."
+            ],
+            "pt": [
+              "a caja ainda paga. todo dia primeiro, a quem resta. quem move o dinheiro sou eu, linha por linha.",
+              "legal não é. correto é. são duas colunas.",
+              "se o guichê fecha, o meu fecha também. achei que você devia ter esse número antes de somar."
+            ],
+            "it": [
+              "la caja paga ancora. il primo del mese, a chi resta. i soldi li muovo io, una riga alla volta.",
+              "legale non è. corretto sì. sono due colonne.",
+              "se chiude lo sportello, chiude anche il mio. ho pensato che ti servisse questa cifra prima di sommare."
+            ]
+          },
+          "it_from": 19
+        },
+        {
+          "keys": [
+            "oracle",
+            "curator",
+            "nora",
+            "signature",
+            "hand",
+            "оракул",
+            "куратор",
+            "нора",
+            "подпись",
+            "почерк",
+            "curador",
+            "curadora",
+            "firma",
+            "letra",
+            "assinatura",
+            "oracolo",
+            "curatore",
+            "curatrice",
+            "mano"
+          ],
+          "text": {
+            "en": [
+              "the curator is me. oracle was the two of us. nobody counted, so nobody noticed.",
+              "i leave out capitals because they slow the count. he left them in, out of respect.",
+              "now there is one, and i sign it."
+            ],
+            "ru": [
+              "куратор это я. oracle это были мы вдвоём. никто не считал, вот никто и не заметил.",
+              "заглавные я опускаю, они сбивают со счёта. он их ставил из уважения.",
+              "теперь осталась одна, и я подписываюсь."
+            ],
+            "es": [
+              "la curadora soy yo. oracle éramos los dos. nadie contó, así que nadie se dio cuenta.",
+              "yo saco las mayúsculas porque frenan la cuenta. él las dejaba, por respeto.",
+              "ahora queda una, y firma."
+            ],
+            "pt": [
+              "a curadora sou eu. oracle éramos nós dois. ninguém contou, então ninguém percebeu.",
+              "eu tiro as maiúsculas porque atrasam a conta. ele deixava, por respeito.",
+              "agora resta uma, e ela assina."
+            ],
+            "it": [
+              "la curatrice sono io. oracle eravamo in due. nessuno ha contato, quindi nessuno se n'è accorto.",
+              "io tolgo le maiuscole perché rallentano il conto. lui le lasciava, per rispetto.",
+              "adesso ne resta una, e firma."
+            ]
+          },
+          "it_from": 15
+        },
+        {
+          "keys": [
+            "ferro",
+            "damián",
+            "damian",
+            "nullsec",
+            "operator",
+            "number",
+            "before",
+            "ферро",
+            "дамиан",
+            "оператор",
+            "номер",
+            "раньше",
+            "operador",
+            "número",
+            "numero",
+            "antes",
+            "operatore",
+            "prima"
+          ],
+          "text": {
+            "en": [
+              "i gave him the number in winter. he was careful, and i took careful for safe.",
+              "he wrote to me that the dead were signing. i asked him to wait while i checked.",
+              "he waited. then he used the window. that line is in my column."
+            ],
+            "ru": [
+              "номер я дала ему зимой. он был осторожен, а я решила, что это то же, что в безопасности.",
+              "он написал мне, что мёртвые подписывают. я попросила подождать, пока проверю.",
+              "он подождал. потом пошёл в окошко. эта строка в моём столбце."
+            ],
+            "es": [
+              "el número se lo di en invierno. era cuidadoso, y yo creí que cuidadoso era estar a salvo.",
+              "me escribió que los muertos firmaban. le pedí que esperara mientras yo revisaba.",
+              "esperó. después fue a la ventanilla. ese renglón está en mi columna."
+            ],
+            "pt": [
+              "o número eu dei a ele no inverno. ele era cuidadoso, e achei que isso era estar a salvo.",
+              "ele me escreveu que os mortos assinavam. pedi que esperasse enquanto eu conferia.",
+              "ele esperou. depois foi ao guichê. essa linha está na minha coluna."
+            ],
+            "it": [
+              "il numero gliel'ho dato d'inverno. era attento, e io ho creduto che bastasse.",
+              "mi ha scritto che i morti firmavano. gli ho chiesto di aspettare mentre controllavo.",
+              "ha aspettato. poi è andato allo sportello. quella riga sta nella mia colonna."
+            ]
+          },
+          "it_from": 16,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "yamila",
+            "sister",
+            "ямила",
+            "ямиле",
+            "ямилу",
+            "сестра",
+            "hermana",
+            "irmã",
+            "irma",
+            "sorella"
+          ],
+          "text": {
+            "en": [
+              "i wrote to her once. i did not ask her for anything.",
+              "we have the same sum, she and i. hers was done by noon. mine took nineteen days."
+            ],
+            "ru": [
+              "я ей один раз написала. ни о чём не просила.",
+              "у нас с ней одна и та же задача. её решили к полудню. моя заняла девятнадцать дней."
+            ],
+            "es": [
+              "le escribí una vez. no le pedí nada.",
+              "tenemos la misma cuenta, ella y yo. la suya cerró al mediodía. la mía tardó diecinueve días."
+            ],
+            "pt": [
+              "escrevi a ela uma vez. não pedi nada.",
+              "temos a mesma conta, ela e eu. a dela fechou ao meio dia. a minha levou dezenove dias."
+            ],
+            "it": [
+              "le ho scritto una volta. non le ho chiesto niente.",
+              "abbiamo lo stesso conto, lei e io. il suo si è chiuso a mezzogiorno. il mio in diciannove giorni."
+            ]
+          },
+          "it_from": 9,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "passphrase",
+            "seal",
+            "fingerprint",
+            "word",
+            "пароль",
+            "печать",
+            "отпечаток",
+            "слово",
+            "contraseña",
+            "sello",
+            "huella",
+            "palabra",
+            "senha",
+            "selo",
+            "impressão",
+            "impressao",
+            "palavra",
+            "password",
+            "sigillo",
+            "impronta",
+            "parola"
+          ],
+          "text": {
+            "en": [
+              "one phrase, one more word, one wallet. change a letter and it is another wallet, just as real.",
+              "so do not look at the balance. they are all empty. look at the fingerprint.",
+              "the one you want has been on your screen since the first day."
+            ],
+            "ru": [
+              "одна фраза, ещё одно слово, один кошелёк. поменяй букву, и будет другой, такой же настоящий.",
+              "поэтому на баланс не смотри. они все пустые. смотри на отпечаток.",
+              "нужный стоит у тебя на экране с первого дня."
+            ],
+            "es": [
+              "una frase, una palabra más, una billetera. cambiá una letra y es otra, igual de real.",
+              "así que no mires el saldo. están todas vacías. mirá la huella.",
+              "la que buscás está en tu pantalla desde el primer día."
+            ],
+            "pt": [
+              "uma frase, mais uma palavra, uma carteira. mude uma letra e é outra, igualmente real.",
+              "então não olhe o saldo. estão todas vazias. olhe a impressão.",
+              "a que você procura está na sua tela desde o primeiro dia."
+            ],
+            "it": [
+              "una frase, una parola in più, un wallet. cambia una lettera ed è un altro, altrettanto vero.",
+              "quindi non guardare il saldo. sono tutti vuoti. guarda l'impronta.",
+              "quella che cerchi è sul tuo schermo dal primo giorno."
+            ]
+          },
+          "it_from": 17,
+          "after_alibi": true,
+          "after_paper": "nora-page"
+        }
+      ],
+      "cite_nudge": {
+        "en": [
+          "i have a copy of that one. show me the letter, or the page of the log."
+        ],
+        "ru": [
+          "у меня есть копия. покажи письмо или страницу журнала."
+        ],
+        "es": [
+          "de esa tengo copia. mostrame la carta, o la página del libro."
+        ],
+        "pt": [
+          "dessa eu tenho cópia. me mostre a carta, ou a página do diário."
+        ],
+        "it": [
+          "di quello ho una copia. mostrami la lettera, o la pagina del giornale."
+        ]
+      }
+    },
+    "yamila": {
+      "name": {
+        "en": "Yamila Ferro",
+        "ru": "Ямила Ферро",
+        "es": "Yamila Ferro",
+        "pt": "Yamila Ferro",
+        "it": "Yamila Ferro"
+      },
+      "after_proof": true,
+      "wants_alibi": true,
+      "intro": {
+        "en": [
+          "She is on your stairs with her coat on. She has paid for a coffee and not drunk it.",
+          "'Ask short questions. I'll keep the answers short.'"
+        ],
+        "ru": [
+          "Она сидит у тебя на лестнице в пальто. За кофе заплачено, но он не выпит.",
+          "— Спрашивай коротко. Отвечу коротко."
+        ],
+        "es": [
+          "Está en tu escalera, con el abrigo puesto. Pagó un café y no lo tomó.",
+          "'Preguntá corto. Contesto corto.'"
+        ],
+        "pt": [
+          "Ela está na sua escada, de casaco. Pagou um café e não tomou.",
+          "'Pergunte curto. Eu respondo curto.'"
+        ],
+        "it": [
+          "È sulle tue scale, con il cappotto addosso. Ha pagato un caffè e non l'ha bevuto.",
+          "'Domande corte. Risposte corte.'"
+        ]
+      },
+      "before_alibi": {
+        "en": [
+          "'You first. Show me where you were.'"
+        ],
+        "ru": [
+          "— Сначала ты. Покажи, с какого дня ты здесь."
+        ],
+        "es": [
+          "'Primero vos. Mostrame dónde estabas.'"
+        ],
+        "pt": [
+          "'Primeiro você. Me mostre onde estava.'"
+        ],
+        "it": [
+          "'Prima tu. Fammi vedere dov'eri.'"
+        ]
+      },
+      "fallback": [
+        {
+          "en": [
+            "'Not that. Ask me about Damián, or that night, or your board.'"
+          ],
+          "ru": [
+            "— Не то. Спроси про Дамиана, про тот вечер или про твою доску."
+          ],
+          "es": [
+            "'Eso no. Preguntame por Damián, por esa noche o por tu tablero.'"
+          ],
+          "pt": [
+            "'Isso não. Me pergunte do Damián, daquela noite ou do seu quadro.'"
+          ],
+          "it": [
+            "'Non quello. Chiedimi di Damián, di quella sera o della tua bacheca.'"
+          ]
+        },
+        {
+          "en": [
+            "'I don't know. When I don't know, I say so.'"
+          ],
+          "ru": [
+            "— Не знаю. Когда я не знаю, я так и говорю."
+          ],
+          "es": [
+            "'No sé. Cuando no sé, lo digo.'"
+          ],
+          "pt": [
+            "'Não sei. Quando não sei, eu digo.'"
+          ],
+          "it": [
+            "'Non lo so. Quando non lo so, lo dico.'"
+          ]
+        },
+        {
+          "en": [
+            "'Is it on a sheet? Then show me the sheet.'"
+          ],
+          "ru": [
+            "— Это есть на листе? Тогда покажи лист."
+          ],
+          "es": [
+            "'¿Está en una hoja? Entonces mostrame la hoja.'"
+          ],
+          "pt": [
+            "'Está numa folha? Então me mostre a folha.'"
+          ],
+          "it": [
+            "'È su un foglio? Allora fammi vedere il foglio.'"
+          ]
+        }
+      ],
+      "cite_nudge": {
+        "en": [
+          "'That one says nothing to me. Show me something with him in it, or with that number.'"
+        ],
+        "ru": [
+          "— Этот мне ничего не говорит. Покажи то, где есть он. Или тот номер."
+        ],
+        "es": [
+          "'Esa no me dice nada. Mostrame algo donde esté él, o ese número.'"
+        ],
+        "pt": [
+          "'Essa não me diz nada. Me mostre alguma coisa com ele, ou com aquele número.'"
+        ],
+        "it": [
+          "'Quello non mi dice niente. Fammi vedere qualcosa con lui dentro, o con quel numero.'"
+        ]
+      },
+      "topics": [
+        {
+          "keys": [
+            "damián",
+            "damian",
+            "ferro",
+            "brother",
+            "дамиан",
+            "дамиана",
+            "ферро",
+            "брат",
+            "брата",
+            "hermano",
+            "irmão",
+            "irmao",
+            "fratello"
+          ],
+          "text": {
+            "en": [
+              "Thirty-four. He ironed five shirts every Sunday. He took library books back early.",
+              "He rang on Thursdays, at eight. That week he rang on the Wednesday.",
+              "I said, 'It's Wednesday.' I was cross about it."
+            ],
+            "ru": [
+              "Тридцать четыре. По воскресеньям гладил пять рубашек. Книги в библиотеку сдавал раньше срока.",
+              "Звонил по четвергам, в восемь. На той неделе позвонил в среду.",
+              "Я сказала: «Сегодня среда». Ещё и рассердилась."
+            ],
+            "es": [
+              "Treinta y cuatro. Los domingos planchaba cinco camisas. Devolvía los libros antes de tiempo.",
+              "Llamaba los jueves, a las ocho. Esa semana llamó el miércoles.",
+              "Le dije: 'Es miércoles.' Encima me enojé."
+            ],
+            "pt": [
+              "Trinta e quatro. Aos domingos passava cinco camisas. Devolvia os livros antes do prazo.",
+              "Ligava às quintas, às oito. Naquela semana ligou na quarta.",
+              "Eu disse: 'Hoje é quarta.' E ainda fiquei brava."
+            ],
+            "it": [
+              "Trentaquattro anni. La domenica stirava cinque camicie. Riportava i libri prima della scadenza.",
+              "Chiamava il giovedì, alle otto. Quella settimana ha chiamato di mercoledì.",
+              "Gli ho detto: 'È mercoledì.' Mi sono pure arrabbiata."
+            ]
+          },
+          "it_from": 12,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "night",
+            "retiro",
+            "platform",
+            "nine",
+            "вечер",
+            "вечером",
+            "ретиро",
+            "платформа",
+            "платформе",
+            "девять",
+            "noche",
+            "andén",
+            "anden",
+            "nueve",
+            "noite",
+            "plataforma",
+            "nove",
+            "sera",
+            "binario",
+            "binari"
+          ],
+          "text": {
+            "en": [
+              "He said he had to tell two people to go home. I asked who. He said he didn't know them.",
+              "At noon they rang me. They already had his name.",
+              "I'd have liked to be the one who said it."
+            ],
+            "ru": [
+              "Сказал, что надо отправить домой двоих. Я спросила кого. Он сказал, что не знаком с ними.",
+              "В полдень мне позвонили. Имя у них уже было.",
+              "Я бы хотела назвать его сама."
+            ],
+            "es": [
+              "Dijo que tenía que mandar a dos personas a su casa. Le pregunté a quiénes. Dijo que no las conocía.",
+              "Al mediodía me llamaron. El nombre ya lo tenían.",
+              "Me hubiera gustado decirlo yo."
+            ],
+            "pt": [
+              "Disse que precisava mandar duas pessoas pra casa. Perguntei quem. Disse que não conhecia.",
+              "Ao meio-dia me ligaram. O nome eles já tinham.",
+              "Eu queria ter sido quem disse."
+            ],
+            "it": [
+              "Ha detto che doveva mandare a casa due persone. Ho chiesto chi. Ha detto che non le conosceva.",
+              "A mezzogiorno mi hanno chiamata. Il nome ce l'avevano già.",
+              "Avrei voluto dirlo io."
+            ]
+          },
+          "it_from": 17,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "coffee",
+            "office",
+            "job",
+            "machine",
+            "soup",
+            "кофе",
+            "кофеварка",
+            "кофеварку",
+            "контора",
+            "работа",
+            "суп",
+            "café",
+            "cafe",
+            "oficina",
+            "trabajo",
+            "máquina",
+            "sopa",
+            "escritório",
+            "escritorio",
+            "trabalho",
+            "maquina",
+            "caffè",
+            "caffe",
+            "ufficio",
+            "lavoro",
+            "macchina",
+            "macchinetta",
+            "zuppa"
+          ],
+          "text": {
+            "en": [
+              "He said: an office. A good chair. Soup in the coffee machine.",
+              "I thought he'd made up the soup so I'd laugh.",
+              "I went round four offices with a bad coffee machine. There are a lot of them."
+            ],
+            "ru": [
+              "Он говорил: контора. Хороший стул. В кофеварке суп.",
+              "Я думала, суп он придумал, чтобы меня рассмешить.",
+              "Я обошла четыре конторы с плохой кофеваркой. Их много."
+            ],
+            "es": [
+              "Decía: una oficina. Una buena silla. Sopa en la máquina de café.",
+              "Pensé que lo de la sopa lo inventaba para hacerme reír.",
+              "Fui a cuatro oficinas con la máquina rota. Hay muchas."
+            ],
+            "pt": [
+              "Ele dizia: um escritório. Uma boa cadeira. Sopa na máquina de café.",
+              "Achei que a sopa era invenção, pra me fazer rir.",
+              "Fui a quatro escritórios com a máquina quebrada. São muitos."
+            ],
+            "it": [
+              "Diceva: un ufficio. Una buona sedia. Zuppa nella macchina del caffè.",
+              "Pensavo che la zuppa se la fosse inventata per farmi ridere.",
+              "Ho girato quattro uffici con la macchina guasta. Sono tanti."
+            ]
+          },
+          "it_from": 21,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "board",
+            "contract",
+            "contracts",
+            "rival",
+            "tip",
+            "доска",
+            "доску",
+            "контракт",
+            "контракты",
+            "чаевые",
+            "tablero",
+            "contrato",
+            "contratos",
+            "propina",
+            "quadro",
+            "gorjeta",
+            "bacheca",
+            "contratto",
+            "contratti",
+            "mancia"
+          ],
+          "text": {
+            "en": [
+              "I paid full price for every one, and the exact tip. I don't like to owe.",
+              "At first you were fast. Then you were slow, and you read more.",
+              "That's when I started coming up the stairs."
+            ],
+            "ru": [
+              "За каждый я платила полную цену, и чаевые по тарифу. Не люблю быть должна.",
+              "Сначала у тебя выходило быстро. Потом медленно, зато ты больше читаешь.",
+              "Тогда я и стала подниматься по этой лестнице."
+            ],
+            "es": [
+              "Pagué cada uno entero, y la propina justa. No me gusta deber.",
+              "Al principio ibas rápido. Después ibas despacio, y leías más.",
+              "Ahí empecé a subir la escalera."
+            ],
+            "pt": [
+              "Paguei cada um inteiro, e a gorjeta exata. Não gosto de dever.",
+              "No começo você ia rápido. Depois ia devagar, e lia mais.",
+              "Foi aí que comecei a subir a escada."
+            ],
+            "it": [
+              "Li ho pagati tutti per intero, con la mancia esatta. Non mi piace dovere.",
+              "All'inizio andavi veloce. Poi piano, e leggevi di più.",
+              "È lì che ho cominciato a salire le scale."
+            ]
+          },
+          "it_from": 16,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "nullsec",
+            "number",
+            "opinion",
+            "operator",
+            "signature",
+            "номер",
+            "заключение",
+            "оператор",
+            "подпись",
+            "número",
+            "numero",
+            "dictamen",
+            "operador",
+            "firma",
+            "parecer",
+            "assinatura",
+            "perizia",
+            "operatore"
+          ],
+          "text": {
+            "en": [
+              "That number signed everything I found. I thought it was one person.",
+              "It was two. One of them is talking to me."
+            ],
+            "ru": [
+              "Этот номер стоит под всем, что я нашла. Я думала, это один человек.",
+              "Их двое. Один сейчас со мной разговаривает."
+            ],
+            "es": [
+              "Ese número firmó todo lo que encontré. Pensé que era una persona.",
+              "Eran dos. Una está hablando conmigo."
+            ],
+            "pt": [
+              "Esse número assinou tudo o que achei. Pensei que era uma pessoa.",
+              "Eram duas. Uma está falando comigo."
+            ],
+            "it": [
+              "Quel numero ha firmato tutto quello che ho trovato. Pensavo fosse una persona.",
+              "Erano due. Una sta parlando con me."
+            ]
+          },
+          "it_from": 16,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "arrieta",
+            "desk",
+            "window",
+            "clerk",
+            "аррьета",
+            "аррьеты",
+            "стол",
+            "окошко",
+            "окошке",
+            "клерк",
+            "mesa",
+            "ventanilla",
+            "empleado",
+            "guichê",
+            "guiche",
+            "balcão",
+            "balcao",
+            "sportello",
+            "banco",
+            "impiegato"
+          ],
+          "text": {
+            "en": [
+              "I was at that window four times. He told me the sheet existed.",
+              "He told me I was not an interested party.",
+              "He thanked me for my patience. I hadn't been patient."
+            ],
+            "ru": [
+              "Я была у этого окошка четыре раза. Он сказал, что лист существует.",
+              "Сказал, что я не заинтересованное лицо.",
+              "Поблагодарил за терпение. Терпения у меня не было."
+            ],
+            "es": [
+              "Fui cuatro veces a esa ventanilla. Me dijo que la hoja existía.",
+              "Me dijo que yo no era parte interesada.",
+              "Me agradeció la paciencia. Yo no había tenido paciencia."
+            ],
+            "pt": [
+              "Fui quatro vezes a esse guichê. Ele me disse que a folha existia.",
+              "Me disse que eu não era parte interessada.",
+              "Me agradeceu a paciência. Eu não tinha tido paciência."
+            ],
+            "it": [
+              "Sono stata quattro volte a quello sportello. Mi ha detto che il foglio esisteva.",
+              "Mi ha detto che non ero parte interessata.",
+              "Mi ha ringraziata per la pazienza. Pazienza non ne avevo avuta."
+            ]
+          },
+          "it_from": 17,
+          "after_alibi": true
+        },
+        {
+          "keys": [
+            "nora",
+            "curator",
+            "letter",
+            "нора",
+            "норы",
+            "куратор",
+            "письмо",
+            "curadora",
+            "carta",
+            "curatrice",
+            "lettera"
+          ],
+          "text": {
+            "en": [
+              "She wrote to me once. No capitals. She said the number he had was hers to give.",
+              "She said she was sorry, and didn't explain it.",
+              "I haven't answered. I don't know yet what people write."
+            ],
+            "ru": [
+              "Она мне один раз написала. Без заглавных. Что номер ему дала она.",
+              "Что ей жаль. Объяснять не стала.",
+              "Я не ответила. Пока не знаю, что пишут в таких случаях."
+            ],
+            "es": [
+              "Me escribió una vez. Sin mayúsculas. Que el número se lo había dado ella.",
+              "Que lo sentía. No lo explicó.",
+              "No le contesté. Todavía no sé qué se escribe."
+            ],
+            "pt": [
+              "Ela me escreveu uma vez. Sem maiúsculas. Que o número foi ela quem deu.",
+              "Que sentia muito. Não explicou.",
+              "Não respondi. Ainda não sei o que se escreve."
+            ],
+            "it": [
+              "Mi ha scritto una volta. Senza maiuscole. Che il numero gliel'aveva dato lei.",
+              "Che le dispiaceva. Non l'ha spiegato.",
+              "Non ho risposto. Non so ancora che cosa si scrive."
+            ]
+          },
+          "it_from": 9,
+          "after_alibi": true
+        }
+      ]
     }
   },
   "cites": [
@@ -15595,6 +19817,360 @@ const STORY = {
         ]
       },
       "gives": "truco"
+    },
+    {
+      "witness": "ines",
+      "paper": "log-page",
+      "text": {
+        "en": [
+          "'Water in the engine room, 17:20.' That is a well-kept log.",
+          "I do not draw conclusions, operator. I put events in order. It is the whole of my profession.",
+          "Find the hour on the other sheet and put them in order yourself."
+        ],
+        "ru": [
+          "«Вода в машинном отделении, 17:20». Хорошо вели журнал.",
+          "Я не делаю выводов, оператор. Я ставлю события по порядку. В этом вся моя профессия.",
+          "Найдите час на другом листе и поставьте их по порядку сами."
+        ],
+        "es": [
+          "'Agua en la sala de máquinas, 17:20.' Es un libro bien llevado.",
+          "Yo no saco conclusiones, operador. Pongo los hechos en orden. Es toda mi profesión.",
+          "Busque la hora de la otra hoja y póngalos en orden usted."
+        ],
+        "pt": [
+          "'Água na casa de máquinas, 17:20.' É um diário bem escrito.",
+          "Eu não tiro conclusões, operador. Ponho os fatos em ordem. É toda a minha profissão.",
+          "Encontre a hora da outra folha e ponha em ordem o senhor mesmo."
+        ],
+        "it": [
+          "'Acqua in sala macchine, 17:20.' È un giornale tenuto bene.",
+          "Io non traggo conclusioni, operatore. Metto i fatti in ordine. È tutta la mia professione.",
+          "Trovi l'ora dell'altro foglio e li metta in ordine lei."
+        ]
+      },
+      "gives": "valve"
+    },
+    {
+      "witness": "abel",
+      "paper": "manifest",
+      "text": {
+        "en": [
+          "So the registers were in a crate. And there's a name on the crate, and I'm not the one who said it.",
+          "That's the pen. I'd know it on a ham. Ten past two, my lamp, his ink."
+        ],
+        "ru": [
+          "Выходит, реестры ехали в ящике. И на ящике имя, и назвал его не я.",
+          "Вот эта ручка. Я бы её и на окороке узнал. Десять минут третьего, лампа моя, чернила его."
+        ],
+        "es": [
+          "Así que los registros iban en un cajón. Y el cajón tiene un nombre, y no lo dije yo.",
+          "Esa es la lapicera. La reconozco hasta en un jamón. Dos y diez, mi lámpara, su tinta."
+        ],
+        "pt": [
+          "Então os registros iam num caixote. E o caixote tem um nome, e não fui eu que disse.",
+          "É essa a caneta. Eu reconheceria até num presunto. Duas e dez, minha lâmpada, tinta dele."
+        ],
+        "it": [
+          "Quindi i registri stavano in una cassa. E sulla cassa c'è un nome, e non l'ho detto io.",
+          "La penna è quella. La riconoscerei su un prosciutto. Le due e dieci, la mia lampada, il suo inchiostro."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "lalo",
+      "paper": "consultation-slip",
+      "text": {
+        "en": [
+          "That's that night. After hours. I'd gone home, he told me to, he said the shoes would keep.",
+          "So it went there by hand, and the hand had a pen in it.",
+          "I'd like to put this one down now, if it's all the same to you."
+        ],
+        "ru": [
+          "Это тот вечер. После закрытия. Я ушёл домой, он сам велел, сказал, туфли подождут.",
+          "Значит, лист принесли из рук в руки, и в этих руках была ручка.",
+          "Я бы его уже положил, если ты не против."
+        ],
+        "es": [
+          "Es esa noche. Fuera de horario. Yo me había ido a casa, me mandó él, dijo que los zapatos esperaban.",
+          "Así que la llevaron en mano, y esa mano tenía una lapicera.",
+          "Esta la quiero soltar ya, si te da lo mismo."
+        ],
+        "pt": [
+          "É aquela noite. Fora do expediente. Eu tinha ido pra casa, ele que mandou, disse que os sapatos esperavam.",
+          "Então levaram em mãos, e nessa mão tinha uma caneta.",
+          "Essa eu queria largar agora, se pra você tanto faz."
+        ],
+        "it": [
+          "È quella sera. Fuori orario. Ero andato a casa, me l'aveva detto lui, le scarpe potevano aspettare.",
+          "Quindi l'hanno portato a mano, e in quella mano c'era una penna.",
+          "Questo vorrei posarlo adesso, se per te è uguale."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "olmos",
+      "paper": "death",
+      "text": {
+        "en": [
+          "My certificate. Very well drawn up. I have signed worse, though never about myself.",
+          "Note the cause of death. There isn't one. A doctor would have noticed."
+        ],
+        "ru": [
+          "Моё свидетельство. Составлено отлично. Я подписывал и похуже, правда, не о себе.",
+          "Обратите внимание на причину смерти. Её нет. Врач бы заметил."
+        ],
+        "es": [
+          "Mi certificado. Muy bien hecho. Firmé peores, aunque nunca sobre mí.",
+          "Fíjese en la causa de muerte. No figura. Un médico se habría dado cuenta."
+        ],
+        "pt": [
+          "A minha certidão. Muito bem feita. Já assinei piores, mas nunca sobre mim.",
+          "Repare na causa da morte. Não consta. Um médico teria notado."
+        ],
+        "it": [
+          "Il mio certificato. Compilato benissimo. Ne ho firmati di peggiori, mai però su di me.",
+          "Guardi la causa della morte. Non c'è. Un medico se ne sarebbe accorto."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "olmos",
+      "paper": "visitors",
+      "text": {
+        "en": [
+          "A son who comes every month and is on time. I have no quarrel with that sheet.",
+          "I only notice the bill. Forty years. She is eighty-six. He is counting on something."
+        ],
+        "ru": [
+          "Сын приходит каждый месяц и не опаздывает. К этому листу у меня претензий нет.",
+          "Я смотрю только на счёт. Сорок лет. Ей восемьдесят шесть. Он на что-то рассчитывает."
+        ],
+        "es": [
+          "Un hijo que viene todos los meses y es puntual. Con esa hoja no tengo nada que discutir.",
+          "Solo miro la cuenta. Cuarenta años. Ella tiene ochenta y seis. Él cuenta con algo."
+        ],
+        "pt": [
+          "Um filho que vem todo mês e chega na hora. Com essa folha não tenho o que discutir.",
+          "Só reparo na conta. Quarenta anos. Ela tem oitenta e seis. Ele conta com alguma coisa."
+        ],
+        "it": [
+          "Un figlio che viene ogni mese ed è puntuale. Su quel foglio non ho niente da ridire.",
+          "Guardo solo il conto. Quarant'anni. Lei ne ha ottantasei. Lui conta su qualcosa."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "nora",
+      "paper": "letter-8",
+      "text": {
+        "en": [
+          "you see it now. he would have written the tenth of april and drawn a boat next to it.",
+          "i wrote a movement. that is my hand, wherever you find it."
+        ],
+        "ru": [
+          "теперь ты видишь. он написал бы «десятое апреля» и нарисовал рядом пароход.",
+          "я написала движение. это мой почерк, где бы ты его ни встретил."
+        ],
+        "es": [
+          "ahora lo ves. él habría puesto diez de abril y al lado un barquito.",
+          "yo puse un movimiento. esa es mi letra, donde la encuentres."
+        ],
+        "pt": [
+          "agora você vê. ele teria posto dez de abril e um barquinho do lado.",
+          "eu pus um movimento. essa é a minha letra, onde quer que apareça."
+        ],
+        "it": [
+          "adesso lo vedi. lui avrebbe scritto dieci aprile, con una barchetta accanto.",
+          "io ho scritto un movimento. quella è la mia mano, ovunque la trovi."
+        ]
+      },
+      "gives": "brother"
+    },
+    {
+      "witness": "nora",
+      "paper": "log-page",
+      "text": {
+        "en": [
+          "sixteen forty five, bilges dry. he wrote it because it was a pleasure to write.",
+          "i checked the pumps, the tide and the weather. nothing explains that valve except a person.",
+          "now check the paper."
+        ],
+        "ru": [
+          "шестнадцать сорок пять, в льялах сухо. он записал, потому что приятно было записать.",
+          "я проверила насосы, прилив и погоду. этот клапан не объясняет ничто, кроме человека.",
+          "теперь проверь бумагу."
+        ],
+        "es": [
+          "dieciséis cuarenta y cinco, sentinas secas. lo anotó porque daba gusto anotarlo.",
+          "revisé las bombas, la marea y el tiempo. nada explica esa válvula, salvo una persona.",
+          "ahora revisá el papel."
+        ],
+        "pt": [
+          "dezesseis e quarenta e cinco, porões secos. ele anotou porque dava gosto anotar.",
+          "conferi as bombas, a maré e o tempo. nada explica essa válvula, só uma pessoa.",
+          "agora confira o papel."
+        ],
+        "it": [
+          "sedici e quarantacinque, sentine asciutte. l'ha scritto perché era un piacere scriverlo.",
+          "ho controllato le pompe, la marea e il tempo. niente spiega quella valvola, tranne una persona.",
+          "adesso controlla la carta."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "yamila",
+      "paper": "ferro-warning",
+      "text": {
+        "en": [
+          "That's his hand. 'Does not apply.' He's put that under next of kin.",
+          "He didn't want them ringing me for nothing."
+        ],
+        "ru": [
+          "Это его почерк. «Не применимо». Это он написал в графе «родственники».",
+          "Не хотел, чтобы мне звонили по пустякам."
+        ],
+        "es": [
+          "Es la letra de él. 'No corresponde.' Eso lo puso donde dice familiares.",
+          "No quería que me llamaran por nada."
+        ],
+        "pt": [
+          "É a letra dele. 'Não se aplica.' Isso ele pôs onde diz parentes.",
+          "Não queria que me ligassem à toa."
+        ],
+        "it": [
+          "È la sua scrittura. 'Non applicabile.' L'ha messo dove dice parenti.",
+          "Non voleva che mi chiamassero per niente."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "yamila",
+      "paper": "vacancy",
+      "text": {
+        "en": [
+          "Three minutes past five. I looked it up on your screen.",
+          "He rang me at six. He asked what I was having for dinner.",
+          "He'd been vacant for an hour."
+        ],
+        "ru": [
+          "Три минуты шестого. Я посмотрела у тебя на экране.",
+          "Он позвонил мне в шесть. Спросил, что у меня на ужин.",
+          "А место уже час как было свободно."
+        ],
+        "es": [
+          "Las cinco y tres minutos. Lo miré en tu pantalla.",
+          "Me llamó a las seis. Me preguntó qué iba a cenar.",
+          "Hacía una hora que estaba vacante."
+        ],
+        "pt": [
+          "Cinco e três da tarde. Vi na sua tela.",
+          "Ele me ligou às seis. Perguntou o que eu ia jantar.",
+          "Fazia uma hora que a vaga estava aberta."
+        ],
+        "it": [
+          "Le cinque e tre minuti. L'ho visto sul tuo schermo.",
+          "Mi ha chiamata alle sei. Mi ha chiesto che cosa avevo per cena.",
+          "Era vacante già da un'ora."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "yamila",
+      "paper": "testimony",
+      "text": {
+        "en": [
+          "Very clean shoes. He'd done them on the Sunday, with the shirts.",
+          "'He simply had no reason to.' No. He'd have told you it was the correct platform.",
+          "Take it to her. She's waited longer than I have."
+        ],
+        "ru": [
+          "Очень чистые ботинки. Он чистил их в воскресенье, вместе с рубашками.",
+          "«Причин у него просто не было». Да. Он бы сказал, что это правильная платформа.",
+          "Отнеси ей. Она ждёт дольше меня."
+        ],
+        "es": [
+          "Los zapatos muy limpios. Los lustraba el domingo, con las camisas.",
+          "'Sencillamente no tenía por qué.' No. Te habría dicho que era el andén correcto.",
+          "Llevásela a ella. Espera hace más que yo."
+        ],
+        "pt": [
+          "Os sapatos muito limpos. Ele engraxava no domingo, junto com as camisas.",
+          "'Simplesmente não tinha motivo.' Não. Ele diria que era a plataforma correta.",
+          "Leve a ela. Ela espera há mais tempo que eu."
+        ],
+        "it": [
+          "Le scarpe pulitissime. Le lucidava la domenica, insieme alle camicie.",
+          "'Semplicemente non ne aveva motivo.' No. Ti avrebbe detto che era il binario giusto.",
+          "Portala a lei. Aspetta da più tempo di me."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "yamila",
+      "paper": "loss-certificate",
+      "text": {
+        "en": [
+          "That one isn't mine. It's the same trick, though.",
+          "First he files it. Then it happens."
+        ],
+        "ru": [
+          "Этот не мой. Но приём тот же.",
+          "Сначала он подшивает. Потом это случается."
+        ],
+        "es": [
+          "Esa no es mía. Pero es el mismo truco.",
+          "Primero la archiva. Después pasa."
+        ],
+        "pt": [
+          "Essa não é minha. Mas é o mesmo truque.",
+          "Primeiro ele arquiva. Depois acontece."
+        ],
+        "it": [
+          "Quello non è mio. Ma il trucco è lo stesso.",
+          "Prima lo archivia. Poi succede."
+        ]
+      },
+      "gives": null
+    },
+    {
+      "witness": "nora",
+      "paper": "testimony",
+      "text": {
+        "en": [
+          "i said that i had not read it. now i have.",
+          "he told them he was winning at truco. he never won at truco in his life.",
+          "two of us. yes. i will stop now. give me a minute, i have to find out how."
+        ],
+        "ru": [
+          "я говорила, что не читала. теперь прочла.",
+          "он сказал им, что выигрывает в труко. он за всю жизнь ни разу не выиграл в труко.",
+          "двое. да. сейчас перестану. дай мне минуту, я не знаю, как это делается."
+        ],
+        "es": [
+          "dije que no la había leído. ahora la leí.",
+          "les dijo que iba ganando al truco. en su vida ganó al truco.",
+          "dos. sí. ahora paro. dame un minuto, tengo que averiguar cómo se hace."
+        ],
+        "pt": [
+          "eu disse que não tinha lido. agora li.",
+          "ele disse que estava ganhando no truco. nunca ganhou no truco na vida.",
+          "dois. sim. agora eu paro. me dê um minuto, preciso descobrir como se faz."
+        ],
+        "it": [
+          "avevo detto che non l'avevo letta. adesso l'ho letta.",
+          "gli ha detto che vinceva a truco. non ha mai vinto a truco in vita sua.",
+          "due. sì. adesso smetto. dammi un minuto, devo capire come si fa."
+        ]
+      },
+      "gives": null
     }
   ],
   "errands": [
@@ -15924,6 +20500,186 @@ const STORY = {
         "it": [
           "Nessuna risposta. Ho bussato per dieci minuti e ti ho disegnato la porta.",
           "Non è morto. È solo bravissimo a non essere in casa."
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "district": {
+        "en": "Dársena Sur",
+        "ru": "Дарсена-Сур",
+        "es": "Dársena Sur",
+        "pt": "Dársena Sur",
+        "it": "Dársena Sur"
+      },
+      "label": {
+        "en": "Row under R. Olmos's window: the lamp is on",
+        "ru": "Подплыть под окно Р. Ольмоса: там горит лампа",
+        "es": "Ir en bote hasta la ventana de R. Olmos: hay luz",
+        "pt": "Ir de barco até a janela de R. Olmos: a luz está acesa",
+        "it": "Andare in barca sotto la finestra di R. Olmos: la luce è accesa"
+      },
+      "blocks": 2,
+      "gives": "olmos-note",
+      "closes_after": null,
+      "after_act": 2,
+      "lalo_out": {
+        "en": [
+          "There's no door to knock on any more, so I'll try the window. Second floor. I'll bring an oar."
+        ],
+        "ru": [
+          "Стучать уже не во что, двери нет, попробую окно. Третий этаж. Возьму весло."
+        ],
+        "es": [
+          "Puerta para golpear ya no hay, así que pruebo la ventana. Segundo piso. Llevo un remo."
+        ],
+        "pt": [
+          "Porta para bater já não tem, então vou tentar a janela. Segundo andar. Levo um remo."
+        ],
+        "it": [
+          "Una porta a cui bussare non c'è più, provo la finestra. Secondo piano. Porto un remo."
+        ]
+      },
+      "lalo_back": {
+        "en": [
+          "He opened. He looked at me and said, 'You're Abel's. You have his way of not leaving.'",
+          "He gave me this and shut the window. He's very well, for the deceased."
+        ],
+        "ru": [
+          "Открыл. Посмотрел на меня и говорит: «Ты Абеля. Тоже уходить не умеешь».",
+          "Отдал вот это и закрыл окно. Для покойника выглядит отлично."
+        ],
+        "es": [
+          "Abrió. Me miró y me dijo: 'Vos sos de Abel. Tenés su manera de no irte.'",
+          "Me dio esto y cerró la ventana. Está muy bien, para ser finado."
+        ],
+        "pt": [
+          "Abriu. Olhou pra mim e disse: 'Você é do Abel. Tem o jeito dele de não ir embora.'",
+          "Me deu isto e fechou a janela. Está muito bem, para um falecido."
+        ],
+        "it": [
+          "Ha aperto. Mi ha guardato e ha detto: 'Tu sei di Abel. Hai il suo modo di non andartene.'",
+          "Mi ha dato questo e ha chiuso la finestra. Sta benissimo, per essere un defunto."
+        ]
+      }
+    },
+    {
+      "id": "visitors",
+      "district": {
+        "en": "Barrio Norte",
+        "ru": "Баррио-Норте",
+        "es": "Barrio Norte",
+        "pt": "Barrio Norte",
+        "it": "Barrio Norte"
+      },
+      "label": {
+        "en": "Ask at SANATORIO NORTE who visits line 2048",
+        "ru": "Узнать в SANATORIO NORTE, кто ходит к строке 2048",
+        "es": "Preguntar en SANATORIO NORTE quién visita a la línea 2048",
+        "pt": "Perguntar no SANATORIO NORTE quem visita a linha 2048",
+        "it": "Chiedere al SANATORIO NORTE chi va a trovare la riga 2048"
+      },
+      "blocks": 1,
+      "gives": "visitors",
+      "closes_after": null,
+      "after_act": 2,
+      "lalo_out": {
+        "en": [
+          "A hospital. Fine. I'll take flowers, nobody stops a person with flowers. Back in one."
+        ],
+        "ru": [
+          "Больница. Ладно. Возьму цветы, человека с цветами никто не останавливает. Вернусь через блок."
+        ],
+        "es": [
+          "Un sanatorio. Bueno. Llevo flores, a alguien con flores no lo para nadie. Vuelvo en uno."
+        ],
+        "pt": [
+          "Um hospital. Tá bom. Levo flores, ninguém para uma pessoa com flores. Volto em um."
+        ],
+        "it": [
+          "Un ospedale. Va bene. Porto dei fiori, uno con i fiori non lo ferma nessuno. Torno tra uno."
+        ]
+      },
+      "lalo_back": {
+        "en": [
+          "I left her the flowers. She asked whose I was. I said the river's, and she said, 'Then wipe your feet.'",
+          "I copied the sheet off the desk. I read it on the stairs. You'd better sit down."
+        ],
+        "ru": [
+          "Цветы я оставил ей. Она спросила, чей я. Говорю, речной. Она: «Тогда вытри ноги».",
+          "Лист списал с поста. Прочёл на лестнице. Ты лучше сядь."
+        ],
+        "es": [
+          "Las flores se las dejé a ella. Me preguntó de quién era yo. Del río, le dije. 'Entonces limpiate los pies.'",
+          "Copié la planilla del mostrador. La leí en la escalera. Mejor sentate."
+        ],
+        "pt": [
+          "As flores eu deixei pra ela. Perguntou de quem eu era. Do rio, eu disse. 'Então limpe os pés.'",
+          "Copiei a folha do balcão. Li na escada. É melhor você sentar."
+        ],
+        "it": [
+          "I fiori li ho lasciati a lei. Mi ha chiesto di chi ero. Del fiume, ho detto. 'Allora pulisciti i piedi.'",
+          "Ho copiato il foglio dal banco. L'ho letto per le scale. Meglio che ti siedi."
+        ]
+      }
+    },
+    {
+      "id": "bis",
+      "district": {
+        "en": "Balvanera",
+        "ru": "Бальванера",
+        "es": "Balvanera",
+        "pt": "Balvanera",
+        "it": "Balvanera"
+      },
+      "label": {
+        "en": "Look in the drawer on Rincón for a second 0413",
+        "ru": "Поискать в ящике на Ринконе второй 0413",
+        "es": "Buscar en el cajón de Rincón un segundo 0413",
+        "pt": "Procurar na gaveta da Rincón um segundo 0413",
+        "it": "Cercare nel cassetto di Rincón un secondo 0413"
+      },
+      "blocks": 1,
+      "gives": "ferro-warning",
+      "closes_after": null,
+      "after_alibi": true,
+      "lalo_out": {
+        "en": [
+          "His window. I'll say I'm looking for a form. In there that's always true. Back in one."
+        ],
+        "ru": [
+          "К нему в окошко. Скажу, что ищу бланк. Там это всегда правда. Вернусь через блок."
+        ],
+        "es": [
+          "A la ventanilla de él. Digo que busco un formulario. Ahí siempre es verdad. Vuelvo en uno."
+        ],
+        "pt": [
+          "No guichê dele. Digo que procuro um formulário. Lá isso é sempre verdade. Volto em um."
+        ],
+        "it": [
+          "Al suo sportello. Dico che cerco un modulo. Lì è sempre vero. Torno tra uno."
+        ]
+      },
+      "lalo_back": {
+        "en": [
+          "He keeps the ones with a tail in a separate drawer. He says they spoil the column.",
+          "He said, 'Thank you, young man.' I walked to the corner. After the corner I ran."
+        ],
+        "ru": [
+          "Те, что с хвостом, он держит в отдельном ящике. Говорит, они портят столбец.",
+          "Сказал: «Благодарю, молодой человек». До угла я шёл. За углом побежал."
+        ],
+        "es": [
+          "Los que tienen cola los guarda en otro cajón. Dice que le arruinan la columna.",
+          "Me dijo: 'Gracias, joven.' Hasta la esquina fui caminando. Después de la esquina, corrí."
+        ],
+        "pt": [
+          "Os que têm rabo ele guarda em outra gaveta. Diz que estragam a coluna.",
+          "Me disse: 'Obrigado, jovem.' Até a esquina fui andando. Depois da esquina, corri."
+        ],
+        "it": [
+          "Quelli con la coda li tiene in un altro cassetto. Dice che gli rovinano la colonna.",
+          "Mi ha detto: 'Grazie, giovanotto.' Fino all'angolo ho camminato. Dopo l'angolo ho corso."
         ]
       }
     }
@@ -16449,6 +21205,20 @@ const STORY = {
       "es": "truco",
       "pt": "truco",
       "it": "truco"
+    },
+    "valve": {
+      "en": "valve",
+      "ru": "клапан",
+      "es": "válvula",
+      "pt": "válvula",
+      "it": "valvola"
+    },
+    "brother": {
+      "en": "brother",
+      "ru": "брат",
+      "es": "hermano",
+      "pt": "irmão",
+      "it": "fratello"
     }
   },
   "debt_call": {
@@ -16483,6 +21253,1419 @@ const STORY = {
       "soldi non ne prendo. le tue copie hanno passato una notte da me e sono tornate con una parola in meno ciascuna.",
       "il fattorino può portarne di pulite. il prossimo favore costerà più di una parola."
     ]
+  },
+  "finale": {
+    "id": "finale",
+    "salt": "enigma-terminal/finale",
+    "answer": "2b1d8dac2a9e41dcb82cbb7f80d2be4fd099a6e7079f4f654046f8fb9b7dbf43",
+    "suspects": [
+      {
+        "id": "rocamora",
+        "name": "Inés Rocamora",
+        "papers": [
+          "memo"
+        ],
+        "remembers": {
+          "en": [
+            "Inés, once: 'You named me on a sheet. It was incorrect, and very well drawn up. I kept a copy.'"
+          ],
+          "ru": [
+            "Инес, один раз: «Вы назвали меня на листе. Это было неверно и прекрасно составлено. Копию я сохранила»."
+          ],
+          "es": [
+            "Inés, una sola vez: 'Usted me nombró en una hoja. Era incorrecto, y estaba muy bien hecho. Guardé copia.'"
+          ],
+          "pt": [
+            "Inés, uma única vez: 'O senhor me nomeou numa folha. Era incorreto, e muito bem redigido. Guardei cópia.'"
+          ],
+          "it": [
+            "Inés, una volta sola: 'Mi ha nominata su un foglio. Era sbagliato, e scritto molto bene. Ne ho tenuto copia.'"
+          ]
+        }
+      },
+      {
+        "id": "levene",
+        "name": "Agustín Levene",
+        "papers": [
+          "memo",
+          "appraisal"
+        ],
+        "remembers": {
+          "en": [
+            "A card from the house on Quintana: 'One accusation, against the deceased. No bids. Returned to sender.'"
+          ],
+          "ru": [
+            "Карточка из дома на Кинтане: «Одно обвинение, против покойного. Ставок не поступило. Возвращается отправителю»."
+          ],
+          "es": [
+            "Una tarjeta de la casa de Quintana: 'Una acusación, contra el difunto. Sin ofertas. Se devuelve al remitente.'"
+          ],
+          "pt": [
+            "Um cartão da casa da Quintana: 'Uma acusação, contra o falecido. Sem lances. Devolva-se ao remetente.'"
+          ],
+          "it": [
+            "Un biglietto dalla casa di Quintana: 'Un'accusa, contro il defunto. Nessuna offerta. Si rende al mittente.'"
+          ]
+        }
+      },
+      {
+        "id": "abel",
+        "name": "Abel Funes",
+        "papers": [
+          "page-128"
+        ],
+        "remembers": {
+          "en": [
+            "Abel, down the telephone: 'You had me down for it? At my age? Nobody's thought that much of me in years.'"
+          ],
+          "ru": [
+            "Абель, по телефону: «Ты на меня подумал? В мои-то годы? Давно обо мне так хорошо не думали»."
+          ],
+          "es": [
+            "Abel, por teléfono: '¿Me anotaste a mí? ¿A mi edad? Hace años que nadie me tenía tanta fe.'"
+          ],
+          "pt": [
+            "Abel, pelo telefone: 'Você achou que fui eu? Na minha idade? Faz anos que ninguém me dava tanto crédito.'"
+          ],
+          "it": [
+            "Abel, al telefono: 'Hai pensato a me? Alla mia età? Erano anni che nessuno mi stimava tanto.'"
+          ]
+        }
+      },
+      {
+        "id": "lalo",
+        "name": "Lalo Funes",
+        "papers": [
+          "lalo-card",
+          "carry-sheet"
+        ],
+        "remembers": {
+          "en": [
+            "Lalo: 'There was one with my name on it. I carried that one too. I thought you'd want to know it got there.'"
+          ],
+          "ru": [
+            "Лало: «Там был один лист с моим именем. Его тоже отвёз я. Подумал, тебе важно знать, что он доехал»."
+          ],
+          "es": [
+            "Lalo: 'Hubo una con mi nombre. Esa también la llevé yo. Pensé que ibas a querer saber que llegó.'"
+          ],
+          "pt": [
+            "Lalo: 'Teve uma com o meu nome. Essa também fui eu que levei. Achei que você ia querer saber que chegou.'"
+          ],
+          "it": [
+            "Lalo: 'Ce n'era uno col mio nome. Ho portato anche quello. Pensavo volessi sapere che è arrivato.'"
+          ]
+        }
+      },
+      {
+        "id": "olmos",
+        "name": "Ramiro Olmos",
+        "papers": [
+          "olmos-door",
+          "olmos-note"
+        ],
+        "remembers": {
+          "en": [
+            "A bill from R. Olmos: 'For being accused while dead. No charge. It was a change.'"
+          ],
+          "ru": [
+            "Счёт от Р. Ольмоса: «За обвинение, предъявленное покойному. Бесплатно. Хоть какое-то разнообразие»."
+          ],
+          "es": [
+            "Una factura de R. Olmos: 'Por ser acusado estando muerto. Sin cargo. Fue una novedad.'"
+          ],
+          "pt": [
+            "Uma conta de R. Olmos: 'Por ser acusado estando morto. Sem custo. Foi uma novidade.'"
+          ],
+          "it": [
+            "Una fattura di R. Olmos: 'Per essere stato accusato da morto. Gratis. È stato un diversivo.'"
+          ]
+        }
+      },
+      {
+        "id": "roth",
+        "name": "Zulema Roth",
+        "papers": [
+          "visitors"
+        ],
+        "remembers": {
+          "en": [
+            "The ward returns your sheet about line 2048, unopened. 'She is resting. We did not read it to her.'"
+          ],
+          "ru": [
+            "Отделение возвращает твой лист о строке 2048 нераспечатанным. «Она отдыхает. Мы ей этого не читали»."
+          ],
+          "es": [
+            "La sala devuelve sin abrir tu hoja sobre la línea 2048. 'Está descansando. No se la leímos.'"
+          ],
+          "pt": [
+            "A ala devolve sem abrir a sua folha sobre a linha 2048. 'Ela está descansando. Não lemos para ela.'"
+          ],
+          "it": [
+            "La corsia rimanda chiuso il tuo foglio sulla riga 2048. 'Sta riposando. Non gliel'abbiamo letto.'"
+          ]
+        }
+      },
+      {
+        "id": "arrieta",
+        "name": "Tobías Arrieta",
+        "papers": [
+          "manifest",
+          "consultation-slip",
+          "visitors"
+        ],
+        "remembers": {
+          "en": [
+            "Your first sheet with Arrieta's name comes back corrected, in good ink: 'Wrong enclosure. Kindly resubmit.'"
+          ],
+          "ru": [
+            "Первый твой лист с именем Аррьеты вернулся с правкой, хорошими чернилами:",
+            "«Не то приложение. Просьба подать снова»."
+          ],
+          "es": [
+            "Tu primera hoja con el nombre de Arrieta volvió corregida, en tinta buena:",
+            "'Adjunto equivocado. Sírvase presentar de nuevo.'"
+          ],
+          "pt": [
+            "A sua primeira folha com o nome de Arrieta voltou corrigida, em tinta boa: 'Anexo errado. Queira reapresentar.'"
+          ],
+          "it": [
+            "Il tuo primo foglio col nome di Arrieta è tornato corretto, in inchiostro buono:",
+            "'Allegato sbagliato. Voglia ripresentare.'"
+          ]
+        }
+      }
+    ],
+    "hints": [
+      {
+        "id": "f1",
+        "text": {
+          "en": [
+            "the ship kept greenwich time. so does the chain. write the two hours one under the other."
+          ],
+          "ru": [
+            "судно жило по гринвичу. цепь тоже. запиши оба часа один под другим."
+          ],
+          "es": [
+            "el barco llevaba la hora de greenwich. la cadena también. escribí las dos horas una debajo de la otra."
+          ],
+          "pt": [
+            "o navio seguia a hora de greenwich. a cadeia também. escreva as duas horas uma embaixo da outra."
+          ],
+          "it": [
+            "la nave teneva l'ora di greenwich. anche la catena. scrivi le due ore una sotto l'altra."
+          ]
+        }
+      },
+      {
+        "id": "f2",
+        "text": {
+          "en": [
+            "a loss is certified after it happens. find the sheet that did not wait."
+          ],
+          "ru": [
+            "гибель удостоверяют после того, как она случилась. найди лист, который не стал ждать."
+          ],
+          "es": [
+            "una pérdida se certifica después de que ocurre. buscá la hoja que no esperó."
+          ],
+          "pt": [
+            "uma perda se atesta depois que acontece. ache a folha que não esperou."
+          ],
+          "it": [
+            "una perdita si certifica dopo che è avvenuta. trova il foglio che non ha aspettato."
+          ]
+        }
+      },
+      {
+        "id": "f3",
+        "text": {
+          "en": [
+            "a crate has a consignee. a ward has a visitor. it is one name.",
+            "and article eleven tells you which line of the book he is waiting for."
+          ],
+          "ru": [
+            "у ящика есть получатель. у палаты есть посетитель. имя там одно.",
+            "а статья одиннадцать говорит, какой строки книги он ждёт."
+          ],
+          "es": [
+            "un cajón tiene destinatario. una sala tiene visita. es un solo nombre.",
+            "y el artículo once te dice qué línea del libro está esperando."
+          ],
+          "pt": [
+            "um caixote tem destinatário. uma ala tem visita. é um nome só.",
+            "e o artigo onze diz qual linha do livro ele está esperando."
+          ],
+          "it": [
+            "una cassa ha un destinatario. una corsia ha una visita. è un nome solo.",
+            "e l'articolo undici ti dice quale riga del libro sta aspettando."
+          ]
+        }
+      }
+    ],
+    "conclusions": [
+      {
+        "id": "who",
+        "clues": [
+          "paper:manifest",
+          "paper:consultation-slip",
+          "paper:visitors",
+          "hint:f3",
+          "witness:abel",
+          "witness:nora"
+        ]
+      },
+      {
+        "id": "paper",
+        "clues": [
+          "paper:loss-certificate",
+          "paper:log-page",
+          "anchor:w7_nested",
+          "hint:f1",
+          "hint:f2",
+          "witness:lalo"
+        ]
+      },
+      {
+        "id": "line",
+        "clues": [
+          "paper:acceptance",
+          "paper:statute",
+          "paper:visitors",
+          "book:2048",
+          "hint:f3"
+        ]
+      }
+    ],
+    "on_file": {
+      "en": "Nothing you ever filed was thrown away.",
+      "ru": "Ничего из поданного тобой не выбросили.",
+      "es": "Nada de lo que presentaste se tiró.",
+      "pt": "Nada do que você apresentou foi jogado fora.",
+      "it": "Niente di quello che hai presentato è stato buttato."
+    },
+    "accepted": {
+      "en": [
+        "You write the hours one under the other. 16:16, the certificate goes in at the window.",
+        "17:20, water in the engine room.",
+        "The desk knew the ship was lost an hour before the ship did.",
+        "",
+        "Tobías Arrieta. He never forged anything. He filed: a death, a renunciation, a loss,",
+        "one correct form at a time, and each of them took a name out of a book.",
+        "Look at the foot of any sheet you were ever handed. After the number there is a letter.",
+        "You have been carrying his initial since your first case.",
+        "Line 2048 is his mother. She has not been told that she is winning.",
+        "",
+        "Lalo reads it over your shoulder, moving his lips.",
+        "'So who do you hand it in to?' he says. 'His window?'",
+        "",
+        "He stops. Somebody is sitting on your stairs, with a coat on, and has been for some time.",
+        "'I know her,' says Lalo, very quietly. 'I've carried for her.'"
+      ],
+      "ru": [
+        "Ты пишешь часы один под другим. 16:16, акт о гибели принят в окошко.",
+        "17:20, вода в машинном отделении.",
+        "Окошко знало, что судно погибло, на час раньше самого судна.",
+        "",
+        "Тобиас Аррьета. Он ничего не подделывал. Он подшивал: смерть, отказ, крушение,",
+        "по одной правильной бумаге, и каждая вычёркивала из книги чьё-то имя.",
+        "Посмотри в самый низ любого листа, который тебе приносили. После номера стоит буква.",
+        "Его инициал лежит у тебя с первого дела.",
+        "Строка 2048 это его мать. Ей не сказали, что она выигрывает.",
+        "",
+        "Лало читает у тебя из-за плеча, шевеля губами.",
+        "— И кому это подавать? — говорит он. — К нему в окошко?",
+        "",
+        "И осекается. На твоей лестнице кто-то сидит, в пальто, и, похоже, давно.",
+        "— Я её знаю, — говорит Лало совсем тихо. — Я ей возил."
+      ],
+      "es": [
+        "Escribís las horas una debajo de la otra. 16:16, el certificado entra por la ventanilla.",
+        "17:20, agua en la sala de máquinas.",
+        "La mesa supo que el barco se había perdido una hora antes que el barco.",
+        "",
+        "Tobías Arrieta. Nunca falsificó nada. Archivó: una muerte, una renuncia, un naufragio,",
+        "un formulario correcto por vez, y cada uno sacaba un nombre de un libro.",
+        "Mirá el pie de cualquier hoja que te hayan traído. Después del número hay una letra.",
+        "Llevás su inicial encima desde el primer caso.",
+        "La línea 2048 es la madre. A ella no le dijeron que va ganando.",
+        "",
+        "Lalo lee por encima de tu hombro, moviendo los labios.",
+        "'¿Y esto a quién se lo presentás?', dice. '¿En la ventanilla de él?'",
+        "",
+        "Se calla. Hay alguien sentado en tu escalera, con el abrigo puesto, y hace rato.",
+        "'Yo la conozco', dice Lalo, muy bajo. 'Le hice entregas.'"
+      ],
+      "pt": [
+        "Você escreve as horas uma embaixo da outra. 16:16, a certidão entra pelo guichê.",
+        "17:20, água na casa de máquinas.",
+        "A mesa soube que o navio estava perdido uma hora antes do navio.",
+        "",
+        "Tobías Arrieta. Nunca falsificou nada. Arquivou: uma morte, uma renúncia, um naufrágio,",
+        "um formulário correto por vez, e cada um tirava um nome de um livro.",
+        "Olhe o pé de qualquer folha que já lhe trouxeram. Depois do número há uma letra.",
+        "Você carrega a inicial dele desde o primeiro caso.",
+        "A linha 2048 é a mãe dele. A ela não contaram que está ganhando.",
+        "",
+        "Lalo lê por cima do seu ombro, mexendo os lábios.",
+        "'E isso você entrega pra quem?', diz. 'No guichê dele?'",
+        "",
+        "Ele para. Há alguém sentado na sua escada, de casaco, e faz tempo.",
+        "'Eu conheço ela', diz Lalo, bem baixo. 'Já fiz entrega pra ela.'"
+      ],
+      "it": [
+        "Scrivi le ore una sotto l'altra. 16:16, il certificato entra dallo sportello.",
+        "17:20, acqua in sala macchine.",
+        "Il banco sapeva che la nave era perduta un'ora prima della nave.",
+        "",
+        "Tobías Arrieta. Non ha mai falsificato niente. Ha archiviato: una morte, una rinuncia, un naufragio,",
+        "un modulo corretto alla volta, e ognuno toglieva un nome da un libro.",
+        "Guarda in fondo a qualunque foglio ti abbiano portato. Dopo il numero c'è una lettera.",
+        "Ti porti dietro la sua iniziale dal primo caso.",
+        "La riga 2048 è sua madre. A lei non hanno detto che sta vincendo.",
+        "",
+        "Lalo legge da sopra la tua spalla, muovendo le labbra.",
+        "'E questo a chi lo consegni?', dice. 'Al suo sportello?'",
+        "",
+        "Si ferma. C'è qualcuno seduto sulle tue scale, con il cappotto addosso, e da un pezzo.",
+        "'Io la conosco', dice Lalo, pianissimo. 'Le ho fatto delle consegne.'"
+      ]
+    },
+    "verdicts": [
+      {
+        "id": "sign",
+        "label": {
+          "en": "Sign",
+          "ru": "Подписать",
+          "es": "Firmar",
+          "pt": "Assinar",
+          "it": "Firmare"
+        },
+        "detail": {
+          "en": "Let the eight opinions stand, and take the fee.",
+          "ru": "Оставить в силе все восемь заключений и взять гонорар.",
+          "es": "Dejar en pie los ocho dictámenes y cobrar los honorarios.",
+          "pt": "Deixar de pé os oito pareceres e receber os honorários.",
+          "it": "Lasciare in piedi le otto perizie e incassare l'onorario."
+        },
+        "scene": {
+          "en": [
+            "You sign. It is the easiest of the eight. The hand knows the way by now.",
+            "The fee clears before the next block, at the official rate, to the coin.",
+            "In a book in a dry room, somebody rules a line through 2038. Very straight. Good ink.",
+            "",
+            "Yamila does not come back up. She opens a new file. It has the same number on it, and this time it's you.",
+            "Your entries are moved down a page, under his. Nobody asks whether you had finished.",
+            "",
+            "Lalo does not come on Monday. On Tuesday there is a card in your letterbox,",
+            "cut from a bus timetable, one corner damp. Rates: ask my grandfather. That line is crossed out.",
+            "You telephone Barracas. It rings the way a telephone rings in an empty kitchen.",
+            "A week later there is a knock. A real one: knuckles, twice, politely.",
+            "Lalo never knocked in his life."
+          ],
+          "ru": [
+            "Ты подписываешь. Это самая лёгкая подпись из восьми. Рука уже знает дорогу.",
+            "Гонорар приходит раньше следующего блока, по официальному курсу, до монеты.",
+            "В книге, в сухой комнате, кто-то проводит черту по строке 2038. Очень ровно. Хорошими чернилами.",
+            "",
+            "Ямила больше не поднимается. Она заводит новое дело. Номер на нём тот же, только теперь это ты.",
+            "Твои записи переносят на страницу ниже, под его. Никто не спрашивает, всё ли там дописано.",
+            "",
+            "В понедельник Лало не приходит. Во вторник в почтовом ящике карточка,",
+            "вырезанная из расписания автобусов, угол сырой. «Расценки: спросите у деда». Эта строка зачёркнута.",
+            "Ты звонишь в Барракас. Гудки такие, какие бывают в пустой кухне.",
+            "Через неделю в дверь стучат. По-настоящему: костяшками, дважды, вежливо.",
+            "Лало за всю жизнь ни разу не постучал."
+          ],
+          "es": [
+            "Firmás. Es la más fácil de las ocho. La mano ya conoce el camino.",
+            "Los honorarios se acreditan antes del próximo bloque, al cambio oficial, a la moneda.",
+            "En un libro, en un cuarto seco, alguien tacha la línea 2038. Bien derecho. Tinta buena.",
+            "",
+            "Yamila no vuelve a subir. Abre un expediente nuevo. Tiene el mismo número, y esta vez sos vos.",
+            "Tus anotaciones pasan una página más abajo, debajo de las de él. Nadie pregunta si habías terminado.",
+            "",
+            "El lunes Lalo no viene. El martes hay una tarjeta en tu buzón,",
+            "recortada de un horario de colectivos, una punta húmeda. Tarifas: preguntale a mi abuelo. Eso está tachado.",
+            "Llamás a Barracas. Suena como suena un teléfono en una cocina vacía.",
+            "Una semana después golpean. Golpean en serio: con los nudillos, dos veces, con educación.",
+            "Lalo no golpeó una puerta en su vida."
+          ],
+          "pt": [
+            "Você assina. É a mais fácil das oito. A mão já conhece o caminho.",
+            "Os honorários caem antes do próximo bloco, no câmbio oficial, até a moeda.",
+            "Num livro, numa sala seca, alguém risca a linha 2038. Bem reto. Tinta boa.",
+            "",
+            "Yamila não sobe mais. Abre um processo novo. Tem o mesmo número, e desta vez é você.",
+            "Suas anotações descem uma página, para baixo das dele. Ninguém pergunta se você tinha terminado.",
+            "",
+            "Na segunda Lalo não vem. Na terça há um cartão na sua caixa de correio,",
+            "recortado de um horário de ônibus, um canto úmido. Tarifas: pergunte ao meu avô. Essa linha está riscada.",
+            "Você liga para Barracas. Toca como toca um telefone numa cozinha vazia.",
+            "Uma semana depois batem à porta. Batem de verdade: com os nós dos dedos, duas vezes, com educação.",
+            "Lalo nunca bateu numa porta na vida."
+          ],
+          "it": [
+            "Firmi. È la più facile delle otto. La mano ormai sa la strada.",
+            "L'onorario arriva prima del prossimo blocco, al cambio ufficiale, fino alla moneta.",
+            "In un libro, in una stanza asciutta, qualcuno tira una riga sul 2038. Molto dritta. Inchiostro buono.",
+            "",
+            "Yamila non risale più. Apre un fascicolo nuovo. Il numero è lo stesso, e stavolta sei tu.",
+            "Le tue note scendono di una pagina, sotto le sue. Nessuno chiede se avevi finito.",
+            "",
+            "Lunedì Lalo non viene. Martedì c'è un biglietto nella tua cassetta,",
+            "ritagliato da un orario degli autobus, un angolo umido. Tariffe: chiedi a mio nonno. Quella riga è cancellata.",
+            "Telefoni a Barracas. Squilla come squilla un telefono in una cucina vuota.",
+            "Una settimana dopo bussano. Bussano davvero: con le nocche, due volte, educatamente.",
+            "Lalo non ha mai bussato in vita sua."
+          ]
+        },
+        "last": {
+          "en": [
+            "'Delivery,' says a voice you do not know. 'Sign here.'"
+          ],
+          "ru": [
+            "— Доставка, — говорит незнакомый голос. — Распишитесь здесь."
+          ],
+          "es": [
+            "'Correspondencia', dice una voz que no conocés. 'Firme acá.'"
+          ],
+          "pt": [
+            "'Entrega', diz uma voz que você não conhece. 'Assine aqui.'"
+          ],
+          "it": [
+            "'Consegna', dice una voce che non conosci. 'Firmi qui.'"
+          ]
+        },
+        "stamp": {
+          "en": "Filed: in. {n}/T",
+          "ru": "Подшито: вх. {n}/Т",
+          "es": "Archivado: ent. {n}/T",
+          "pt": "Arquivado: ent. {n}/T",
+          "it": "Archiviato: ent. {n}/T"
+        }
+      },
+      {
+        "id": "publish",
+        "label": {
+          "en": "Publish",
+          "ru": "Обнародовать",
+          "es": "Publicar",
+          "pt": "Publicar",
+          "it": "Pubblicare"
+        },
+        "detail": {
+          "en": "Put the two hours where anybody can read them.",
+          "ru": "Выложить оба часа туда, где их прочтёт кто угодно.",
+          "es": "Poner las dos horas donde cualquiera las lea.",
+          "pt": "Pôr as duas horas onde qualquer um possa ler.",
+          "it": "Mettere le due ore dove chiunque possa leggerle."
+        },
+        "scene": {
+          "en": [
+            "You print the two hours one under the other and sign with your name, not your number.",
+            "By noon it is on every stall on Defensa. By four the window on Rincón is shut.",
+            "Arrieta caps his pen before he goes with them. He asks for a receipt.",
+            "Inés meets them in the lobby. She has walked down eight floors. 'I opened the valve,' she says.",
+            "'I can attest to that.' It is the only confession that week with no mistakes in it.",
+            "At Nora's they find a table, a lamp, and two thousand and forty-eight accounts in perfect order.",
+            "They freeze them all. The first of the month comes, and nobody is paid.",
+            "",
+            "Yamila has a name and an hour. She buries him again, with the right words on the plate, paid in advance.",
+            "The number NULLSEC is closed. There is no form for closing a number. Somebody draws one up.",
+            "",
+            "Abel goes to the bank himself. The signature matches. They stand up to shake his hand.",
+            "Then they explain about the account.",
+            "Lalo laughs until he has to sit down on your stairs. 'He's alive,' he says. 'He's got it in writing.'",
+            "After a while he says, 'What do I tell the others?'"
+          ],
+          "ru": [
+            "Ты печатаешь оба часа один под другим и подписываешь именем, а не номером.",
+            "К полудню это висит на каждом лотке Дефенсы. К четырём окошко на Ринконе закрыто.",
+            "Аррьета надевает на ручку колпачок и только потом идёт с ними. Просит расписку.",
+            "Инес встречает их в вестибюле. Она спустилась пешком с восьмого этажа.",
+            "— Вентиль открыла я, — говорит она. — Это я могу заверить.",
+            "За всю неделю это единственное признание без единой ошибки.",
+            "У Норы находят стол, лампу и две тысячи сорок восемь счетов в полном порядке.",
+            "Замораживают все. Наступает первое число, и не платят никому.",
+            "",
+            "У Ямилы есть имя и час. Она хоронит брата заново, с верными словами на табличке, плата вперёд.",
+            "Номер NULLSEC закрывают. Бланка на закрытие номера нет. Кто-то составляет бланк.",
+            "",
+            "Абель идёт в банк сам. Подпись сходится. Ему жмут руку стоя.",
+            "Потом объясняют про счёт.",
+            "Лало хохочет, пока не садится на твою лестницу.",
+            "— Живой, — говорит. — И справка есть.",
+            "А потом, помолчав:",
+            "— Остальным-то я что скажу?"
+          ],
+          "es": [
+            "Imprimís las dos horas una debajo de la otra y firmás con tu nombre, no con tu número.",
+            "Al mediodía está en todos los puestos de Defensa. A las cuatro la ventanilla de Rincón está cerrada.",
+            "Arrieta le pone el capuchón a la lapicera antes de irse con ellos. Pide un recibo.",
+            "Inés los espera en el hall. Bajó ocho pisos a pie. 'La válvula la abrí yo', dice.",
+            "'De eso puedo dar fe.' Es la única confesión de esa semana sin un solo error.",
+            "En lo de Nora encuentran una mesa, una lámpara y dos mil cuarenta y ocho cuentas en perfecto orden.",
+            "Las congelan todas. Llega el primero de mes y no cobra nadie.",
+            "",
+            "Yamila tiene un nombre y una hora. Lo entierra de nuevo, con las palabras justas en la placa, y paga antes.",
+            "El número NULLSEC se cierra. No hay formulario para cerrar un número. Alguien redacta uno.",
+            "",
+            "Abel va al banco él mismo. La firma coincide. Se paran para darle la mano.",
+            "Después le explican lo de la cuenta.",
+            "Lalo se ríe hasta que se tiene que sentar en tu escalera. 'Está vivo', dice. 'Lo tiene por escrito.'",
+            "Al rato dice: '¿Y a los otros qué les digo?'"
+          ],
+          "pt": [
+            "Você imprime as duas horas uma embaixo da outra e assina com o nome, não com o número.",
+            "Ao meio-dia está em todas as bancas da Defensa. Às quatro o guichê da Rincón está fechado.",
+            "Arrieta põe a tampa na caneta antes de ir com eles. Pede recibo.",
+            "Inés espera por eles no saguão. Desceu oito andares a pé. 'Quem abriu a válvula fui eu', diz.",
+            "'Isso eu posso atestar.' É a única confissão daquela semana sem nenhum erro.",
+            "Na casa de Nora acham uma mesa, uma lâmpada e duas mil e quarenta e oito contas em perfeita ordem.",
+            "Congelam todas. Chega o dia primeiro e ninguém recebe.",
+            "",
+            "Yamila tem um nome e uma hora. Enterra o irmão de novo, com as palavras certas na placa, e paga antes.",
+            "O número NULLSEC é encerrado. Não há formulário para encerrar um número. Alguém redige um.",
+            "",
+            "Abel vai ao banco ele mesmo. A assinatura confere. Levantam-se para apertar a mão dele.",
+            "Depois explicam o caso da conta.",
+            "Lalo ri até ter que sentar na sua escada. 'Está vivo', diz. 'E tem por escrito.'",
+            "Um tempo depois diz: 'E pros outros, o que é que eu falo?'"
+          ],
+          "it": [
+            "Stampi le due ore una sotto l'altra e firmi con il nome, non con il numero.",
+            "A mezzogiorno è su tutte le bancarelle di Defensa. Alle quattro lo sportello di Rincón è chiuso.",
+            "Arrieta mette il cappuccio alla penna prima di andare con loro. Chiede una ricevuta.",
+            "Inés li aspetta nell'atrio. Ha fatto otto piani a piedi. 'La valvola l'ho aperta io', dice.",
+            "'Questo lo posso attestare.' È l'unica confessione di quella settimana senza un errore.",
+            "Da Nora trovano un tavolo, una lampada e duemilaquarantotto conti in ordine perfetto.",
+            "Li congelano tutti. Arriva il primo del mese e non viene pagato nessuno.",
+            "",
+            "Yamila ha un nome e un'ora. Lo seppellisce di nuovo, con le parole giuste sulla targa, e paga prima.",
+            "Il numero NULLSEC viene chiuso. Non esiste un modulo per chiudere un numero. Qualcuno ne redige uno.",
+            "",
+            "Abel va in banca di persona. La firma corrisponde. Si alzano per stringergli la mano.",
+            "Poi gli spiegano la faccenda del conto.",
+            "Lalo ride finché deve sedersi sulle tue scale. 'È vivo', dice. 'Ce l'ha per iscritto.'",
+            "Dopo un po' dice: 'E agli altri che cosa dico?'"
+          ]
+        },
+        "last": {
+          "en": [
+            "You take the last sheet to Rincón yourself. There is nobody at the window. You number it by hand."
+          ],
+          "ru": [
+            "Последний лист ты относишь на Ринкон сам. В окошке никого. Номер приходится ставить от руки."
+          ],
+          "es": [
+            "La última hoja la llevás vos a Rincón. En la ventanilla no hay nadie. El número lo ponés a mano."
+          ],
+          "pt": [
+            "A última folha você mesmo leva à Rincón. No guichê não há ninguém. O número você põe à mão."
+          ],
+          "it": [
+            "L'ultimo foglio lo porti tu a Rincón. Allo sportello non c'è nessuno. Il numero lo metti a mano."
+          ]
+        },
+        "stamp": {
+          "en": "Filed: in. {n}/",
+          "ru": "Подшито: вх. {n}/",
+          "es": "Archivado: ent. {n}/",
+          "pt": "Arquivado: ent. {n}/",
+          "it": "Archiviato: ent. {n}/"
+        }
+      },
+      {
+        "id": "give",
+        "label": {
+          "en": "Give it to Nora",
+          "ru": "Отдать Норе",
+          "es": "Dárselo a Nora",
+          "pt": "Dar a Nora",
+          "it": "Darlo a Nora"
+        },
+        "detail": {
+          "en": "Let the old members be paid, and let her keep the proof.",
+          "ru": "Пусть старикам платят дальше, а доказательство хранится у неё.",
+          "es": "Que a los viejos socios les sigan pagando, y que la prueba la guarde ella.",
+          "pt": "Que os velhos sócios continuem recebendo, e que ela guarde a prova.",
+          "it": "Che i vecchi soci continuino a essere pagati, e che la prova la tenga lei."
+        },
+        "scene": {
+          "en": [
+            "You put all of it into one envelope and leave it where she says. No receipt. She counts the pages.",
+            "On the first of the month the payments arrive, as they always have, to the coin.",
+            "Barracas buys a kettle. A new one. Abel says it boils too loud and he can't hear himself not listening.",
+            "On Rincón the window opens at nine. Clean collar, good pen. 'Thank you, young man.'",
+            "He killed a man over a sheet of paper, and he numbers yours, and it is a very straight number.",
+            "She has him now. One word from her and he falls. So he will be careful, and so will she, for years.",
+            "",
+            "Yamila understands it faster than anybody. She nods once, and after that she does not say good morning.",
+            "The number stays yours for as long as you say nothing. It is a good chair.",
+            "",
+            "It takes Lalo eleven steps to work it out. You hear him stop on the twelfth.",
+            "He comes back up. He looks at the shoes he carried separately, still by your door.",
+            "'So he just stays there,' he says. 'At the window.'",
+            "You say what there is to say. It is not much.",
+            "He puts the bread on the table and goes, and shuts the door so quietly that you look up to check."
+          ],
+          "ru": [
+            "Ты складываешь всё в один конверт и оставляешь, где она сказала. Без расписки. Страницы она пересчитает.",
+            "Первого числа приходят выплаты, как приходили всегда, до монеты.",
+            "В Барракасе покупают чайник. Новый. Абель говорит, что он кипит слишком громко и мешает не слушать.",
+            "На Ринконе окошко открывается в девять. Чистый воротничок, хорошая ручка. «Благодарю, молодой человек».",
+            "Он убил человека из-за листа бумаги, а твой лист нумерует, и номер выходит очень ровный.",
+            "Теперь он у неё в руках. Одно её слово, и он падает. Значит, он будет осторожен, и она тоже. Годами.",
+            "",
+            "Ямила понимает быстрее всех. Кивает один раз и с тех пор не здоровается.",
+            "Номер остаётся за тобой, пока ты молчишь. Стул и правда хороший.",
+            "",
+            "Лало хватает одиннадцати ступенек, чтобы понять. На двенадцатой он останавливается, тебе слышно.",
+            "Он возвращается. Смотрит на туфли, которые вёз отдельно, они так и стоят у твоей двери.",
+            "— Значит, он просто там и сидит, — говорит он. — В окошке.",
+            "Ты говоришь то, что тут можно сказать. Это немного.",
+            "Он кладёт хлеб на стол и уходит, и закрывает дверь так тихо, что ты поднимаешь глаза проверить."
+          ],
+          "es": [
+            "Ponés todo en un sobre y lo dejás donde ella dice. Sin recibo. Las páginas las cuenta ella.",
+            "El primero de mes llegan los pagos, como siempre, a la moneda.",
+            "En Barracas compran una pava. Nueva. Abel dice que hierve muy fuerte y no se oye no escuchar.",
+            "En Rincón la ventanilla abre a las nueve. Cuello limpio, buena lapicera. 'Gracias, joven.'",
+            "Mató a un hombre por una hoja de papel, y a la tuya le pone número, y el número sale bien derecho.",
+            "Ahora ella lo tiene. Una palabra suya y él cae. Así que él va a cuidarse, y ella también, por años.",
+            "",
+            "Yamila lo entiende antes que nadie. Asiente una vez, y desde entonces no saluda.",
+            "El número sigue siendo tuyo mientras no digas nada. La silla es buena.",
+            "",
+            "Lalo tarda once escalones en entenderlo. Lo oís parar en el doce.",
+            "Vuelve a subir. Mira los zapatos que llevó aparte, que siguen al lado de tu puerta.",
+            "'Entonces se queda ahí nomás', dice. 'En la ventanilla.'",
+            "Decís lo que hay para decir. No es mucho.",
+            "Deja el pan en la mesa y se va, y cierra la puerta tan despacio que levantás la vista para ver."
+          ],
+          "pt": [
+            "Você põe tudo num envelope e deixa onde ela diz. Sem recibo. As páginas ela conta.",
+            "No dia primeiro chegam os pagamentos, como sempre, até a moeda.",
+            "Em Barracas compram uma chaleira. Nova. Abel diz que ferve alto demais e ele não se ouve não escutar.",
+            "Na Rincón o guichê abre às nove. Colarinho limpo, boa caneta. 'Obrigado, jovem.'",
+            "Ele matou um homem por uma folha de papel, e na sua ele põe número, e o número sai bem reto.",
+            "Agora ela o tem na mão. Uma palavra dela e ele cai. Então ele vai tomar cuidado, e ela também, por anos.",
+            "",
+            "Yamila entende antes de todos. Acena uma vez, e desde então não dá bom dia.",
+            "O número continua seu enquanto você não disser nada. A cadeira é boa.",
+            "",
+            "Lalo leva onze degraus para entender. Você o ouve parar no décimo segundo.",
+            "Ele sobe de volta. Olha os sapatos que levou separados, ainda ao lado da sua porta.",
+            "'Então ele fica lá e pronto', diz. 'No guichê.'",
+            "Você diz o que há para dizer. Não é muito.",
+            "Ele deixa o pão na mesa e vai embora, e fecha a porta tão baixinho que você levanta os olhos para conferir."
+          ],
+          "it": [
+            "Metti tutto in una busta e la lasci dove dice lei. Nessuna ricevuta. Le pagine le conta lei.",
+            "Il primo del mese arrivano i pagamenti, come sempre, fino alla moneta.",
+            "A Barracas comprano un bollitore. Nuovo. Abel dice che bolle troppo forte e non si sente non ascoltare.",
+            "A Rincón lo sportello apre alle nove. Colletto pulito, buona penna. 'Grazie, giovanotto.'",
+            "Ha ucciso un uomo per un foglio di carta, e il tuo lo numera, e il numero viene molto dritto.",
+            "Adesso lei lo ha in pugno. Una sua parola e lui cade. Quindi lui starà attento, e anche lei, per anni.",
+            "",
+            "Yamila capisce prima di tutti. Annuisce una volta, e da allora non saluta più.",
+            "Il numero resta tuo finché non dici niente. La sedia è buona.",
+            "",
+            "Lalo ci mette undici gradini a capirlo. Lo senti fermarsi al dodicesimo.",
+            "Torna su. Guarda le scarpe che ha portato a parte, ancora accanto alla tua porta.",
+            "'Quindi lui resta lì e basta', dice. 'Allo sportello.'",
+            "Dici quello che c'è da dire. Non è molto.",
+            "Posa il pane sul tavolo e se ne va, e chiude la porta così piano che alzi gli occhi per controllare."
+          ]
+        },
+        "last": {
+          "en": [
+            "lower case, signed: nobody ever said thank to my father, so i will say it to you. thank you. nora"
+          ],
+          "ru": [
+            "строчные буквы, подпись: моему отцу спасибо так никто и не сказал, поэтому скажу тебе. спасибо. нора"
+          ],
+          "es": [
+            "minúsculas, firmado: a mi padre nunca nadie le dijo gracias, así que te lo digo a vos. gracias. nora"
+          ],
+          "pt": [
+            "minúsculas, assinado: ao meu pai ninguém nunca disse obrigado, então digo a você. obrigada. nora"
+          ],
+          "it": [
+            "minuscole, firmato: a mio padre nessuno ha mai detto grazie, quindi lo dico a te. grazie. nora"
+          ]
+        },
+        "stamp": {
+          "en": "Filed: in. {n}/N",
+          "ru": "Подшито: вх. {n}/Н",
+          "es": "Archivado: ent. {n}/N",
+          "pt": "Arquivado: ent. {n}/N",
+          "it": "Archiviato: ent. {n}/N"
+        }
+      },
+      {
+        "id": "reset",
+        "label": {
+          "en": "Reset",
+          "ru": "Сбросить",
+          "es": "Reiniciar",
+          "pt": "Reiniciar",
+          "it": "Azzerare"
+        },
+        "detail": {
+          "en": "Get up from the chair and leave everything where it lies.",
+          "ru": "Встать со стула и оставить всё как лежит.",
+          "es": "Levantarte de la silla y dejar todo donde está.",
+          "pt": "Levantar da cadeira e deixar tudo onde está.",
+          "it": "Alzarti dalla sedia e lasciare tutto dov'è."
+        },
+        "scene": {
+          "en": [
+            "You type one word. It asks whether you are sure. It is still a fair question.",
+            "Nobody is punished and nobody is named. On the first the payments go out, to the coin.",
+            "Yamila has what she came for. She had it before you decided, and she does not ask what you decided.",
+            "",
+            "Lalo comes up with the bread and finds the chair pushed in. He waits for a while, to be polite.",
+            "On Rincón a place falls vacant. He writes it in very straight. Reason: the holder has ceased.",
+            "",
+            "A week later somebody sits down, adjusts the chair and is told that there is a manual.",
+            "On the third night, for no reason, they ask the terminal for the whole journal."
+          ],
+          "ru": [
+            "Ты набираешь одно слово. Терминал спрашивает, уверен ли ты. Вопрос всё ещё справедливый.",
+            "Никто не наказан, и никто не назван. Первого числа приходят выплаты, до монеты.",
+            "У Ямилы есть то, за чем она пришла. Было и до твоего решения, и о нём она не спрашивает.",
+            "",
+            "Лало поднимается с хлебом и видит задвинутый стул. Немного ждёт, из вежливости.",
+            "На Ринконе освобождается место. Он вписывает его очень ровно. Основание: владелец прекратился.",
+            "",
+            "Через неделю кто-то садится, подгоняет стул под себя и узнаёт, что есть инструкция.",
+            "На третью ночь, просто так, он просит у терминала весь журнал целиком."
+          ],
+          "es": [
+            "Escribís una palabra. Te pregunta si estás seguro. Sigue siendo una buena pregunta.",
+            "No castigan a nadie y no nombran a nadie. El primero de mes salen los pagos, a la moneda.",
+            "Yamila tiene lo que vino a buscar. Lo tenía antes de que decidieras, y no pregunta qué decidiste.",
+            "",
+            "Lalo sube con el pan y encuentra la silla arrimada. Espera un rato, por educación.",
+            "En Rincón queda un puesto vacante. Él lo anota bien derecho. Motivo: el titular ha cesado.",
+            "",
+            "Una semana después alguien se sienta, acomoda la silla y le dicen que hay un manual.",
+            "La tercera noche, porque sí, le pide a la terminal el diario entero."
+          ],
+          "pt": [
+            "Você digita uma palavra. Ele pergunta se você tem certeza. Continua sendo uma boa pergunta.",
+            "Ninguém é punido e ninguém é nomeado. No dia primeiro saem os pagamentos, até a moeda.",
+            "Yamila tem o que veio buscar. Já tinha antes da sua decisão, e não pergunta qual foi.",
+            "",
+            "Lalo sobe com o pão e encontra a cadeira encostada. Espera um pouco, por educação.",
+            "Na Rincón um lugar fica vago. Ele anota bem reto. Motivo: o titular cessou.",
+            "",
+            "Uma semana depois alguém se senta, ajusta a cadeira e fica sabendo que há um manual.",
+            "Na terceira noite, sem motivo, pede ao terminal o diário inteiro."
+          ],
+          "it": [
+            "Scrivi una parola. Ti chiede se sei sicuro. È ancora una domanda legittima.",
+            "Nessuno viene punito e nessuno viene nominato. Il primo del mese partono i pagamenti, fino alla moneta.",
+            "Yamila ha quello per cui era venuta. L'aveva già prima che decidessi, e non chiede che cosa.",
+            "",
+            "Lalo sale con il pane e trova la sedia accostata. Aspetta un po', per educazione.",
+            "A Rincón un posto diventa vacante. Lui lo annota molto dritto. Motivo: il titolare è cessato.",
+            "",
+            "Una settimana dopo qualcuno si siede, regola la sedia e gli dicono che c'è un manuale.",
+            "La terza notte, senza motivo, chiede al terminale il diario intero."
+          ]
+        },
+        "last": {
+          "en": [
+            "The last line in it is yours."
+          ],
+          "ru": [
+            "Последняя строка в нём твоя."
+          ],
+          "es": [
+            "El último renglón es tuyo."
+          ],
+          "pt": [
+            "A última linha é sua."
+          ],
+          "it": [
+            "L'ultima riga è la tua."
+          ]
+        },
+        "stamp": {
+          "en": "Filed: in. {n}/T",
+          "ru": "Подшито: вх. {n}/Т",
+          "es": "Archivado: ent. {n}/T",
+          "pt": "Arquivado: ent. {n}/T",
+          "it": "Archiviato: ent. {n}/T"
+        }
+      }
+    ]
+  },
+  "retiro": {
+    "id": 4,
+    "salt": "enigma-terminal/acta/retiro",
+    "answer": "e8a0c89a52ef103842e069e44ca76171c9b002f0439e0c1241114f4f699344b3",
+    "movements": 4,
+    "rows": [
+      {
+        "id": "warned",
+        "label": {
+          "en": "Gave warning",
+          "ru": "Предупредил",
+          "es": "Avisó",
+          "pt": "Avisou",
+          "it": "Ha avvertito"
+        }
+      },
+      {
+        "id": "vacated",
+        "label": {
+          "en": "Declared the place vacant",
+          "ru": "Объявил место свободным",
+          "es": "Declaró vacante el puesto",
+          "pt": "Declarou a vaga",
+          "it": "Ha dichiarato il posto vacante"
+        }
+      },
+      {
+        "id": "witnessed",
+        "label": {
+          "en": "Bore witness",
+          "ru": "Свидетельствовал",
+          "es": "Dio testimonio",
+          "pt": "Deu testemunho",
+          "it": "Ha testimoniato"
+        }
+      }
+    ],
+    "people": [
+      {
+        "id": "ferro",
+        "name": "Damián Ferro",
+        "papers": [
+          "yamila-copy"
+        ]
+      },
+      {
+        "id": "yamila",
+        "name": "Yamila Ferro",
+        "papers": [
+          "yamila-copy"
+        ]
+      },
+      {
+        "id": "ismael",
+        "name": "Ismael Bentancur",
+        "papers": [
+          "drawing"
+        ]
+      },
+      {
+        "id": "nora",
+        "name": "Nora Bentancur",
+        "papers": [
+          "nora-page"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "id": "r1",
+        "text": {
+          "en": [
+            "a passphrase is never wrong. it only opens another wallet. compare the fingerprint, not the balance."
+          ],
+          "ru": [
+            "пароль не бывает неверным. он просто открывает другой кошелёк. сверяй отпечаток, а не баланс."
+          ],
+          "es": [
+            "una contraseña nunca está mal. solo abre otra billetera. compará la huella, no el saldo."
+          ],
+          "pt": [
+            "uma senha nunca está errada. só abre outra carteira. compare a impressão, não o saldo."
+          ],
+          "it": [
+            "una password non è mai sbagliata. apre solo un altro wallet. confronta l'impronta, non il saldo."
+          ]
+        }
+      },
+      {
+        "id": "r2",
+        "text": {
+          "en": [
+            "you have seen the right fingerprint every time you switched on. it is called the seal."
+          ],
+          "ru": [
+            "нужный отпечаток ты видишь каждый раз, когда включаешь терминал. он называется печать."
+          ],
+          "es": [
+            "la huella correcta la viste cada vez que encendiste la terminal. se llama sello."
+          ],
+          "pt": [
+            "a impressão certa você viu cada vez que ligou o terminal. chama se selo."
+          ],
+          "it": [
+            "l'impronta giusta l'hai vista ogni volta che hai acceso il terminale. si chiama sigillo."
+          ]
+        }
+      },
+      {
+        "id": "r3",
+        "text": {
+          "en": [
+            "the word is the name on the drawing. but i set the seal, and i do not use capitals."
+          ],
+          "ru": [
+            "слово это имя с рисунка. но печать ставила я, а я не пишу заглавных."
+          ],
+          "es": [
+            "la palabra es el nombre del dibujo. pero el sello lo puse yo, y yo no uso mayúsculas."
+          ],
+          "pt": [
+            "a palavra é o nome do desenho. mas o selo fui eu que pus, e eu não uso maiúsculas."
+          ],
+          "it": [
+            "la parola è il nome sul disegno. ma il sigillo l'ho messo io, e io non uso le maiuscole."
+          ]
+        }
+      },
+      {
+        "id": "r4",
+        "text": {
+          "en": [
+            "two sheets share a number and each has a tail. one asks for help. the other clears away whoever asked."
+          ],
+          "ru": [
+            "у двух листов один номер, и у каждого хвост. один просит о помощи. другой убирает того, кто просил."
+          ],
+          "es": [
+            "dos hojas comparten un número y cada una tiene cola. una pide ayuda. la otra saca al que la pidió."
+          ],
+          "pt": [
+            "duas folhas têm o mesmo número e cada uma tem rabo. uma pede ajuda. a outra tira quem pediu."
+          ],
+          "it": [
+            "due fogli hanno lo stesso numero e ognuno ha la coda. uno chiede aiuto. l'altro toglie chi l'ha chiesto."
+          ]
+        }
+      },
+      {
+        "id": "r5",
+        "text": {
+          "en": [
+            "read the pencil. it counts movements from the oldest. then turn greenwich into buenos aires, three hours back."
+          ],
+          "ru": [
+            "читай карандаш. он считает движения с самого старого. потом переведи гринвич в буэнос айрес, минус три часа."
+          ],
+          "es": [
+            "leé el lápiz. cuenta los movimientos desde el más viejo. después pasá greenwich a buenos aires, tres horas menos."
+          ],
+          "pt": [
+            "leia o lápis. ele conta os movimentos a partir do mais antigo. depois passe greenwich para buenos aires, três horas a menos."
+          ],
+          "it": [
+            "leggi la matita. conta i movimenti dal più vecchio. poi passa da greenwich a buenos aires, tre ore in meno."
+          ]
+        }
+      },
+      {
+        "id": "r6",
+        "text": {
+          "en": [
+            "he dated his page with a calendar. only one of the four movements falls on that monday."
+          ],
+          "ru": [
+            "свою страницу он датировал по календарю. на тот понедельник приходится только одно движение из четырёх."
+          ],
+          "es": [
+            "él fechó su página con un calendario. solo uno de los cuatro movimientos cae en ese lunes."
+          ],
+          "pt": [
+            "ele datou a página com um calendário. só um dos quatro movimentos cai naquela segunda."
+          ],
+          "it": [
+            "lui ha datato la pagina con un calendario. solo uno dei quattro movimenti cade in quel lunedì."
+          ]
+        }
+      }
+    ],
+    "conclusions": [
+      {
+        "id": "who:warned",
+        "clues": [
+          "paper:ferro-warning",
+          "paper:yamila-copy",
+          "log:predecessor",
+          "witness:yamila"
+        ]
+      },
+      {
+        "id": "paper:warned",
+        "clues": [
+          "paper:ferro-warning",
+          "log:predecessor",
+          "hint:r4",
+          "witness:yamila"
+        ]
+      },
+      {
+        "id": "movement:warned",
+        "clues": [
+          "paper:ferro-warning",
+          "log:predecessor",
+          "anchor:w6_native",
+          "hint:r5"
+        ]
+      },
+      {
+        "id": "who:vacated",
+        "clues": [
+          "paper:vacancy",
+          "paper:incoming-register",
+          "paper:consultation-slip",
+          "witness:olmos"
+        ]
+      },
+      {
+        "id": "paper:vacated",
+        "clues": [
+          "paper:vacancy",
+          "hint:r4",
+          "witness:yamila"
+        ]
+      },
+      {
+        "id": "movement:vacated",
+        "clues": [
+          "paper:vacancy",
+          "anchor:w6_native_third",
+          "hint:r5",
+          "witness:yamila"
+        ]
+      },
+      {
+        "id": "who:witnessed",
+        "clues": [
+          "paper:testimony",
+          "paper:drawing",
+          "paper:olmos-note",
+          "witness:abel"
+        ]
+      },
+      {
+        "id": "paper:witnessed",
+        "clues": [
+          "paper:testimony",
+          "paper:nora-page",
+          "witness:nora"
+        ]
+      },
+      {
+        "id": "movement:witnessed",
+        "clues": [
+          "paper:testimony",
+          "paper:olmos-note",
+          "anchor:w6_native_fourth",
+          "hint:r6"
+        ]
+      },
+      {
+        "id": "passphrase",
+        "clues": [
+          "paper:drawing",
+          "paper:nora-page",
+          "boot:seal",
+          "hint:r1",
+          "hint:r2",
+          "hint:r3"
+        ]
+      }
+    ],
+    "alibi": {
+      "block": {
+        "en": [
+          "You turn the screen round. Your first filing went in at block {height}.",
+          "She knows the other number by heart. {retiro}. The morning of the day he went.",
+          "She looks from one to the other for longer than the sum takes.",
+          "'So this chair was somebody else's,' she says.",
+          "'He told me he had an office. A good chair. Soup in the coffee machine.'",
+          "Then, not to you: 'Where's his journal?'"
+        ],
+        "ru": [
+          "Ты поворачиваешь экран. Твоя первая подача стоит на блоке {height}.",
+          "Другой номер она знает наизусть. {retiro}. Утро того дня, когда он поехал.",
+          "Она смотрит то на один, то на другой дольше, чем нужно, чтобы сравнить.",
+          "— Значит, на этом стуле сидел кто-то ещё, — говорит она.",
+          "— Он говорил, у него контора. Хороший стул. В кофеварке суп.",
+          "И потом, уже не тебе: — Где его журнал?"
+        ],
+        "es": [
+          "Das vuelta la pantalla. Tu primera presentación entró en el bloque {height}.",
+          "El otro número lo sabe de memoria. {retiro}. La mañana del día en que él fue.",
+          "Mira uno y otro más tiempo del que lleva la cuenta.",
+          "'Entonces en esta silla había otro', dice.",
+          "'Me decía que tenía una oficina. Una buena silla. Sopa en la máquina de café.'",
+          "Y después, ya no a vos: '¿Dónde está su diario?'"
+        ],
+        "pt": [
+          "Você vira a tela. Sua primeira entrega entrou no bloco {height}.",
+          "O outro número ela sabe de cor. {retiro}. A manhã do dia em que ele foi.",
+          "Olha para um e para outro por mais tempo do que a conta pede.",
+          "'Então nesta cadeira havia outra pessoa', diz.",
+          "'Ele dizia que tinha um escritório. Uma boa cadeira. Sopa na máquina de café.'",
+          "E depois, já não para você: 'Onde está o diário dele?'"
+        ],
+        "it": [
+          "Giri lo schermo. Il tuo primo deposito è al blocco {height}.",
+          "L'altro numero lo sa a memoria. {retiro}. La mattina del giorno in cui è andato.",
+          "Guarda l'uno e l'altro più a lungo di quanto serva al conto.",
+          "'Quindi su questa sedia c'era un altro', dice.",
+          "'Mi diceva che aveva un ufficio. Una buona sedia. Zuppa nella macchina del caffè.'",
+          "Poi, non più a te: 'Dov'è il suo diario?'"
+        ]
+      },
+      "dated": {
+        "en": [
+          "You turn the screen round. No blocks on it, only a date: {date}.",
+          "She has a number by heart. {retiro}. The morning of the day he went. She knows its date too.",
+          "She looks from one to the other for longer than the sum takes.",
+          "'So this chair was somebody else's,' she says.",
+          "'He told me he had an office. A good chair. Soup in the coffee machine.'",
+          "Then, not to you: 'Where's his journal?'"
+        ],
+        "ru": [
+          "Ты поворачиваешь экран. Блоков на нём нет, только дата: {date}.",
+          "Один номер она знает наизусть. {retiro}. Утро того дня, когда он поехал. И дату знает.",
+          "Она смотрит то на одну, то на другую дольше, чем нужно, чтобы сравнить.",
+          "— Значит, на этом стуле сидел кто-то ещё, — говорит она.",
+          "— Он говорил, у него контора. Хороший стул. В кофеварке суп.",
+          "И потом, уже не тебе: — Где его журнал?"
+        ],
+        "es": [
+          "Das vuelta la pantalla. No hay bloques, solo una fecha: {date}.",
+          "Ella sabe un número de memoria. {retiro}. La mañana del día en que él fue. Sabe la fecha también.",
+          "Mira una y otra más tiempo del que lleva la cuenta.",
+          "'Entonces en esta silla había otro', dice.",
+          "'Me decía que tenía una oficina. Una buena silla. Sopa en la máquina de café.'",
+          "Y después, ya no a vos: '¿Dónde está su diario?'"
+        ],
+        "pt": [
+          "Você vira a tela. Não há blocos, só uma data: {date}.",
+          "Ela sabe um número de cor. {retiro}. A manhã do dia em que ele foi. A data ela também sabe.",
+          "Olha para uma e para outra por mais tempo do que a conta pede.",
+          "'Então nesta cadeira havia outra pessoa', diz.",
+          "'Ele dizia que tinha um escritório. Uma boa cadeira. Sopa na máquina de café.'",
+          "E depois, já não para você: 'Onde está o diário dele?'"
+        ],
+        "it": [
+          "Giri lo schermo. Niente blocchi, solo una data: {date}.",
+          "Lei sa un numero a memoria. {retiro}. La mattina del giorno in cui è andato. Sa anche la data.",
+          "Guarda l'una e l'altra più a lungo di quanto serva al conto.",
+          "'Quindi su questa sedia c'era un altro', dice.",
+          "'Mi diceva che aveva un ufficio. Una buona sedia. Zuppa nella macchina del caffè.'",
+          "Poi, non più a te: 'Dov'è il suo diario?'"
+        ]
+      }
+    },
+    "log": [
+      {
+        "height": 747311,
+        "text": {
+          "en": "First day. My number is NULLSEC. A chair, a lamp and a manual. I have read the manual.",
+          "ru": "Первый день. Мой номер NULLSEC. Стул, лампа и инструкция. Инструкцию прочёл.",
+          "es": "Primer día. Mi número es NULLSEC. Una silla, una lámpara y un manual. El manual ya lo leí.",
+          "pt": "Primeiro dia. Meu número é NULLSEC. Uma cadeira, uma lâmpada e um manual. O manual já li.",
+          "it": "Primo giorno. Il mio numero è NULLSEC. Una sedia, una lampada e un manuale. Il manuale l'ho letto."
+        }
+      },
+      {
+        "height": 748020,
+        "text": {
+          "en": "The coffee machine dispenses soup. There is no form for this. I have drawn one up.",
+          "ru": "Кофеварка наливает суп. Бланка на такой случай нет. Я составил бланк.",
+          "es": "La máquina de café sirve sopa. No hay formulario para esto. Redacté uno.",
+          "pt": "A máquina de café serve sopa. Não há formulário para isso. Redigi um.",
+          "it": "La macchina del caffè eroga zuppa. Non esiste un modulo per questo. Ne ho redatto uno."
+        }
+      },
+      {
+        "height": 756910,
+        "text": {
+          "en": "Opinion on a lost ship. The certificate is in order. I looked up the weather. Also in order.",
+          "ru": "Заключение о погибшем судне. Акт в порядке. Проверил погоду. Погода тоже в порядке.",
+          "es": "Dictamen sobre un barco perdido. El certificado está en orden. Miré el tiempo. También en orden.",
+          "pt": "Parecer sobre um navio perdido. A certidão está em ordem. Verifiquei o tempo. Também em ordem.",
+          "it": "Perizia su una nave perduta. Il certificato è in regola. Ho guardato il meteo. In regola anche quello."
+        }
+      },
+      {
+        "height": 761440,
+        "text": {
+          "en": "Coffee machine: my form came back for want of a number. I have given it a number. Still soup.",
+          "ru": "Кофеварка: бланк вернули, потому что без номера. Присвоил номер. Всё ещё суп.",
+          "es": "Máquina de café: me devolvieron el formulario por no tener número. Le puse uno. Sigue la sopa.",
+          "pt": "Máquina de café: devolveram meu formulário por falta de número. Pus um. Continua sopa.",
+          "it": "Macchina del caffè: il modulo è tornato perché senza numero. Gliene ho dato uno. Ancora zuppa."
+        }
+      },
+      {
+        "height": 774205,
+        "text": {
+          "en": "A man renounced his line this month. He died in 1998. I queried it. Reply: 'It is in order.'",
+          "ru": "В этом месяце человек отказался от своей строки. Он умер в 1998-м. Запросил. Ответ: «Всё в порядке».",
+          "es": "Este mes un hombre renunció a su línea. Murió en 1998. Lo consulté. Respuesta: 'Está en orden.'",
+          "pt": "Este mês um homem renunciou à sua linha. Morreu em 1998. Consultei. Resposta: 'Está em ordem.'",
+          "it": "Questo mese un uomo ha rinunciato alla sua riga. È morto nel 1998. Ho chiesto. Risposta: 'È in regola.'"
+        }
+      },
+      {
+        "height": 783118,
+        "text": {
+          "en": "Reread everything I have signed. All of it is correct. There are fewer people in it each time.",
+          "ru": "Перечитал всё, что подписал. Всё верно. Только людей там каждый раз меньше.",
+          "es": "Releí todo lo que firmé. Todo es correcto. Cada vez hay menos gente adentro.",
+          "pt": "Reli tudo o que assinei. Está tudo correto. A cada vez há menos gente dentro.",
+          "it": "Riletto tutto quello che ho firmato. È tutto corretto. Ogni volta dentro c'è meno gente."
+        }
+      },
+      {
+        "height": 792650,
+        "text": {
+          "en": "Counted the lines in the book that are still open. Somebody else is counting them too.",
+          "ru": "Посчитал строки в книге, которые ещё открыты. Кто-то считает их вместе со мной.",
+          "es": "Conté las líneas del libro que siguen abiertas. Alguien más las está contando.",
+          "pt": "Contei as linhas do livro que continuam abertas. Mais alguém as está contando.",
+          "it": "Contate le righe del libro ancora aperte. Le sta contando anche qualcun altro."
+        }
+      },
+      {
+        "height": 801377,
+        "text": {
+          "en": "Typed RESET. It asked whether I was sure. A fair question. I did not press enter.",
+          "ru": "Набрал RESET. Спросило, уверен ли я. Справедливый вопрос. Ввод не нажал.",
+          "es": "Escribí RESET. Me preguntó si estaba seguro. Es una buena pregunta. No apreté enter.",
+          "pt": "Digitei RESET. Perguntou se eu tinha certeza. É uma boa pergunta. Não apertei enter.",
+          "it": "Ho scritto RESET. Mi ha chiesto se ero sicuro. Domanda legittima. Non ho premuto invio."
+        }
+      },
+      {
+        "height": 809140,
+        "text": {
+          "en": "The box marked 'seal' on this terminal is empty. The manual says it should not be. Reported.",
+          "ru": "Графа «печать» на этом терминале пустая. По инструкции так быть не должно. Сообщил.",
+          "es": "La casilla 'sello' de esta terminal está vacía. Según el manual no debería. Informado.",
+          "pt": "O campo 'selo' deste terminal está vazio. Segundo o manual não deveria. Comuniquei.",
+          "it": "La casella 'sigillo' di questo terminale è vuota. Secondo il manuale non dovrebbe. Segnalato."
+        }
+      },
+      {
+        "height": 809588,
+        "text": {
+          "en": "Two people, Retiro, 21:00. Notice handed in: 0413 bis. Very neatly numbered. If nobody goes, I go.",
+          "ru": "Двое, Ретиро, 21:00. Уведомление подано: 0413 bis. Номер вывели очень ровно. Если никто не пойдёт, пойду я.",
+          "es": "Dos personas, Retiro, 21:00. Aviso presentado: 0413 bis. El número, muy prolijo. Si no va nadie, voy yo.",
+          "pt": "Duas pessoas, Retiro, 21:00. Aviso entregue: 0413 bis. O número, muito caprichado. Se ninguém for, vou eu.",
+          "it": "Due persone, Retiro, 21:00. Avviso consegnato: 0413 bis. Numero molto ordinato. Se non va nessuno, vado io."
+        }
+      }
+    ],
+    "own_entry": {
+      "sign": {
+        "en": "Signed eight of eight. Everything is in order. There is somebody at the door.",
+        "ru": "Подписано восемь из восьми. Всё в порядке. Кто-то стучит.",
+        "es": "Firmados ocho de ocho. Todo está en orden. Hay alguien en la puerta.",
+        "pt": "Assinados oito de oito. Está tudo em ordem. Há alguém à porta.",
+        "it": "Firmate otto su otto. È tutto in regola. C'è qualcuno alla porta."
+      },
+      "reset": {
+        "en": "The chair is good. The lamp works. It is still soup. Read everything before you sign it.",
+        "ru": "Стул хороший. Лампа горит. Там всё ещё суп. Прежде чем подписывать, читай до конца.",
+        "es": "La silla es buena. La lámpara anda. Sigue siendo sopa. Leé todo antes de firmarlo.",
+        "pt": "A cadeira é boa. A lâmpada funciona. Continua sendo sopa. Leia tudo antes de assinar.",
+        "it": "La sedia è buona. La lampada funziona. È ancora zuppa. Leggi tutto prima di firmarlo."
+      }
+    },
+    "accepted": {
+      "en": [
+        "Three rows, and for once none of them is about a wallet.",
+        "At 10:34 in the morning he asked the window to send a person. Nobody was sent.",
+        "At 17:03 the window declared his place vacant. He was at his desk. He had four hours left.",
+        "At nine he went himself, because nobody else had, and said it out loud.",
+        "The hours come from money that nobody in this file ever moved. It is only the clock.",
+        "",
+        "Yamila reads it standing up. She folds it once and puts it inside her coat.",
+        "'He filed it,' she says. 'Of course he filed it. He'd have filed the rain.'",
+        "On the stairs she turns round. 'And what do you do with it now?'",
+        "",
+        "lower case, signed:",
+        "there are four ways to do this. i like one of them. i will not tell you which.",
+        "nora"
+      ],
+      "ru": [
+        "Три строки, и на этот раз ни одна не про кошелёк.",
+        "В 10:34 утра он попросил окошко направить человека. Никого не направили.",
+        "В 17:03 окошко объявило его место свободным. Он сидел за столом. Ему оставалось четыре часа.",
+        "В девять он поехал сам, потому что больше никто не поехал, и сказал это вслух.",
+        "Часы взяты у денег, которых никто в этом деле не двигал. Это только часы.",
+        "",
+        "Ямила читает стоя. Складывает лист один раз и убирает под пальто.",
+        "— Он это подал, — говорит она. — Конечно, подал. Он бы и на дождь подал.",
+        "На лестнице оборачивается: — И что ты теперь с этим сделаешь?",
+        "",
+        "строчные буквы, подпись:",
+        "сделать это можно четырьмя способами. мне нравится один. какой, не скажу.",
+        "нора"
+      ],
+      "es": [
+        "Tres filas, y por una vez ninguna es sobre una billetera.",
+        "A las 10:34 de la mañana le pidió a la ventanilla que mandara a una persona. No mandaron a nadie.",
+        "A las 17:03 la ventanilla declaró vacante su puesto. Él estaba en su escritorio. Le quedaban cuatro horas.",
+        "A las nueve fue él, porque no había ido nadie más, y lo dijo en voz alta.",
+        "Las horas salen de una plata que nadie de este expediente movió. Es solo el reloj.",
+        "",
+        "Yamila la lee de pie. La dobla una vez y se la guarda dentro del abrigo.",
+        "'Lo presentó', dice. 'Claro que lo presentó. Habría presentado la lluvia.'",
+        "En la escalera se da vuelta. '¿Y ahora qué hacés con esto?'",
+        "",
+        "minúsculas, firmado:",
+        "hay cuatro maneras de hacer esto. a mí me gusta una. no te voy a decir cuál.",
+        "nora"
+      ],
+      "pt": [
+        "Três linhas, e desta vez nenhuma é sobre uma carteira.",
+        "Às 10:34 da manhã ele pediu ao guichê que enviasse uma pessoa. Não enviaram ninguém.",
+        "Às 17:03 o guichê declarou vago o lugar dele. Ele estava à mesa. Restavam quatro horas.",
+        "Às nove foi ele mesmo, porque ninguém mais tinha ido, e disse em voz alta.",
+        "As horas vêm de um dinheiro que ninguém deste arquivo moveu. É só o relógio.",
+        "",
+        "Yamila lê de pé. Dobra a folha uma vez e guarda dentro do casaco.",
+        "'Ele protocolou', diz. 'Claro que protocolou. Teria protocolado a chuva.'",
+        "Na escada ela se vira. 'E agora, o que você faz com isso?'",
+        "",
+        "minúsculas, assinado:",
+        "há quatro maneiras de fazer isso. eu gosto de uma. não vou dizer qual.",
+        "nora"
+      ],
+      "it": [
+        "Tre righe, e per una volta nessuna parla di un wallet.",
+        "Alle 10:34 del mattino ha chiesto allo sportello di mandare una persona. Non hanno mandato nessuno.",
+        "Alle 17:03 lo sportello ha dichiarato vacante il suo posto. Era alla scrivania. Gli restavano quattro ore.",
+        "Alle nove è andato lui, perché non era andato nessun altro, e l'ha detto ad alta voce.",
+        "Le ore vengono da soldi che nessuno di questo fascicolo ha mosso. È solo l'orologio.",
+        "",
+        "Yamila lo legge in piedi. Lo piega una volta e se lo mette dentro il cappotto.",
+        "'L'ha protocollato', dice. 'Certo che l'ha protocollato. Avrebbe protocollato la pioggia.'",
+        "Sulle scale si gira. 'E adesso che cosa ne fai?'",
+        "",
+        "minuscole, firmato:",
+        "ci sono quattro modi di farlo. a me ne piace uno. non ti dirò quale.",
+        "nora"
+      ]
+    }
   }
 };
 
@@ -16512,7 +22695,13 @@ const { sha256, toHex } = __require("docs/js/crypto/hash.js");
 const { STORY } = __require("docs/js/story-data.js");
 const { WORDLIST } = __require("docs/js/wordlist.js");
 
-const { acts: ACTS, acta_rules: RULES } = STORY;
+const {
+  acts: ACTS,
+  acta_rules: RULES,
+  finale: FINALE,
+  //: The fourth act: people and not wallets, between the name and the decision.
+  retiro: RETIRO,
+} = STORY;
 //: A block is about ten minutes, which is what the registry falls back on when
 //: there is no chain to read.
 const BLOCK_MS = RULES.offline_window_ms;
@@ -16528,12 +22717,16 @@ const FIRST_INCOMING = 416;
 /** Every wallet the case file covers: hints on these are the informant's. */
 const ACTA_WALLETS = ACTS.flatMap((act) => act.wallets);
 
-/** A line of interface text, in any language, with its fields filled in. */
-const say = (key, lang, fields = {}) =>
+/** A line of text with its `{fields}` filled in. */
+const fill = (line, fields) =>
   Object.entries(fields).reduce(
     (text, [name, value]) => text.replaceAll(`{${name}}`, value),
-    pick(STORY.ui[key], lang),
+    line,
   );
+
+/** A line of interface text, in any language, with its fields filled in. */
+const say = (key, lang, fields = {}) =>
+  fill(pick(STORY.ui[key], lang), fields);
 
 // --------------------------------------------------------------------------
 // The chain's clock
@@ -16598,9 +22791,30 @@ const closedIn = (progress, act) =>
 
 const actById = (id) => ACTS.find((act) => act.id === id);
 
+/** The name is written and it held. What the fourth act waits for. */
+const isProved = (progress) => progress.story.proved >= ACTS.length;
+
+/** Whether something belongs to the fourth act, by what it waits for. */
+const isLast = ({ after_proof, after_alibi, after_ninth }) =>
+  Boolean(after_proof || after_alibi || after_ninth);
+
+/**
+ * Whether a witness, a topic or an errand is part of the story yet: once an act
+ * is filed, once a paper is in the folder, or from the start. The fourth act has
+ * gates of its own, and all of them stand behind the name.
+ */
+const isOpen = (progress, entry) =>
+  (!entry.after_act || actaFiled(progress, entry.after_act)) &&
+  (!entry.after_paper || progress.story.arrived.includes(entry.after_paper)) &&
+  (!isLast(entry) || isProved(progress)) &&
+  (!entry.after_alibi || progress.story.alibi) &&
+  (!entry.after_ninth || progress.story.ninth);
+
 const eligible = (progress, paper) => {
   if (progress.story.granted.includes(paper.id)) return true;
-  if (paper.after === null) return false;
+  // What nobody was sent for comes by itself once its act is filed.
+  if (paper.after_act && actaFiled(progress, paper.after_act)) return true;
+  if (paper.after === null) return isLast(paper) && isOpen(progress, paper);
   const act = actById(paper.act);
   const previous = actById(paper.act - 1);
   if (previous && !actaFiled(progress, previous.id)) return false;
@@ -16615,13 +22829,14 @@ const eligible = (progress, paper) => {
  */
 const syncFolder = (progress) => {
   const { arrived } = progress.story;
-  const fresh = STORY.papers
-    .filter((paper) => !arrived.includes(paper.id) && eligible(progress, paper))
-    .map((paper) => paper.id);
-  if (fresh.length) {
-    arrived.push(...fresh);
-    progress.save();
+  const fresh = [];
+  // In the order the story wrote, so one sheet can bring the next with it.
+  for (const paper of STORY.papers) {
+    if (arrived.includes(paper.id) || !eligible(progress, paper)) continue;
+    arrived.push(paper.id);
+    fresh.push(paper.id);
   }
+  if (fresh.length) progress.save();
   return fresh;
 };
 
@@ -16703,9 +22918,15 @@ const filingLine = (filing, lang) =>
     operator: META.operator,
   });
 
-/** The registry's mark under a filing: an incoming number and nothing more. */
-const filedLine = (number, lang) =>
-  say('filedBy', lang, { n: String(number).padStart(4, '0') });
+/**
+ * The registry's mark under a filing: an incoming number and nothing more. Whose
+ * window it went through is the player's doing, once the case has ended.
+ */
+const filedLine = (progress, number, lang) =>
+  pick(verdictOf(progress)?.stamp ?? STORY.ui.filedBy, lang).replace(
+    '{n}',
+    String(number).padStart(4, '0'),
+  );
 
 /**
  * The auctioneer is found once. What lies in his file depends on what the player
@@ -16740,10 +22961,7 @@ const leveneEvent = (progress, lang) => {
   return {
     variant,
     lines: pick(STORY.levene_found[variant], lang).map((line) =>
-      Object.entries(fields).reduce(
-        (text, [name, value]) => text.replaceAll(`{${name}}`, value),
-        line,
-      ),
+      fill(line, fields),
     ),
   };
 };
@@ -16752,6 +22970,12 @@ const actaIsReady = (progress) => {
   const act = currentAct(progress);
   return Boolean(act) && closedIn(progress, act) === act.wallets.length;
 };
+
+/** The last line of the case took a number too, so later filings step over it. */
+const incomingNumber = (story, filing) =>
+  FIRST_INCOMING +
+  filing +
+  (story.verdict && filing > story.verdict.after ? 1 : 0);
 
 /**
  * Close a case. The one way anything is marked solved.
@@ -16782,11 +23006,14 @@ function closeCase(
   return {
     first,
     incoming: filings[caseFile.id]
-      ? FIRST_INCOMING + filings[caseFile.id].number
+      ? incomingNumber(story, filings[caseFile.id].number)
       : null,
     filing: filings[caseFile.id] || null,
     newPapers: first ? syncFolder(progress) : [],
-    campaignDone: CAMPAIGN_CASES.every((entry) => progress.isSolved(entry.id)),
+    // A contract closed after the eighth case does not end the campaign again.
+    campaignDone:
+      CAMPAIGN_CASES.some((entry) => entry.id === caseFile.id) &&
+      CAMPAIGN_CASES.every((entry) => progress.isSolved(entry.id)),
     actaReady:
       first &&
       Boolean(act) &&
@@ -16830,8 +23057,14 @@ function repay(progress) {
 
 const hintsShownIn = (progress, act) => progress.story.actaHints[act.id] || 0;
 
+/** What the informant can still talk about: a sheet, or the accusation. */
+const hintsFor = (progress) =>
+  currentAct(progress) ||
+  { accuse: FINALE, retiro: RETIRO }[finaleStage(progress)] ||
+  null;
+
 const shownActaHints = (progress) => {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   return act ? act.hints.slice(0, hintsShownIn(progress, act)) : [];
 };
 
@@ -16850,13 +23083,13 @@ function debtCall(progress, { lang = 'en' } = {}) {
 }
 
 const moreActaHints = (progress) => {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   return Boolean(act) && hintsShownIn(progress, act) < act.hints.length;
 };
 
 /** The next hint on the Acta, or null when she has nothing left to say. */
 function useActaHint(progress) {
-  const act = currentAct(progress);
+  const act = hintsFor(progress);
   if (!act) return null;
   const shown = hintsShownIn(progress, act);
   const next = act.hints[shown];
@@ -16918,15 +23151,18 @@ function setRow(progress, wallet, row) {
   return { status: 'saved' };
 }
 
-const digestOf = (act, rows) => {
-  const body = act.wallets
-    .map((id) => {
-      const row = rows[id];
-      return `${id}:${row.employer}:${row.form}:${row.member}:${row.year}`;
-    })
-    .join('|');
-  return toHex(sha256(encoder.encode(`${act.salt}|${body}`)));
-};
+const digest = (salt, body) => toHex(sha256(encoder.encode(`${salt}|${body}`)));
+
+const digestOf = (act, rows) =>
+  digest(
+    act.salt,
+    act.wallets
+      .map((id) => {
+        const row = rows[id];
+        return `${id}:${row.employer}:${row.form}:${row.member}:${row.year}`;
+      })
+      .join('|'),
+  );
 
 /**
  * The window a filing counts against: this block, or, with no chain to read,
@@ -16949,6 +23185,16 @@ const openWindow = (progress, height, now) => {
   return window;
 };
 
+/** One try at the registry, or null while it is shut and nobody has paid. */
+const attempt = (progress, { height, now, payFavour }) => {
+  const window = openWindow(progress, height, now);
+  if (window.count >= RULES.attempts_per_block) {
+    if (!payFavour) return null;
+    progress.story.favours += 1;
+  }
+  return window;
+};
+
 /**
  * A rejected filing stays on file. Every employer it names hears about it, right
  * or wrong: a letter only from the wrong ones would be the oracle the batch exists
@@ -16956,8 +23202,9 @@ const openWindow = (progress, height, now) => {
  */
 const recordRejection = (progress, act, lang) => {
   const { story } = progress;
+  // The last sheet names no client, so nobody writes in about it.
   const employers = [
-    ...new Set(act.wallets.map((id) => story.draft[id].employer)),
+    ...new Set((act.wallets || []).map((id) => story.draft[id].employer)),
   ];
   story.rejected.push({ act: act.id, employers });
   const reactions = employers
@@ -16996,11 +23243,8 @@ function fileActa(
   ) {
     return { status: 'needs-statute', dead: Boolean(story.leveneFound) };
   }
-  const window = openWindow(progress, height, now);
-  if (window.count >= RULES.attempts_per_block) {
-    if (!payFavour) return { status: 'wait' };
-    story.favours += 1;
-  }
+  const window = attempt(progress, { height, now, payFavour });
+  if (!window) return { status: 'wait' };
   if (digestOf(act, story.draft) === act.answer) {
     story.filedActs.push(act.id);
     story.debtBorrowed = false;
@@ -17028,10 +23272,329 @@ function fileActa(
 }
 
 // --------------------------------------------------------------------------
+// The end: a name, and what to do with it
+// --------------------------------------------------------------------------
+
+/**
+ * How far the end has got: a name, then the platform at Retiro, then a decision.
+ * A case decided before the fourth act was written is open again, and a name
+ * that was proved stays proved.
+ */
+const finaleStage = (progress) => {
+  const { verdict } = progress.story;
+  if (currentAct(progress)) return 'shut';
+  if (!isProved(progress)) return 'accuse';
+  if (!actaFiled(progress, RETIRO.id)) return 'retiro';
+  if (verdictById(verdict?.id) && verdict.acts >= RETIRO.id) return 'done';
+  return 'decide';
+};
+
+const verdictById = (id) =>
+  FINALE.verdicts.find((entry) => entry.id === id) || null;
+
+/** The decision in force, or null while there is none. */
+const verdictOf = (progress) => verdictById(progress.story.verdict?.id);
+
+const VERDICTS = FINALE.verdicts;
+
+/** Everybody the player has read of. A name nobody has seen is not on the list. */
+const suspects = (progress) => haveBeenRead(progress, FINALE.suspects);
+
+const haveBeenRead = (progress, people) =>
+  people.filter((person) =>
+    person.papers.some((id) => progress.story.read.includes(id)),
+  );
+
+/** One of them, by id or by any part of the name as it is printed. */
+const personIn = (people, who) => {
+  const wanted = String(who ?? '')
+    .trim()
+    .toLowerCase();
+  if (!wanted) return null;
+  return (
+    people.find((entry) => entry.id === wanted) ||
+    people.find((entry) =>
+      entry.name.toLowerCase().split(' ').includes(wanted),
+    ) ||
+    null
+  );
+};
+
+/** A paper by the number it has in the folder, or by its id. */
+const inFolder = (progress, reference) => {
+  const folder = papers(progress);
+  const wanted = String(reference ?? '').trim();
+  return (
+    (/^\d+$/.test(wanted)
+      ? folder[Number(wanted) - 1]
+      : folder.find((entry) => entry.id === wanted)) || null
+  );
+};
+
+/**
+ * Accuse somebody: who, proved by which sheet, for which line of the book. Judged
+ * whole, like the Acta. A wrong name can be taken back; it cannot be unfiled.
+ */
+function accuse(
+  progress,
+  { who, paper, line } = {},
+  { lang = 'en' } = {},
+) {
+  const stage = finaleStage(progress);
+  if (stage === 'shut') return { status: 'closed' };
+  if (stage !== 'accuse') return { status: 'already' };
+  const suspect = personIn(suspects(progress), who);
+  if (!suspect) return { status: 'invalid', field: 'who' };
+  const sheet = inFolder(progress, paper);
+  if (!sheet) return { status: 'invalid', field: 'paper' };
+  const member = bookLookup(line ?? '')?.number;
+  if (!member) return { status: 'invalid', field: 'line' };
+  const { story } = progress;
+  const said = `${suspect.id}:${sheet.id}:${member}`;
+  if (digest(FINALE.salt, said) !== FINALE.answer) {
+    if (!story.accused.includes(suspect.id)) story.accused.push(suspect.id);
+    progress.save();
+    return { status: 'rejected', who: suspect.name };
+  }
+  story.proved = ACTS.length;
+  progress.save();
+  return {
+    status: 'accepted',
+    lines: pick(FINALE.accepted, lang),
+    newPapers: syncFolder(progress),
+  };
+}
+
+// --------------------------------------------------------------------------
+// The fourth act: whoever sat here before you
+// --------------------------------------------------------------------------
+
+/** Her brother's block. Whoever signed after it was not on that platform. */
+const RETIRO_HEIGHT = STORY.anchors.w6_native.height;
+
+/**
+ * The player's own first filing, held up against the block of the platform. It is
+ * a different number in every save, which is what makes it worth anything. Cases
+ * closed with no chain to read carry no height, and then a date has to do.
+ */
+const showAlibi = (progress, { height, now, lang }) => {
+  const { story } = progress;
+  const own = Object.values(story.filings)
+    .sort((a, b) => a.number - b.number)
+    .find((filing) => Number.isInteger(filing.height));
+  const block = own?.height ?? height;
+  story.alibi = true;
+  progress.save();
+  const shown = { block, date: new Date(now).toISOString().slice(0, 10) };
+  return {
+    status: 'answer',
+    lines: alibiLines(shown, lang),
+    alibi: shown,
+    newPapers: syncFolder(progress),
+    reveal: null,
+    word: null,
+  };
+};
+
+/** The scene again, from what was shown: a conversation is read in any language. */
+const alibiLines = ({ block, date }, lang) =>
+  pick(RETIRO.alibi[block === null ? 'dated' : 'block'], lang).map((line) =>
+    fill(line, { height: block, retiro: RETIRO_HEIGHT, date }),
+  );
+
+/** What a player holds up to be believed, where a paper number would go. */
+const ALIBI = 'filing';
+
+/** Whether this witness is still waiting for it. */
+const alibiWanted = (progress, who) =>
+  Boolean(STORY.witnesses[String(who).toLowerCase()]?.wants_alibi) &&
+  isProved(progress) &&
+  !progress.story.alibi;
+
+/**
+ * The journal of the operator who had this number before, or null while nobody
+ * has a reason to look. It is not the player's, so nothing here can purge it.
+ * Whoever stays at the desk, or walks away from it, is the last entry.
+ */
+function predecessorLog(progress, lang) {
+  if (!isProved(progress) || !progress.story.alibi) return null;
+  const entries = RETIRO.log.map((entry) => ({
+    height: entry.height,
+    text: pick(entry.text, lang),
+  }));
+  const { verdict } = progress.story;
+  const mine = RETIRO.own_entry[verdict?.id];
+  if (finaleStage(progress) === 'done' && mine) {
+    const last = Object.values(progress.story.filings).reduce(
+      (top, filing) => Math.max(top, filing.height ?? 0),
+      0,
+    );
+    entries.push({ height: last || null, text: pick(mine, lang) });
+  }
+  return entries;
+}
+
+/** Whether she has said where the last page is. */
+const passphraseWanted = (progress) =>
+  progress.story.arrived.includes('nora-page');
+
+/**
+ * Compare a wallet with the seal the terminal has printed since the first line of
+ * the first session. There is no answer stored to check against: a passphrase is
+ * never wrong, it only opens somebody else's empty wallet.
+ */
+function openNinth(progress, wallet) {
+  if (wallet.fingerprint !== META.seal) return null;
+  const first = !progress.story.ninth;
+  progress.story.ninth = true;
+  progress.save();
+  return { first, newPapers: syncFolder(progress) };
+}
+
+const RETIRO_ROWS = RETIRO.rows;
+const RETIRO_MOVEMENTS = RETIRO.movements;
+
+/** Everybody read of so far, the platform included. */
+const retiroPeople = (progress) =>
+  haveBeenRead(progress, [...FINALE.suspects, ...RETIRO.people]);
+
+const retiroDraft = (progress) => progress.story.retiro;
+
+/** Write one row of the last sheet: who, by which paper, on which movement. */
+function setRetiroRow(progress, reference, { who, paper, movement }) {
+  const wanted = String(reference ?? '')
+    .trim()
+    .toLowerCase();
+  const row = RETIRO.rows.find(
+    (entry, i) => entry.id === wanted || String(i + 1) === wanted,
+  );
+  if (!row) return { status: 'invalid', field: 'row' };
+  const person = personIn(retiroPeople(progress), who);
+  if (!person) return { status: 'invalid', field: 'who' };
+  const sheet = inFolder(progress, paper);
+  if (!sheet) return { status: 'invalid', field: 'paper' };
+  const at = Number(movement);
+  if (!Number.isInteger(at) || at < 1 || at > RETIRO.movements) {
+    return { status: 'invalid', field: 'movement' };
+  }
+  progress.story.retiro[row.id] = {
+    who: person.id,
+    paper: sheet.id,
+    movement: at,
+  };
+  progress.save();
+  return { status: 'saved', row: row.id };
+}
+
+/** File it: three rows judged together, under the rules of every other Acta. */
+function fileRetiro(
+  progress,
+  { height = null, now = Date.now(), payFavour = false, lang = 'en' } = {},
+) {
+  const { story } = progress;
+  if (actaFiled(progress, RETIRO.id)) return { status: 'already' };
+  if (finaleStage(progress) !== 'retiro') return { status: 'closed' };
+  if (!RETIRO.rows.every(({ id }) => story.retiro[id])) {
+    return { status: 'incomplete' };
+  }
+  const window = attempt(progress, { height, now, payFavour });
+  if (!window) return { status: 'wait' };
+  const told = RETIRO.rows
+    .map(({ id }) => {
+      const row = story.retiro[id];
+      return `${id}:${row.who}:${row.paper}:${row.movement}`;
+    })
+    .join('|');
+  if (digest(RETIRO.salt, told) !== RETIRO.answer) {
+    window.count += 1;
+    const { reactions, noiseHigh } = recordRejection(progress, RETIRO, lang);
+    progress.save();
+    return {
+      status: 'rejected',
+      left: Math.max(0, RULES.attempts_per_block - window.count),
+      reactions,
+      noiseHigh,
+    };
+  }
+  story.filedActs.push(RETIRO.id);
+  story.debtBorrowed = false;
+  progress.save();
+  return {
+    status: 'accepted',
+    lines: pick(RETIRO.accepted, lang),
+    newPapers: syncFolder(progress),
+  };
+}
+
+// --------------------------------------------------------------------------
+// The end
+// --------------------------------------------------------------------------
+
+/**
+ * The end as it was decided, to be read again: the scene, whoever was accused for
+ * nothing, and the line the case closes on.
+ */
+function ending(progress, lang) {
+  const verdict = verdictOf(progress);
+  if (!verdict) return null;
+  const { after } = progress.story.verdict;
+  const wronged = FINALE.suspects.filter((suspect) =>
+    progress.story.accused.includes(suspect.id),
+  );
+  return {
+    id: verdict.id,
+    label: pick(verdict.label, lang),
+    lines: [
+      ...pick(verdict.scene, lang),
+      ...wronged.flatMap((suspect, i) => [
+        ...(i ? [] : ['', pick(FINALE.on_file, lang)]),
+        ...pick(suspect.remembers, lang),
+      ]),
+      '',
+      ...pick(verdict.last, lang),
+      filedLine(progress, FIRST_INCOMING + after + 1, lang),
+    ],
+  };
+}
+
+/** Decide what happens to it. Once: the desk takes one answer. */
+function decide(progress, id, { lang = 'en' } = {}) {
+  const stage = finaleStage(progress);
+  if (stage === 'done') return { status: 'already' };
+  if (stage !== 'decide') return { status: 'closed' };
+  const verdict = verdictById(String(id ?? '').toLowerCase());
+  if (!verdict) return { status: 'unknown' };
+  const { story } = progress;
+  story.verdict = {
+    id: verdict.id,
+    acts: RETIRO.id,
+    // An earlier decision keeps the number it was filed under.
+    after: story.verdict?.after ?? Object.keys(story.filings).length,
+  };
+  progress.save();
+  return { status: 'decided', ...ending(progress, lang) };
+}
+
+// --------------------------------------------------------------------------
 // Witnesses
 // --------------------------------------------------------------------------
 
-const witnessIds = () => Object.keys(STORY.witnesses);
+/** Who can be asked: everybody the story has, or only who has turned up. */
+const witnessIds = (progress = null) =>
+  Object.keys(STORY.witnesses).filter(
+    (id) => !progress || isOpen(progress, STORY.witnesses[id]),
+  );
+
+/** What a witness will talk about at this point of the story. */
+const topicsOf = (progress, who) => {
+  const open = (STORY.witnesses[who]?.topics || []).filter((topic) =>
+    isOpen(progress, topic),
+  );
+  // What they have only just agreed to talk about comes before the old answer.
+  const rank = (topic) =>
+    isLast(topic) ? 2 : Number(Boolean(topic.after_act || topic.after_paper));
+  return open.sort((a, b) => rank(b) - rank(a));
+};
 
 const secondActOpen = (progress) => actaFiled(progress, 1);
 
@@ -17055,7 +23618,8 @@ const witnessFor = (progress, who, lang) => {
   if (!secondActOpen(progress)) return { failed: { status: 'closed' } };
   const key = String(who ?? '').toLowerCase();
   const witness = STORY.witnesses[key];
-  if (!witness) return { failed: { status: 'unknown' } };
+  if (!witness || !isOpen(progress, witness))
+    return { failed: { status: 'unknown' } };
   if (witness.after_death && progress.story.leveneFound) {
     return {
       failed: {
@@ -17090,11 +23654,15 @@ function ask(progress, who, word, { lang = 'en' } = {}) {
     progress.story.leveneSpoke += 1;
     progress.save();
   }
+  if (witness.wants_alibi && !progress.story.alibi) {
+    return { status: 'fallback', lines: pick(witness.before_alibi, lang) };
+  }
   const has = (matches) => (entry) =>
     entry.keys.some((candidate) => matches(candidate.toLowerCase(), text));
+  const topics = topicsOf(progress, key);
   const topic =
-    witness.topics.find(has((candidate, word) => candidate === word)) ||
-    witness.topics.find(has(sameWord));
+    topics.find(has((candidate, word) => candidate === word)) ||
+    topics.find(has(sameWord));
   if (!topic) {
     return {
       status: 'fallback',
@@ -17109,16 +23677,31 @@ function ask(progress, who, word, { lang = 'en' } = {}) {
   };
 }
 
-/** Show a witness a paper from the folder, by its number there or its id. */
-function cite(progress, who, reference, { lang = 'en' } = {}) {
+/**
+ * Show a witness a paper from the folder, by its number there or its id. One of
+ * them wants to see something else first: the player's own first filing.
+ */
+function cite(
+  progress,
+  who,
+  reference,
+  { lang = 'en', height = null, now = Date.now() } = {},
+) {
   const { witness, failed } = witnessFor(progress, who, lang);
   if (failed) return failed;
-  const folder = papers(progress);
-  const wanted = String(reference ?? '').trim();
-  const paper = /^\d+$/.test(wanted)
-    ? folder[Number(wanted) - 1]
-    : folder.find((entry) => entry.id === wanted);
-  if (!wanted)
+  if (
+    witness.wants_alibi &&
+    String(reference ?? '')
+      .trim()
+      .toLowerCase() === ALIBI
+  ) {
+    return showAlibi(progress, { height, now, lang });
+  }
+  if (witness.wants_alibi && !progress.story.alibi) {
+    return { status: 'nudge', lines: pick(witness.before_alibi, lang) };
+  }
+  const paper = inFolder(progress, reference);
+  if (!String(reference ?? '').trim())
     return { status: 'nudge', lines: pick(witness.cite_nudge, lang) };
   if (!paper) return { status: 'no-paper' };
   const key = String(who).toLowerCase();
@@ -17142,6 +23725,10 @@ function cite(progress, who, reference, { lang = 'en' } = {}) {
 
 const errandById = (id) =>
   STORY.errands.find((entry) => entry.id === id) || null;
+
+/** The errands there are to run at this point of the story. */
+const errandsFor = (progress) =>
+  STORY.errands.filter((errand) => isOpen(progress, errand));
 
 /**
  * Blocks until the water reaches a district, or null where it never will. The
@@ -17194,7 +23781,7 @@ function sendErrand(
 ) {
   if (!secondActOpen(progress)) return { status: 'closed' };
   const errand = errandById(String(id ?? '').toLowerCase());
-  if (!errand) return { status: 'unknown' };
+  if (!errand || !isOpen(progress, errand)) return { status: 'unknown' };
   const { story } = progress;
   if (story.errand) return { status: 'busy', errand: errandOut(progress) };
   if (
@@ -17310,10 +23897,30 @@ function addNote(progress, text) {
     sheetAct: { get: () => sheetAct, enumerable: true },
     setRow: { get: () => setRow, enumerable: true },
     fileActa: { get: () => fileActa, enumerable: true },
+    finaleStage: { get: () => finaleStage, enumerable: true },
+    VERDICTS: { get: () => VERDICTS, enumerable: true },
+    suspects: { get: () => suspects, enumerable: true },
+    accuse: { get: () => accuse, enumerable: true },
+    alibiLines: { get: () => alibiLines, enumerable: true },
+    ALIBI: { get: () => ALIBI, enumerable: true },
+    alibiWanted: { get: () => alibiWanted, enumerable: true },
+    predecessorLog: { get: () => predecessorLog, enumerable: true },
+    passphraseWanted: { get: () => passphraseWanted, enumerable: true },
+    openNinth: { get: () => openNinth, enumerable: true },
+    RETIRO_ROWS: { get: () => RETIRO_ROWS, enumerable: true },
+    RETIRO_MOVEMENTS: { get: () => RETIRO_MOVEMENTS, enumerable: true },
+    retiroPeople: { get: () => retiroPeople, enumerable: true },
+    retiroDraft: { get: () => retiroDraft, enumerable: true },
+    setRetiroRow: { get: () => setRetiroRow, enumerable: true },
+    fileRetiro: { get: () => fileRetiro, enumerable: true },
+    ending: { get: () => ending, enumerable: true },
+    decide: { get: () => decide, enumerable: true },
     witnessIds: { get: () => witnessIds, enumerable: true },
+    topicsOf: { get: () => topicsOf, enumerable: true },
     ask: { get: () => ask, enumerable: true },
     cite: { get: () => cite, enumerable: true },
     errandById: { get: () => errandById, enumerable: true },
+    errandsFor: { get: () => errandsFor, enumerable: true },
     floodLeft: { get: () => floodLeft, enumerable: true },
     errandStatus: { get: () => errandStatus, enumerable: true },
     errandOut: { get: () => errandOut, enumerable: true },
@@ -17543,6 +24150,21 @@ function maskMnemonic(mnemonic) {
   return `${words[0]} … ${words[words.length - 1]} (${words.length} words)`;
 }
 
+/**
+ * What a passphrase leaves behind. The word goes in only when it is the one the
+ * game itself asked for: any other might be somebody's own.
+ */
+const passphraseEntry = (wallet, word, known) => [
+  'decrypt',
+  known ? `${maskMnemonic(wallet.mnemonic)} + ${word}` : 'PASSPHRASE',
+  {
+    detail: known
+      ? `${wallet.fingerprint} · ${wallet.primary.address}`
+      : `${wallet.fingerprint} — NOT STORED`,
+    payload: known ? { mnemonic: wallet.mnemonic } : { masked: true },
+  },
+];
+
 class Journal {
   constructor() {
     this.entries = Journal.read();
@@ -17715,6 +24337,7 @@ class Journal {
     STATUS_STYLES: { get: () => STATUS_STYLES, enumerable: true },
     maskAddress: { get: () => maskAddress, enumerable: true },
     maskMnemonic: { get: () => maskMnemonic, enumerable: true },
+    passphraseEntry: { get: () => passphraseEntry, enumerable: true },
     Journal: { get: () => Journal, enumerable: true },
   });
 });
@@ -19314,7 +25937,7 @@ const { entropyToMnemonic, indexOf, MnemonicError, mnemonicToEntropy, normalize,
 const { fromHex, toHex } = __require("docs/js/crypto/hash.js");
 const { deriveWallet } = __require("docs/js/crypto/wallet.js");
 const { KINDS } = __require("docs/js/mempool.js");
-const { ACTA_WALLETS, actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, isUnread, markRead, notes, paperById, paperLines, papers, STORY, say, sendErrand, setRow, sheetAct, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { ACTA_WALLETS, accuse, actaFiled, addNote, alibiWanted, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, decide, draft, ending, errandOut, errandStatus, errandsFor, fileActa, filedLine, fileRetiro, filingLine, finaleStage, floodLeft, isUnread, markRead, notes, openNinth, paperById, paperLines, papers, passphraseWanted, predecessorLog, RETIRO_ROWS, retiroDraft, retiroPeople, STORY, say, sendErrand, setRetiroRow, setRow, sheetAct, suspects, useActaHint, VERDICTS, witnessIds } = __require("docs/js/story.js");
 const { WORDLIST_SHA256 } = __require("docs/js/wordlist.js");
 
 //: The one warning in the game that must never fall back to a language the
@@ -19327,7 +25950,7 @@ const REAL_WALLET = {
   pt: 'ESTA É UMA CARTEIRA REAL. NÃO COLOQUE FUNDOS — A FRASE NÃO É GUARDADA EM LUGAR NENHUM.',
 };
 
-const { Journal, maskAddress, maskMnemonic, STATUS_STYLES, TOOLS } = __require("docs/js/journal.js");
+const { Journal, maskAddress, maskMnemonic, passphraseEntry, STATUS_STYLES, TOOLS } = __require("docs/js/journal.js");
 const { estimate: nfEstimate, humanise: nfHumanise, validate: nfValidate, workerCount: nfWorkerCount } = __require("docs/js/nameforge.js");
 const { choose: chooseOpening, figuresFromChain, render: renderOpening } = __require("docs/js/opening.js");
 
@@ -19370,6 +25993,8 @@ const HELP = {
     ['CITE <who> <n>', 'show a witness a paper from your folder'],
     ['SEND [errand|NOW]', 'send the courier; one errand at a time'],
     ['NOTE [text]', 'keep a line for yourself'],
+    ['ACCUSE', 'name whoever did it, once every Acta is filed'],
+    ['DECIDE', 'choose what happens to all of it'],
     ['WORD <1..2048>', 'read one entry of the BIP-39 wordlist'],
     ['INDEX <word>', "find a word's position in the wordlist"],
     ['SEARCH <prefix>', 'list wordlist entries by prefix'],
@@ -19385,6 +26010,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'rebuild a mnemonic from raw entropy (32 hex chars)'],
     ['DECRYPT <12 words>', 'validate a seed phrase and derive its addresses'],
+    ['PASSPHRASE <word>', 'put a word on top of the phrase you decrypted last'],
     ['DERIVE', 're-print the derivation grid of the loaded seed'],
     ['SYNC_LEDGER [addr]', 'query the live Bitcoin network for a balance'],
     ['SWEEP', 'check all three derived addresses at once'],
@@ -19394,6 +26020,7 @@ const HELP = {
     ['NETINFO', 'probe all explorer nodes and show latency'],
     ['COPY', 'copy the loaded addresses to the clipboard'],
     ['JOURNAL [tool]', 'the investigation journal, newest first'],
+    ['JOURNAL --ALL', 'the journal, and whatever was there before you'],
     ['RECALL <n>', 'replay entry n from the journal'],
     ['PIN <n>', 'pin a journal entry so PURGE keeps it'],
     ['PURGE [all]', 'clear the journal (pinned entries survive unless "all")'],
@@ -19420,6 +26047,8 @@ const HELP = {
     ['CITE <кто> <n>', 'показать свидетелю лист из папки'],
     ['SEND [поручение|NOW]', 'послать курьера; по одному поручению за раз'],
     ['NOTE [текст]', 'записать строку для себя'],
+    ['ACCUSE', 'назвать того, кто это сделал, когда приняты все Акты'],
+    ['DECIDE', 'решить, что со всем этим будет'],
     ['WORD <1..2048>', 'показать слово словаря BIP-39'],
     ['INDEX <слово>', 'найти позицию слова в словаре'],
     ['SEARCH <префикс>', 'искать слова словаря по началу'],
@@ -19429,6 +26058,7 @@ const HELP = {
     ['NAMEFORGE <имя>', 'отчеканить штамп: адрес, начинающийся с вашего имени'],
     ['ENTROPY <hex>', 'собрать мнемонику из энтропии (32 hex-символа)'],
     ['DECRYPT <12 слов>', 'проверить фразу и вывести адреса'],
+    ['PASSPHRASE <слово>', 'добавить слово к последней расшифрованной фразе'],
     ['DERIVE', 'повторить сетку деривации загруженного сида'],
     ['SYNC_LEDGER [адрес]', 'запрос баланса в живой сети Bitcoin'],
     ['SWEEP', 'проверить сразу все три выведенных адреса'],
@@ -19438,6 +26068,7 @@ const HELP = {
     ['NETINFO', 'проверить все узлы-эксплореры и показать задержку'],
     ['COPY', 'скопировать адреса в буфер обмена'],
     ['JOURNAL [инструмент]', 'журнал расследования, свежее сверху'],
+    ['JOURNAL --ALL', 'журнал и то, что было до вас'],
     ['RECALL <n>', 'повторить запись n из журнала'],
     ['PIN <n>', 'закрепить запись, чтобы PURGE её не тронул'],
     ['PURGE [all]', 'очистить журнал (закреплённые остаются, если не "all")'],
@@ -19467,6 +26098,8 @@ const HELP = {
     ['CITE <quién> <n>', 'mostrar a un testigo un papel de tu carpeta'],
     ['SEND [recado|NOW]', 'enviar al mensajero; un recado a la vez'],
     ['NOTE [texto]', 'guardar una línea para vos'],
+    ['ACCUSE', 'nombrar a quien lo hizo, con todas las Actas presentadas'],
+    ['DECIDE', 'elegir qué pasa con todo esto'],
     ['WORD <1..2048>', 'leer una entrada de la lista BIP-39'],
     ['INDEX <palabra>', 'encontrar la posición de una palabra'],
     ['SEARCH <prefijo>', 'buscar palabras por prefijo'],
@@ -19479,6 +26112,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'reconstruir mnemotécnica desde entropía'],
     ['DECRYPT <12 palabras>', 'validar frase y derivar direcciones'],
+    ['PASSPHRASE <palabra>', 'sumar una palabra a la última frase descifrada'],
     ['DERIVE', 'imprimir cuadrícula de derivación'],
     ['SYNC_LEDGER [addr]', 'consultar saldo en red Bitcoin'],
     ['SWEEP', 'comprobar tres direcciones a la vez'],
@@ -19491,6 +26125,7 @@ const HELP = {
     ['NETINFO', 'sondear todos los nodos y mostrar latencia'],
     ['COPY', 'copiar las direcciones al portapapeles'],
     ['JOURNAL [herram.]', 'diario de investigación, recientes primero'],
+    ['JOURNAL --ALL', 'el diario, y lo que había antes que vos'],
     ['RECALL <n>', 'repetir entrada n del diario'],
     ['PIN <n>', 'fijar entrada para que PURGE la conserve'],
     ['PURGE [all]', 'limpiar diario (las entradas fijadas sobreviven)'],
@@ -19520,6 +26155,8 @@ const HELP = {
     ['CITE <quem> <n>', 'mostrar a uma testemunha um papel da sua pasta'],
     ['SEND [recado|NOW]', 'enviar o mensageiro; um recado de cada vez'],
     ['NOTE [texto]', 'guardar uma linha para você'],
+    ['ACCUSE', 'nomear quem fez isso, com todas as Atas apresentadas'],
+    ['DECIDE', 'escolher o que acontece com tudo isto'],
     ['WORD <1..2048>', 'ler uma entrada da lista BIP-39'],
     ['INDEX <palavra>', 'encontrar a posição de uma palavra'],
     ['SEARCH <prefixo>', 'buscar palavras por prefixo'],
@@ -19532,6 +26169,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'reconstruir mnemônica a partir da entropia'],
     ['DECRYPT <12 palavras>', 'validar frase e derivar endereços'],
+    ['PASSPHRASE <palavra>', 'somar uma palavra à última frase decifrada'],
     ['DERIVE', 'imprimir grade de derivação'],
     ['SYNC_LEDGER [addr]', 'consultar saldo na rede Bitcoin'],
     ['SWEEP', 'verificar três endereços de uma vez'],
@@ -19541,6 +26179,7 @@ const HELP = {
     ['NETINFO', 'testar todos os nós e mostrar latência'],
     ['COPY', 'copiar os endereços para a área de transferência'],
     ['JOURNAL [ferram.]', 'diário de investigação, recentes primeiro'],
+    ['JOURNAL --ALL', 'o diário, e o que havia antes de você'],
     ['RECALL <n>', 'repetir a entrada n do diário'],
     ['PIN <n>', 'fixar entrada para que PURGE a mantenha'],
     ['PURGE [all]', 'limpar diário (as entradas fixadas sobrevivem)'],
@@ -19570,6 +26209,8 @@ const HELP = {
       'manda il fattorino; una commissione alla volta',
     ],
     ['NOTE [testo]', 'conserva una riga per te'],
+    ['ACCUSE', 'fare il nome di chi è stato, con tutti gli Atti depositati'],
+    ['DECIDE', 'scegliere che cosa succede a tutto questo'],
     ['WORD <1..2048>', 'legge una voce della lista BIP-39'],
     ['INDEX <parola>', 'trova la posizione di una parola nella lista'],
     ['SEARCH <prefisso>', 'elenca le parole che cominciano così'],
@@ -19588,6 +26229,7 @@ const HELP = {
       'DECRYPT <12 parole>',
       'verifica una frase seed e ne deriva gli indirizzi',
     ],
+    ['PASSPHRASE <parola>', 'aggiungere una parola all’ultima frase decifrata'],
     ['DERIVE', 'ristampa la griglia di derivazione del seed caricato'],
     ['SYNC_LEDGER [addr]', 'chiede un saldo alla rete Bitcoin reale'],
     ['SWEEP', 'controlla insieme i tre indirizzi derivati'],
@@ -19600,6 +26242,7 @@ const HELP = {
     ['NETINFO', 'sonda tutti i nodi explorer e mostra la latenza'],
     ['COPY', 'copia negli appunti gli indirizzi caricati'],
     ['JOURNAL [strum.]', "il diario dell'indagine, dal più recente"],
+    ['JOURNAL --ALL', 'il diario, e quello che c’era prima di te'],
     ['RECALL <n>', 'ripete la voce n del diario'],
     ['PIN <n>', 'fissa una voce perché PURGE la tenga'],
     ['PURGE [all]', 'svuota il diario (le voci fissate restano, salvo "all")'],
@@ -19816,8 +26459,14 @@ const clockOf = (at) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class Engine {
-  constructor(term, { lang = 'en', langs = LANGS, explorer = null } = {}) {
+  constructor(
+    term,
+    { lang = 'en', langs = LANGS, explorer = null, heard = null } = {},
+  ) {
     this.term = term;
+    //: Told what a witness was asked and answered. The Mac app keeps these
+    //: conversations; the page does not.
+    this.heard = heard;
     //: The Mac app offers fewer languages than the page does.
     this.langs = langs;
     this.lang = lang;
@@ -19978,6 +26627,8 @@ class Engine {
       CITE: this.cmdCite,
       SEND: this.cmdSend,
       NOTE: this.cmdNote,
+      ACCUSE: this.cmdAccuse,
+      DECIDE: this.cmdDecide,
       WORD: this.cmdWord,
       INDEX: this.cmdIndex,
       SEARCH: this.cmdSearch,
@@ -19990,6 +26641,7 @@ class Engine {
       FORGE: this.cmdNameforge,
       ENTROPY: this.cmdEntropy,
       DECRYPT: this.cmdDecrypt,
+      PASSPHRASE: this.cmdPassphrase,
       DERIVE: this.cmdDerive,
       SYNC_LEDGER: this.cmdSync,
       SYNC: this.cmdSync,
@@ -20418,8 +27070,102 @@ class Engine {
     this.log('send', result.id, { status: 'ok', payload: { id: result.id } });
   }
 
+  /** The last sheet: three rows about people, on the clock of one address. */
+  printRetiro() {
+    const { term, lang } = this;
+    const rows = retiroDraft(this.progress);
+    const known = retiroPeople(this.progress);
+    term.blank();
+    term.print(`  ${say('retiroTitle', lang)}`, 'cyan');
+    term.rule();
+    for (const [i, { id, label }] of RETIRO_ROWS.entries()) {
+      const row = rows[id];
+      term.print(
+        `  ${i + 1}  ${pick(label, lang).padEnd(28)} ${
+          row
+            ? `${row.who}  ${row.paper}  ${row.movement}`
+            : say('actaRowOpen', lang)
+        }`,
+        row ? 'white' : 'grey',
+      );
+    }
+    term.rule();
+    term.print(`  ${say('retiroRule', lang)}`, 'grey');
+    term.print(
+      `  ${say('accuseNames', lang, {
+        names: known.map((person) => person.name).join(', '),
+      })}`,
+      'white',
+    );
+    if (papers(this.progress).some((paper) => isUnread(this.progress, paper))) {
+      term.print(`  ${say('accuseUnread', lang)}`, 'amber');
+    }
+    term.print(`  ${say('retiroUsage', lang)}`, 'grey');
+    term.print(`  ${say('actaLimit', lang)}`, 'grey');
+    term.print(
+      `  ${say('actaDebt', lang, { debt: debt(this.progress) })}`,
+      'grey',
+    );
+    term.blank();
+  }
+
+  writeRetiroRow(row, [who, paper, movement]) {
+    const { term, lang } = this;
+    const result = setRetiroRow(this.progress, row, { who, paper, movement });
+    if (result.status === 'saved') {
+      term.print(`[ OK ] ${say('retiroSaved', lang, { row })}`, 'green');
+      return;
+    }
+    const field = {
+      row: 'retiroRow',
+      who: 'accuseWho',
+      paper: 'accusePaper',
+      movement: 'retiroMovement',
+    }[result.field];
+    term.print(
+      `[WARN] ${say('accuseInvalid', lang, { field: say(field, lang).toUpperCase() })}`,
+      'amber',
+    );
+    term.print(`       ${say('retiroUsage', lang)}`, 'grey');
+  }
+
+  fileTheRetiro(payFavour) {
+    const { term, lang } = this;
+    const result = fileRetiro(this.progress, {
+      height: chainTip(),
+      payFavour,
+      lang,
+    });
+    if (result.status === 'incomplete') {
+      term.print(`[WARN] ${say('retiroIncomplete', lang)}`, 'amber');
+      return;
+    }
+    if (result.status === 'wait') {
+      term.print(`[WARN] ${say('actaWait', lang)}`, 'amber');
+      return;
+    }
+    const accepted = result.status === 'accepted';
+    this.log('acta', result.status, { status: accepted ? 'ok' : 'danger' });
+    if (!accepted) {
+      term.print(
+        `[FATAL] ${say('actaRejected', lang, { left: result.left })}`,
+        'red',
+      );
+      if (result.noiseHigh) this.printEvent({ lines: result.noiseHigh });
+      return;
+    }
+    term.print(`[ OK ] ${say('actaAccepted', lang)}`, 'green');
+    this.printEvent({ lines: result.lines });
+    this.printNewPapers(result.newPapers);
+    term.print(`  ${say('decideOpen', lang)}`, 'cyan');
+  }
+
   printActa() {
     const { term, lang } = this;
+    if (finaleStage(this.progress) === 'retiro') {
+      this.printRetiro();
+      return;
+    }
     const rows = draft(this.progress);
     const act = sheetAct(this.progress);
     term.blank();
@@ -20489,7 +27235,7 @@ class Engine {
       },
       accepted: () => {
         term.print(`[ OK ] ${say('actaAccepted', lang)}`, 'green');
-        term.print(`  ${filedLine(act.id * 500, lang)}`, 'grey');
+        term.print(`  ${filedLine(this.progress, act.id * 500, lang)}`, 'grey');
         term.rule('=');
         term.typeLines(pick(act.accepted, lang), 'white', 320);
         term.rule('=');
@@ -20502,7 +27248,7 @@ class Engine {
         this.printEvent(result.event);
         if (result.actaReady) term.print(`  ${say('actaReady', lang)}`, 'cyan');
         if (result.knewIt) term.printLines([say('knewIt', lang)], 'white');
-        if (result.last) term.print(`  ${say('actEnd', lang)}`, 'amber');
+        if (result.last) term.print(`  ${say('accuseOpen', lang)}`, 'cyan');
       },
     };
     line[result.status]();
@@ -20521,8 +27267,11 @@ class Engine {
       this.printActa();
       return;
     }
+    const last = finaleStage(this.progress) === 'retiro';
     if (verb === 'FILE') {
-      this.fileTheActa(rest[0]?.toUpperCase() === 'NOW');
+      const now = rest[0]?.toUpperCase() === 'NOW';
+      if (last) this.fileTheRetiro(now);
+      else this.fileTheActa(now);
       return;
     }
     if (verb === 'HINT') {
@@ -20533,6 +27282,10 @@ class Engine {
       }
       term.printLines(pick(hint.text, lang), 'amber');
       term.print(say('actaDebt', lang, { debt: debt(this.progress) }), 'grey');
+      return;
+    }
+    if (last) {
+      this.writeRetiroRow(head, rest);
       return;
     }
     if (!currentAct(this.progress)) {
@@ -20576,7 +27329,7 @@ class Engine {
         'amber',
       );
       term.print(
-        `       ${say('askUsage', lang, { who: witnessIds().join(', ') })}`,
+        `       ${say('askUsage', lang, { who: witnessIds(this.progress).join(', ') })}`,
         'grey',
       );
       return true;
@@ -20593,13 +27346,14 @@ class Engine {
     const [who = '', ...words] = argument.trim().split(/\s+/);
     if (!who) {
       term.print(
-        `[WARN] ${say('askUsage', lang, { who: witnessIds().join(', ') })}`,
+        `[WARN] ${say('askUsage', lang, { who: witnessIds(this.progress).join(', ') })}`,
         'amber',
       );
       return;
     }
     const word = words.join(' ');
     const result = ask(this.progress, who, word, { lang });
+    if (word) this.heard?.(who, { word }, result, lang);
     if (this.witnessFailure(result, who)) return;
     term.blank();
     term.printLines(
@@ -20621,10 +27375,19 @@ class Engine {
       term.print(`[WARN] ${say('citeUsage', lang)}`, 'amber');
       return;
     }
-    const result = cite(this.progress, who, paper, { lang });
+    const wanted = alibiWanted(this.progress, who);
+    const result = cite(this.progress, who, paper, {
+      lang,
+      height: chainTip(),
+    });
+    const sheet = papers(this.progress).find(
+      (entry, i) => entry.id === paper || String(i + 1) === paper,
+    );
+    if (sheet) this.heard?.(who, { paper: sheet.id }, result, lang);
     if (this.witnessFailure(result, who)) return;
     if (result.status === 'nudge') {
       term.printLines(result.lines, 'white');
+      if (wanted) term.print(`  ${say('alibiUsage', lang)}`, 'cyan');
       return;
     }
     if (result.status === 'no-paper') {
@@ -20639,6 +27402,7 @@ class Engine {
     term.blank();
     term.printLines(result.lines, 'white');
     this.printHandover(result);
+    if (wanted) term.print(`  ${say('logOpen', lang)}`, 'cyan');
     term.blank();
   }
 
@@ -20648,7 +27412,7 @@ class Engine {
     term.blank();
     term.print(`  ${say('sendTitle', lang)}`, 'cyan');
     term.rule();
-    for (const errand of STORY.errands) {
+    for (const errand of errandsFor(this.progress)) {
       const status = errandStatus(this.progress, errand, {
         height: chainTip(),
       });
@@ -20739,6 +27503,130 @@ class Engine {
       },
     };
     line[result.status]();
+  }
+
+  /** The end: who did it, by which sheet, for which line of the book. */
+  cmdAccuse(argument) {
+    const { term, lang } = this;
+    const stage = finaleStage(this.progress);
+    if (stage === 'shut') {
+      term.print(`[WARN] ${say('accuseClosed', lang)}`, 'amber');
+      return;
+    }
+    if (stage !== 'accuse') {
+      const key = stage === 'retiro' ? 'retiroFirst' : 'accuseAlready';
+      term.print(`[INFO] ${say(key, lang)}`, 'cyan');
+      return;
+    }
+    const [who = '', paper = '', ...line] = argument.trim().split(/\s+/);
+    if (!who) {
+      this.printAccusation();
+      return;
+    }
+    const result = accuse(
+      this.progress,
+      { who, paper, line: line.join(' ') },
+      { lang },
+    );
+    if (result.status === 'invalid') {
+      const field = {
+        who: 'accuseWho',
+        paper: 'accusePaper',
+        line: 'accuseLine',
+      }[result.field];
+      term.print(
+        `[WARN] ${say('accuseInvalid', lang, { field: say(field, lang).toUpperCase() })}`,
+        'amber',
+      );
+      term.print(`       ${say('accuseUsage', lang)}`, 'grey');
+      return;
+    }
+    const proved = result.status === 'accepted';
+    this.log('acta', who, { status: proved ? 'ok' : 'danger' });
+    if (!proved) {
+      term.print(
+        `[FATAL] ${say('accuseRejected', lang, { who: result.who.toUpperCase() })}`,
+        'red',
+      );
+      return;
+    }
+    term.print(`[ OK ] ${say('accuseAccepted', lang)}`, 'green');
+    this.printEvent({ lines: result.lines });
+    this.printNewPapers(result.newPapers);
+    term.print(`  ${say('retiroFirst', lang)}`, 'cyan');
+  }
+
+  printAccusation() {
+    const { term, lang } = this;
+    term.blank();
+    term.print(`  ${say('accuseTitle', lang)}`, 'cyan');
+    term.rule();
+    term.print(`  ${say('accuseRule', lang)}`, 'grey');
+    term.print(
+      `  ${say('accuseNames', lang, {
+        names: suspects(this.progress)
+          .map((suspect) => suspect.name)
+          .join(', '),
+      })}`,
+      'white',
+    );
+    if (papers(this.progress).some((paper) => isUnread(this.progress, paper))) {
+      term.print(`  ${say('accuseUnread', lang)}`, 'amber');
+    }
+    term.rule();
+    term.print(`  ${say('accuseUsage', lang)}`, 'grey');
+    term.blank();
+  }
+
+  /** What becomes of it. Asked again afterwards, it reads the ending back. */
+  cmdDecide(argument) {
+    const { term, lang } = this;
+    const stage = finaleStage(this.progress);
+    const early = {
+      shut: 'accuseClosed',
+      accuse: 'decideFirst',
+      retiro: 'retiroFirst',
+    }[stage];
+    if (early) {
+      term.print(`[WARN] ${say(early, lang)}`, 'amber');
+      return;
+    }
+    if (stage === 'done') {
+      const end = ending(this.progress, lang);
+      term.print(
+        `[INFO] ${say('decideDone', lang, { label: end.label })}`,
+        'cyan',
+      );
+      term.printLines(end.lines, 'white');
+      return;
+    }
+    const wanted = argument.trim();
+    if (!wanted) {
+      term.blank();
+      term.print(`  ${say('decideTitle', lang)}`, 'cyan');
+      term.rule();
+      for (const verdict of VERDICTS) {
+        term.print(
+          `  DECIDE ${verdict.id.toUpperCase().padEnd(9)} ${pick(verdict.label, lang)}. ${pick(verdict.detail, lang)}`,
+          'white',
+        );
+      }
+      term.rule();
+      term.print(`  ${say('decideRule', lang)}`, 'grey');
+      term.blank();
+      return;
+    }
+    const result = decide(this.progress, wanted, { lang });
+    if (result.status === 'unknown') {
+      const options = VERDICTS.map((verdict) => verdict.id.toUpperCase());
+      term.print(
+        `[WARN] ${say('decideUnknown', lang, { options: options.join(', ') })}`,
+        'amber',
+      );
+      return;
+    }
+    this.log('acta', result.label, { status: 'ok' });
+    this.printEvent(result);
   }
 
   cmdNote(argument) {
@@ -21169,6 +28057,7 @@ class Engine {
       'dim',
     );
     term.print([{ text: this.t('rootKeyTruncated'), style: 'grey' }]);
+    term.keyValue('KEY FINGERPRINT', wallet.fingerprint, 'grey', 'green');
     term.rule('-');
     for (const entry of wallet.addresses) {
       term.print([
@@ -21269,7 +28158,10 @@ class Engine {
       term.print(`  ${filingLine(closed.filing, this.lang)}`, 'grey');
     }
     if (closed.incoming) {
-      term.print(`  ${filedLine(closed.incoming, this.lang)}`, 'grey');
+      term.print(
+        `  ${filedLine(this.progress, closed.incoming, this.lang)}`,
+        'grey',
+      );
     }
     const client = caseFile.client ? clientBySlug(caseFile.client) : null;
     if (client) {
@@ -21304,6 +28196,41 @@ class Engine {
     }
     this.printEvent(closed.event);
     term.blank();
+  }
+
+  /**
+   * A word on top of the phrase that is open: BIP-39 calls it a passphrase. None
+   * is ever wrong, so nothing here says no. It prints the fingerprint, and the
+   * player has had something to hold it against since the terminal first started.
+   */
+  async cmdPassphrase(argument) {
+    const { term, lang } = this;
+    const word = argument.trim();
+    if (!this.wallet) {
+      term.print(`[WARN] ${say('passNoWallet', lang)}`, 'amber');
+      return;
+    }
+    if (!word) {
+      term.print(`[WARN] ${say('passUsage', lang)}`, 'amber');
+      term.print(`       ${say('passWarning', lang)}`, 'grey');
+      return;
+    }
+    const wallet = await this.withLogs(DECRYPT_LOGS, () =>
+      deriveWallet(this.wallet.mnemonic, { passphrase: word }),
+    );
+    this.wallet = wallet;
+    this.printDerivation(wallet);
+    const opened = openNinth(this.progress, wallet);
+    this.log(...passphraseEntry(wallet, word, Boolean(opened)));
+    if (!opened) {
+      term.print(`  ${say('passOther', lang)}`, 'amber');
+      return;
+    }
+    term.print(`  ${say('passSeal', lang)}`, 'green');
+    this.printNewPapers(opened.newPapers);
+    if (!passphraseWanted(this.progress)) {
+      term.print(`  ${say('passEarly', lang)}`, 'grey');
+    }
   }
 
   cmdDerive() {
@@ -21494,8 +28421,8 @@ class Engine {
         deltaStr = `  ${sign}  ${delta.padStart(16)} BTC`;
       }
       const date = tx.blockTime
-        ? new Date(tx.blockTime * 1000).toISOString().slice(0, 10)
-        : '----------';
+        ? `${new Date(tx.blockTime * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`
+        : '-'.repeat(20);
       term.print(
         `  ${tx.confirmed ? 'CONFIRMED' : 'PENDING  '}  ${date}  BLOCK ${height.padStart(9)}  ${tx.txid}${deltaStr}`,
         'green',
@@ -21603,7 +28530,9 @@ class Engine {
    * the two read the same book.
    */
   cmdJournal(argument) {
-    const tool = argument.trim().toLowerCase();
+    const asked = argument.trim().toLowerCase();
+    const everything = ['--all', 'all'].includes(asked);
+    const tool = everything ? '' : asked;
     if (tool && !(tool in TOOLS)) {
       this.term.print(
         `[FATAL] UNKNOWN TOOL. TRY: ${Object.keys(TOOLS).join(', ')}`,
@@ -21616,6 +28545,7 @@ class Engine {
     const entries = this.journal.byTool(tool);
     if (!entries.length) {
       this.term.print('[WARN] JOURNAL EMPTY.', 'amber');
+      if (everything) this.printPredecessor();
       return;
     }
     const term = this.term;
@@ -21641,9 +28571,27 @@ class Engine {
     term.rule('=');
     term.print(`  ${entries.length} ENTRY(S) — RECALL <n> TO REPLAY`, 'grey');
     term.blank();
+    if (everything) this.printPredecessor();
   }
 
   /** Replay a journal entry in the tool that produced it. */
+  /** What the operator before you wrote down. Nothing you can purge or pin. */
+  printPredecessor() {
+    const { term, lang } = this;
+    const entries = predecessorLog(this.progress, lang);
+    if (!entries) return;
+    term.print(`  ${say('logTitle', lang)}`, 'cyan');
+    term.rule();
+    for (const { height, text } of entries) {
+      term.print([
+        { text: `  ${height ?? '—'}  `, style: 'dark' },
+        { text, style: 'white' },
+      ]);
+    }
+    term.rule();
+    term.blank();
+  }
+
   async cmdRecall(argument) {
     const position = parseInt(argument.trim(), 10);
     if (Number.isNaN(position)) {
@@ -21785,7 +28733,19 @@ class Engine {
     this.term.clear();
   }
 
-  cmdReset() {
+  /**
+   * It erases, so it asks. While a decision is open the word means two things,
+   * and only one of them is about the player's save.
+   */
+  cmdReset(argument = '') {
+    const { lang } = this;
+    if (argument.trim().toUpperCase() !== 'ERASE') {
+      if (finaleStage(this.progress) === 'decide') {
+        this.term.print(`[INFO] ${say('resetEnding', lang)}`, 'cyan');
+      }
+      this.term.print(`[WARN] ${say('resetAsk', lang)}`, 'amber');
+      return;
+    }
     this.progress.reset();
     this.active = null;
     this.wallet = null;
@@ -24682,6 +31642,48 @@ const PEOPLE = {
       'Sono sotto una tenda. La tenda perde.',
     ),
   },
+  olmos: {
+    name: L(
+      'Ramiro Olmos',
+      'Рамиро Ольмос',
+      'Ramiro Olmos',
+      'Ramiro Olmos',
+      'Ramiro Olmos',
+    ),
+    quote: L(
+      'Knock softly. The door is officially shut.',
+      'Стучите тише. Официально дверь закрыта.',
+      'Golpee despacio. Oficialmente la puerta está cerrada.',
+      'Bata devagar. Oficialmente a porta está fechada.',
+      'Bussi piano. Ufficialmente la porta è chiusa.',
+    ),
+  },
+  nora: {
+    name: L('Nora', 'Нора', 'Nora', 'Nora', 'Nora'),
+    quote: L(
+      'the line is open. i am counting.',
+      'линия открыта. я считаю.',
+      'la línea está abierta. estoy contando.',
+      'a linha está aberta. estou contando.',
+      'la linea è aperta. sto contando.',
+    ),
+  },
+  yamila: {
+    name: L(
+      'Yamila Ferro',
+      'Ямила Ферро',
+      'Yamila Ferro',
+      'Yamila Ferro',
+      'Yamila Ferro',
+    ),
+    quote: L(
+      'Ask short questions.',
+      'Спрашивай коротко.',
+      'Preguntá corto.',
+      'Pergunte curto.',
+      'Fai domande corte.',
+    ),
+  },
 };
 
 /** A client on the block after their contract closed. */
@@ -24916,6 +31918,13 @@ const TEXT = {
     '“{name}” espera na mesa',
     '«{name}» ti aspetta sulla scrivania',
   ),
+  walkTitle: L(
+    'Walk “{name}” across the city',
+    'Пройти «{name}» по городу',
+    'Recorrer «{name}» por la ciudad',
+    'Percorrer “{name}” pela cidade',
+    'Percorri «{name}» per la città',
+  ),
   heroNewDetail: L(
     'Nobody has opened this folder yet.',
     'Эту папку ещё никто не открывал.',
@@ -24964,6 +31973,48 @@ const TEXT = {
     'Las billeteras están cerradas. Ahora anotá quién encargó qué.',
     'As carteiras estão fechadas. Agora anote quem encomendou o quê.',
     'I wallet sono chiusi. Adesso scrivi chi ha ordinato cosa.',
+  ),
+  heroAccuse: L(
+    'There is a name left to write',
+    'Осталось написать имя',
+    'Falta escribir un nombre',
+    'Falta escrever um nome',
+    'Resta da scrivere un nome',
+  ),
+  heroAccuseDetail: L(
+    'Who, proved by which sheet, for which line of the book.',
+    'Кто, каким листом доказано, ради какой строки книги.',
+    'Quién, probado con qué hoja, por qué línea del libro.',
+    'Quem, provado com que folha, por qual linha do livro.',
+    'Chi, provato da quale foglio, per quale riga del libro.',
+  ),
+  heroRetiro: L(
+    'One more sheet, about Retiro',
+    'Ещё один лист, о Ретиро',
+    'Una hoja más, sobre Retiro',
+    'Mais uma folha, sobre Retiro',
+    'Ancora un foglio, su Retiro',
+  ),
+  heroRetiroDetail: L(
+    'Somebody is sitting on your stairs. The decision can wait.',
+    'На твоей лестнице кто-то сидит. Решение подождёт.',
+    'Hay alguien sentado en tu escalera. La decisión puede esperar.',
+    'Há alguém sentado na sua escada. A decisão pode esperar.',
+    'Qualcuno è seduto sulle tue scale. La decisione può aspettare.',
+  ),
+  heroDecide: L(
+    'It is proved. Now decide',
+    'Доказано. Теперь решай',
+    'Está probado. Ahora decidí',
+    'Está provado. Agora decida',
+    'È provato. Adesso decidi',
+  ),
+  heroDecideDetail: L(
+    'Four ways to end it. None of them can be undone.',
+    'Четыре способа закончить. Ни один нельзя отменить.',
+    'Cuatro maneras de terminar. Ninguna se puede deshacer.',
+    'Quatro maneiras de terminar. Nenhuma pode ser desfeita.',
+    'Quattro modi di chiudere. Nessuno si può annullare.',
   ),
   heroDone: L(
     'The desk is clear',
@@ -25639,10 +32690,18 @@ const MOVES = {
   search(game, board, action, value) {
     const found = list(game.input.found);
     if (action === 'hint') {
-      const next = board.words.findIndex((_, n) => !found.some((f) => f.n === n));
-      if (next < 0) return null;
+      // First where a word begins, then all of it, then another word.
+      const shown = object(game.input.shown);
+      const left = board.spots
+        .map((cells, n) => ({ cells, n, step: whole(shown[n]) }))
+        .filter(({ n }) => !found.some((f) => f.n === n));
+      const next = left.find(({ step }) => step < 2) ?? left[0];
+      if (!next) return null;
+      const { cells, n, step } = next;
+      if (step === 2) return { lit: [cells[0], cells.at(-1)] };
+      game.input.shown = { ...shown, [n]: step + 1 };
       game.hints += 1;
-      return { lit: board.spots[next][0] };
+      return { lit: step ? [cells[0], cells.at(-1)] : [cells[0]] };
     }
     if (action !== 'pick') return null;
     const cells = lineOf(board.side, value?.from, value?.to);
@@ -25821,7 +32880,7 @@ const VIEWS = {
         letters: board.letters,
         found: found.map(({ n, cells }) => ({ number: n + 1, cells })),
         clues: board.words.map((word) => ({ first: word[0], length: word.length })),
-        lit: flash.lit ?? null,
+        lit: flash.lit ?? [],
       },
     };
   },
@@ -26125,7 +33184,7 @@ const COMMON = new Set(
   ).split(' '),
 );
 const NAMES = new Set(
-  'levene agustin ines rocamora abel lalo funes olmos ramiro zulema hector delia aurelio'.split(
+  'levene agustin ines rocamora abel lalo funes olmos ramiro zulema hector delia aurelio tobias arrieta nora yamila damian ferro'.split(
     ' ',
   ),
 );
@@ -26233,6 +33292,10 @@ const GLOSS = {
     correct: 'whether something is correct or true',
     retained: 'who keeps the old folders and files',
     neighbours: 'the neighbours, the building next door, the water level there',
+    valve: 'the valve in the basement, who opened it, the night of the storm',
+    witness: 'why she hired the player, what she hoped they would find',
+    arrieta: 'Tobías Arrieta, the clerk at the incoming desk',
+    ferro: 'the operator who had the same number before the player',
   },
   abel: {
     abel: 'Abel himself, his job as night watchman, his line in the book',
@@ -26249,6 +33312,10 @@ const GLOSS = {
     abandon: 'Aurelio Cané, the first line of the book, giving up a share',
     lamp: 'the lamp, a light somebody left on, who was there',
     signature: 'signatures, handwriting, proof of being alive',
+    floor: 'the floor of the bank, what it has seen',
+    engineer: 'the ship engineer, the boy on the stairs, the son',
+    arrieta: 'Tobías Arrieta, the visitor with his own pen',
+    name: 'the name of the wounded boy, the brother, his drawing of a boat',
   },
   lalo: {
     lalo: 'Lalo himself, his work, his bicycle, his studies',
@@ -26264,6 +33331,36 @@ const GLOSS = {
     block: 'blocks: of the chain or of the city',
     salar: 'the energy company, the tower, the lift',
     tontine: 'the statutes, the scheme where survivors inherit, sums',
+    cassandra: 'the ship that sank, the greased valve, water getting in',
+    arrieta: 'Tobías Arrieta, the clerk with the pen at the window',
+    yamila: 'Yamila, the woman on the stairs, the rival who tips exactly',
+  },
+  olmos: {
+    truco: 'Abel Funes, the card game truco, the card he sent',
+    engineer: 'the wounded engineer on his table, that night in October',
+    retiro: 'the platform at Retiro, the two men, the other body',
+    certificate: 'his own death certificate, the window that refused him',
+    ferro: 'the other man at the platform, Ferro, his name',
+  },
+  nora: {
+    letter: 'the letter, her brother the engineer, whose words they are',
+    log: "the page of the ship's log, its hours, the seventh opinion",
+    treasurer: 'her father Héctor Bentancur the treasurer, the books',
+    arrieta: 'Tobías Arrieta, the clerk at the window, the crate, the ink',
+    money: 'the payments to the old members, who pays them',
+    oracle: 'the curator, the name Oracle, her signature and handwriting',
+    ferro: 'the operator who had the same number before, whom she hired',
+    yamila: 'the sister of the man who died, the letter written to her',
+    passphrase: 'one more word on top of a phrase, the seal, the fingerprint',
+  },
+  yamila: {
+    damián: 'her brother Damián, what he was like, when he rang',
+    night: 'that evening at Retiro, the platform, how she heard',
+    coffee: 'his office, his chair, the coffee machine that pours soup',
+    board: 'the contracts she took from the board, the exact tips',
+    nullsec: 'the number NULLSEC that signed the opinions, who that was',
+    arrieta: 'the clerk at the window, her four visits there',
+    nora: 'Nora, the letter Nora wrote to her',
   },
 };
 
@@ -26326,6 +33423,48 @@ const ASIDES = {
         "'Dammi una parola di un foglio e ti do quello che ho.'",
       ],
     ),
+    olmos: M(
+      [
+        "'I do not diagnose by telephone.'",
+        "'Give me one word off a sheet. I will tell you where it hurts.'",
+      ],
+      [
+        "'Por teléfono no diagnostico.'",
+        "'Deme una palabra de una hoja. Le digo dónde duele.'",
+      ],
+      [
+        "'Per telefono non faccio diagnosi.'",
+        "'Mi dia una parola da un foglio. Le dico dove fa male.'",
+      ],
+    ),
+    nora: M(
+      [
+        'i could tell you. then it would be my word, and nobody has sworn me in.',
+        'ask me about a thing on a sheet.',
+      ],
+      [
+        'te lo podría decir. sería mi palabra, y a mí nadie me tomó juramento.',
+        'preguntame por una cosa que esté en una hoja.',
+      ],
+      [
+        'potrei dirtelo. ma sarebbe la mia parola, e io non ho giurato.',
+        'chiedimi di una cosa che sta su un foglio.',
+      ],
+    ),
+    yamila: M(
+      [
+        "'If I had that, I wouldn't be sitting on your stairs.'",
+        "'Ask me about something on a sheet.'",
+      ],
+      [
+        "'Si tuviera eso, no estaría sentada en tu escalera.'",
+        "'Preguntame por algo que esté en una hoja.'",
+      ],
+      [
+        "'Se lo avessi, non starei seduta sulle tue scale.'",
+        "'Chiedimi di una cosa che sta su un foglio.'",
+      ],
+    ),
   },
   seed: M(
     [
@@ -26386,15 +33525,21 @@ const FORMS = {
   'energy-contract': 'an agreement to supply power or electricity',
   'custody-release': 'a key that was being kept for somebody is handed back',
   'insurance-claim': 'asking an insurance company to pay for damage',
+  'loss-certificate': 'a certificate that a ship and its cargo were lost',
+  letter: 'a letter, somebody writing to somebody',
+  'salvage-claim': 'a claim to goods brought up from a wreck',
+  will: 'a last will, who inherits what',
+  'power-of-attorney': 'letting somebody act or sign in your place',
 };
 
 /** Words that by themselves say what kind of paper it was. */
 const DRAWN_UP = {
   renunciation:
     'renounce,renounced,renounces,renunciation,waive,waived,waives,waiver,renuncia,renuncio,renunciar,rinuncia,rinunciato,rinunciare',
-  attestation: 'attest,attested,attestation,vouched,attestazione,attestato',
+  attestation:
+    'attest,attested,attestation,vouched,certificacion,attestazione,attestato',
   death:
-    'dead,died,death,deceased,muerto,muerta,murio,muerte,defuncion,fallecido,fallecida,morto,morta,morte,deceduto,deceduta',
+    'certificate,certificado,certificato,dead,died,death,deceased,muerto,muerta,murio,muerte,defuncion,fallecido,fallecida,morto,morta,morte,deceduto,deceduta',
   lot: 'auction,auctioned,bidder,remate,subasta,postor,asta,offerente,lote,lotto',
   acceptance: 'acceptance,aceptacion,accettazione,title,titulo,titolo',
   'energy-contract':
@@ -26402,6 +33547,12 @@ const DRAWN_UP = {
   'custody-release': 'custody,custodia',
   'insurance-claim':
     'insurance,insurer,insurers,aseguradora,assicurazione,assicurazioni',
+  'loss-certificate':
+    'certificate,certificado,certificato,shipwreck,naufragio,hundimiento,affondamento',
+  letter: 'letter,carta,lettera',
+  'salvage-claim': 'salvage,salvamento,recupero',
+  will: 'testament,testamento',
+  'power-of-attorney': 'attorney,apoderado,procura',
 };
 
 const WALLET =
@@ -27021,6 +34172,21 @@ const PAST = {
     'The registry sent your Acta back.',
     'El registro te devolvió el Acta.',
     "Il registro ti ha respinto l'Acta.",
+  ),
+  accused: M(
+    'You wrote a name in the accusation. It did not hold.',
+    'Escribiste un nombre en la acusación. No se sostuvo.',
+    "Hai scritto un nome nell'accusa. Non ha retto.",
+  ),
+  proved: M(
+    'You named somebody, and proved it.',
+    'Nombraste a alguien, y lo probaste.',
+    "Hai fatto un nome, e l'hai provato.",
+  ),
+  decided: M(
+    'You decided how it ends.',
+    'Decidiste cómo termina.',
+    'Hai deciso come finisce.',
   ),
   ask: M(
     'You asked {name} about “{word}”.',
@@ -27687,7 +34853,11 @@ const DOORS = 16;
 const CROSSED = 8;
 const STOPS = 12;
 
-/** `at` is what the clue gives away: a district, then a street, then a window. */
+/**
+ * `at` is what the clue gives away: a district, then a street, then a window.
+ * `ending` is what the way led to, told once the last window is lit, and
+ * `thanks` is the client's word on it, in place of the usual one.
+ */
 const TRAILS = {
   73: {
     evidence: M(
@@ -27709,6 +34879,28 @@ const TRAILS = {
       'Las ventanas de una calle siguen el orden del diccionario. Golpeá en dos y ya sabés más o menos dónde están las demás.',
       'Le finestre di una strada seguono l’ordine del dizionario. Bussa a due e sai più o meno dove sono le altre.',
     ),
+    ending: M(
+      [
+        'Twelfth door. They had the machine plugged in before I could put it down.',
+        'Everybody took it apart looking for the key. The key was the order I knocked in.',
+        'I left them the hand truck too. It had stopped squeaking, and I missed the company.',
+      ],
+      [
+        'Puerta doce. Enchufaron la máquina antes de que la apoyara.',
+        'Todos la desarmaron buscando la llave. La llave era el orden en que golpeé.',
+        'Les dejé también la carretilla. Ya no chillaba, y se extrañaba la compañía.',
+      ],
+      [
+        'Dodicesima porta. Hanno attaccato la spina prima che posassi la macchina.',
+        'Tutti l’hanno smontata cercando la chiave. La chiave era l’ordine in cui ho bussato.',
+        'Gli ho lasciato anche il carrello. Non cigolava più, e mi mancava la compagnia.',
+      ],
+    ),
+    thanks: M(
+      'Key is up. They can keep the machine. Nobody dives for coffee.',
+      'La llave salió a flote. La máquina, que se la queden. Por un café no bucea nadie.',
+      'La chiave è a galla. La macchina se la tengano. Per un caffè non si immerge nessuno.',
+    ),
     stops: [
       {
         at: [1, 13, 1],
@@ -27719,7 +34911,7 @@ const TRAILS = {
         ),
       },
       {
-        at: [0, 1, 5],
+        at: [0, 1],
         text: M(
           'He wept when I put the machine down. Then he bowed.',
           'Lloró cuando apoyé la máquina. Después saludó al público.',
@@ -27801,9 +34993,9 @@ const TRAILS = {
       {
         at: [2, 13],
         text: M(
-          'Last stop, by the water. The sheet got wet here and the rest cannot be read. Somebody on this avenue has the light.',
-          'Última parada, junto al agua. Acá se mojó la hoja y el resto no se lee. Alguien en esta avenida tiene la luz.',
-          'Ultima fermata, vicino all’acqua. Qui il foglio si è bagnato e il resto non si legge. Qualcuno su questo viale ha la luce.',
+          'Last stop, by the water. The sheet got wet here. One line can still be read: “Never back. The other way.” Knock where it fits and the light goes on.',
+          'Última parada, junto al agua. Acá se mojó la hoja. Se lee una sola línea: «Para atrás, nunca. Para el otro lado.» Golpeá donde encaje y se prende la luz.',
+          'Ultima fermata, vicino all’acqua. Qui il foglio si è bagnato. Si legge una riga sola: «Indietro mai. Dall’altra parte.» Bussa dove combacia e si accende la luce.',
         ),
       },
     ],
@@ -27946,7 +35138,19 @@ class Trails {
         id,
         codename: pick(caseById(id).codename, lang),
         client: caseById(id).client,
+        brief: (pick(caseById(id).brief, lang) || []).at(-1) ?? '',
       }));
+  }
+
+  /** What the client says of a walk that is over: `null` for any other case. */
+  thanks(id, lang) {
+    const trail = TRAILS[id];
+    return trail ? pick(trail.thanks, lang) : null;
+  }
+
+  /** What the way led to. Only the last window tells it. */
+  ending(id, lang) {
+    return pick(TRAILS[id].ending, lang);
   }
 
   walk(id) {
@@ -28120,6 +35324,11 @@ class Trails {
       id: Number(id),
       codename: pick(caseFile.codename, lang),
       state: caseState(caseFile, this.play.progress),
+      // How it began: the client's last word and the sheet itself.
+      brief: [
+        ...(pick(caseFile.brief, lang) || []).slice(-1),
+        ...pick(trail.evidence, lang),
+      ],
       ready,
       stops: trail.stops.map((stop, n) => {
         const asked = this.asked(id, n);
@@ -28176,7 +35385,7 @@ __define("macos/EnigmaTerminal/Bridge/play.js", function (__exports, __require, 
 // questions those surfaces ask: what can I do right now, and who is waiting.
 
 const { CAMPAIGN_CASES, CLIENTS, caseById, caseForMnemonic, caseload, caseState, casesForClient, contractsLoaded, META, pick } = __require("docs/js/core.js");
-const { actaFiled, chainTip, currentAct, errandOut, errandStatus, floodLeft, isUnread, markRead: markPaperRead, paperById, paperLines, papers, STORY, witnessIds } = __require("docs/js/story.js");
+const { ALIBI, actaFiled, alibiLines, alibiWanted, chainTip, currentAct, errandOut, errandStatus, errandsFor, finaleStage, floodLeft, isUnread, markRead: markPaperRead, paperById, paperLines, papers, STORY, say, topicsOf, witnessIds } = __require("docs/js/story.js");
 const { WORDLIST } = __require("docs/js/wordlist.js");
 const { Arcade, OFFERS, POCKET } = __require("macos/EnigmaTerminal/Bridge/arcade.js");
 const { deliver, enqueue, markRead, onBlock, readBeats, unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
@@ -28362,7 +35571,10 @@ class Play {
       enqueue(this.state.beats, {
         kind: 'client',
         who: FACES[caseFile.client],
-        key: `closed:${caseFile.client}`,
+        // A walk is thanked for in its own words.
+        key: this.trails.has(caseFile.id)
+          ? `closed:${caseFile.client}:${caseFile.id}`
+          : `closed:${caseFile.client}`,
       });
     }
     this.save();
@@ -28491,9 +35703,14 @@ class Play {
         /^(closed|letter|city):/.test(item.key) &&
         this.beatLines(item, lang).length === 1,
     );
+    // Thanks for a walk are on their way: the map need not wait a block for them.
+    const thanks = this.state.beats.queue.find(
+      (item) => item.who === who && /^closed:[^:]+:/.test(item.key),
+    );
+    const last = thanks || beat;
     return {
       silent: false,
-      ...(beat && { quote: this.beatLines(beat, lang)[0] }),
+      ...(last && { quote: this.beatLines(last, lang)[0] }),
     };
   }
 
@@ -28623,7 +35840,10 @@ class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'scout') return this.trails.said(beat.key, lang);
-    if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    if (kind === 'closed') {
+      const own = variant && this.trails.thanks(variant, lang);
+      return own ? [own] : CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    }
     if (kind === 'game') {
       const offers = OFFERS[beat.who];
       return [pick(offers[beat.key.split(':')[3]] || offers[0], lang)];
@@ -28796,8 +36016,8 @@ class Play {
       word: String(pick(STORY.word_labels[word], lang)).toLowerCase(),
       also: [],
     }));
-    for (const id of witnessIds()) {
-      for (const topic of STORY.witnesses[id].topics) {
+    for (const id of witnessIds(this.progress)) {
+      for (const topic of topicsOf(this.progress, id)) {
         const entry = this.spelling(topic, seen, lang);
         if (entry) out.push(entry);
       }
@@ -28828,7 +36048,7 @@ class Play {
     // A room nobody answers from: the sentence rings out, and that is all.
     if (who === 'levene' && this.progress.story.leveneFound)
       return { kind: 'choose', word: null, choices: [] };
-    const topics = STORY.witnesses[who]?.topics || [];
+    const topics = topicsOf(this.progress, who);
     const own = topics.flatMap((topic, i) =>
       topic.keys.map((key) => ({ word: key.toLowerCase(), topic: i })),
     );
@@ -29068,6 +36288,7 @@ class Play {
     if (!witness) return null;
     if (same(witness.intro)) return 'intro';
     if (same(witness.cite_nudge)) return 'nudge';
+    if (same(witness.before_alibi)) return 'first';
     for (const list of ['fallback', 'after_death']) {
       const i = (witness[list] || []).findIndex(same);
       if (i >= 0) return `${list}.${i}`;
@@ -29090,10 +36311,13 @@ class Play {
     if (ref === 'aside.solution')
       return pick(ASIDES.solution[who] || ASIDES.solution.lalo, lang);
     const witness = STORY.witnesses[who];
-    const [kind, i] = String(ref).split('.');
+    const [kind, i, date] = String(ref).split('.');
+    if (kind === 'alibi')
+      return alibiLines({ block: i ? Number(i) : null, date }, lang);
     const entry = {
       intro: () => witness?.intro,
       nudge: () => witness?.cite_nudge,
+      first: () => witness?.before_alibi,
       fallback: () => witness?.fallback?.[i],
       after_death: () => witness?.after_death?.[i],
       topic: () => witness?.topics[i]?.text,
@@ -29111,7 +36335,10 @@ class Play {
     const height = chainTip();
     if (word || paper || said)
       thread.push({ me: true, word, paper, said, height });
-    const ref = this.locate(who, outcome.lines, lang);
+    const { alibi } = outcome;
+    const ref = alibi
+      ? `alibi.${alibi.block ?? ''}.${alibi.date}`
+      : this.locate(who, outcome.lines, lang);
     thread.push({
       ref,
       lines: ref ? null : outcome.lines,
@@ -29124,20 +36351,30 @@ class Play {
     this.save();
   }
 
+  /** The same, typed in the terminal: one conversation, however it was had. */
+  overheard(who, { word = null, paper = null }, outcome, lang) {
+    const said = word?.trim().toLowerCase() ?? null;
+    if (said && looksLikeSeed(said, (token) => KNOWN.has(token))) return;
+    this.exchange(who.toLowerCase(), { word: said, paper }, outcome, lang);
+  }
+
   known(word) {
     return KNOWN.has(String(word).trim().toLowerCase());
   }
 
   /** Whether an employer can be rung: a witness, once the line is open. */
   reachable(slug) {
-    return actaFiled(this.progress) && witnessIds().includes(FACES[slug]);
+    return (
+      actaFiled(this.progress) &&
+      witnessIds(this.progress).includes(FACES[slug])
+    );
   }
 
-  /** Everybody the player has heard from, and the four who take questions. */
+  /** Everybody the player has heard from, and those who take questions. */
   people(lang) {
     const open = actaFiled(this.progress);
     const heard = new Set(this.state.beats.feed.map((beat) => beat.who));
-    const witnesses = witnessIds();
+    const witnesses = witnessIds(this.progress);
     const ids = open
       ? [...witnesses, ...[...heard].filter((id) => !witnesses.includes(id))]
       : [...heard];
@@ -29198,11 +36435,14 @@ class Play {
           entry.word ||
           (entry.chip
             ? pick((DOOR.tactics[entry.chip] ?? TOPICS[entry.chip])?.said, lang)
-            : null)
+            : null) ||
+          (entry.paper === ALIBI ? say('alibiButton', lang) : null)
         : null,
       // The word a sentence was taken for, shown so it can be put another way.
       heard: entry.me && entry.said && entry.word ? entry.word : null,
-      own: Boolean(entry.me && (entry.said || entry.chip)),
+      own: Boolean(
+        entry.me && (entry.said || entry.chip || entry.paper === ALIBI),
+      ),
       cite: entry.paper ? pick(paperById(entry.paper)?.title, lang) : null,
       lines: entry.me
         ? []
@@ -29214,6 +36454,8 @@ class Play {
         entry.word && !entry.me
           ? pick(STORY.word_labels[entry.word], lang)
           : null,
+      // Where to go on, when what was said leads to another screen.
+      note: entry.ref?.startsWith('alibi.') ? say('logOpenPanel', lang) : null,
       height: entry.height ?? null,
       game: null,
     }));
@@ -29298,6 +36540,11 @@ class Play {
             }))
           : [],
       messages: person ? this.thread(person.id, lang) : [],
+      // Somebody who will not talk before they are shown where you were.
+      alibi:
+        person && alibiWanted(this.progress, person.id)
+          ? say('alibiButton', lang)
+          : null,
       words: this.words(lang).map((word) => ({
         word,
         asked: asked.words.includes(word),
@@ -29347,12 +36594,19 @@ class Play {
     const text = (key, fields) => fill(pick(TEXT[key], lang), fields);
     const act = currentAct(this.progress);
     const kicker = act ? text('act', { n: act.id }) : '';
-    if (act?.wallets.every((id) => this.progress.isSolved(id))) {
+    const sheet = act?.wallets.every((id) => this.progress.isSolved(id))
+      ? 'heroActa'
+      : {
+          accuse: 'heroAccuse',
+          retiro: 'heroRetiro',
+          decide: 'heroDecide',
+        }[finaleStage(this.progress)];
+    if (sheet) {
       return {
         kind: 'acta',
         kicker,
-        title: text('heroActa'),
-        detail: text('heroActaDetail'),
+        title: text(sheet),
+        detail: text(`${sheet}Detail`),
         caseId: null,
         filled: 0,
         slots: SLOTS,
@@ -29453,6 +36707,17 @@ class Play {
     }
     const act = currentAct(this.progress);
     const hero = this.hero(lang);
+    // A case that is walked is found on the map and nowhere else.
+    const [walk] = this.trails.offers(lang);
+    if (walk) {
+      move(
+        'walk',
+        FACES[walk.client],
+        text('walkTitle', { name: walk.codename }),
+        walk.brief,
+        walk.id,
+      );
+    }
     // Then cases: the campaign before the board, never the one in the hero.
     const spare = [
       ...CAMPAIGN_CASES.filter(
@@ -29462,7 +36727,7 @@ class Play {
         (entry) => entry.client && caseState(entry, this.progress) === 'open',
       ),
       ...this.takeable().slice(0, 3),
-    ].filter((entry) => entry.id !== hero.caseId);
+    ].filter((entry) => entry.id !== hero.caseId && entry.id !== walk?.id);
     for (const entry of spare) {
       if (out.length >= 3) break;
       const client = CLIENTS.find((c) => c.slug === entry.client);
@@ -29485,7 +36750,7 @@ class Play {
     const folder = papers(this.progress).filter(
       (paper) => !isUnread(this.progress, paper),
     );
-    const alive = witnessIds().filter(
+    const alive = witnessIds(this.progress).filter(
       (id) => id !== 'levene' || !this.progress.story.leveneFound,
     );
     // Whoever has been asked least is the one worth ringing.
@@ -29494,6 +36759,17 @@ class Play {
         (this.state.threads[a]?.length || 0) -
         (this.state.threads[b]?.length || 0),
     );
+    const waiting = alive.find((id) => alibiWanted(this.progress, id));
+    if (waiting) {
+      move(
+        'ask',
+        waiting,
+        text('askTitle', { name: pick(PEOPLE[waiting].name, lang) }),
+        say('alibiButton', lang),
+        waiting,
+      );
+      return;
+    }
     for (const id of order) {
       const asked = this.asked(id);
       const word = words.find((entry) => !asked.words.includes(entry));
@@ -29515,7 +36791,7 @@ class Play {
   sendMove(lang, text, move) {
     const height = chainTip();
     if (!this.trails.free()) return;
-    const errand = STORY.errands.find(
+    const errand = errandsFor(this.progress).find(
       (entry) => errandStatus(this.progress, entry, { height }) === 'open',
     );
     if (!errand) return;
@@ -29607,11 +36883,11 @@ const { Engine } = __require("docs/js/engine.js");
 const { ago, clock, fmtRate, group, stamp } = __require("docs/js/format.js");
 const { ABOUT, T, t, tf } = __require("docs/js/gui/text.js");
 const { Heartbeat } = __require("docs/js/heartbeat.js");
-const { Journal, maskAddress, maskMnemonic, TOOLS } = __require("docs/js/journal.js");
+const { Journal, maskAddress, maskMnemonic, passphraseEntry, TOOLS } = __require("docs/js/journal.js");
 const { btc, classify, ExplorerClient } = __require("docs/js/mempool.js");
 const { estimate: nfEstimate, humanise: nfHumanise, MAX_LENGTH: nfMaxLength, preview: nfPreview, validate: nfValidate, workerCount: nfWorkerCount } = __require("docs/js/nameforge.js");
 const { blockReward, formatHashrate, formatSpan, hashrate, untilHalving, untilRetarget } = __require("docs/js/pow.js");
-const { actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, draft, errandOut, errandStatus, fileActa, filedLine, filingLine, floodLeft, hurryErrand, isUnread, moreActaHints, notes, paperById, paperLines, papers, repay, STORY, say, sendErrand, setChainTip, setRow, sheetAct, shownActaHints, useActaHint, witnessIds } = __require("docs/js/story.js");
+const { accuse, actaFiled, addNote, ask, bookLookup, chainTip, cite, closeCase, collectErrand, collectNow, currentAct, debt, debtCall, decide, draft, ending, errandOut, errandStatus, errandsFor, fileActa, filedLine, fileRetiro, filingLine, finaleStage, floodLeft, hurryErrand, isUnread, moreActaHints, notes, openNinth, paperById, paperLines, papers, passphraseWanted, predecessorLog, RETIRO_MOVEMENTS, RETIRO_ROWS, repay, retiroDraft, retiroPeople, STORY, say, sendErrand, setChainTip, setRetiroRow, setRow, sheetAct, shownActaHints, suspects, useActaHint, VERDICTS, witnessIds } = __require("docs/js/story.js");
 const { HURRY_BLOCKS } = __require("macos/EnigmaTerminal/Bridge/arcade.js");
 const { unread } = __require("macos/EnigmaTerminal/Bridge/beats.js");
 const { topicOf } = __require("macos/EnigmaTerminal/Bridge/chat.js");
@@ -29776,6 +37052,7 @@ function walletView(wallet) {
     words: wallet.mnemonic.split(' '),
     sigil: sigils.forMnemonic(wallet.mnemonic),
     seed: wallet.seed,
+    fingerprint: wallet.fingerprint,
     masterXprv: wallet.masterXprv,
     primary: wallet.primary.address,
     wif: wallet.primary.wif,
@@ -29831,7 +37108,7 @@ function closeAndReport(caseFile, wallet, lang, { blind = false } = {}) {
       'ok',
       tf('caseClosed', lang, { id: caseFile.id }),
       ...(closed.filing ? [filingLine(closed.filing, lang)] : []),
-      ...(closed.incoming ? [filedLine(closed.incoming, lang)] : []),
+      ...(closed.incoming ? [filedLine(progress, closed.incoming, lang)] : []),
       ...(employer
         ? [tf('filedWith', lang, { client: pick(employer.name, lang) })]
         : []),
@@ -30107,6 +37384,7 @@ function decrypt(phrase, lang) {
       ],
       entropy: toHex(mnemonicToEntropy(wallet.mnemonic)),
       wallet: walletView(wallet),
+      passphrase: passphraseWanted(progress),
     };
   } catch (error) {
     log('decrypt', errorText(error), { status: 'danger' });
@@ -30114,8 +37392,30 @@ function decrypt(phrase, lang) {
       notices: [note('danger', 'DECRYPTION FAILED', errorText(error))],
       entropy: null,
       wallet: null,
+      passphrase: false,
     };
   }
+}
+
+/** One more word on top of a phrase that is open. No word is refused. */
+function passphrase(phrase, word, lang) {
+  sync();
+  const wallet = deriveWallet(phrase, { passphrase: String(word) });
+  app.wallet = wallet;
+  const opened = openNinth(progress, wallet);
+  log(...passphraseEntry(wallet, word, Boolean(opened)));
+  if (opened) emit('changed', { progress: true });
+  return {
+    notices: [
+      note(
+        opened ? 'ok' : 'info',
+        say(opened ? 'passSeal' : 'passOther', lang),
+        `${say('passPrint', lang)}: ${wallet.fingerprint}`,
+      ),
+      ...handover(opened || {}, lang),
+    ],
+    wallet: walletView(wallet),
+  };
 }
 
 function fromEntropy(hex) {
@@ -30224,6 +37524,8 @@ async function ledgerRead(address, lang) {
       }
       paths.push({
         path: entry.path,
+        // The papers say Nested and Native, never m/49.
+        label: entry.label,
         address: entry.address,
         sigil: sigils.forAddress(entry.address),
         ...line,
@@ -30931,6 +38233,13 @@ function journalView(filter, lang) {
   const counts = journal.counts();
   return {
     total: journal.all().length,
+    // Whoever had this number before: read only, and never counted.
+    before:
+      predecessorLog(progress, lang)?.map(({ height, text }, id) => ({
+        id,
+        height: height === null ? null : String(height),
+        text,
+      })) ?? null,
     filters: Object.keys(TOOLS)
       .filter((key) => counts[key])
       .map((key) => ({
@@ -31023,7 +38332,7 @@ function errandsView(lang, notice = null) {
   return {
     open: true,
     out: Boolean(out),
-    items: STORY.errands.map((errand) => {
+    items: errandsFor(progress).map((errand) => {
       const status = errandStatus(progress, errand, { height });
       const left = floodLeft(progress, errand, { height });
       const label = {
@@ -31108,7 +38417,7 @@ function acta(lang) {
     witnesses: filed
       ? {
           open: true,
-          people: witnessIds().map((id) => ({
+          people: witnessIds(progress).map((id) => ({
             id,
             name: pick(STORY.witnesses[id].name, lang),
           })),
@@ -31120,7 +38429,151 @@ function acta(lang) {
       : { open: false, people: [], papers: [] },
     errands: errandsView(lang),
     notes: notes(progress),
+    finale: finaleView(lang),
   };
+}
+
+/** The end of the case: a name to write, then a decision, then what it did. */
+function finaleView(lang) {
+  const stage = finaleStage(progress);
+  const end = stage === 'done' ? ending(progress, lang) : null;
+  const known = { accuse: suspects, retiro: retiroPeople }[stage];
+  const saved = retiroDraft(progress);
+  return {
+    stage,
+    names: known
+      ? known(progress).map(({ id, name }) => ({ id, name }))
+      : [],
+    rows:
+      stage === 'retiro'
+        ? RETIRO_ROWS.map(({ id, label }) => ({
+            id,
+            label: pick(label, lang),
+            saved: {
+              who: saved[id]?.who || '',
+              paper: saved[id]?.paper || '',
+              movement: saved[id] ? String(saved[id].movement) : '',
+            },
+          }))
+        : [],
+    movements: RETIRO_MOVEMENTS,
+    unread:
+      Boolean(known) &&
+      papers(progress).some((paper) => isUnread(progress, paper)),
+    verdicts:
+      stage === 'decide'
+        ? VERDICTS.map((verdict) => ({
+            id: verdict.id,
+            label: pick(verdict.label, lang),
+            detail: pick(verdict.detail, lang),
+          }))
+        : [],
+    ending: end
+      ? note(
+          'ok',
+          say('decideDone', lang, { label: end.label }),
+          // An empty line is a pause in the scene, so it keeps its height.
+          ...end.lines.map((line) => line || '\u00a0'),
+        )
+      : null,
+  };
+}
+
+function actaAccuse(who, paper, line, lang) {
+  sync();
+  const outcome = accuse(progress, { who, paper, line }, { lang });
+  const field = { who: 'accuseWho', paper: 'accusePaper', line: 'accuseLine' };
+  const views = {
+    invalid: () =>
+      note(
+        'warn',
+        say('accuseInvalid', lang, { field: say(field[outcome.field], lang) }),
+      ),
+    rejected: () =>
+      note(
+        'danger',
+        say('accuseRejected', lang, { who: outcome.who.toUpperCase() }),
+      ),
+    accepted: () => note('ok', say('accuseAccepted', lang), ...outcome.lines),
+    already: () => note('info', say('accuseAlready', lang)),
+    closed: () => note('warn', say('accuseClosed', lang)),
+  };
+  if (outcome.status === 'accepted' || outcome.status === 'rejected') {
+    log('acta', outcome.status === 'accepted' ? 'proved' : 'accused', {
+      status: outcome.status === 'accepted' ? 'ok' : 'danger',
+    });
+    emit('changed', { progress: true });
+  }
+  return {
+    status: outcome.status,
+    notices: [views[outcome.status](), ...handover(outcome, lang)],
+  };
+}
+
+/** What the window says to a sheet that is not right, or too early. */
+const refusal = (outcome, lang) => ({
+  rejected: () => [
+    note('danger', say('actaRejected', lang, { left: outcome.left })),
+    ...(outcome.reactions.length
+      ? [note('info', say('reactionsHead', lang))]
+      : []),
+    ...outcome.reactions.map((item) =>
+      note(
+        'info',
+        pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
+        ...item.lines,
+      ),
+    ),
+    ...(outcome.noiseHigh ? [note('warn', '', ...outcome.noiseHigh)] : []),
+  ],
+  wait: () => [note('warn', say('actaWait', lang))],
+});
+
+/** The last sheet: about people, and judged in one go like the others. */
+function actaRetiro(rows, payFavour, lang) {
+  sync();
+  // What is on the screen is what gets judged, not a row saved before it.
+  const written = RETIRO_ROWS.map(({ id }) =>
+    setRetiroRow(progress, id, rows?.[id] || {}),
+  );
+  const outcome = written.every(({ status }) => status === 'saved')
+    ? fileRetiro(progress, {
+        height: chainTip(),
+        payFavour: Boolean(payFavour),
+        lang,
+      })
+    : { status: 'incomplete' };
+  for (const item of outcome.reactions || []) play.letter(item.employer);
+  if (outcome.status === 'accepted' || outcome.status === 'rejected') {
+    log('acta', outcome.status, {
+      status: outcome.status === 'accepted' ? 'ok' : 'danger',
+    });
+  }
+  const views = {
+    accepted: () => [
+      note('ok', say('actaAccepted', lang), ...outcome.lines),
+      ...handover(outcome, lang),
+    ],
+    already: () => [note('ok', say('actaAlready', lang))],
+    incomplete: () => [note('warn', say('retiroIncomplete', lang))],
+    ...refusal(outcome, lang),
+  };
+  emit('changed', { progress: true });
+  return {
+    status: outcome.status,
+    notices: (views[outcome.status] || (() => []))(),
+    canPay: outcome.status === 'wait',
+  };
+}
+
+function actaDecide(id, lang) {
+  sync();
+  const outcome = decide(progress, id, { lang });
+  if (outcome.status === 'decided') {
+    log('acta', 'decided', { status: 'ok' });
+    emit('changed', { progress: true });
+  }
+  return finaleView(lang);
 }
 
 function actaBook(query, lang) {
@@ -31174,7 +38627,7 @@ function actaFile(rows, payFavour, lang) {
       note(
         'ok',
         say('actaAccepted', lang),
-        filedLine(act.id * 500, lang),
+        filedLine(progress, act.id * 500, lang),
         ...pick(act.accepted, lang),
       ),
       ...(act.id === 1
@@ -31183,23 +38636,9 @@ function actaFile(rows, payFavour, lang) {
       ...handover(outcome, lang),
       ...(outcome.actaReady ? [note('info', say('actaReady', lang))] : []),
       ...(outcome.knewIt ? [note('info', say('knewIt', lang))] : []),
-      ...(outcome.last ? [note('info', say('actEnd', lang))] : []),
+      ...(outcome.last ? [note('info', say('accuseOpen', lang))] : []),
     ],
     already: () => [note('ok', say('actaAlready', lang))],
-    rejected: () => [
-      note('danger', say('actaRejected', lang, { left: outcome.left })),
-      ...(outcome.reactions.length
-        ? [note('info', say('reactionsHead', lang))]
-        : []),
-      ...outcome.reactions.map((item) =>
-        note(
-          'info',
-          pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
-          ...item.lines,
-        ),
-      ),
-      ...(outcome.noiseHigh ? [note('warn', '', ...outcome.noiseHigh)] : []),
-    ],
     incomplete: () => [note('warn', say('actaIncomplete', lang))],
     'needs-statute': () => [
       note(
@@ -31207,7 +38646,7 @@ function actaFile(rows, payFavour, lang) {
         say(outcome.dead ? 'actaNeedsStatuteDead' : 'actaNeedsStatute', lang),
       ),
     ],
-    wait: () => [note('warn', say('actaWait', lang))],
+    ...refusal(outcome, lang),
   };
   emit('changed', { progress: true });
   return {
@@ -31315,7 +38754,7 @@ function actaAsk(who, word, lang, said = null) {
 }
 
 function actaCite(who, paper, lang) {
-  const outcome = cite(progress, who, paper, { lang });
+  const outcome = cite(progress, who, paper, { lang, height: chainTip() });
   play.exchange(who, { paper }, outcome, lang);
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
@@ -31423,6 +38862,8 @@ const engine = new Engine(sink, {
   lang: 'en',
   langs: MAC_LANGS,
   explorer: clockExplorer,
+  heard: (who, asked, outcome, lang) =>
+    play.overheard(who, asked, outcome, lang),
 });
 let booted = false;
 
@@ -31597,7 +39038,14 @@ function trailKnock(id, stop, place, lang) {
   } else if (last) {
     answer = 'early';
   }
-  return { answer, word, place, result, trail: trail(id, lang) };
+  return {
+    answer,
+    word,
+    place,
+    result,
+    ending: answer === 'lit' ? trails.ending(id, lang) : [],
+    trail: trail(id, lang),
+  };
 }
 
 function trailPut(id, stop, place, lang) {
@@ -31685,6 +39133,11 @@ const API = {
   useHint,
   submitCase,
   decrypt,
+  passphrase,
+  passphraseWanted: () => {
+    sync();
+    return passphraseWanted(progress);
+  },
   fromEntropy,
   random,
   currentWallet,
@@ -31712,6 +39165,9 @@ const API = {
   actaBook,
   actaFile,
   actaHint,
+  actaAccuse,
+  actaDecide,
+  actaRetiro,
   hear,
   lineAside,
   chatHear: topicOf,

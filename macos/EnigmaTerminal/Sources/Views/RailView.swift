@@ -124,7 +124,8 @@ private struct RailContent: View {
             HelpText(text: app.t("completeHelp"))
             PhraseEditor(
                 text: $model.pattern,
-                placeholder: "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ?",
+                // Nobody's phrase: a case's own would give the case away.
+                placeholder: "river stone lamp window garden ? ticket pencil bridge cousin orange tunnel",
                 minHeight: 72
             )
             HStack {

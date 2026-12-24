@@ -307,6 +307,8 @@ final class AppState: ObservableObject {
         switch move.kind {
         case "read": read(move.target)
         case "ask": openLine(move.target)
+        case "walk":
+            if let id = Int(move.target) { walk(id) }
         case "send":
             Task {
                 _ = try? await Engine.actaSend(move.target, lang)

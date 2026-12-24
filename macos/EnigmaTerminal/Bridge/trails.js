@@ -27,7 +27,11 @@ const DOORS = 16;
 const CROSSED = 8;
 const STOPS = 12;
 
-/** `at` is what the clue gives away: a district, then a street, then a window. */
+/**
+ * `at` is what the clue gives away: a district, then a street, then a window.
+ * `ending` is what the way led to, told once the last window is lit, and
+ * `thanks` is the client's word on it, in place of the usual one.
+ */
 export const TRAILS = {
   73: {
     evidence: M(
@@ -49,6 +53,28 @@ export const TRAILS = {
       'Las ventanas de una calle siguen el orden del diccionario. Golpeá en dos y ya sabés más o menos dónde están las demás.',
       'Le finestre di una strada seguono l’ordine del dizionario. Bussa a due e sai più o meno dove sono le altre.',
     ),
+    ending: M(
+      [
+        'Twelfth door. They had the machine plugged in before I could put it down.',
+        'Everybody took it apart looking for the key. The key was the order I knocked in.',
+        'I left them the hand truck too. It had stopped squeaking, and I missed the company.',
+      ],
+      [
+        'Puerta doce. Enchufaron la máquina antes de que la apoyara.',
+        'Todos la desarmaron buscando la llave. La llave era el orden en que golpeé.',
+        'Les dejé también la carretilla. Ya no chillaba, y se extrañaba la compañía.',
+      ],
+      [
+        'Dodicesima porta. Hanno attaccato la spina prima che posassi la macchina.',
+        'Tutti l’hanno smontata cercando la chiave. La chiave era l’ordine in cui ho bussato.',
+        'Gli ho lasciato anche il carrello. Non cigolava più, e mi mancava la compagnia.',
+      ],
+    ),
+    thanks: M(
+      'Key is up. They can keep the machine. Nobody dives for coffee.',
+      'La llave salió a flote. La máquina, que se la queden. Por un café no bucea nadie.',
+      'La chiave è a galla. La macchina se la tengano. Per un caffè non si immerge nessuno.',
+    ),
     stops: [
       {
         at: [1, 13, 1],
@@ -59,7 +85,7 @@ export const TRAILS = {
         ),
       },
       {
-        at: [0, 1, 5],
+        at: [0, 1],
         text: M(
           'He wept when I put the machine down. Then he bowed.',
           'Lloró cuando apoyé la máquina. Después saludó al público.',
@@ -141,9 +167,9 @@ export const TRAILS = {
       {
         at: [2, 13],
         text: M(
-          'Last stop, by the water. The sheet got wet here and the rest cannot be read. Somebody on this avenue has the light.',
-          'Última parada, junto al agua. Acá se mojó la hoja y el resto no se lee. Alguien en esta avenida tiene la luz.',
-          'Ultima fermata, vicino all’acqua. Qui il foglio si è bagnato e il resto non si legge. Qualcuno su questo viale ha la luce.',
+          'Last stop, by the water. The sheet got wet here. One line can still be read: “Never back. The other way.” Knock where it fits and the light goes on.',
+          'Última parada, junto al agua. Acá se mojó la hoja. Se lee una sola línea: «Para atrás, nunca. Para el otro lado.» Golpeá donde encaje y se prende la luz.',
+          'Ultima fermata, vicino all’acqua. Qui il foglio si è bagnato. Si legge una riga sola: «Indietro mai. Dall’altra parte.» Bussa dove combacia e si accende la luce.',
         ),
       },
     ],
@@ -286,7 +312,19 @@ export class Trails {
         id,
         codename: pick(caseById(id).codename, lang),
         client: caseById(id).client,
+        brief: (pick(caseById(id).brief, lang) || []).at(-1) ?? '',
       }));
+  }
+
+  /** What the client says of a walk that is over: `null` for any other case. */
+  thanks(id, lang) {
+    const trail = TRAILS[id];
+    return trail ? pick(trail.thanks, lang) : null;
+  }
+
+  /** What the way led to. Only the last window tells it. */
+  ending(id, lang) {
+    return pick(TRAILS[id].ending, lang);
   }
 
   walk(id) {
@@ -460,6 +498,11 @@ export class Trails {
       id: Number(id),
       codename: pick(caseFile.codename, lang),
       state: caseState(caseFile, this.play.progress),
+      // How it began: the client's last word and the sheet itself.
+      brief: [
+        ...(pick(caseFile.brief, lang) || []).slice(-1),
+        ...pick(trail.evidence, lang),
+      ],
       ready,
       stops: trail.stops.map((stop, n) => {
         const asked = this.asked(id, n);

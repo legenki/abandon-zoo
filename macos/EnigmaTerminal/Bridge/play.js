@@ -18,11 +18,16 @@ import {
   pick,
 } from '../../../docs/js/core.js';
 import {
+  ALIBI,
   actaFiled,
+  alibiLines,
+  alibiWanted,
   chainTip,
   currentAct,
   errandOut,
   errandStatus,
+  errandsFor,
+  finaleStage,
   floodLeft,
   isUnread,
   markRead as markPaperRead,
@@ -30,6 +35,8 @@ import {
   paperLines,
   papers,
   STORY,
+  say,
+  topicsOf,
   witnessIds,
 } from '../../../docs/js/story.js';
 import { WORDLIST } from '../../../docs/js/wordlist.js';
@@ -243,7 +250,10 @@ export class Play {
       enqueue(this.state.beats, {
         kind: 'client',
         who: FACES[caseFile.client],
-        key: `closed:${caseFile.client}`,
+        // A walk is thanked for in its own words.
+        key: this.trails.has(caseFile.id)
+          ? `closed:${caseFile.client}:${caseFile.id}`
+          : `closed:${caseFile.client}`,
       });
     }
     this.save();
@@ -372,9 +382,14 @@ export class Play {
         /^(closed|letter|city):/.test(item.key) &&
         this.beatLines(item, lang).length === 1,
     );
+    // Thanks for a walk are on their way: the map need not wait a block for them.
+    const thanks = this.state.beats.queue.find(
+      (item) => item.who === who && /^closed:[^:]+:/.test(item.key),
+    );
+    const last = thanks || beat;
     return {
       silent: false,
-      ...(beat && { quote: this.beatLines(beat, lang)[0] }),
+      ...(last && { quote: this.beatLines(last, lang)[0] }),
     };
   }
 
@@ -504,7 +519,10 @@ export class Play {
     const [kind, id, variant] = beat.key.split(':');
     if (kind === 'levene') return [pick(TEXT.levene, lang)];
     if (kind === 'scout') return this.trails.said(beat.key, lang);
-    if (kind === 'closed') return CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    if (kind === 'closed') {
+      const own = variant && this.trails.thanks(variant, lang);
+      return own ? [own] : CLOSED[id] ? [pick(CLOSED[id], lang)] : [];
+    }
     if (kind === 'game') {
       const offers = OFFERS[beat.who];
       return [pick(offers[beat.key.split(':')[3]] || offers[0], lang)];
@@ -677,8 +695,8 @@ export class Play {
       word: String(pick(STORY.word_labels[word], lang)).toLowerCase(),
       also: [],
     }));
-    for (const id of witnessIds()) {
-      for (const topic of STORY.witnesses[id].topics) {
+    for (const id of witnessIds(this.progress)) {
+      for (const topic of topicsOf(this.progress, id)) {
         const entry = this.spelling(topic, seen, lang);
         if (entry) out.push(entry);
       }
@@ -709,7 +727,7 @@ export class Play {
     // A room nobody answers from: the sentence rings out, and that is all.
     if (who === 'levene' && this.progress.story.leveneFound)
       return { kind: 'choose', word: null, choices: [] };
-    const topics = STORY.witnesses[who]?.topics || [];
+    const topics = topicsOf(this.progress, who);
     const own = topics.flatMap((topic, i) =>
       topic.keys.map((key) => ({ word: key.toLowerCase(), topic: i })),
     );
@@ -949,6 +967,7 @@ export class Play {
     if (!witness) return null;
     if (same(witness.intro)) return 'intro';
     if (same(witness.cite_nudge)) return 'nudge';
+    if (same(witness.before_alibi)) return 'first';
     for (const list of ['fallback', 'after_death']) {
       const i = (witness[list] || []).findIndex(same);
       if (i >= 0) return `${list}.${i}`;
@@ -971,10 +990,13 @@ export class Play {
     if (ref === 'aside.solution')
       return pick(ASIDES.solution[who] || ASIDES.solution.lalo, lang);
     const witness = STORY.witnesses[who];
-    const [kind, i] = String(ref).split('.');
+    const [kind, i, date] = String(ref).split('.');
+    if (kind === 'alibi')
+      return alibiLines({ block: i ? Number(i) : null, date }, lang);
     const entry = {
       intro: () => witness?.intro,
       nudge: () => witness?.cite_nudge,
+      first: () => witness?.before_alibi,
       fallback: () => witness?.fallback?.[i],
       after_death: () => witness?.after_death?.[i],
       topic: () => witness?.topics[i]?.text,
@@ -992,7 +1014,10 @@ export class Play {
     const height = chainTip();
     if (word || paper || said)
       thread.push({ me: true, word, paper, said, height });
-    const ref = this.locate(who, outcome.lines, lang);
+    const { alibi } = outcome;
+    const ref = alibi
+      ? `alibi.${alibi.block ?? ''}.${alibi.date}`
+      : this.locate(who, outcome.lines, lang);
     thread.push({
       ref,
       lines: ref ? null : outcome.lines,
@@ -1005,20 +1030,30 @@ export class Play {
     this.save();
   }
 
+  /** The same, typed in the terminal: one conversation, however it was had. */
+  overheard(who, { word = null, paper = null }, outcome, lang) {
+    const said = word?.trim().toLowerCase() ?? null;
+    if (said && looksLikeSeed(said, (token) => KNOWN.has(token))) return;
+    this.exchange(who.toLowerCase(), { word: said, paper }, outcome, lang);
+  }
+
   known(word) {
     return KNOWN.has(String(word).trim().toLowerCase());
   }
 
   /** Whether an employer can be rung: a witness, once the line is open. */
   reachable(slug) {
-    return actaFiled(this.progress) && witnessIds().includes(FACES[slug]);
+    return (
+      actaFiled(this.progress) &&
+      witnessIds(this.progress).includes(FACES[slug])
+    );
   }
 
-  /** Everybody the player has heard from, and the four who take questions. */
+  /** Everybody the player has heard from, and those who take questions. */
   people(lang) {
     const open = actaFiled(this.progress);
     const heard = new Set(this.state.beats.feed.map((beat) => beat.who));
-    const witnesses = witnessIds();
+    const witnesses = witnessIds(this.progress);
     const ids = open
       ? [...witnesses, ...[...heard].filter((id) => !witnesses.includes(id))]
       : [...heard];
@@ -1079,11 +1114,14 @@ export class Play {
           entry.word ||
           (entry.chip
             ? pick((DOOR.tactics[entry.chip] ?? TOPICS[entry.chip])?.said, lang)
-            : null)
+            : null) ||
+          (entry.paper === ALIBI ? say('alibiButton', lang) : null)
         : null,
       // The word a sentence was taken for, shown so it can be put another way.
       heard: entry.me && entry.said && entry.word ? entry.word : null,
-      own: Boolean(entry.me && (entry.said || entry.chip)),
+      own: Boolean(
+        entry.me && (entry.said || entry.chip || entry.paper === ALIBI),
+      ),
       cite: entry.paper ? pick(paperById(entry.paper)?.title, lang) : null,
       lines: entry.me
         ? []
@@ -1095,6 +1133,8 @@ export class Play {
         entry.word && !entry.me
           ? pick(STORY.word_labels[entry.word], lang)
           : null,
+      // Where to go on, when what was said leads to another screen.
+      note: entry.ref?.startsWith('alibi.') ? say('logOpenPanel', lang) : null,
       height: entry.height ?? null,
       game: null,
     }));
@@ -1179,6 +1219,11 @@ export class Play {
             }))
           : [],
       messages: person ? this.thread(person.id, lang) : [],
+      // Somebody who will not talk before they are shown where you were.
+      alibi:
+        person && alibiWanted(this.progress, person.id)
+          ? say('alibiButton', lang)
+          : null,
       words: this.words(lang).map((word) => ({
         word,
         asked: asked.words.includes(word),
@@ -1228,12 +1273,19 @@ export class Play {
     const text = (key, fields) => fill(pick(TEXT[key], lang), fields);
     const act = currentAct(this.progress);
     const kicker = act ? text('act', { n: act.id }) : '';
-    if (act?.wallets.every((id) => this.progress.isSolved(id))) {
+    const sheet = act?.wallets.every((id) => this.progress.isSolved(id))
+      ? 'heroActa'
+      : {
+          accuse: 'heroAccuse',
+          retiro: 'heroRetiro',
+          decide: 'heroDecide',
+        }[finaleStage(this.progress)];
+    if (sheet) {
       return {
         kind: 'acta',
         kicker,
-        title: text('heroActa'),
-        detail: text('heroActaDetail'),
+        title: text(sheet),
+        detail: text(`${sheet}Detail`),
         caseId: null,
         filled: 0,
         slots: SLOTS,
@@ -1334,6 +1386,17 @@ export class Play {
     }
     const act = currentAct(this.progress);
     const hero = this.hero(lang);
+    // A case that is walked is found on the map and nowhere else.
+    const [walk] = this.trails.offers(lang);
+    if (walk) {
+      move(
+        'walk',
+        FACES[walk.client],
+        text('walkTitle', { name: walk.codename }),
+        walk.brief,
+        walk.id,
+      );
+    }
     // Then cases: the campaign before the board, never the one in the hero.
     const spare = [
       ...CAMPAIGN_CASES.filter(
@@ -1343,7 +1406,7 @@ export class Play {
         (entry) => entry.client && caseState(entry, this.progress) === 'open',
       ),
       ...this.takeable().slice(0, 3),
-    ].filter((entry) => entry.id !== hero.caseId);
+    ].filter((entry) => entry.id !== hero.caseId && entry.id !== walk?.id);
     for (const entry of spare) {
       if (out.length >= 3) break;
       const client = CLIENTS.find((c) => c.slug === entry.client);
@@ -1366,7 +1429,7 @@ export class Play {
     const folder = papers(this.progress).filter(
       (paper) => !isUnread(this.progress, paper),
     );
-    const alive = witnessIds().filter(
+    const alive = witnessIds(this.progress).filter(
       (id) => id !== 'levene' || !this.progress.story.leveneFound,
     );
     // Whoever has been asked least is the one worth ringing.
@@ -1375,6 +1438,17 @@ export class Play {
         (this.state.threads[a]?.length || 0) -
         (this.state.threads[b]?.length || 0),
     );
+    const waiting = alive.find((id) => alibiWanted(this.progress, id));
+    if (waiting) {
+      move(
+        'ask',
+        waiting,
+        text('askTitle', { name: pick(PEOPLE[waiting].name, lang) }),
+        say('alibiButton', lang),
+        waiting,
+      );
+      return;
+    }
     for (const id of order) {
       const asked = this.asked(id);
       const word = words.find((entry) => !asked.words.includes(entry));
@@ -1396,7 +1470,7 @@ export class Play {
   sendMove(lang, text, move) {
     const height = chainTip();
     if (!this.trails.free()) return;
-    const errand = STORY.errands.find(
+    const errand = errandsFor(this.progress).find(
       (entry) => errandStatus(this.progress, entry, { height }) === 'open',
     );
     if (!errand) return;

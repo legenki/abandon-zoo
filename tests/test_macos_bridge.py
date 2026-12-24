@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.answers import ACCUSATION, RETIRO_SOLUTION, SEAL_PASSPHRASE, SOLUTIONS
+
 ROOT = Path(__file__).resolve().parent.parent
 MACOS = ROOT / "macos" / "EnigmaTerminal"
 ENGINE = MACOS / "Resources" / "enigma_engine.js"
@@ -38,8 +40,12 @@ def test_the_committed_bundles_are_built_from_the_current_modules():
 @needs_node
 def test_the_bridge_plays_the_web_game():
     """Contracts, cases, decrypt, recovery, Acta, journal and the terminal."""
+    key = {
+        "accusation": ACCUSATION, "retiro": RETIRO_SOLUTION,
+        "phrase": SOLUTIONS[8], "seal": SEAL_PASSPHRASE,
+    }
     done = subprocess.run(
-        [NODE, "tools/check_engine_bundle.mjs"],
+        [NODE, "tools/check_engine_bundle.mjs", json.dumps(key)],
         cwd=ROOT, capture_output=True, text=True, timeout=300,
     )
     assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]

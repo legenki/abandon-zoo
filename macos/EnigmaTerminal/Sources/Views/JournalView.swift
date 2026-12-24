@@ -50,6 +50,7 @@ struct JournalView: View {
                         }
                     }
                 }
+                if let before = model.before { older(before) }
             } else {
                 WorkingLine(text: app.t("working"))
             }
@@ -60,6 +61,28 @@ struct JournalView: View {
                 Task {
                     await Engine.journalClear(keepPinned: false)
                     await reload()
+                }
+            }
+        }
+    }
+
+    /// The journal under the journal: to be read, not pinned, purged or counted.
+    private func older(_ entries: [OldEntry]) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.row) {
+            SectionTitle(text: app.say("logTitle")).padding(.top, 16)
+            Card {
+                ForEach(entries) { entry in
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                        Text(verbatim: entry.height ?? "—")
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                            .frame(width: 54, alignment: .trailing)
+                        Text(entry.text)
+                            .font(.callout)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .textSelection(.enabled)
+                        Spacer(minLength: 0)
+                    }
                 }
             }
         }
