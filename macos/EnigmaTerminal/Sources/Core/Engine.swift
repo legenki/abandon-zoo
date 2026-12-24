@@ -86,6 +86,10 @@ enum Engine {
     static func decrypt(_ phrase: String, _ lang: String) async throws -> DecryptResult {
         try await get("decrypt", phrase, lang)
     }
+    static func passphrase(_ phrase: String, _ word: String, _ lang: String) async throws -> PassphraseResult {
+        try await get("passphrase", phrase, word, lang)
+    }
+    static func passphraseWanted() async -> Bool { (try? await get("passphraseWanted")) ?? false }
     static func fromEntropy(_ hex: String) async throws -> EntropyResult { try await get("fromEntropy", hex) }
     static func random(_ count: Int, _ lang: String) async throws -> RandomResult { try await get("random", count, lang) }
     static func currentWallet() async -> Wallet? { try? await get("currentWallet") }
@@ -140,13 +144,33 @@ enum Engine {
 
     static func acta(_ lang: String) async throws -> ActaModel { try await get("acta", lang) }
     static func actaBook(_ query: String, _ lang: String) async throws -> Notice? { try await get("actaBook", query, lang) }
-    static func actaFile(_ rows: [Int: ActaDraft], payFavour: Bool, _ lang: String) async throws -> ActaFileResult {
+    private static func payload(_ rows: [Int: ActaDraft]) -> [String: Any] {
         var payload: [String: Any] = [:]
         for (id, row) in rows {
             payload[String(id)] = ["employer": row.employer, "form": row.form, "member": row.member, "year": row.year]
         }
-        return try await get("actaFile", payload, payFavour, lang)
+        return payload
     }
+    private static func payload(_ rows: [String: RetiroDraft]) -> [String: Any] {
+        rows.mapValues { ["who": $0.who, "paper": $0.paper, "movement": $0.movement] }
+    }
+    /// Keep what is written on a sheet, so that leaving the page loses nothing.
+    static func actaKeep(_ rows: [Int: ActaDraft], _ retiro: [String: RetiroDraft]) async {
+        await run("actaKeep", payload(rows), payload(retiro))
+    }
+    static func actaFile(_ rows: [Int: ActaDraft], payFavour: Bool, _ lang: String) async throws -> ActaFileResult {
+        try await get("actaFile", payload(rows), payFavour, lang)
+    }
+    static func actaAccuse(_ who: String, _ paper: String, _ line: String, _ lang: String) async throws -> ActaAccusation {
+        try await get("actaAccuse", who, paper, line, lang)
+    }
+
+    static func actaRetiro(_ rows: [String: RetiroDraft], payFavour: Bool, _ lang: String) async throws -> ActaFileResult {
+        try await get("actaRetiro", payload(rows), payFavour, lang)
+    }
+
+    static func actaDecide(_ id: String, _ lang: String) async throws -> ActaFinale { try await get("actaDecide", id, lang) }
+
     static func actaHint(_ lang: String) async throws -> ActaHints { try await get("actaHint", lang) }
     /// `said` is the sentence `word` was taken from; a nil word finds nothing.
     static func actaAsk(_ who: String, _ word: String?, _ lang: String, said: String?) async throws -> [Notice] {

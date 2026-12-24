@@ -207,6 +207,7 @@ struct CaseDetailView: View {
         if let result {
             if !result.lit.isEmpty { LightsPanel(places: result.lit) }
             NoticeStack(notices: result.notices)
+            CommandLinks(notices: result.notices, address: result.wallet?.primary)
         }
 
         VStack(alignment: .leading, spacing: 8) { StoryLines(lines: detail.brief) }
@@ -267,7 +268,8 @@ struct CaseDetailView: View {
             WaterStrip {
                 Image(systemName: "character.book.closed").foregroundStyle(.secondary)
             } text: {
-                Text(app.t("wordlistTitle")).font(.callout.weight(.semibold))
+                Text((CommandLinks.dictionary(in: detail.clues + detail.evidence) + [app.t("wordlistTitle")]).joined(separator: " · "))
+                    .font(.callout.weight(.semibold))
                 Text(app.t("wordlistHelp")).font(.callout).foregroundStyle(.secondary)
             } action: {
                 Button(app.chrome("openIt")) {
@@ -279,11 +281,14 @@ struct CaseDetailView: View {
         }
         }
 
-        if let hints, hints.total > 0 {
+        // A closed case keeps the hints it was given and sells no more.
+        if let hints, hints.total > 0, state != "solved" || !hints.shown.isEmpty {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 SectionTitle(text: app.t("hints"), meta: "\(hints.shown.count)/\(hints.total)")
                 NoticeStack(notices: hints.shown)
-                if hints.more {
+                if state == "solved" {
+                    EmptyView()
+                } else if hints.more {
                     Button(app.t("spendHint")) {
                         Task { self.hints = try? await Engine.useHint(caseID, app.lang) }
                     }

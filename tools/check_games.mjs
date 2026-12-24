@@ -182,6 +182,38 @@ for (const kind of games.KINDS) {
   check(true, 'nonsense moves are ignored');
 }
 
+// ---- hints in the word grid -------------------------------------------------
+
+{
+  const slot = 'free:search';
+  const arcade = new Arcade();
+  arcade.start(slot, 12, 'en', { again: true });
+  const { spots } = arcade.board(arcade.state.games[slot]);
+  const hint = (from = arcade) => from.play(slot, 'hint', null, 'en');
+  const lit = (view) => [view.search.lit].flat().join();
+  const ends = (n) => `${spots[n][0]},${spots[n].at(-1)}`;
+  check(lit(hint()) === String(spots[0][0]), 'a hint lights a first letter');
+  check(lit(hint()) === ends(0), 'the next one, the whole of that word');
+  check(
+    lit(hint(new Arcade())) === String(spots[1][0]),
+    'the third goes on to another word, even after a relaunch',
+  );
+  arcade.start(slot, 12, 'en', { again: true });
+  const fresh = arcade.board(arcade.state.games[slot]).spots;
+  hint();
+  arcade.play(slot, 'pick', { from: fresh[0][0], to: fresh[0].at(-1) }, 'en');
+  check(
+    lit(hint()) === String(fresh[1][0]),
+    'a word found needs no more hints',
+  );
+  let last;
+  for (let i = 0; i < 40; i++) last = hint();
+  check(
+    last.hints === 23 && last.search.lit.length === 2,
+    `a hint with nothing new to show is not counted (${last.hints})`,
+  );
+}
+
 // ---- favours ----------------------------------------------------------------
 
 {

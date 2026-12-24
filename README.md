@@ -29,8 +29,8 @@ HTTP calls to public block explorers.
 ▶ **Or on a Mac: [download the app](https://github.com/legenki/abandon-zoo/releases/latest)**
 (Apple silicon, macOS 26 or later)
 
-In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. The first two acts
-are written, covering wallets 1 to 6; wallets 7 and 8 still carry their older text.
+In English, Argentine Spanish, Italian, Russian and Brazilian Portuguese. All four acts
+are written, to the end.
 
 ---
 
@@ -51,6 +51,10 @@ This section gives nothing away about who did what.
    will not give you. He does one errand at a time, one or two blocks each.
 6. **File your finding.** `ACTA` asks who ordered what, in whose name and when. It
    answers yes or no for all the rows together, at most twice a block.
+7. **Finish it.** With the last `ACTA` accepted, `ACCUSE` asks for a name, the sheet
+   that proves it and the line of the book it was done for. Then somebody is sitting
+   on your stairs, and there is one more sheet to file, about people this time.
+   Then `DECIDE`: four endings, none marked as the right one.
 
 Nothing here runs on a timer except guessing. Hints are favours, somebody keeps
 count, and a rejected filing does not go away. Real transactions on these addresses
@@ -228,11 +232,14 @@ a second design living inside the first.
 | `ASK <who> <word>` | question a witness with a word from the papers |
 | `CITE <who> <n>` | show a witness a paper from your folder |
 | `SEND [errand\|NOW]` | send the courier: one errand at a time, one or two blocks each |
+| `ACCUSE [name n line]` | once every Acta is filed: who, proved by which sheet, for which line of the book |
+| `DECIDE [choice]` | what happens to it all, once the last sheet is filed. Once |
 | `NOTE [text]` | keep a line for yourself |
 | `WORD <n>` / `INDEX <word>` / `SEARCH <prefix>` | BIP-39 wordlist tools |
 | `ARCHIVE <text>` | full-text search across the case files |
 | `ENTROPY <hex>` | rebuild a mnemonic from 128 bits of entropy |
 | `DECRYPT <12 words>` | validate a phrase and derive its addresses |
+| `PASSPHRASE <word>` | one more word on top of the phrase that is open: another wallet, just as real |
 | `DERIVE` | re-print the derivation grid |
 | `COMPLETE <phrase ?>` | recover the one missing word by checksum |
 | `NAMEFORGE <name> [ANY]` | strike a stamp: an address beginning `1` + your name; `ANY` ignores case |
@@ -243,13 +250,13 @@ a second design living inside the first.
 | `PROVIDER [name]` | `blockstream` \| `mempool` \| `blockchain` |
 | `NETINFO` | probe every explorer node and report its latency |
 | `EXPLORER` | the loaded address in a block explorer |
-| `JOURNAL [tool]` | the investigation journal, newest first |
+| `JOURNAL [tool\|--ALL]` | the investigation journal, newest first |
 | `RECALL <n>` | replay entry *n* in the tool that produced it |
 | `PIN <n>` | pin an entry so `PURGE` keeps it |
 | `PURGE [all]` | clear the journal |
 | `STATUS` | operator status and progress |
 | `COPY` | addresses to the clipboard (web only) |
-| `CLEAR` / `RESET` / `EXIT` | wipe the screen / erase progress / close |
+| `CLEAR` / `RESET` / `EXIT` | wipe the screen / erase progress, after asking (`RESET ERASE`) / close |
 
 Short forms exist where they help: `?` for `HELP`, `LS` for `CASES`, `ROLL` for `RANDOM`,
 `FIND` for `COMPLETE`, `SYNC` for `SYNC_LEDGER`, `LOG` for `JOURNAL`, `QUIT` for `EXIT`,
@@ -321,7 +328,8 @@ phrase. `RECALL <n>` does the same from the command line.
 
 **What the journal will not remember.** A seed phrase the game does not recognise is never
 written to disk in full — only a masked trace like `absurd … camera (12 words) — NOT STORED`,
-and `RECALL` on such an entry says plainly that there is nothing to replay. Only the case
+and `RECALL` on such an entry says plainly that there is nothing to replay. The same goes for a
+`PASSPHRASE` that opens nothing in the story: the journal keeps the fingerprint, never the word. Only the case
 answers (published test vectors) are kept whole; a phrase this page generated is masked too. Pasting a working seed into the terminal does not leave it sitting on disk.
 
 ## Generative sigils
@@ -475,7 +483,7 @@ tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     544 tests, including the Python ↔ JavaScript diff
+tests/                     616 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -485,7 +493,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 544 tests
+python -m pytest tests -v          # 616 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

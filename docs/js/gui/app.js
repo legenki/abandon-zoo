@@ -39,7 +39,13 @@ import { deriveWallet } from '../crypto/wallet.js';
 import { ago, clock, fmtRate, group, stamp } from '../format.js';
 import { pad2, splitAge } from '../heartbeat.js';
 import { addressSigil, caseSigil, mnemonicSigil, sigil } from '../identicon.js';
-import { Journal, maskAddress, maskMnemonic, TOOLS } from '../journal.js';
+import {
+  Journal,
+  maskAddress,
+  maskMnemonic,
+  passphraseEntry,
+  TOOLS,
+} from '../journal.js';
 import { btc, classify, ExplorerClient } from '../mempool.js';
 import {
   estimate as nfEstimate,
@@ -59,8 +65,11 @@ import {
 } from '../pow.js';
 import { read, write } from '../storage.js';
 import {
+  ALIBI,
+  accuse,
   actaFiled,
   addNote,
+  alibiWanted,
   ask,
   bookLookup,
   chainTip,
@@ -71,25 +80,43 @@ import {
   currentAct,
   debt,
   debtCall,
+  debtLetter,
+  decide,
   draft,
+  ending,
   errandOut,
   errandStatus,
+  errandsFor,
   fileActa,
   filedLine,
+  fileRetiro,
   filingLine,
+  finaleStage,
   floodLeft,
+  isUnread,
+  markRead,
   moreActaHints,
   notes,
+  openNinth,
   paperById,
   paperLines,
   papers,
+  passphraseWanted,
+  predecessorLog,
+  RETIRO_MOVEMENTS,
+  RETIRO_ROWS,
+  retiroDraft,
+  retiroPeople,
   STORY,
   say,
   sendErrand,
+  setRetiroRow,
   setRow,
   sheetAct,
   shownActaHints,
+  suspects,
   useActaHint,
+  VERDICTS,
   witnessIds,
 } from '../story.js';
 import { icon } from '../vendor/feather.js';
@@ -554,8 +581,9 @@ export class GuiApp {
       panel.label,
       this.lang,
     );
-    const { node } = this.ensurePanel(this.panelKey());
+    const { node, api } = this.ensurePanel(this.panelKey());
     replace(this.content, node);
+    api?.shown?.();
     // The canvas had no box while it was off screen, so it can only measure
     // itself once it has been put back into the flow.
     if (this.panel === 'terminal' && this.onTerminalShown)
@@ -717,7 +745,10 @@ export class GuiApp {
     const body = el('div', {});
     const node = el('div', { class: 'stack' });
 
+    const older = el('div', { class: 'stack' });
+
     const paint = () => {
+      paintOlder();
       const entries = this.journal.byTool(filter);
       replace(
         body,
@@ -833,6 +864,20 @@ export class GuiApp {
         ),
     );
 
+    /** The journal of whoever had this number before: read only, and not yours. */
+    const paintOlder = () => {
+      const entries = predecessorLog(this.progress, lang);
+      replace(
+        older,
+        ...(entries
+          ? [
+              section(say('logTitle', lang)),
+              kv(entries.map(({ height, text }) => [`${height ?? '—'}`, text])),
+            ]
+          : []),
+      );
+    };
+
     paint();
     replace(
       node,
@@ -885,6 +930,7 @@ export class GuiApp {
         }),
       ),
       body,
+      older,
     );
     return { node, api: { paint } };
   }
@@ -1244,31 +1290,40 @@ export class GuiApp {
       return { node, api: {} };
     }
 
+    const hintHead = section(t('hints', lang));
     const hintBox = el('div', { class: 'stack' });
     const paintHints = () => {
       const shown = this.progress.hintsUsed(caseFile.id);
+      // A closed case keeps the hints it was given and sells no more.
+      const closed = this.progress.isSolved(caseFile.id);
+      hintHead.style.display = closed && !shown ? 'none' : '';
       replace(
         hintBox,
         ...hints
           .slice(0, shown)
           .map((hint, i) => notice('info', `${i + 1}/${hints.length}`, hint)),
-        shown < hints.length
-          ? el('button', {
-              class: 'btn',
-              type: 'button',
-              text: t('spendHint', lang),
-              onClick: () => {
-                const used = this.progress.useHint(caseFile.id);
-                this.log(
-                  'hint',
-                  `${pick(caseFile.codename, lang)} — hint ${used}/${hints.length}`,
-                  { detail: hints[used - 1], payload: { caseId: caseFile.id } },
-                );
-                paintHints();
-                this.paintNav();
-              },
-            })
-          : el('p', { class: 'hint-text', text: t('noHints', lang) }),
+        closed
+          ? null
+          : shown < hints.length
+            ? el('button', {
+                class: 'btn',
+                type: 'button',
+                text: t('spendHint', lang),
+                onClick: () => {
+                  const used = this.progress.useHint(caseFile.id);
+                  this.log(
+                    'hint',
+                    `${pick(caseFile.codename, lang)} — hint ${used}/${hints.length}`,
+                    {
+                      detail: hints[used - 1],
+                      payload: { caseId: caseFile.id },
+                    },
+                  );
+                  paintHints();
+                  this.paintNav();
+                },
+              })
+            : el('p', { class: 'hint-text', text: t('noHints', lang) }),
       );
     };
     paintHints();
@@ -1300,6 +1355,7 @@ export class GuiApp {
           ];
           if (owner && owner.id === caseFile.id) {
             out.push(...this.closeAndReport(caseFile, wallet));
+            paintHints();
           } else if (owner) {
             out.push(
               notice('warn', tf('keyToOtherCase', lang, { id: owner.id })),
@@ -1344,7 +1400,7 @@ export class GuiApp {
         class: 'clues',
         text: pick(caseFile.clues, lang).join('\n'),
       }),
-      section(t('hints', lang)),
+      hintHead,
       hintBox,
       section(t('submit', lang)),
       el(
@@ -1396,7 +1452,9 @@ export class GuiApp {
         'ok',
         tf('caseClosed', lang, { id: caseFile.id }),
         ...(closed.filing ? [filingLine(closed.filing, lang)] : []),
-        ...(closed.incoming ? [filedLine(closed.incoming, lang)] : []),
+        ...(closed.incoming
+          ? [filedLine(this.progress, closed.incoming, lang)]
+          : []),
         ...(employer
           ? [tf('filedWith', lang, { client: pick(employer.name, lang) })]
           : []),
@@ -1427,12 +1485,24 @@ export class GuiApp {
     const folderBox = el('div', { class: 'stack' });
     const rowsBox = el('div', { class: 'stack' });
     const result = el('div', { class: 'stack' });
+    const finaleBox = el('div', { class: 'stack' });
+    const finaleResult = el('div', { class: 'stack' });
     const hintBox = el('div', { class: 'stack' });
     const witnessBox = el('div', { class: 'stack' });
     const errandBox = el('div', { class: 'stack' });
     const noteBox = el('div', { class: 'stack' });
     const inputs = {};
+    // What is picked so far, kept while the list of names grows.
+    const said = { who: '', paper: '', line: '' };
+    // The rows of the last sheet as they are being picked, over the saved ones.
+    const picked = Object.fromEntries(
+      RETIRO_ROWS.map(({ id }) => [
+        id,
+        { who: '', paper: '', movement: '', ...retiroDraft(this.progress)[id] },
+      ]),
+    );
     let citeSelect = null;
+    let told = [];
 
     const paintFolder = () => {
       const folder = papers(this.progress);
@@ -1442,7 +1512,19 @@ export class GuiApp {
           ? folder.map((paper) =>
               el(
                 'details',
-                { class: 'paper' },
+                {
+                  class: 'paper',
+                  // A name counts for the accusation once its sheet is open.
+                  onToggle: () => {
+                    if (!isUnread(this.progress, paper)) return;
+                    markRead(this.progress, paper);
+                    if (
+                      ['accuse', 'retiro'].includes(finaleStage(this.progress))
+                    ) {
+                      paintFinale();
+                    }
+                  },
+                },
                 el('summary', { text: pick(paper.title, lang) }),
                 el(
                   'div',
@@ -1487,6 +1569,12 @@ export class GuiApp {
         );
       }
       paintFolder();
+      if (
+        outcome.newPapers?.length &&
+        finaleStage(this.progress) === 'retiro'
+      ) {
+        paintFinale();
+      }
       return out;
     };
 
@@ -1530,8 +1618,8 @@ export class GuiApp {
     });
 
     const paintHints = () => {
-      const called = debtCall(this.progress, { lang });
-      if (called) paintFolder();
+      if (debtCall(this.progress, { lang })) paintFolder();
+      const called = debtLetter(this.progress, lang);
       replace(
         hintBox,
         called ? notice('warn', '', ...called) : null,
@@ -1614,6 +1702,64 @@ export class GuiApp {
       replace(rowsBox, ...act.wallets.map((id) => rowFor(id, act)));
     };
 
+    const rejectedViews = (outcome) => [
+      notice('danger', say('actaRejected', lang, { left: outcome.left })),
+      ...(outcome.reactions.length
+        ? [notice('info', say('reactionsHead', lang))]
+        : []),
+      ...outcome.reactions.map((item) =>
+        notice(
+          'info',
+          pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
+          ...item.lines,
+        ),
+      ),
+      ...(outcome.unnamed ? [notice('info', say('retiroUnnamed', lang))] : []),
+      ...(outcome.noiseHigh ? [notice('warn', '', ...outcome.noiseHigh)] : []),
+    ];
+
+    const waitViews = (pay) => [
+      notice('warn', say('actaWait', lang)),
+      el('button', {
+        class: 'btn',
+        type: 'button',
+        text: say('actaPay', lang),
+        onClick: pay,
+      }),
+    ];
+
+    const fileLast = (payFavour = false) => {
+      // What is on the screen is what gets judged, not a row saved before it.
+      const written = RETIRO_ROWS.map(({ id }) =>
+        setRetiroRow(this.progress, id, picked[id]),
+      );
+      const outcome = written.every(({ status }) => status === 'saved')
+        ? fileRetiro(this.progress, { height: chainTip(), payFavour, lang })
+        : { status: 'incomplete' };
+      if (outcome.status === 'accepted' || outcome.status === 'rejected') {
+        this.log('acta', outcome.status, {
+          status: outcome.status === 'accepted' ? 'ok' : 'danger',
+        });
+      }
+      paintHints();
+      if (outcome.status === 'accepted') {
+        replace(finaleResult);
+        paintFinale(
+          notice('ok', say('actaAccepted', lang), ...outcome.lines),
+          ...handover(outcome),
+        );
+        return;
+      }
+      replace(
+        finaleResult,
+        ...{
+          incomplete: () => [notice('warn', say('retiroIncomplete', lang))],
+          rejected: () => rejectedViews(outcome),
+          wait: () => waitViews(() => fileLast(true)),
+        }[outcome.status](),
+      );
+    };
+
     const file = (payFavour = false) => {
       const act = currentAct(this.progress);
       if (act) {
@@ -1650,7 +1796,7 @@ export class GuiApp {
           notice(
             'ok',
             say('actaAccepted', lang),
-            filedLine(act.id * 500, lang),
+            filedLine(this.progress, act.id * 500, lang),
             ...pick(act.accepted, lang),
           ),
           ...(act.id === 1
@@ -1664,25 +1810,10 @@ export class GuiApp {
             ? [notice('info', say('actaReady', lang))]
             : []),
           ...(outcome.knewIt ? [notice('info', say('knewIt', lang))] : []),
-          ...(outcome.last ? [notice('info', say('actEnd', lang))] : []),
+          ...(outcome.last ? [notice('info', say('accuseOpen', lang))] : []),
         ],
         already: () => [notice('ok', say('actaAlready', lang))],
-        rejected: () => [
-          notice('danger', say('actaRejected', lang, { left: outcome.left })),
-          ...(outcome.reactions.length
-            ? [notice('info', say('reactionsHead', lang))]
-            : []),
-          ...outcome.reactions.map((item) =>
-            notice(
-              'info',
-              pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
-              ...item.lines,
-            ),
-          ),
-          ...(outcome.noiseHigh
-            ? [notice('warn', '', ...outcome.noiseHigh)]
-            : []),
-        ],
+        rejected: () => rejectedViews(outcome),
         incomplete: () => [notice('warn', say('actaIncomplete', lang))],
         'needs-statute': () => [
           notice(
@@ -1693,18 +1824,228 @@ export class GuiApp {
             ),
           ),
         ],
-        wait: () => [
-          notice('warn', say('actaWait', lang)),
-          el('button', {
-            class: 'btn',
-            type: 'button',
-            text: say('actaPay', lang),
-            onClick: () => file(true),
-          }),
-        ],
+        wait: () => waitViews(() => file(true)),
       };
       replace(result, ...views[outcome.status]());
       paintRows();
+      paintFinale();
+    };
+
+    /** One way to end it. It is asked about once more, being for good. */
+    const decision = (verdict) => {
+      const label = pick(verdict.label, lang);
+      const row = el('div', { class: 'row' });
+      const button = (text, onClick, kind = '') =>
+        el('button', { class: `btn ${kind}`, type: 'button', text, onClick });
+      const offer = () =>
+        replace(
+          row,
+          button(label, confirm),
+          el('span', { class: 'hint-text', text: pick(verdict.detail, lang) }),
+        );
+      const confirm = () => {
+        const back = button(say('decideBack', lang), () => {
+          offer();
+          row.firstChild.focus();
+        });
+        replace(
+          row,
+          button(
+            label,
+            () => {
+              const end = decide(this.progress, verdict.id, { lang });
+              this.log('acta', end.label, { status: 'ok' });
+              paintFinale();
+            },
+            'btn--primary',
+          ),
+          back,
+          el('span', {
+            class: 'hint-text',
+            role: 'alert',
+            text: say('decideSure', lang, { label }),
+          }),
+        );
+        // The same key pressed twice does not decide it.
+        back.focus();
+      };
+      offer();
+      return row;
+    };
+
+    /** The end: a name to write, then a decision, then the ending to reread. */
+    const paintFinale = (...news) => {
+      // Opening a sheet paints this again, and what was just said has to stay.
+      if (news.length) told = news;
+      const stage = finaleStage(this.progress);
+      if (stage === 'shut') {
+        replace(finaleBox);
+        return;
+      }
+      if (stage === 'done') {
+        const end = ending(this.progress, lang);
+        replace(
+          finaleBox,
+          section(say('decideTitle', lang)),
+          notice(
+            'ok',
+            say('decideDone', lang, { label: end.label }),
+            // An empty line is a pause in the scene, so it keeps its height.
+            ...end.lines.map((line) => line || '\u00a0'),
+          ),
+        );
+        return;
+      }
+      if (stage === 'decide') {
+        replace(
+          finaleBox,
+          section(say('decideTitle', lang)),
+          ...told,
+          el('p', { class: 'hint-text', text: say('decideRule', lang) }),
+          ...VERDICTS.map((verdict) => decision(verdict)),
+        );
+        return;
+      }
+      const choice = (kept, key, label, options) =>
+        el(
+          'select',
+          {
+            class: 'field',
+            'aria-label': label,
+            onChange: (event) => {
+              kept[key] = event.target.value;
+            },
+          },
+          el('option', { value: '', text: label }),
+          ...options.map(([value, text]) =>
+            el('option', {
+              value,
+              text,
+              selected: String(kept[key]) === value,
+            }),
+          ),
+        );
+      const people = (known) => known.map((entry) => [entry.id, entry.name]);
+      const sheets = papers(this.progress).map((entry) => [
+        entry.id,
+        pick(entry.title, lang),
+      ]);
+      const unread = papers(this.progress).some((entry) =>
+        isUnread(this.progress, entry),
+      )
+        ? el('p', { class: 'hint-text', text: say('accuseUnread', lang) })
+        : null;
+      if (stage === 'retiro') {
+        replace(
+          finaleBox,
+          section(say('retiroTitle', lang)),
+          ...told,
+          el('p', { class: 'hint-text', text: say('retiroKnock', lang) }),
+          el('p', { class: 'hint-text', text: say('retiroRule', lang) }),
+          el('p', { class: 'hint-text', text: say('actaLimit', lang) }),
+          unread,
+          ...RETIRO_ROWS.map(({ id, label }) =>
+            el(
+              'div',
+              { class: 'acta-row' },
+              section(pick(label, lang)),
+              el(
+                'div',
+                { class: 'acta-row__fields' },
+                choice(
+                  picked[id],
+                  'who',
+                  say('accuseWho', lang),
+                  people(retiroPeople(this.progress)),
+                ),
+                choice(picked[id], 'paper', say('accusePaper', lang), sheets),
+                choice(
+                  picked[id],
+                  'movement',
+                  say('retiroMovement', lang),
+                  Array.from({ length: RETIRO_MOVEMENTS }, (_, i) => [
+                    String(i + 1),
+                    String(i + 1),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          el('button', {
+            class: 'btn btn--primary',
+            type: 'button',
+            text: say('actaFile', lang),
+            onClick: () => fileLast(),
+          }),
+          finaleResult,
+        );
+        return;
+      }
+      const who = choice(
+        said,
+        'who',
+        say('accuseWho', lang),
+        people(suspects(this.progress)),
+      );
+      const paper = choice(said, 'paper', say('accusePaper', lang), sheets);
+      const line = el('input', {
+        class: 'field',
+        type: 'text',
+        spellcheck: 'false',
+        placeholder: say('accuseLine', lang),
+        'aria-label': say('accuseLine', lang),
+        value: said.line,
+        onInput: () => {
+          said.line = line.value;
+        },
+      });
+      replace(
+        finaleBox,
+        section(say('accuseTitle', lang)),
+        el('p', { class: 'hint-text', text: say('accuseRule', lang) }),
+        unread,
+        el('div', { class: 'acta-row__fields' }, who, paper, line),
+        el('button', {
+          class: 'btn btn--primary',
+          type: 'button',
+          text: say('accuseButton', lang),
+          onClick: () => {
+            const outcome = accuse(this.progress, said, { lang });
+            if (outcome.status === 'accepted') {
+              this.log('acta', said.who, { status: 'ok' });
+              replace(finaleResult);
+              paintHints();
+              paintWitnesses();
+              paintFinale(
+                notice('ok', say('accuseAccepted', lang), ...outcome.lines),
+                ...handover(outcome),
+              );
+              return;
+            }
+            if (outcome.status === 'rejected') {
+              this.log('acta', said.who, { status: 'danger' });
+            }
+            const field = {
+              who: 'accuseWho',
+              paper: 'accusePaper',
+              line: 'accuseLine',
+            }[outcome.field];
+            replace(
+              finaleResult,
+              field
+                ? notice(
+                    'warn',
+                    say('accuseInvalid', lang, { field: say(field, lang) }),
+                  )
+                : notice(
+                    'danger',
+                    say('accuseRejected', lang, { who: outcome.who }),
+                  ),
+            );
+          },
+        }),
+        finaleResult,
+      );
     };
 
     const paintWitnesses = () => {
@@ -1718,7 +2059,7 @@ export class GuiApp {
       const who = el(
         'select',
         { class: 'field', 'aria-label': say('panelWitness', lang) },
-        ...witnessIds().map((id) =>
+        ...witnessIds(this.progress).map((id) =>
           el('option', {
             value: id,
             text: pick(STORY.witnesses[id].name, lang),
@@ -1740,6 +2081,29 @@ export class GuiApp {
       );
       citeSelect = paper;
       const answer = el('div', { class: 'stack' });
+      const alibiBox = el('div', {});
+      const paintAlibi = () =>
+        replace(
+          alibiBox,
+          alibiWanted(this.progress, who.value)
+            ? el('button', {
+                class: 'btn btn--primary',
+                type: 'button',
+                text: say('alibiButton', lang),
+                onClick: () => {
+                  show(
+                    cite(this.progress, who.value, ALIBI, {
+                      lang,
+                      height: chainTip(),
+                    }),
+                  );
+                  answer.append(notice('info', say('logOpenPanel', lang)));
+                  paintAlibi();
+                },
+              })
+            : null,
+        );
+      who.addEventListener('change', paintAlibi);
       const show = (outcome) => {
         if (outcome.status === 'no-paper') return;
         if (outcome.status === 'nothing') {
@@ -1793,8 +2157,10 @@ export class GuiApp {
           onClick: () =>
             show(cite(this.progress, who.value, paper.value, { lang })),
         }),
+        alibiBox,
         answer,
       );
+      paintAlibi();
     };
 
     const errandNotice = el('div', { class: 'stack' });
@@ -1829,7 +2195,7 @@ export class GuiApp {
       const out = errandOut(this.progress);
       replace(
         errandBox,
-        ...STORY.errands.map((errand) => {
+        ...errandsFor(this.progress).map((errand) => {
           const status = errandStatus(this.progress, errand, { height });
           const left = floodLeft(this.progress, errand, { height });
           const label = {
@@ -1942,6 +2308,7 @@ export class GuiApp {
         onClick: () => file(),
       }),
       result,
+      finaleBox,
       hintBox,
       section(say('panelWitness', lang)),
       witnessBox,
@@ -1963,6 +2330,7 @@ export class GuiApp {
     );
     paintFolder();
     paintRows();
+    paintFinale();
     paintHints();
     paintWitnesses();
     paintErrands();
@@ -1997,7 +2365,10 @@ export class GuiApp {
           text: t('sigilOfPhrase', this.lang),
         }),
       ),
-      section(t('derivation', this.lang)),
+      section(
+        t('derivation', this.lang),
+        `${say('passPrint', this.lang)}: ${wallet.fingerprint}`,
+      ),
       table(
         ['', 'PATH', 'TYPE', 'ADDRESS'],
         wallet.addresses.map((entry) => [
@@ -2050,6 +2421,69 @@ export class GuiApp {
         ),
         el('p', { class: 'hint-text', text: t('rootKeyWarning', this.lang) }),
       ),
+    );
+  }
+
+  /**
+   * A word on top of the phrase that is open. It is only offered once somebody
+   * in the story has asked for one: a field like this invites a real one.
+   */
+  passphraseBox(wallet) {
+    if (!passphraseWanted(this.progress)) return null;
+    const { lang } = this;
+    const word = el('input', {
+      class: 'field',
+      type: 'text',
+      spellcheck: 'false',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      placeholder: say('passField', lang),
+      'aria-label': say('passField', lang),
+    });
+    const result = el('div', { class: 'stack' });
+    const open = () => {
+      // A phone keyboard ends a word with a space, and nobody means the space.
+      const typed = word.value.trim();
+      if (!typed) return;
+      const deeper = deriveWallet(wallet.mnemonic, { passphrase: typed });
+      this.wallet = deeper;
+      const opened = openNinth(this.progress, deeper);
+      if (opened?.newPapers.length) this.panels.delete('acta');
+      this.log(...passphraseEntry(deeper, typed, Boolean(opened)));
+      replace(
+        result,
+        notice(
+          opened ? 'ok' : 'info',
+          say(opened ? 'passSeal' : 'passOther', lang),
+          // Not in the title: a title is set in capitals, and this is not.
+          `${say('passPrint', lang)}: ${deeper.fingerprint}`,
+          ...(opened?.newPapers || []).map((id) =>
+            say('newPaper', lang, { title: pick(paperById(id).title, lang) }),
+          ),
+        ),
+        this.derivationTable(deeper),
+      );
+    };
+    word.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') open();
+    });
+    return el(
+      'div',
+      { class: 'stack' },
+      section(say('passTitle', lang)),
+      el('p', { class: 'hint-text', text: say('passWarning', lang) }),
+      el(
+        'div',
+        { class: 'row' },
+        word,
+        el('button', {
+          class: 'btn btn--primary',
+          type: 'button',
+          text: say('passButton', lang),
+          onClick: open,
+        }),
+      ),
+      result,
     );
   }
 
@@ -2118,9 +2552,19 @@ export class GuiApp {
       placeholder: t('seedPlaceholder', lang),
     });
     const output = el('div', {});
+    // The field for one more word. It can be asked for after the phrase was
+    // opened, so it is painted again whenever the panel comes back.
+    const deeper = el('div', {});
+    let opened = null;
+    const paintDeeper = (anew = false) => {
+      if (deeper.hasChildNodes() && !anew) return;
+      replace(deeper, opened && this.passphraseBox(opened));
+    };
 
     const run = async (phrase = null) => {
       if (phrase !== null) input.value = phrase;
+      opened = null;
+      paintDeeper(true);
       replace(
         output,
         el('p', { class: 'spinner-line', text: t('deriving', lang) }),
@@ -2153,6 +2597,8 @@ export class GuiApp {
           kv([['ENTROPY', toHex(mnemonicToEntropy(wallet.mnemonic))]]),
           this.derivationTable(wallet),
         );
+        opened = wallet;
+        paintDeeper(true);
       } catch (error) {
         this.log('decrypt', error.message, { status: 'danger' });
         replace(output, notice('danger', 'DECRYPTION FAILED', error.message));
@@ -2162,7 +2608,10 @@ export class GuiApp {
     const node = el(
       'div',
       {},
-      section(t('seedLabel', lang)),
+      section(
+        t('seedLabel', lang),
+        `${META.operator} // ${say('sealLabel', lang)} ${META.seal}`,
+      ),
       el(
         'div',
         { class: 'stack' },
@@ -2196,6 +2645,7 @@ export class GuiApp {
         ),
         el('p', { class: 'hint-text', text: t('decryptHelp', lang) }),
         output,
+        deeper,
       ),
     );
 
@@ -2203,6 +2653,7 @@ export class GuiApp {
       node,
       api: {
         run,
+        shown: () => paintDeeper(),
         warn: (message) => replace(output, notice('warn', message)),
       },
     };
@@ -3407,7 +3858,7 @@ export class GuiApp {
       rows: '3',
       spellcheck: 'false',
       placeholder:
-        'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ?',
+        'river stone lamp window garden ? ticket pencil bridge cousin orange tunnel',
     });
     const output = el('div', {});
 

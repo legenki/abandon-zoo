@@ -145,6 +145,13 @@ struct LineView: View {
             }
             if let person {
                 if person.askable {
+                    // She will not talk before she is shown it, so it is not left among the sheets.
+                    if let alibi = model.alibi {
+                        Button(alibi) { show(alibi) }
+                            .buttonStyle(PillStyle(prominent: true))
+                            .disabled(!canAsk)
+                            .padding(.top, 10)
+                    }
                     composer(app.chrome(ownWords ? "askOwn" : "wordField"))
                 } else if person.door {
                     doorway(model.tactics)
@@ -241,6 +248,10 @@ struct LineView: View {
                     Button(app.chrome("gameOpen")) { app.openGame("offer") }.buttonStyle(PillStyle(prominent: true))
                 } else if let game = message.game {
                     Text(app.chrome(game == "done" ? "gameSolved" : "gameGone")).font(.caption).foregroundStyle(.secondary)
+                }
+                if let note = message.note {
+                    Text(note).font(.caption.weight(.medium)).foregroundStyle(palette.accent)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if let word = message.word {
                     Text(app.chrome("newWordGot", ["w": word])).font(.caption.weight(.medium)).foregroundStyle(palette.accent)
@@ -409,6 +420,14 @@ struct LineView: View {
         guard let model, let who = model.who, canAsk else { return }
         speak(mine(cite: model.papers.first { $0.id == paper }?.title)) {
             _ = try? await Engine.actaCite(who, paper, app.lang)
+        }
+    }
+
+    /// The player's own first filing, which is a number and not a sheet.
+    private func show(_ alibi: String) {
+        guard let who = model?.who, canAsk else { return }
+        speak(mine(ask: alibi, own: true)) {
+            _ = try? await Engine.actaCite(who, "filing", app.lang)
         }
     }
 

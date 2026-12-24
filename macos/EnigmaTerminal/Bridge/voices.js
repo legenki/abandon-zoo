@@ -175,6 +175,48 @@ export const PEOPLE = {
       'Sono sotto una tenda. La tenda perde.',
     ),
   },
+  olmos: {
+    name: L(
+      'Ramiro Olmos',
+      'Рамиро Ольмос',
+      'Ramiro Olmos',
+      'Ramiro Olmos',
+      'Ramiro Olmos',
+    ),
+    quote: L(
+      'Knock softly. The door is officially shut.',
+      'Стучите тише. Официально дверь закрыта.',
+      'Golpee despacio. Oficialmente la puerta está cerrada.',
+      'Bata devagar. Oficialmente a porta está fechada.',
+      'Bussi piano. Ufficialmente la porta è chiusa.',
+    ),
+  },
+  nora: {
+    name: L('Nora', 'Нора', 'Nora', 'Nora', 'Nora'),
+    quote: L(
+      'the line is open. i am counting.',
+      'линия открыта. я считаю.',
+      'la línea está abierta. estoy contando.',
+      'a linha está aberta. estou contando.',
+      'la linea è aperta. sto contando.',
+    ),
+  },
+  yamila: {
+    name: L(
+      'Yamila Ferro',
+      'Ямила Ферро',
+      'Yamila Ferro',
+      'Yamila Ferro',
+      'Yamila Ferro',
+    ),
+    quote: L(
+      'Ask short questions.',
+      'Спрашивай коротко.',
+      'Preguntá corto.',
+      'Pergunte curto.',
+      'Fai domande corte.',
+    ),
+  },
 };
 
 /** A client on the block after their contract closed. */
@@ -409,6 +451,13 @@ export const TEXT = {
     '“{name}” espera na mesa',
     '«{name}» ti aspetta sulla scrivania',
   ),
+  walkTitle: L(
+    'Walk “{name}” across the city',
+    'Пройти «{name}» по городу',
+    'Recorrer «{name}» por la ciudad',
+    'Percorrer “{name}” pela cidade',
+    'Percorri «{name}» per la città',
+  ),
   heroNewDetail: L(
     'Nobody has opened this folder yet.',
     'Эту папку ещё никто не открывал.',
@@ -457,6 +506,48 @@ export const TEXT = {
     'Las billeteras están cerradas. Ahora anotá quién encargó qué.',
     'As carteiras estão fechadas. Agora anote quem encomendou o quê.',
     'I wallet sono chiusi. Adesso scrivi chi ha ordinato cosa.',
+  ),
+  heroAccuse: L(
+    'There is a name left to write',
+    'Осталось написать имя',
+    'Falta escribir un nombre',
+    'Falta escrever um nome',
+    'Resta da scrivere un nome',
+  ),
+  heroAccuseDetail: L(
+    'Who, proved by which sheet, for which line of the book.',
+    'Кто, каким листом доказано, ради какой строки книги.',
+    'Quién, probado con qué hoja, por qué línea del libro.',
+    'Quem, provado com que folha, por qual linha do livro.',
+    'Chi, provato da quale foglio, per quale riga del libro.',
+  ),
+  heroRetiro: L(
+    'One more sheet, about Retiro',
+    'Ещё один лист, о Ретиро',
+    'Una hoja más, sobre Retiro',
+    'Mais uma folha, sobre Retiro',
+    'Ancora un foglio, su Retiro',
+  ),
+  heroRetiroDetail: L(
+    'Somebody is sitting on your stairs. The decision can wait.',
+    'На твоей лестнице кто-то сидит. Решение подождёт.',
+    'Hay alguien sentado en tu escalera. La decisión puede esperar.',
+    'Há alguém sentado na sua escada. A decisão pode esperar.',
+    'Qualcuno è seduto sulle tue scale. La decisione può aspettare.',
+  ),
+  heroDecide: L(
+    'It is proved. Now decide',
+    'Доказано. Теперь решай',
+    'Está probado. Ahora decidí',
+    'Está provado. Agora decida',
+    'È provato. Adesso decidi',
+  ),
+  heroDecideDetail: L(
+    'Four ways to end it. None of them can be undone.',
+    'Четыре способа закончить. Ни один нельзя отменить.',
+    'Cuatro maneras de terminar. Ninguna se puede deshacer.',
+    'Quatro maneiras de terminar. Nenhuma pode ser desfeita.',
+    'Quattro modi di chiudere. Nessuno si può annullare.',
   ),
   heroDone: L(
     'The desk is clear',

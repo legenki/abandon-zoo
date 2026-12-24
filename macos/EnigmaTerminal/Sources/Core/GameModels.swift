@@ -100,7 +100,8 @@ struct SearchBoard: Codable, Equatable {
     let letters: [String]
     let found: [Found]
     let clues: [Clue]
-    let lit: Int?
+    /// What a hint shows: a first letter, or both ends of a word.
+    let lit: [Int]
 }
 
 struct AnagramBoard: Codable, Equatable {

@@ -19,14 +19,19 @@ import pytest
 
 from enigma_terminal import crypto_engine as ce
 from enigma_terminal.crypto_engine import ExtendedKey
-from tests.answers import ACTA_SOLUTION, SEAL_PASSPHRASE, SOLUTIONS
+from tests.answers import (
+    ACCUSATION, ACTA_SOLUTION, RETIRO_SOLUTION, SEAL_PASSPHRASE, SOLUTIONS,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 STORY = json.loads((ROOT / "data" / "story.json").read_text(encoding="utf-8"))
 CAMPAIGN = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
 ACTS = STORY["acts"]
-ACT_ONE, ACT_TWO = ACTS
+ACT_ONE, ACT_TWO, ACT_THREE = ACTS
+FINALE = STORY["finale"]
+RETIRO = STORY["retiro"]
+PAPERS = {paper["id"]: paper for paper in STORY["papers"]}
 FIRST_PAPERS = [paper for paper in STORY["papers"] if paper["act"] == 1]
 ALL_FORMS = {form["id"] for act in ACTS for form in act["forms"]}
 CLIENTS = json.loads((ROOT / "data" / "clients.json").read_text(encoding="utf-8"))["clients"]
@@ -50,9 +55,12 @@ def played():
         [
             "node",
             "tools/js_story.mjs",
-            json.dumps({"solution": ACTA_SOLUTION, "phrases": SOLUTIONS}),
+            json.dumps({
+                "solution": ACTA_SOLUTION, "phrases": SOLUTIONS, "accusation": ACCUSATION,
+                "retiro": RETIRO_SOLUTION, "seal": SEAL_PASSPHRASE,
+            }),
         ],
-        cwd=ROOT, capture_output=True, text=True, timeout=120,
+        cwd=ROOT, capture_output=True, text=True, timeout=240,
     )
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
@@ -126,11 +134,11 @@ def test_every_year_is_a_fact_on_the_chain():
     for row in ACTA_SOLUTION.values():
         anchor = anchors[forms[row["form"]]["anchor"]]
         assert anchor["address"] in derived, f"{anchor['address']} is not a case wallet"
-        assert anchor["first_date"].startswith(str(row["year"]))
-        # Only the first movement is used: later ones can still arrive, an
-        # earlier one cannot.
-        assert anchor["movement"] == "first"
-        assert isinstance(anchor["first_height"], int)
+        assert anchor["date"].startswith(str(row["year"]))
+        # Counted from the oldest: later movements can still arrive, an earlier
+        # one cannot, so the first and the second stay where they are.
+        assert anchor["movement"] in {"first", "second"}
+        assert isinstance(anchor["height"], int)
 
 
 def test_no_year_is_stated_in_any_paper_or_book_note_about_the_filing():
@@ -272,6 +280,10 @@ def test_closing_files_once_and_numbers_in_order(played):
     assert closure["solved"] == [3, 1]
 
 
+def test_the_campaign_ends_once_and_not_again_with_every_contract(played):
+    assert played["campaignDone"] == {"seven": False, "eighth": True, "contract": False}
+
+
 def test_papers_arrive_in_closing_order_not_wallet_order(played):
     closure = played["closure"]
     ordered = sorted(FIRST_PAPERS, key=lambda paper: paper["after"])
@@ -326,7 +338,7 @@ def test_without_a_chain_the_wait_is_ten_minutes(played):
 def test_debt_counts_only_this_acts_favours(played):
     debt = played["debt"]
     assert debt["shown"] is True
-    assert debt["total"] == 3, "case 8's hint is not this informant's favour"
+    assert debt["total"] == 3, "a contract's hint is not this informant's favour"
     assert debt["capped"] == 2 + len(ACT_ONE["hints"])
 
 
@@ -578,7 +590,7 @@ def test_a_witness_hears_a_word_however_it_is_inflected(played):
 def test_every_word_a_witness_hands_out_gets_an_answer():
     papers = {paper["id"] for paper in STORY["papers"]}
     for cited in STORY["cites"]:
-        if cited["gives"] in papers:
+        if cited["gives"] is None or cited["gives"] in papers:
             continue
         keys = {
             key.lower()
@@ -586,6 +598,32 @@ def test_every_word_a_witness_hands_out_gets_an_answer():
             for key in topic["keys"]
         }
         assert cited["gives"] in keys, f"{cited['witness']} gives {cited['gives']}, then ignores it"
+
+
+def test_what_abel_tells_you_to_ask_about_gets_an_answer():
+    abel = STORY["witnesses"]["abel"]
+    keys = {key.lower() for topic in abel["topics"] for key in topic["keys"]}
+    named = {
+        "en": ("floor", "ink", "dead"),
+        "ru": ("пол", "чернила", "мёртвых"),
+        "es": ("piso", "tinta", "muertos"),
+        "pt": ("chão", "tinta", "mortos"),
+        "it": ("pavimento", "inchiostro", "morti"),
+    }
+    for lang, words in named.items():
+        said = " ".join(" ".join(entry[lang]) for entry in abel["fallback"]).lower()
+        for word in words:
+            assert word[:4] in said, (lang, word)
+            assert word in keys, f"{lang}: Abel says to ask about {word}, then has no answer"
+
+
+def test_the_flood_is_not_mistaken_for_the_floor():
+    topics = STORY["witnesses"]["abel"]["topics"]
+
+    def about(word):
+        return next((i for i, t in enumerate(topics) if word in t["keys"]), None)
+
+    assert about("flood") is not None and about("flood") == about("water") != about("floor")
 
 
 def test_interface_text_does_not_give_away_the_informants_gender():
@@ -647,10 +685,11 @@ def test_notes_are_kept_and_reset_clears_them(played):
     assert played["notes"]["blank"] is None
 
 
-def test_the_second_act_is_accepted_and_ends_honestly(played):
+def test_the_second_act_is_accepted_and_opens_the_third(played):
     two = played["actTwo"]
     assert two["acceptedTwo"]["status"] == "accepted"
-    assert two["currentAfterTwo"] is None
+    assert two["acceptedTwo"]["last"] is False
+    assert two["currentAfterTwo"] == 3
     assert two["filedAll"] == [1, 2]
 
 
@@ -674,7 +713,7 @@ def test_the_terminal_plays_the_second_act(played):
     assert "SEND" in english["errandList"]
     assert "Quintana" in english["ask"] or english["ask"].strip()
     assert "NOTED" in english["note"]
-    assert "NOT WRITTEN YET" in english["end"]
+    assert "NOT WRITTEN YET" not in " ".join(english.values())
     assert "END OF THE FIRST ACT" not in english["accepted"]
     for paper in STORY["papers"]:
         assert "Filed. — T." not in " ".join(paper["body"]["en"])
@@ -762,7 +801,7 @@ def test_handed_out_words_are_shown_in_the_players_language(played):
         for lang in STORY_LANGS:
             assert labels[lang]
     labels = STORY["word_labels"]
-    givers = {cited["gives"] for cited in STORY["cites"]}
+    givers = {cited["gives"] for cited in STORY["cites"]} - {None}
     papers = {paper["id"] for paper in STORY["papers"]}
     assert givers - papers == set(labels)
     for cited in STORY["cites"]:
@@ -795,3 +834,561 @@ def test_levene_says_the_word_only_once():
             lines += topic["text"][lang]
         for word in words:
             assert not any(word in line.lower() for line in lines), (lang, word)
+
+
+# --- the third act ------------------------------------------------------------
+
+#: Papers nobody has to be sent for or talked out of: they come by themselves.
+UNAIDED = {paper["id"] for paper in STORY["papers"] if paper["after"] is not None}
+
+
+def test_the_third_act_opens_when_the_second_is_filed(played):
+    three = played["actThree"]
+    assert three["acceptedTwo"]["status"] == "accepted"
+    assert three["current"] == 3
+    assert set(three["acceptedTwo"]["newPapers"]) == {"note-4", "carry-sheet-3"}
+    assert set(three["afterSeven"]) == {"loss-certificate", "log-page", "manifest"}
+    assert set(three["afterEight"]) == {"letter-8", "consultation-slip"}
+
+
+def test_nothing_of_the_third_act_shows_before_it(played):
+    three = played["actThree"]
+    later = {errand["id"] for errand in STORY["errands"] if errand.get("after_act")}
+    assert later == {"window", "visitors"}, "the fourth act has a gate of its own"
+    assert not later & set(three["errandsInTwo"])
+    assert later <= set(three["errands"])
+    assert three["sendEarly"]["status"] == "unknown"
+    assert three["askEarly"] == "unknown"
+    assert three["topicEarly"] == "fallback" and three["topicOpen"] == "answer"
+    assert set(three["witnessesInTwo"]) == {"levene", "ines", "abel", "lalo"}
+    ahead = played["closedAhead"]
+    assert "loss-certificate" not in ahead["before"]
+    assert "letter-8" in ahead["accepted"]["newPapers"]
+    assert ahead["accepted"]["actaReady"] is True
+
+
+def test_the_third_act_and_its_end_need_no_errand_and_no_conversation(played):
+    three = played["actThree"]
+    assert three["accepted"]["status"] == "accepted" and three["accepted"]["last"] is True
+    assert set(three["accepted"]["newPapers"]) == {"visitors", "olmos-note"}
+    assert three["stage"] == "accuse"
+    assert ACCUSATION["paper"] in UNAIDED
+
+
+def test_the_doctor_talks_once_he_has_opened_and_the_last_witness_once_signed(played):
+    assert played["window"]["papers"] == ["olmos-note"]
+    assert played["window"]["olmos"] == "answer"
+    assert "olmos" in played["window"]["witnesses"]
+    assert "nora" not in played["window"]["witnesses"]
+    assert {"olmos", "nora"} <= set(played["actThree"]["witnessesAfter"])
+
+
+def test_a_save_with_two_filed_acts_opens_the_third(played):
+    old = played["oldTwoActs"]
+    assert old["current"] == 3 and old["stage"] == "shut"
+    assert {"note-4", "carry-sheet-3"} <= set(old["papers"])
+
+
+def test_every_conclusion_of_the_third_act_has_a_clue_that_comes_by_itself():
+    entries = ACT_THREE["conclusions"] + FINALE["conclusions"]
+    assert {entry["id"] for entry in FINALE["conclusions"]} == {"who", "paper", "line"}
+    for entry in entries:
+        assert len(entry["clues"]) >= 3, entry["id"]
+        arrives = [clue for clue in entry["clues"] if clue.partition(":")[2] in UNAIDED]
+        assert arrives, f"{entry['id']} depends on an errand or a conversation"
+    hints = {hint["id"] for hint in FINALE["hints"]}
+    known = {
+        "paper": set(PAPERS), "hint": hints, "anchor": set(STORY["anchors"]),
+        "book": set(STORY["book"]), "witness": set(STORY["witnesses"]),
+        "creed": {client["slug"] for client in CLIENTS},
+        "errand": {errand["id"] for errand in STORY["errands"]},
+    }
+    for entry in FINALE["conclusions"]:
+        for clue in entry["clues"]:
+            kind, _, target = clue.partition(":")
+            assert target in known[kind], clue
+
+
+def test_the_accusation_is_kept_as_a_digest():
+    told = "{who}:{paper}:{line}".format(**ACCUSATION)
+    assert FINALE["answer"] == hashlib.sha256(f"{FINALE['salt']}|{told}".encode()).hexdigest()
+
+
+def test_the_certificate_was_filed_before_the_water():
+    """The whole proof: three times on one clock, two of them on the chain."""
+    anchor = STORY["anchors"]["w7_nested"]
+    assert anchor["movement"] == "second" and anchor["time"] == "16:16"
+    for lang in STORY_LANGS:
+        log = " ".join(PAPERS["log-page"]["body"][lang])
+        assert "17:20" in log
+        assert "GMT" in log, "the log has to say whose clock it keeps"
+        assert not re.search(r"\b20\d\d\b", log), "the year is on the chain, not on the page"
+        certificate = " ".join(PAPERS["loss-certificate"]["body"][lang])
+        assert "Nested" in certificate and "16:16" not in certificate
+    assert anchor["time"] < "17:20"
+
+
+def test_the_terminal_shows_the_minute_of_a_movement(played):
+    assert "2021-02-26 03:16" in played["terminal"]["en"]["txlog"]
+    assert "UTC" in played["terminal"]["en"]["txlog"]
+
+
+def test_incoming_numbers_rise_with_the_years():
+    forms = {paper["form"]: paper for paper in STORY["papers"] if paper.get("form")}
+    for lang in STORY_LANGS:
+        dated = []
+        for row in ACTA_SOLUTION.values():
+            paper = forms[row["form"]]
+            number = re.search(r"(\d{4})/[TТ]$", paper["body"][lang][-1])
+            assert number, (paper["id"], lang)
+            dated.append((STORY["anchors"][paper["anchor"]]["date"], int(number[1])))
+        numbers = [number for _, number in sorted(dated)]
+        assert numbers == sorted(set(numbers)), (lang, numbers)
+        assert numbers[-1] < 417, "the player's own numbers come after these"
+
+
+def test_the_seventh_epilogue_does_not_argue_with_the_log():
+    epilogue = next(case for case in CAMPAIGN["cases"] if case["id"] == 7)["epilogue"]
+    for lang, month in (("en", "March"), ("ru", "март"), ("es", "marzo"), ("pt", "março"),
+                        ("it", "marzo")):
+        assert month not in " ".join(epilogue[lang])
+
+
+#: What a text needs before anybody can read it, when it belongs to the fourth act.
+FOURTH_GATES = ("after_proof", "after_alibi", "after_ninth")
+
+
+def of_the_fourth(entry):
+    return any(entry.get(gate) for gate in FOURTH_GATES) or entry.get("act") == 4
+
+
+def test_the_fourth_act_is_not_given_away_before_it():
+    """The boy's name and the two people from the platform, in every language."""
+    early = {
+        "acts": ACTS, "book": STORY["book"],
+        # The one line that names her is printed only while she is being shown something.
+        "ui": {key: text for key, text in STORY["ui"].items() if key != "alibiUsage"},
+        "papers": [paper for paper in STORY["papers"] if not of_the_fourth(paper)],
+        "errands": [errand for errand in STORY["errands"] if not of_the_fourth(errand)],
+        "suspects": FINALE["suspects"], "hints": FINALE["hints"],
+        "witnesses": [
+            [topic for topic in witness["topics"] if not of_the_fourth(topic)]
+            for witness in STORY["witnesses"].values() if not of_the_fourth(witness)
+        ],
+        "cites": [
+            cited for cited in STORY["cites"]
+            if not of_the_fourth(PAPERS[cited["paper"]])
+            and not of_the_fourth(STORY["witnesses"][cited["witness"]])
+        ],
+    }
+    text = json.dumps(early, ensure_ascii=False).lower()
+    text += json.dumps(CAMPAIGN, ensure_ascii=False).lower()
+    for name in (SEAL_PASSPHRASE, "исмаэл", "ismaele", "yamila", "ямил", "damián", "дамиан",
+                 r"ferro\b", "ферро"):
+        assert not re.search(rf"\b{name}", text), name
+    assert SEAL_PASSPHRASE not in (DOCS / "js" / "engine.js").read_text(encoding="utf-8").lower()
+
+
+def test_the_new_papers_fit_a_terminal():
+    for name in ("note-4", "carry-sheet-3", "loss-certificate", "log-page", "manifest",
+                 "letter-8", "consultation-slip", "olmos-note", "visitors",
+                 "yamila-copy", "ferro-warning", "vacancy", "nora-page", "drawing", "testimony"):
+        for lang in STORY_LANGS:
+            body = PAPERS[name]["body"][lang]
+            assert len(body) <= 14, (name, lang, len(body))
+            for line in body:
+                assert len(line) <= 100, (name, lang, len(line), line)
+
+
+def test_no_line_of_the_story_says_it_ends_here_or_is_unwritten():
+    assert "actEnd" not in STORY["ui"]
+    accepted = " ".join(ACT_THREE["accepted"]["en"]).lower()
+    assert "the end" not in accepted and "not written" not in accepted
+
+
+def test_the_first_hand_never_changes_its_habits():
+    """Lower case, no minus and no hyphen: in the hints, and after she signs too."""
+    said = [hint["text"] for hint in FINALE["hints"]]
+    said += [topic["text"] for topic in STORY["witnesses"]["nora"]["topics"]]
+    said += [entry for entry in STORY["witnesses"]["nora"]["fallback"]]
+    said += [STORY["witnesses"]["nora"]["cite_nudge"]]
+    said += [entry["text"] for entry in STORY["cites"] if entry["witness"] == "nora"]
+    said += [entry["text"] for entry in STORY["witnesses"]["nora"]["after_end"].values()]
+    said += [PAPERS["note-4"]["body"], PAPERS["nora-page"]["body"]]
+    said += [hint["text"] for hint in RETIRO["hints"]]
+    for bundle in said:
+        for lang in STORY_LANGS:
+            text = " ".join(bundle[lang])
+            assert text == text.lower(), text
+            assert not re.search(r"[-−–—]", text), text
+
+
+# --- the accusation ----------------------------------------------------------
+
+def test_the_accusation_waits_for_the_acta_and_for_names_that_were_read(played):
+    seen = played["accusation"]
+    assert seen["early"] == "closed" and seen["decideEarly"] == "closed"
+    assert ACCUSATION["who"] not in seen["unread"]
+    assert seen["unreadName"] == {"status": "invalid", "field": "who"}
+    assert ACCUSATION["who"] in seen["names"] and len(seen["names"]) >= 5
+
+
+def test_every_name_on_the_list_is_written_on_a_sheet_that_shows_it():
+    for suspect in FINALE["suspects"]:
+        surname = suspect["name"].split()[-1].lower()
+        assert suspect["papers"], suspect["id"]
+        for name in suspect["papers"]:
+            body = " ".join(PAPERS[name]["body"]["en"]).lower()
+            assert surname in body or suspect["id"] in body, (suspect["id"], name)
+
+
+def test_the_accusation_is_judged_whole_and_says_only_yes_or_no(played):
+    seen = played["accusation"]
+    assert seen["badPaper"] == {"status": "invalid", "field": "paper"}
+    assert seen["badLine"] == {"status": "invalid", "field": "line"}
+    assert seen["noLine"]["status"] == "invalid"
+    for wrong in ("wrongName", "wrongPaper", "wrongLine"):
+        assert seen[wrong]["status"] == "rejected"
+        assert set(seen[wrong]) == {"status", "who"}, "it says which part was wrong"
+    assert seen["decideBefore"] == "closed"
+    assert seen["right"]["status"] == "accepted" and seen["right"]["lines"]
+    assert seen["stage"] == "retiro" == seen["reloaded"]
+    assert seen["again"] == "already" and seen["decideAfter"] == "closed"
+    assert seen["hint"] is True
+
+
+def test_a_shared_surname_is_asked_about_and_not_guessed(played):
+    seen = played["accusation"]
+    assert seen["twoOfThem"] == {"status": "which", "names": ["Abel Funes", "Lalo Funes"]}
+    assert seen["plainName"] == {"id": "rocamora", "used": 1}
+    assert seen["fullName"] == {"id": "lalo", "used": 2}
+    assert seen["whichFunes"] == {"names": ["Abel Funes", "Lalo Funes"]}
+    for lang in ALL_LANGS:
+        said = played["terminal3"][lang]
+        assert "Abel Funes" in said["twoOfThem"] and "Lalo Funes" in said["twoOfThem"]
+        assert said["notNamed"] == []
+        assert "Damián Ferro" in said["twoFerros"] and "Yamila Ferro" in said["twoFerros"]
+        assert STORY["ui"]["retiroSaved"][lang].partition("{")[0] in said["fullRow"]
+
+
+def test_a_wrong_name_stays_on_file_once(played):
+    # The right name with the wrong sheet is a wrong filing too.
+    assert played["accusation"]["named"] == ["rocamora", "arrieta"]
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_each_ending_prints_its_own_last_line(played, lang):
+    endings = played["endings"][lang]
+    assert set(endings) == {"sign", "publish", "give", "reset"}
+    letter = {"sign": "T", "publish": "", "give": "N", "reset": "T"}
+    if lang == "ru":
+        letter = {"sign": "Т", "publish": "", "give": "Н", "reset": "Т"}
+    first = 416 + 8 + 1
+    for name, seen in endings.items():
+        assert seen["end"]["status"] == "decided"
+        assert seen["before"].endswith("/" + letter["sign"])
+        last = seen["end"]["lines"][-1]
+        assert last.endswith(f"{first:04d}/{letter[name]}"), (name, last)
+        assert seen["stamp"].endswith(f"0500/{letter[name]}")
+        assert seen["next"] == first + 1, "the last line's number was used twice"
+        assert seen["again"] == "already"
+        assert seen["stage"] == "done"
+        assert seen["reread"]["lines"] == seen["end"]["lines"]
+        blob = " ".join(seen["end"]["lines"])
+        assert "{" not in blob and "undefined" not in blob
+    bodies = [" ".join(seen["end"]["lines"][:-1]) for seen in endings.values()]
+    assert len(set(bodies)) == 4
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_somebody_wrongly_accused_brings_it_up_at_the_end(played, lang):
+    ines = next(entry for entry in FINALE["suspects"] if entry["id"] == "rocamora")
+    said = ines["remembers"][lang][0]
+    endings = played["endings"][lang]
+    assert said in endings["sign"]["end"]["lines"]
+    assert said in endings["give"]["end"]["lines"]
+    assert said not in endings["publish"]["end"]["lines"]
+
+
+def test_everyone_who_can_be_wrongly_named_remembers_it():
+    for suspect in FINALE["suspects"]:
+        for lang in STORY_LANGS:
+            assert suspect["remembers"][lang], suspect["id"]
+
+
+def test_a_broken_ending_in_a_save_is_no_ending(played):
+    for body, seen in played["badFinale"].items():
+        assert seen["stage"] in {"accuse", "retiro"}, body
+        assert seen["ending"] is None, body
+        assert seen["stamp"].endswith("/T"), body
+
+
+def test_a_case_closed_before_the_fourth_act_opens_again_and_keeps_its_number(played):
+    seen = played["reopened"]
+    assert seen["stage"] == "retiro" and seen["papers"] is True
+    assert seen["after"] == {"id": "publish", "acts": 4, "after": 8}
+    assert seen["last"].endswith("0425/")
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_the_terminal_plays_the_third_act_to_its_last_line(played, lang):
+    seen = played["terminal3"][lang]
+    blob = " ".join(
+        said for step, said in seen.items() if isinstance(said, str) and step != "journal"
+    )
+    assert "UNKNOWN COMMAND" not in blob and "FATAL] undefined" not in blob
+    assert "undefined" not in blob and "[object" not in blob and "{" not in blob
+    ui = STORY["ui"]
+    assert ui["accuseClosed"][lang] in seen["accuseEarly"]
+    assert ui["accuseClosed"][lang] in seen["decideEarly"]
+    assert "ACCUSE" in seen["accepted"]
+    assert "Arrieta" not in seen["nobodyRead"] and "Arrieta" in seen["accuse"]
+    assert "PAPERS" in seen["right"], "somebody knocked and nobody said so"
+    for verdict in ("SIGN", "PUBLISH", "GIVE", "RESET"):
+        assert verdict in seen["options"]
+    assert re.search(r"0425/[TТ]", seen["end"])
+    assert re.search(r"0425/[TТ]", seen["after"])
+    assert "ACCUSE" in seen["help"] and "DECIDE" in seen["help"]
+
+
+def test_the_case_ends_with_real_choices():
+    assert [verdict["id"] for verdict in FINALE["verdicts"]] == ["sign", "publish", "give", "reset"]
+    for verdict in FINALE["verdicts"]:
+        for lang in STORY_LANGS:
+            assert verdict["label"][lang] and verdict["detail"][lang] and verdict["scene"][lang]
+            assert ("Лало" if lang == "ru" else "Lalo") in " ".join(verdict["scene"][lang])
+
+
+# --- the fourth act -----------------------------------------------------------
+
+def test_the_fourth_act_waits_for_the_name_to_be_proved(played):
+    four = played["actFour"]
+    early = four["early"]
+    ours = {paper["id"] for paper in STORY["papers"] if of_the_fourth(paper)}
+    assert ours == {"yamila-copy", "ferro-warning", "vacancy", "nora-page", "drawing", "testimony"}
+    assert not ours & set(early["papers"])
+    assert "yamila" not in early["witnesses"] and "bis" not in early["errands"]
+    assert early["cite"] == "unknown" and early["log"] is None and early["file"] == "closed"
+    assert not {"ferro", "ismael", "yamila"} & set(early["people"])
+    assert SEAL_PASSPHRASE not in " ".join(early["name"]).lower()
+    assert four["proved"]["status"] == "accepted"
+    assert four["proved"]["newPapers"] == ["yamila-copy"]
+    assert four["stage"] == "retiro" and four["decide"] == "closed"
+    assert "yamila" in four["witnesses"]
+
+
+def test_the_alibi_is_the_players_own_first_filing(played):
+    four = played["actFour"]
+    before = four["beforeAlibi"]
+    assert before == {"log": None, "errand": "unknown", "topic": "fallback"}
+    assert four["alibi"]["status"] == "answer"
+    # The first filing in this save was signed at block 101; 974219 is only the tip.
+    said = " ".join(four["alibi"]["lines"])
+    assert "101" in said and "809588" in said and "974219" not in said and "{" not in said
+    assert four["alibiAgain"]["lines"] == four["alibi"]["lines"]
+    assert four["topic"] == "answer" and four["sent"] == "sent"
+    assert four["lost"]["status"] == "fallback" and all(four["lost"]["lines"])
+
+
+def test_an_alibi_without_a_network_still_holds(played):
+    seen = played["offlineAlibi"]
+    assert seen["status"] == "answer"
+    said = " ".join(seen["lines"])
+    assert "2026-12-24" in said and "{" not in said and "null" not in said
+
+
+def test_the_operator_before_you_kept_a_journal(played):
+    log = played["actFour"]["log"]
+    heights = [entry["height"] for entry in log]
+    assert heights == sorted(heights) and heights[-1] == 809588 and len(log) >= 8
+    assert any("RESET" in entry["text"] for entry in log), "the fourth ending is never foreshadowed"
+    assert "0413 bis" in log[-1]["text"]
+
+
+def test_the_folder_fills_in_order(played):
+    four = played["actFour"]
+    assert four["back"] == ["ferro-warning", "vacancy", "nora-page"]
+    assert four["name"]["newPapers"] == ["drawing"]
+    ahead = played["ninthAhead"]
+    assert ahead["ahead"] == [] and ahead["before"] is False
+    assert "testimony" in ahead["after"]
+
+
+def test_only_the_seal_opens_the_page_and_no_word_is_refused(played):
+    prints = played["fingerprints"]
+    assert prints["right"] == CAMPAIGN["meta"]["seal"]
+    assert prints["empty"] == prints["plain"]
+    assert len({prints[name] for name in ("right", "capital", "spaced", "plain")}) == 4
+    four = played["actFour"]
+    assert four["wrongNinth"] is None and four["plainNinth"] is None
+    assert four["ninth"] == {"first": True, "newPapers": ["testimony"]}
+    assert four["ninthAgain"] == {"first": False, "newPapers": []}
+
+
+def test_the_name_is_written_as_a_child_writes_it():
+    """With a capital: the seal was set by somebody who has none."""
+    for lang in STORY_LANGS:
+        drawing = " ".join(PAPERS["drawing"]["body"][lang])
+        assert SEAL_PASSPHRASE.capitalize() in drawing
+        assert SEAL_PASSPHRASE not in drawing
+        page = " ".join(PAPERS["nora-page"]["body"][lang])
+        assert SEAL_PASSPHRASE not in page.lower(), "she says the word herself"
+
+
+def test_the_last_acta_is_judged_whole(played):
+    four = played["actFour"]
+    assert not {"ismael"} & set(four["unread"])
+    assert {"ferro", "yamila", "ismael", "nora", "arrieta"} <= set(four["people"])
+    assert four["incomplete"] == "incomplete"
+    assert four["bad"] == {
+        field: {"status": "invalid", "field": field}
+        for field in ("row", "who", "paper", "movement")
+    }
+    assert four["rejected"] == {
+        "status": "rejected", "left": 1, "reactions": [], "noiseHigh": None, "unnamed": False,
+    }
+    assert four["rejectedEarly"]["unnamed"] is True, "nobody says that a name is still missing"
+    assert four["rejectedTwice"]["left"] == 0 and four["wait"] == {"status": "wait"}
+    assert set(four["kept"]) == set(RETIRO_SOLUTION)
+    assert four["hints"] == [hint["id"] for hint in RETIRO["hints"]]
+    assert four["accepted"]["status"] == "accepted"
+    assert four["after"] == "decide" and four["again"] == "already"
+    assert four["nora"] == "answer"
+
+
+def test_the_last_acta_is_kept_as_a_digest():
+    told = "|".join(
+        "{}:{who}:{paper}:{movement}".format(name, **row) for name, row in RETIRO_SOLUTION.items()
+    )
+    assert RETIRO["answer"] == hashlib.sha256(f"{RETIRO['salt']}|{told}".encode()).hexdigest()
+    assert [row["id"] for row in RETIRO["rows"]] == list(RETIRO_SOLUTION)
+
+
+def test_every_conclusion_of_the_fourth_act_has_three_clues():
+    known = {
+        "paper": set(PAPERS), "hint": {hint["id"] for hint in RETIRO["hints"]},
+        "anchor": set(STORY["anchors"]), "witness": set(STORY["witnesses"]),
+        "log": {"predecessor"}, "boot": {"seal"},
+    }
+    expected = {f"{field}:{row}" for row in RETIRO_SOLUTION for field in ("who", "paper", "movement")}
+    assert {entry["id"] for entry in RETIRO["conclusions"]} == expected | {"passphrase"}
+    for entry in RETIRO["conclusions"]:
+        assert len(entry["clues"]) >= 3, entry["id"]
+        for clue in entry["clues"]:
+            kind, _, target = clue.partition(":")
+            assert target in known[kind], clue
+
+
+def test_the_place_was_vacant_before_anybody_died():
+    """The same habit as the ship: he files first, and it happens afterwards."""
+    third = STORY["anchors"]["w6_native_third"]
+    fourth = STORY["anchors"]["w6_native_fourth"]
+    first = STORY["anchors"]["w6_native"]
+    assert first["address"] == third["address"] == fourth["address"]
+    assert (first["height"], third["height"], fourth["height"]) == (809588, 809622, 812514)
+    assert third["date"] == first["date"] and third["time"] == "20:03"
+    assert fourth["date"] == "2023-10-16"
+    for lang in STORY_LANGS:
+        warning = " ".join(PAPERS["ferro-warning"]["body"][lang])
+        assert "21:00" in warning, "the meeting has to have an hour"
+        assert "0413 bis/" in PAPERS["ferro-warning"]["body"][lang][-1]
+        assert "0413 ter/" in PAPERS["vacancy"]["body"][lang][-1]
+        testimony = " ".join(PAPERS["testimony"]["body"][lang])
+        assert "16" in testimony and not re.search(r"\b20\d\d\b", testimony)
+
+
+def test_the_engineer_tells_the_player_never_to_do_this_again():
+    """The game teaches people to type a phrase into a page. It says so once, itself."""
+    for lang, word in (("en", "this one"), ("ru", "эту"), ("es", "esta"), ("pt", "esta"),
+                       ("it", "questa")):
+        assert word in " ".join(PAPERS["testimony"]["body"][lang]).lower()
+
+
+def test_no_wrong_word_is_ever_written_down(played):
+    for lang in ALL_LANGS:
+        journal = played["terminal3"][lang]["journal"]
+        assert "Ismael" not in journal, "a passphrase the game does not know was kept"
+        assert SEAL_PASSPHRASE in journal
+
+
+def test_reset_as_an_ending_leaves_the_save_alone(played):
+    for lang in ALL_LANGS:
+        assert played["endings"][lang]["reset"]["solved"] == 9
+        seen = played["terminal3"][lang]
+        assert "DECIDE RESET" in seen["reset"] and "RESET ERASE" in seen["reset"]
+        assert seen["keptAfterReset"] == 8
+        assert "DECIDE RESET" not in seen["resetAfter"] and "RESET ERASE" in seen["resetAfter"]
+        assert seen["erased"] == 0 and "ERASED" in seen["resetNow"]
+
+
+def test_whoever_stays_at_the_desk_is_the_next_old_entry(played):
+    for lang in ALL_LANGS:
+        ends = played["endings"][lang]
+        plain = len(RETIRO["log"])
+        assert len(ends["publish"]["log"]) == len(ends["give"]["log"]) == plain
+        assert len(ends["sign"]["log"]) == len(ends["reset"]["log"]) == plain + 1
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_the_terminal_plays_the_fourth_act(played, lang):
+    seen = played["terminal3"][lang]
+    ui = STORY["ui"]
+    assert ui["retiroFirst"][lang] in seen["decideFirst"]
+    assert ui["retiroTitle"][lang] in seen["knock"]
+    assert "Yamila" not in seen["accuse"] and "Ямила" not in seen["accuse"]
+    assert "809588" not in seen["logEarly"] and "809588" in seen["log"]
+    title = ui["logTitle"][lang]
+    assert seen["logAfter"].partition(title)[1:] == seen["log"].partition(title)[1:], (
+        "PURGE reached somebody else's journal"
+    )
+    assert "FILING" in seen["nudge"].upper()
+    assert ui["passNoWallet"][lang] in seen["noWallet"] or "e2fa9f14" in seen["noWallet"]
+    assert "PASSPHRASE" in seen["noWord"]
+    assert "e2fa9f14" in seen["capital"] and ui["passOther"][lang] in seen["capital"]
+    assert "e8ee3d8a" in seen["ninth"] and ui["passSeal"][lang] in seen["ninth"]
+    assert "NEW IN YOUR FOLDER" in seen["ninth"] or lang != "en"
+    assert ui["retiroSaved"][lang].partition("{")[0] in seen["saved"]
+    assert ui["actaAccepted"][lang] in seen["filed"] and "DECIDE" in seen["filed"]
+    assert "PASSPHRASE" in seen["help"]
+
+
+@pytest.mark.parametrize("lang", ALL_LANGS)
+def test_everybody_knows_how_it_ended(played, lang):
+    for verdict, seen in played["endings"][lang].items():
+        for who, (first, second) in seen["said"].items():
+            entry = STORY["witnesses"][who]["after_end"][verdict]
+            assert first == {"status": "answer", "lines": entry["text"][lang]}, (who, verdict)
+            # Whoever has stopped talking stays that way; the rest go on as before.
+            assert (second == first) is bool(entry.get("shut")), (who, verdict)
+        if STORY["witnesses"]["lalo"]["after_end"][verdict].get("shut"):
+            assert seen["cited"] == STORY["witnesses"]["lalo"]["after_end"][verdict]["text"][lang]
+
+
+def test_the_ones_an_ending_silences_are_the_ones_its_scene_does():
+    shut = {
+        verdict["id"]: {
+            who for who, person in STORY["witnesses"].items()
+            if person.get("after_end", {}).get(verdict["id"], {}).get("shut")
+        }
+        for verdict in FINALE["verdicts"]
+    }
+    assert shut == {
+        "sign": {"abel", "lalo", "yamila"}, "publish": set(),
+        "give": {"lalo", "yamila"}, "reset": set(),
+    }
+
+
+def test_the_old_journal_agrees_with_the_sheet_about_the_year():
+    """The first act dates that renunciation: 1998 and twenty-three years."""
+    entry = next(item for item in RETIRO["log"] if item["height"] == 774205)
+    for lang in STORY_LANGS:
+        assert "1998" in entry["text"][lang] and "2021" in entry["text"][lang]
+
+
+def test_nothing_real_is_pinned_on_anybody():
+    """The chain tells the time and nothing else, and the act says it again."""
+    said = " ".join(RETIRO["accepted"]["en"]) + " ".join(PAPERS["testimony"]["body"]["en"])
+    assert "nobody in this file" in said.lower() or "clock" in said.lower()
+    text = json.dumps(RETIRO, ensure_ascii=False).lower()
+    for word in ("junta", "dictad", "диктат", "desaparec", "secuestr", "похи"):
+        assert word not in text

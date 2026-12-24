@@ -20,12 +20,21 @@ struct ActaView: View {
     @State private var proseNotice: Notice?
     @State private var trainee: Trainee?
     @State private var traineeBusy = false
+    @State private var accused = ""
+    @State private var proof = ""
+    @State private var forLine = ""
+    @State private var accusation: ActaAccusation?
+    @State private var retiro: [String: RetiroDraft] = [:]
+    @State private var retiroFiled: ActaFileResult?
+    @State private var deciding: ActaFinale.Verdict?
 
     var body: some View {
         PanelPage {
             PanelHeader(panel: .acta)
         } content: {
             if let model {
+                // Once there is a name to write, the filed sheet is history.
+                finale(model)
                 sheet(model)
                 folder(model)
                 book
@@ -37,6 +46,8 @@ struct ActaView: View {
             }
         }
         .task(id: "\(app.lang)·\(app.revision)") { await load() }
+        .onChange(of: drafts) { _, rows in Task { await Engine.actaKeep(rows, [:]) } }
+        .onChange(of: retiro) { _, rows in Task { await Engine.actaKeep([:], rows) } }
     }
 
     private func load() async {
@@ -46,6 +57,7 @@ struct ActaView: View {
         errands = next.errands
         notes = next.notes
         trainee = try? await Engine.trainee(app.lang)
+        for row in next.finale.rows where retiro[row.id] == nil { retiro[row.id] = row.saved }
         for row in next.rows where drafts[row.id] == nil { drafts[row.id] = row.saved }
     }
 
@@ -250,6 +262,153 @@ struct ActaView: View {
             }
         }
         .padding(.top, 4)
+    }
+
+    // MARK: The accusation, and what comes of it
+
+    @ViewBuilder
+    private func finale(_ model: ActaModel) -> some View {
+        switch model.finale.stage {
+        case "accuse":
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.say("accuseTitle"))
+                HelpText(text: app.say("accuseRule"))
+                if model.finale.unread { HelpText(text: app.say("accuseUnread")) }
+                Card { accuseFields(model) }
+                if let accusation { NoticeStack(notices: accusation.notices) }
+            }
+        case "retiro":
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.say("retiroTitle"))
+                if let accusation, accusation.status == "accepted" { NoticeStack(notices: accusation.notices) }
+                HelpText(text: app.say("retiroKnock"))
+                HelpText(text: app.say("retiroRule"))
+                HelpText(text: app.say("actaLimit"))
+                if model.finale.unread { HelpText(text: app.say("accuseUnread")) }
+                Card {
+                    ForEach(model.finale.rows) { row in retiroFields(row, model) }
+                }
+                HStack {
+                    Button(app.say("actaFile")) { fileRetiro(payFavour: false) }
+                        .buttonStyle(PillStyle(prominent: true))
+                    if retiroFiled?.canPay == true {
+                        Button(app.say("actaPay")) { fileRetiro(payFavour: true) }
+                    }
+                }
+                if let retiroFiled { NoticeStack(notices: retiroFiled.notices) }
+            }
+        case "decide":
+            VStack(alignment: .leading, spacing: Metrics.row) {
+                SectionTitle(text: app.say("decideTitle"))
+                if let retiroFiled, retiroFiled.status == "accepted" { NoticeStack(notices: retiroFiled.notices) }
+                HelpText(text: app.say("decideRule"))
+                Card {
+                    ForEach(model.finale.verdicts) { verdict in
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            Button(verdict.label) { deciding = verdict }
+                                .buttonStyle(PillStyle())
+                                .fixedSize()
+                            Text(verdict.detail)
+                                .font(.callout)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                        }
+                    }
+                }
+            }
+            .confirmationDialog(
+                app.say("decideRule"),
+                isPresented: Binding(get: { deciding != nil }, set: { if !$0 { deciding = nil } }),
+                titleVisibility: .visible,
+                presenting: deciding
+            ) { verdict in
+                Button(verdict.label) { decide(verdict) }
+            } message: { verdict in
+                Text(verdict.detail)
+            }
+        case "done":
+            if let ending = model.finale.ending {
+                VStack(alignment: .leading, spacing: Metrics.row) {
+                    SectionTitle(text: app.say("decideTitle"))
+                    NoticeView(notice: ending)
+                }
+            }
+        default:
+            EmptyView()
+        }
+    }
+
+    private func accuseFields(_ model: ActaModel) -> some View {
+        HStack(spacing: 10) {
+            Picker(app.say("accuseWho"), selection: $accused) {
+                Text(app.say("accuseWho")).tag("")
+                ForEach(model.finale.names) { person in Text(person.name).tag(person.id) }
+            }
+            .labelsHidden()
+            Picker(app.say("accusePaper"), selection: $proof) {
+                Text(app.say("accusePaper")).tag("")
+                ForEach(model.folder) { sheet in Text(sheet.title).tag(sheet.id) }
+            }
+            .labelsHidden()
+            TextField(app.say("accuseLine"), text: $forLine)
+                .modifier(FieldStyle())
+                .frame(width: 130)
+                .onSubmit(accuse)
+            Button(app.say("accuseButton"), action: accuse)
+                .buttonStyle(PillStyle(prominent: true))
+        }
+    }
+
+    private func retiroFields(_ row: RetiroRow, _ model: ActaModel) -> some View {
+        let field = { (key: WritableKeyPath<RetiroDraft, String>) in
+            Binding(
+                get: { retiro[row.id]?[keyPath: key] ?? "" },
+                set: { retiro[row.id, default: .blank][keyPath: key] = $0 }
+            )
+        }
+        return VStack(alignment: .leading, spacing: 5) {
+            Text(row.label).font(.callout.weight(.semibold))
+            HStack(spacing: 10) {
+                Picker(app.say("accuseWho"), selection: field(\.who)) {
+                    Text(app.say("accuseWho")).tag("")
+                    ForEach(model.finale.names) { person in Text(person.name).tag(person.id) }
+                }
+                Picker(app.say("accusePaper"), selection: field(\.paper)) {
+                    Text(app.say("accusePaper")).tag("")
+                    ForEach(model.folder) { sheet in Text(sheet.title).tag(sheet.id) }
+                }
+                Picker(app.say("retiroMovement"), selection: field(\.movement)) {
+                    Text(app.say("retiroMovement")).tag("")
+                    ForEach(1...max(1, model.finale.movements), id: \.self) { n in
+                        Text(verbatim: "\(n)").tag("\(n)")
+                    }
+                }
+                .frame(width: 150)
+            }
+            .labelsHidden()
+        }
+    }
+
+    private func fileRetiro(payFavour: Bool) {
+        let rows = retiro
+        Task {
+            retiroFiled = try? await Engine.actaRetiro(rows, payFavour: payFavour, app.lang)
+            await load()
+        }
+    }
+
+    private func accuse() {
+        Task {
+            accusation = try? await Engine.actaAccuse(accused, proof, forLine, app.lang)
+            await load()
+        }
+    }
+
+    private func decide(_ verdict: ActaFinale.Verdict) {
+        Task {
+            _ = try? await Engine.actaDecide(verdict.id, app.lang)
+            await load()
+        }
     }
 
     // MARK: The line

@@ -20,6 +20,10 @@ struct WalletView: View {
                     Text(wallet.primary)
                         .font(.callout.monospaced())
                         .textSelection(.enabled)
+                    Text("\(app.say("passPrint")): \(wallet.fingerprint)")
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
                 }
             }
 

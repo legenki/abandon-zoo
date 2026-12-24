@@ -33,8 +33,11 @@ import { deriveWallet } from './crypto/wallet.js';
 import { KINDS } from './mempool.js';
 import {
   ACTA_WALLETS,
+  ALIBI,
+  accuse,
   actaFiled,
   addNote,
+  alibiWanted,
   ask,
   bookLookup,
   chainTip,
@@ -45,25 +48,40 @@ import {
   currentAct,
   debt,
   debtCall,
+  decide,
   draft,
+  ending,
   errandOut,
   errandStatus,
+  errandsFor,
   fileActa,
   filedLine,
+  fileRetiro,
   filingLine,
+  finaleStage,
   floodLeft,
   isUnread,
   markRead,
   notes,
+  openNinth,
   paperById,
   paperLines,
   papers,
+  passphraseWanted,
+  predecessorLog,
+  RETIRO_ROWS,
+  retiroDraft,
+  retiroPeople,
   STORY,
   say,
   sendErrand,
+  setRetiroRow,
   setRow,
   sheetAct,
+  suspects,
   useActaHint,
+  VERDICTS,
+  whoIs,
   witnessIds,
 } from './story.js';
 import { WORDLIST_SHA256 } from './wordlist.js';
@@ -82,6 +100,7 @@ import {
   Journal,
   maskAddress,
   maskMnemonic,
+  passphraseEntry,
   STATUS_STYLES,
   TOOLS,
 } from './journal.js';
@@ -136,6 +155,8 @@ const HELP = {
     ['CITE <who> <n>', 'show a witness a paper from your folder'],
     ['SEND [errand|NOW]', 'send the courier; one errand at a time'],
     ['NOTE [text]', 'keep a line for yourself'],
+    ['ACCUSE', 'name whoever did it, once every Acta is filed'],
+    ['DECIDE', 'choose what happens to all of it'],
     ['WORD <1..2048>', 'read one entry of the BIP-39 wordlist'],
     ['INDEX <word>', "find a word's position in the wordlist"],
     ['SEARCH <prefix>', 'list wordlist entries by prefix'],
@@ -151,6 +172,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'rebuild a mnemonic from raw entropy (32 hex chars)'],
     ['DECRYPT <12 words>', 'validate a seed phrase and derive its addresses'],
+    ['PASSPHRASE <word>', 'put a word on top of the phrase you decrypted last'],
     ['DERIVE', 're-print the derivation grid of the loaded seed'],
     ['SYNC_LEDGER [addr]', 'query the live Bitcoin network for a balance'],
     ['SWEEP', 'check all three derived addresses at once'],
@@ -160,6 +182,7 @@ const HELP = {
     ['NETINFO', 'probe all explorer nodes and show latency'],
     ['COPY', 'copy the loaded addresses to the clipboard'],
     ['JOURNAL [tool]', 'the investigation journal, newest first'],
+    ['JOURNAL --ALL', 'the journal, and whatever was there before you'],
     ['RECALL <n>', 'replay entry n from the journal'],
     ['PIN <n>', 'pin a journal entry so PURGE keeps it'],
     ['PURGE [all]', 'clear the journal (pinned entries survive unless "all")'],
@@ -186,6 +209,8 @@ const HELP = {
     ['CITE <кто> <n>', 'показать свидетелю лист из папки'],
     ['SEND [поручение|NOW]', 'послать курьера; по одному поручению за раз'],
     ['NOTE [текст]', 'записать строку для себя'],
+    ['ACCUSE', 'назвать того, кто это сделал, когда приняты все Акты'],
+    ['DECIDE', 'решить, что со всем этим будет'],
     ['WORD <1..2048>', 'показать слово словаря BIP-39'],
     ['INDEX <слово>', 'найти позицию слова в словаре'],
     ['SEARCH <префикс>', 'искать слова словаря по началу'],
@@ -195,6 +220,7 @@ const HELP = {
     ['NAMEFORGE <имя>', 'отчеканить штамп: адрес, начинающийся с вашего имени'],
     ['ENTROPY <hex>', 'собрать мнемонику из энтропии (32 hex-символа)'],
     ['DECRYPT <12 слов>', 'проверить фразу и вывести адреса'],
+    ['PASSPHRASE <слово>', 'добавить слово к последней расшифрованной фразе'],
     ['DERIVE', 'повторить сетку деривации загруженного сида'],
     ['SYNC_LEDGER [адрес]', 'запрос баланса в живой сети Bitcoin'],
     ['SWEEP', 'проверить сразу все три выведенных адреса'],
@@ -204,6 +230,7 @@ const HELP = {
     ['NETINFO', 'проверить все узлы-эксплореры и показать задержку'],
     ['COPY', 'скопировать адреса в буфер обмена'],
     ['JOURNAL [инструмент]', 'журнал расследования, свежее сверху'],
+    ['JOURNAL --ALL', 'журнал и то, что было до вас'],
     ['RECALL <n>', 'повторить запись n из журнала'],
     ['PIN <n>', 'закрепить запись, чтобы PURGE её не тронул'],
     ['PURGE [all]', 'очистить журнал (закреплённые остаются, если не "all")'],
@@ -233,6 +260,8 @@ const HELP = {
     ['CITE <quién> <n>', 'mostrar a un testigo un papel de tu carpeta'],
     ['SEND [recado|NOW]', 'enviar al mensajero; un recado a la vez'],
     ['NOTE [texto]', 'guardar una línea para vos'],
+    ['ACCUSE', 'nombrar a quien lo hizo, con todas las Actas presentadas'],
+    ['DECIDE', 'elegir qué pasa con todo esto'],
     ['WORD <1..2048>', 'leer una entrada de la lista BIP-39'],
     ['INDEX <palabra>', 'encontrar la posición de una palabra'],
     ['SEARCH <prefijo>', 'buscar palabras por prefijo'],
@@ -245,6 +274,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'reconstruir mnemotécnica desde entropía'],
     ['DECRYPT <12 palabras>', 'validar frase y derivar direcciones'],
+    ['PASSPHRASE <palabra>', 'sumar una palabra a la última frase descifrada'],
     ['DERIVE', 'imprimir cuadrícula de derivación'],
     ['SYNC_LEDGER [addr]', 'consultar saldo en red Bitcoin'],
     ['SWEEP', 'comprobar tres direcciones a la vez'],
@@ -257,6 +287,7 @@ const HELP = {
     ['NETINFO', 'sondear todos los nodos y mostrar latencia'],
     ['COPY', 'copiar las direcciones al portapapeles'],
     ['JOURNAL [herram.]', 'diario de investigación, recientes primero'],
+    ['JOURNAL --ALL', 'el diario, y lo que había antes que vos'],
     ['RECALL <n>', 'repetir entrada n del diario'],
     ['PIN <n>', 'fijar entrada para que PURGE la conserve'],
     ['PURGE [all]', 'limpiar diario (las entradas fijadas sobreviven)'],
@@ -286,6 +317,8 @@ const HELP = {
     ['CITE <quem> <n>', 'mostrar a uma testemunha um papel da sua pasta'],
     ['SEND [recado|NOW]', 'enviar o mensageiro; um recado de cada vez'],
     ['NOTE [texto]', 'guardar uma linha para você'],
+    ['ACCUSE', 'nomear quem fez isso, com todas as Atas apresentadas'],
+    ['DECIDE', 'escolher o que acontece com tudo isto'],
     ['WORD <1..2048>', 'ler uma entrada da lista BIP-39'],
     ['INDEX <palavra>', 'encontrar a posição de uma palavra'],
     ['SEARCH <prefixo>', 'buscar palavras por prefixo'],
@@ -298,6 +331,7 @@ const HELP = {
     ],
     ['ENTROPY <hex>', 'reconstruir mnemônica a partir da entropia'],
     ['DECRYPT <12 palavras>', 'validar frase e derivar endereços'],
+    ['PASSPHRASE <palavra>', 'somar uma palavra à última frase decifrada'],
     ['DERIVE', 'imprimir grade de derivação'],
     ['SYNC_LEDGER [addr]', 'consultar saldo na rede Bitcoin'],
     ['SWEEP', 'verificar três endereços de uma vez'],
@@ -307,6 +341,7 @@ const HELP = {
     ['NETINFO', 'testar todos os nós e mostrar latência'],
     ['COPY', 'copiar os endereços para a área de transferência'],
     ['JOURNAL [ferram.]', 'diário de investigação, recentes primeiro'],
+    ['JOURNAL --ALL', 'o diário, e o que havia antes de você'],
     ['RECALL <n>', 'repetir a entrada n do diário'],
     ['PIN <n>', 'fixar entrada para que PURGE a mantenha'],
     ['PURGE [all]', 'limpar diário (as entradas fixadas sobrevivem)'],
@@ -336,6 +371,8 @@ const HELP = {
       'manda il fattorino; una commissione alla volta',
     ],
     ['NOTE [testo]', 'conserva una riga per te'],
+    ['ACCUSE', 'fare il nome di chi è stato, con tutti gli Atti depositati'],
+    ['DECIDE', 'scegliere che cosa succede a tutto questo'],
     ['WORD <1..2048>', 'legge una voce della lista BIP-39'],
     ['INDEX <parola>', 'trova la posizione di una parola nella lista'],
     ['SEARCH <prefisso>', 'elenca le parole che cominciano così'],
@@ -354,6 +391,7 @@ const HELP = {
       'DECRYPT <12 parole>',
       'verifica una frase seed e ne deriva gli indirizzi',
     ],
+    ['PASSPHRASE <parola>', 'aggiungere una parola all’ultima frase decifrata'],
     ['DERIVE', 'ristampa la griglia di derivazione del seed caricato'],
     ['SYNC_LEDGER [addr]', 'chiede un saldo alla rete Bitcoin reale'],
     ['SWEEP', 'controlla insieme i tre indirizzi derivati'],
@@ -366,6 +404,7 @@ const HELP = {
     ['NETINFO', 'sonda tutti i nodi explorer e mostra la latenza'],
     ['COPY', 'copia negli appunti gli indirizzi caricati'],
     ['JOURNAL [strum.]', "il diario dell'indagine, dal più recente"],
+    ['JOURNAL --ALL', 'il diario, e quello che c’era prima di te'],
     ['RECALL <n>', 'ripete la voce n del diario'],
     ['PIN <n>', 'fissa una voce perché PURGE la tenga'],
     ['PURGE [all]', 'svuota il diario (le voci fissate restano, salvo "all")'],
@@ -582,8 +621,14 @@ const clockOf = (at) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class Engine {
-  constructor(term, { lang = 'en', langs = LANGS, explorer = null } = {}) {
+  constructor(
+    term,
+    { lang = 'en', langs = LANGS, explorer = null, heard = null } = {},
+  ) {
     this.term = term;
+    //: Told what a witness was asked and answered. The Mac app keeps these
+    //: conversations; the page does not.
+    this.heard = heard;
     //: The Mac app offers fewer languages than the page does.
     this.langs = langs;
     this.lang = lang;
@@ -744,6 +789,8 @@ export class Engine {
       CITE: this.cmdCite,
       SEND: this.cmdSend,
       NOTE: this.cmdNote,
+      ACCUSE: this.cmdAccuse,
+      DECIDE: this.cmdDecide,
       WORD: this.cmdWord,
       INDEX: this.cmdIndex,
       SEARCH: this.cmdSearch,
@@ -756,6 +803,7 @@ export class Engine {
       FORGE: this.cmdNameforge,
       ENTROPY: this.cmdEntropy,
       DECRYPT: this.cmdDecrypt,
+      PASSPHRASE: this.cmdPassphrase,
       DERIVE: this.cmdDerive,
       SYNC_LEDGER: this.cmdSync,
       SYNC: this.cmdSync,
@@ -1184,8 +1232,120 @@ export class Engine {
     this.log('send', result.id, { status: 'ok', payload: { id: result.id } });
   }
 
+  /** The last sheet: three rows about people, on the clock of one address. */
+  printRetiro() {
+    const { term, lang } = this;
+    const rows = retiroDraft(this.progress);
+    const known = retiroPeople(this.progress);
+    term.blank();
+    term.print(`  ${say('retiroTitle', lang)}`, 'cyan');
+    term.rule();
+    for (const [i, { id, label }] of RETIRO_ROWS.entries()) {
+      const row = rows[id];
+      term.print(
+        `  ${i + 1}  ${pick(label, lang).padEnd(28)} ${
+          row
+            ? `${row.who}  ${row.paper}  ${row.movement}`
+            : say('actaRowOpen', lang)
+        }`,
+        row ? 'white' : 'grey',
+      );
+    }
+    term.rule();
+    term.print(`  ${say('retiroRule', lang)}`, 'grey');
+    term.print(
+      `  ${say('accuseNames', lang, {
+        names: known.map((person) => person.name).join(', '),
+      })}`,
+      'white',
+    );
+    if (papers(this.progress).some((paper) => isUnread(this.progress, paper))) {
+      term.print(`  ${say('accuseUnread', lang)}`, 'amber');
+    }
+    term.print(`  ${say('retiroUsage', lang)}`, 'grey');
+    term.print(`  ${say('actaLimit', lang)}`, 'grey');
+    term.print(
+      `  ${say('actaDebt', lang, { debt: debt(this.progress) })}`,
+      'grey',
+    );
+    term.blank();
+  }
+
+  /** Two people answer to it: say who, and write nothing down. */
+  askWhich(named) {
+    if (!named?.names) return false;
+    const names = named.names.join(', ');
+    this.term.print(
+      `[WARN] ${say('accuseWhich', this.lang, { names })}`,
+      'amber',
+    );
+    return true;
+  }
+
+  writeRetiroRow(row, words) {
+    const { term, lang } = this;
+    const named = whoIs(retiroPeople(this.progress), words);
+    if (this.askWhich(named)) return;
+    const who = named?.id ?? words[0];
+    const [paper, movement] = words.slice(named?.used ?? 1);
+    const result = setRetiroRow(this.progress, row, { who, paper, movement });
+    if (result.status === 'saved') {
+      term.print(`[ OK ] ${say('retiroSaved', lang, { row })}`, 'green');
+      return;
+    }
+    const field = {
+      row: 'retiroRow',
+      who: 'accuseWho',
+      paper: 'accusePaper',
+      movement: 'retiroMovement',
+    }[result.field];
+    term.print(
+      `[WARN] ${say('accuseInvalid', lang, { field: say(field, lang).toUpperCase() })}`,
+      'amber',
+    );
+    term.print(`       ${say('retiroUsage', lang)}`, 'grey');
+  }
+
+  fileTheRetiro(payFavour) {
+    const { term, lang } = this;
+    const result = fileRetiro(this.progress, {
+      height: chainTip(),
+      payFavour,
+      lang,
+    });
+    if (result.status === 'incomplete') {
+      term.print(`[WARN] ${say('retiroIncomplete', lang)}`, 'amber');
+      return;
+    }
+    if (result.status === 'wait') {
+      term.print(`[WARN] ${say('actaWait', lang)}`, 'amber');
+      return;
+    }
+    const accepted = result.status === 'accepted';
+    this.log('acta', result.status, { status: accepted ? 'ok' : 'danger' });
+    if (!accepted) {
+      term.print(
+        `[FATAL] ${say('actaRejected', lang, { left: result.left })}`,
+        'red',
+      );
+      if (result.unnamed) {
+        term.print(`  ${say('retiroUnnamed', lang)}`, 'amber');
+      }
+      if (result.noiseHigh) this.printEvent({ lines: result.noiseHigh });
+      return;
+    }
+    term.print(`[ OK ] ${say('actaAccepted', lang)}`, 'green');
+    this.printEvent({ lines: result.lines });
+    this.printNewPapers(result.newPapers);
+    term.print(`  ${say('decideOpen', lang)}`, 'cyan');
+  }
+
   printActa() {
     const { term, lang } = this;
+    if (finaleStage(this.progress) === 'retiro') {
+      this.printRetiro();
+      return;
+    }
     const rows = draft(this.progress);
     const act = sheetAct(this.progress);
     term.blank();
@@ -1255,7 +1415,7 @@ export class Engine {
       },
       accepted: () => {
         term.print(`[ OK ] ${say('actaAccepted', lang)}`, 'green');
-        term.print(`  ${filedLine(act.id * 500, lang)}`, 'grey');
+        term.print(`  ${filedLine(this.progress, act.id * 500, lang)}`, 'grey');
         term.rule('=');
         term.typeLines(pick(act.accepted, lang), 'white', 320);
         term.rule('=');
@@ -1268,7 +1428,7 @@ export class Engine {
         this.printEvent(result.event);
         if (result.actaReady) term.print(`  ${say('actaReady', lang)}`, 'cyan');
         if (result.knewIt) term.printLines([say('knewIt', lang)], 'white');
-        if (result.last) term.print(`  ${say('actEnd', lang)}`, 'amber');
+        if (result.last) term.print(`  ${say('accuseOpen', lang)}`, 'cyan');
       },
     };
     line[result.status]();
@@ -1287,8 +1447,11 @@ export class Engine {
       this.printActa();
       return;
     }
+    const last = finaleStage(this.progress) === 'retiro';
     if (verb === 'FILE') {
-      this.fileTheActa(rest[0]?.toUpperCase() === 'NOW');
+      const now = rest[0]?.toUpperCase() === 'NOW';
+      if (last) this.fileTheRetiro(now);
+      else this.fileTheActa(now);
       return;
     }
     if (verb === 'HINT') {
@@ -1299,6 +1462,10 @@ export class Engine {
       }
       term.printLines(pick(hint.text, lang), 'amber');
       term.print(say('actaDebt', lang, { debt: debt(this.progress) }), 'grey');
+      return;
+    }
+    if (last) {
+      this.writeRetiroRow(head, rest);
       return;
     }
     if (!currentAct(this.progress)) {
@@ -1342,7 +1509,7 @@ export class Engine {
         'amber',
       );
       term.print(
-        `       ${say('askUsage', lang, { who: witnessIds().join(', ') })}`,
+        `       ${say('askUsage', lang, { who: witnessIds(this.progress).join(', ') })}`,
         'grey',
       );
       return true;
@@ -1359,13 +1526,14 @@ export class Engine {
     const [who = '', ...words] = argument.trim().split(/\s+/);
     if (!who) {
       term.print(
-        `[WARN] ${say('askUsage', lang, { who: witnessIds().join(', ') })}`,
+        `[WARN] ${say('askUsage', lang, { who: witnessIds(this.progress).join(', ') })}`,
         'amber',
       );
       return;
     }
     const word = words.join(' ');
     const result = ask(this.progress, who, word, { lang });
+    if (word) this.heard?.(who, { word }, result, lang);
     if (this.witnessFailure(result, who)) return;
     term.blank();
     term.printLines(
@@ -1387,10 +1555,20 @@ export class Engine {
       term.print(`[WARN] ${say('citeUsage', lang)}`, 'amber');
       return;
     }
-    const result = cite(this.progress, who, paper, { lang });
+    const wanted = alibiWanted(this.progress, who);
+    const result = cite(this.progress, who, paper, {
+      lang,
+      height: chainTip(),
+    });
+    const sheet = papers(this.progress).find(
+      (entry, i) => entry.id === paper || String(i + 1) === paper,
+    );
+    const shown = result.alibi ? ALIBI : sheet?.id;
+    if (shown) this.heard?.(who, { paper: shown }, result, lang);
     if (this.witnessFailure(result, who)) return;
     if (result.status === 'nudge') {
       term.printLines(result.lines, 'white');
+      if (wanted) term.print(`  ${say('alibiUsage', lang)}`, 'cyan');
       return;
     }
     if (result.status === 'no-paper') {
@@ -1405,6 +1583,7 @@ export class Engine {
     term.blank();
     term.printLines(result.lines, 'white');
     this.printHandover(result);
+    if (wanted) term.print(`  ${say('logOpen', lang)}`, 'cyan');
     term.blank();
   }
 
@@ -1414,7 +1593,7 @@ export class Engine {
     term.blank();
     term.print(`  ${say('sendTitle', lang)}`, 'cyan');
     term.rule();
-    for (const errand of STORY.errands) {
+    for (const errand of errandsFor(this.progress)) {
       const status = errandStatus(this.progress, errand, {
         height: chainTip(),
       });
@@ -1505,6 +1684,134 @@ export class Engine {
       },
     };
     line[result.status]();
+  }
+
+  /** The end: who did it, by which sheet, for which line of the book. */
+  cmdAccuse(argument) {
+    const { term, lang } = this;
+    const stage = finaleStage(this.progress);
+    if (stage === 'shut') {
+      term.print(`[WARN] ${say('accuseClosed', lang)}`, 'amber');
+      return;
+    }
+    if (stage !== 'accuse') {
+      const key = stage === 'retiro' ? 'retiroFirst' : 'accuseAlready';
+      term.print(`[INFO] ${say(key, lang)}`, 'cyan');
+      return;
+    }
+    const words = argument.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      this.printAccusation();
+      return;
+    }
+    const named = whoIs(suspects(this.progress), words);
+    if (this.askWhich(named)) return;
+    const who = named?.id ?? words[0];
+    const [paper = '', ...line] = words.slice(named?.used ?? 1);
+    const result = accuse(
+      this.progress,
+      { who, paper, line: line.join(' ') },
+      { lang },
+    );
+    if (result.status === 'invalid') {
+      const field = {
+        who: 'accuseWho',
+        paper: 'accusePaper',
+        line: 'accuseLine',
+      }[result.field];
+      term.print(
+        `[WARN] ${say('accuseInvalid', lang, { field: say(field, lang).toUpperCase() })}`,
+        'amber',
+      );
+      term.print(`       ${say('accuseUsage', lang)}`, 'grey');
+      return;
+    }
+    const proved = result.status === 'accepted';
+    this.log('acta', who, { status: proved ? 'ok' : 'danger' });
+    if (!proved) {
+      term.print(
+        `[FATAL] ${say('accuseRejected', lang, { who: result.who.toUpperCase() })}`,
+        'red',
+      );
+      return;
+    }
+    term.print(`[ OK ] ${say('accuseAccepted', lang)}`, 'green');
+    this.printEvent({ lines: result.lines });
+    this.printNewPapers(result.newPapers);
+    term.print(`  ${say('retiroFirst', lang)}`, 'cyan');
+  }
+
+  printAccusation() {
+    const { term, lang } = this;
+    term.blank();
+    term.print(`  ${say('accuseTitle', lang)}`, 'cyan');
+    term.rule();
+    term.print(`  ${say('accuseRule', lang)}`, 'grey');
+    term.print(
+      `  ${say('accuseNames', lang, {
+        names: suspects(this.progress)
+          .map((suspect) => suspect.name)
+          .join(', '),
+      })}`,
+      'white',
+    );
+    if (papers(this.progress).some((paper) => isUnread(this.progress, paper))) {
+      term.print(`  ${say('accuseUnread', lang)}`, 'amber');
+    }
+    term.rule();
+    term.print(`  ${say('accuseUsage', lang)}`, 'grey');
+    term.blank();
+  }
+
+  /** What becomes of it. Asked again afterwards, it reads the ending back. */
+  cmdDecide(argument) {
+    const { term, lang } = this;
+    const stage = finaleStage(this.progress);
+    const early = {
+      shut: 'accuseClosed',
+      accuse: 'decideFirst',
+      retiro: 'retiroFirst',
+    }[stage];
+    if (early) {
+      term.print(`[WARN] ${say(early, lang)}`, 'amber');
+      return;
+    }
+    if (stage === 'done') {
+      const end = ending(this.progress, lang);
+      term.print(
+        `[INFO] ${say('decideDone', lang, { label: end.label })}`,
+        'cyan',
+      );
+      term.printLines(end.lines, 'white');
+      return;
+    }
+    const wanted = argument.trim();
+    if (!wanted) {
+      term.blank();
+      term.print(`  ${say('decideTitle', lang)}`, 'cyan');
+      term.rule();
+      for (const verdict of VERDICTS) {
+        term.print(
+          `  DECIDE ${verdict.id.toUpperCase().padEnd(9)} ${pick(verdict.label, lang)}. ${pick(verdict.detail, lang)}`,
+          'white',
+        );
+      }
+      term.rule();
+      term.print(`  ${say('decideRule', lang)}`, 'grey');
+      term.blank();
+      return;
+    }
+    const result = decide(this.progress, wanted, { lang });
+    if (result.status === 'unknown') {
+      const options = VERDICTS.map((verdict) => verdict.id.toUpperCase());
+      term.print(
+        `[WARN] ${say('decideUnknown', lang, { options: options.join(', ') })}`,
+        'amber',
+      );
+      return;
+    }
+    this.log('acta', result.label, { status: 'ok' });
+    this.printEvent(result);
   }
 
   cmdNote(argument) {
@@ -1935,6 +2242,7 @@ export class Engine {
       'dim',
     );
     term.print([{ text: this.t('rootKeyTruncated'), style: 'grey' }]);
+    term.keyValue('KEY FINGERPRINT', wallet.fingerprint, 'grey', 'green');
     term.rule('-');
     for (const entry of wallet.addresses) {
       term.print([
@@ -2035,7 +2343,10 @@ export class Engine {
       term.print(`  ${filingLine(closed.filing, this.lang)}`, 'grey');
     }
     if (closed.incoming) {
-      term.print(`  ${filedLine(closed.incoming, this.lang)}`, 'grey');
+      term.print(
+        `  ${filedLine(this.progress, closed.incoming, this.lang)}`,
+        'grey',
+      );
     }
     const client = caseFile.client ? clientBySlug(caseFile.client) : null;
     if (client) {
@@ -2070,6 +2381,41 @@ export class Engine {
     }
     this.printEvent(closed.event);
     term.blank();
+  }
+
+  /**
+   * A word on top of the phrase that is open: BIP-39 calls it a passphrase. None
+   * is ever wrong, so nothing here says no. It prints the fingerprint, and the
+   * player has had something to hold it against since the terminal first started.
+   */
+  async cmdPassphrase(argument) {
+    const { term, lang } = this;
+    const word = argument.trim();
+    if (!this.wallet) {
+      term.print(`[WARN] ${say('passNoWallet', lang)}`, 'amber');
+      return;
+    }
+    if (!word) {
+      term.print(`[WARN] ${say('passUsage', lang)}`, 'amber');
+      term.print(`       ${say('passWarning', lang)}`, 'grey');
+      return;
+    }
+    const wallet = await this.withLogs(DECRYPT_LOGS, () =>
+      deriveWallet(this.wallet.mnemonic, { passphrase: word }),
+    );
+    this.wallet = wallet;
+    this.printDerivation(wallet);
+    const opened = openNinth(this.progress, wallet);
+    this.log(...passphraseEntry(wallet, word, Boolean(opened)));
+    if (!opened) {
+      term.print(`  ${say('passOther', lang)}`, 'amber');
+      return;
+    }
+    term.print(`  ${say('passSeal', lang)}`, 'green');
+    this.printNewPapers(opened.newPapers);
+    if (!passphraseWanted(this.progress)) {
+      term.print(`  ${say('passEarly', lang)}`, 'grey');
+    }
   }
 
   cmdDerive() {
@@ -2260,8 +2606,8 @@ export class Engine {
         deltaStr = `  ${sign}  ${delta.padStart(16)} BTC`;
       }
       const date = tx.blockTime
-        ? new Date(tx.blockTime * 1000).toISOString().slice(0, 10)
-        : '----------';
+        ? `${new Date(tx.blockTime * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`
+        : '-'.repeat(20);
       term.print(
         `  ${tx.confirmed ? 'CONFIRMED' : 'PENDING  '}  ${date}  BLOCK ${height.padStart(9)}  ${tx.txid}${deltaStr}`,
         'green',
@@ -2369,7 +2715,9 @@ export class Engine {
    * the two read the same book.
    */
   cmdJournal(argument) {
-    const tool = argument.trim().toLowerCase();
+    const asked = argument.trim().toLowerCase();
+    const everything = ['--all', 'all'].includes(asked);
+    const tool = everything ? '' : asked;
     if (tool && !(tool in TOOLS)) {
       this.term.print(
         `[FATAL] UNKNOWN TOOL. TRY: ${Object.keys(TOOLS).join(', ')}`,
@@ -2382,6 +2730,7 @@ export class Engine {
     const entries = this.journal.byTool(tool);
     if (!entries.length) {
       this.term.print('[WARN] JOURNAL EMPTY.', 'amber');
+      if (everything) this.printPredecessor();
       return;
     }
     const term = this.term;
@@ -2406,6 +2755,24 @@ export class Engine {
     });
     term.rule('=');
     term.print(`  ${entries.length} ENTRY(S) — RECALL <n> TO REPLAY`, 'grey');
+    term.blank();
+    if (everything) this.printPredecessor();
+  }
+
+  /** What the operator before you wrote down. Nothing you can purge or pin. */
+  printPredecessor() {
+    const { term, lang } = this;
+    const entries = predecessorLog(this.progress, lang);
+    if (!entries) return;
+    term.print(`  ${say('logTitle', lang)}`, 'cyan');
+    term.rule();
+    for (const { height, text } of entries) {
+      term.print([
+        { text: `  ${height ?? '—'}  `, style: 'dark' },
+        { text, style: 'white' },
+      ]);
+    }
+    term.rule();
     term.blank();
   }
 
@@ -2551,7 +2918,19 @@ export class Engine {
     this.term.clear();
   }
 
-  cmdReset() {
+  /**
+   * It erases, so it asks. While a decision is open the word means two things,
+   * and only one of them is about the player's save.
+   */
+  cmdReset(argument = '') {
+    const { lang } = this;
+    if (argument.trim().toUpperCase() !== 'ERASE') {
+      if (finaleStage(this.progress) === 'decide') {
+        this.term.print(`[INFO] ${say('resetEnding', lang)}`, 'cyan');
+      }
+      this.term.print(`[WARN] ${say('resetAsk', lang)}`, 'amber');
+      return;
+    }
     this.progress.reset();
     this.active = null;
     this.wallet = null;

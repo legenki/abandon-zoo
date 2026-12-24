@@ -121,7 +121,7 @@ struct SearchView: View {
             ZStack(alignment: .topLeading) {
                 ForEach(board.found) { band($0.cells.first, $0.cells.last, tone($0.number)) }
                 band(from ?? anchor, to ?? anchor, palette.accent.opacity(0.35))
-                band(board.lit, board.lit, palette.warn.opacity(0.4))
+                band(board.lit.first, board.lit.last, palette.warn.opacity(0.4))
                 ForEach(Array(board.letters.enumerated()), id: \.offset) { at, letter in
                     Text(verbatim: letter.uppercased())
                         .font(.system(size: 15, weight: .medium))

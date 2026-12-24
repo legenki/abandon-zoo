@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.answers import ACCUSATION, RETIRO_SOLUTION, SEAL_PASSPHRASE, SOLUTIONS
+
 ROOT = Path(__file__).resolve().parent.parent
 MACOS = ROOT / "macos" / "EnigmaTerminal"
 ENGINE = MACOS / "Resources" / "enigma_engine.js"
@@ -38,8 +40,12 @@ def test_the_committed_bundles_are_built_from_the_current_modules():
 @needs_node
 def test_the_bridge_plays_the_web_game():
     """Contracts, cases, decrypt, recovery, Acta, journal and the terminal."""
+    key = {
+        "accusation": ACCUSATION, "retiro": RETIRO_SOLUTION,
+        "phrase": SOLUTIONS[8], "seal": SEAL_PASSPHRASE,
+    }
     done = subprocess.run(
-        [NODE, "tools/check_engine_bundle.mjs"],
+        [NODE, "tools/check_engine_bundle.mjs", json.dumps(key)],
         cwd=ROOT, capture_output=True, text=True, timeout=300,
     )
     assert done.returncode == 0, (done.stdout + done.stderr)[-3000:]
@@ -214,3 +220,14 @@ def test_native_sigils_are_the_browser_sigils(tmp_path):
         assert swift["cells"] == js["cells"], f"cells differ for {seed!r}"
         if js["cells"]:
             assert swift["hue"] == js["hue"], f"hue differs for {seed!r}"
+
+
+def test_everybody_who_speaks_has_a_face():
+    """Two have none on purpose: a counter, and whoever writes in pencil."""
+    faces = {path.stem for path in (MACOS / "Resources" / "portraits").glob("*.jpg")}
+    voices = (MACOS / "Bridge" / "voices.js").read_text(encoding="utf-8")
+    people = set(re.findall(r"^  ([a-z]+): \{$", voices.split("export const PEOPLE")[1], re.M))
+    assert {"olmos", "nora", "yamila"} <= people
+    play = (MACOS / "Bridge" / "play.js").read_text(encoding="utf-8")
+    assert "id: 'doorman'" in play
+    assert (people | {"doorman", "trainee"}) - faces == {"mesa", "aleph"}

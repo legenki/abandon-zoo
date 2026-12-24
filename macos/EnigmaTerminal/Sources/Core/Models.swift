@@ -133,6 +133,8 @@ struct CityState: Codable, Equatable {
         let id: Int
         let codename: String
         let client: String
+        /// The last line of its brief.
+        let brief: String
     }
 
     /// The case being walked.
@@ -171,6 +173,8 @@ struct Trail: Codable, Equatable {
     let id: Int
     let codename: String
     let state: String
+    /// How it began: the case file's opening, for whoever starts on the map.
+    let brief: [String]
     /// Eleven words stand, and the last street can be tried.
     let ready: Bool
     var stops: [Stop]
@@ -188,6 +192,8 @@ struct Knock: Codable {
     let word: String
     let place: Int
     let result: SubmitResult?
+    /// What the way led to, once it is walked.
+    let ending: [String]
     let trail: Trail
 }
 
@@ -306,6 +312,7 @@ struct LineMessage: Codable, Hashable, Identifiable {
     let papers: [PaperRef]
     let word: String?
     let height: Int?
+    var note: String? = nil
     var game: String? = nil
 }
 
@@ -344,6 +351,8 @@ struct LineModel: Codable {
     let tactics: [LineTactic]
     let words: [LineWord]
     let papers: [LinePaper]
+    /// What to show somebody who will not talk yet, or nil.
+    let alibi: String?
 }
 
 struct PaperView: Codable, Identifiable {
@@ -471,6 +480,7 @@ struct Wallet: Codable {
     let words: [String]
     let sigil: String
     let seed: String
+    let fingerprint: String
     let masterXprv: String
     let primary: String
     let wif: String
@@ -489,6 +499,13 @@ struct DecryptResult: Codable {
     let notices: [Notice]
     let entropy: String?
     let wallet: Wallet?
+    /// Whether somebody in the story has asked for a word on top of a phrase.
+    let passphrase: Bool
+}
+
+struct PassphraseResult: Codable {
+    let notices: [Notice]
+    let wallet: Wallet
 }
 
 struct RandomResult: Codable {
@@ -523,6 +540,8 @@ struct LedgerCard: Codable {
 
 struct LedgerPath: Codable, Identifiable {
     let path: String
+    /// Legacy, Nested or Native: what the papers call it.
+    let label: String
     let address: String
     let sigil: String
     let balance: String
@@ -758,8 +777,16 @@ struct JournalEntry: Codable, Identifiable, Hashable {
     let recall: RecallTarget?
 }
 
+/// A line left by whoever had this number before.
+struct OldEntry: Codable, Identifiable {
+    let id: Int
+    let height: String?
+    let text: String
+}
+
 struct JournalModel: Codable {
     let total: Int
+    let before: [OldEntry]?
     let filters: [JournalFilter]
     let entries: [JournalEntry]
 }
@@ -847,6 +874,38 @@ struct ActaModel: Codable {
     let witnesses: ActaWitnesses
     let errands: ActaErrands
     let notes: [String]
+    let finale: ActaFinale
+}
+
+struct RetiroDraft: Codable, Hashable {
+    var who: String
+    var paper: String
+    var movement: String
+
+    static let blank = RetiroDraft(who: "", paper: "", movement: "")
+}
+
+struct RetiroRow: Codable, Identifiable {
+    let id: String
+    let label: String
+    let saved: RetiroDraft
+}
+
+/// The end of the case. `stage` is shut, accuse, retiro, decide or done.
+struct ActaFinale: Codable {
+    struct Verdict: Codable, Identifiable { let id: String; let label: String; let detail: String }
+    let stage: String
+    let names: [ActaPerson]
+    let rows: [RetiroRow]
+    let movements: Int
+    let unread: Bool
+    let verdicts: [Verdict]
+    let ending: Notice?
+}
+
+struct ActaAccusation: Codable {
+    let status: String
+    let notices: [Notice]
 }
 
 /// Prose, on its way to being rows. `open` fields are still to be understood.

@@ -41,7 +41,20 @@ ACTA_SOLUTION = {
     4: {"employer": "martillero", "form": "acceptance", "member": 2048, "year": 2019},
     5: {"employer": "salar", "form": "energy-contract", "member": 1791, "year": 2019},
     6: {"employer": "cruz-del-sur", "form": "custody-release", "member": 327, "year": 2023},
+    7: {"employer": "bajofondo", "form": "loss-certificate", "member": 1929, "year": 2022},
+    8: {"employer": "aleph", "form": "letter", "member": 209, "year": 2024},
 }
+
+#: The accusation that ends the case: who, proved by which sheet, for which line.
+ACCUSATION = {"who": "arrieta", "paper": "loss-certificate", "line": 2048}
 
 #: The BIP-39 passphrase behind the seal printed at boot, applied to case 8.
 SEAL_PASSPHRASE = "ismael"
+
+#: The last Acta, which is about people and not wallets: who, by which sheet, and on
+#: which movement of the Native address of the sixth wallet, counted from the oldest.
+RETIRO_SOLUTION = {
+    "warned": {"who": "ferro", "paper": "ferro-warning", "movement": 1},
+    "vacated": {"who": "arrieta", "paper": "vacancy", "movement": 3},
+    "witnessed": {"who": "ismael", "paper": "testimony", "movement": 4},
+}

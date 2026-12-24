@@ -225,6 +225,76 @@ struct NoticeStack: View {
     }
 }
 
+/// The story names the terminal's commands, and here each of them has a page.
+/// Under a text that names one, a button to where it is done.
+struct CommandLinks: View {
+    let lines: [String]
+    /// The wallet the text is about, for the ledger.
+    var address: String?
+    /// Before leaving: a sheet has to go first.
+    var leave: () -> Void = {}
+    @EnvironmentObject private var app: AppState
+
+    private static let homes: [(command: String, panel: Panel)] = [
+        ("SYNC_LEDGER", .ledger), ("SWEEP", .ledger),
+        ("PAPERS", .acta), ("BOOK", .acta), ("ACTA", .acta),
+        ("SEND", .line), ("ASK", .line), ("CITE", .line),
+    ]
+    private static let words = ["WORD", "SEARCH", "INDEX"]
+
+    init(lines: [String], address: String? = nil, leave: @escaping () -> Void = {}) {
+        self.lines = lines
+        self.address = address
+        self.leave = leave
+    }
+
+    init(notices: [Notice], address: String? = nil) {
+        self.init(lines: notices.flatMap { [$0.title] + $0.lines }, address: address)
+    }
+
+    /// Commands the word list beside the page answers.
+    static func dictionary(in lines: [String]) -> [String] { words.filter { names($0, in: lines) } }
+
+    private static func names(_ command: String, in lines: [String]) -> Bool {
+        lines.contains { $0.range(of: "\\b\(command)\\b", options: .regularExpression) != nil }
+    }
+
+    /// One button a page, however many of its commands were named, and none for
+    /// the page the text is on.
+    private var pages: [(panel: Panel, commands: [String])] {
+        var out: [(panel: Panel, commands: [String])] = []
+        for home in Self.homes where Self.names(home.command, in: lines) && (home.panel != app.panel || !app.path.isEmpty) {
+            if let index = out.firstIndex(where: { $0.panel == home.panel }) {
+                out[index].commands.append(home.command)
+            } else {
+                out.append((home.panel, [home.command]))
+            }
+        }
+        return out
+    }
+
+    var body: some View {
+        if !pages.isEmpty {
+            Flow(spacing: 8) {
+                ForEach(pages, id: \.panel) { page in
+                    Button { open(page.panel) } label: {
+                        HStack(spacing: 6) {
+                            PanelIcon(panel: page.panel, size: 14)
+                            Text(verbatim: "\(page.commands.joined(separator: ", ")): \(page.panel.label(app.lang))")
+                        }
+                    }
+                    .buttonStyle(PillStyle())
+                }
+            }
+        }
+    }
+
+    private func open(_ panel: Panel) {
+        leave()
+        if panel == .ledger, let address { app.queryBalance(address) } else { app.open(panel) }
+    }
+}
+
 // MARK: - Data
 
 /// Label and value rows — the web's `kv()`.

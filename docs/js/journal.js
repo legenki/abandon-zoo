@@ -212,6 +212,21 @@ export function maskMnemonic(mnemonic) {
   return `${words[0]} … ${words[words.length - 1]} (${words.length} words)`;
 }
 
+/**
+ * What a passphrase leaves behind. The word goes in only when it is the one the
+ * game itself asked for: any other might be somebody's own.
+ */
+export const passphraseEntry = (wallet, word, known) => [
+  'decrypt',
+  known ? `${maskMnemonic(wallet.mnemonic)} + ${word}` : 'PASSPHRASE',
+  {
+    detail: known
+      ? `${wallet.fingerprint} · ${wallet.primary.address}`
+      : `${wallet.fingerprint} — NOT STORED`,
+    payload: known ? { mnemonic: wallet.mnemonic } : { masked: true },
+  },
+];
+
 export class Journal {
   constructor() {
     this.entries = Journal.read();

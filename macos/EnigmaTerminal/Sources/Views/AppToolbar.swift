@@ -58,7 +58,7 @@ struct AppToolbar: ToolbarContent {
     }
 }
 
-/// `#964 238 · 4:12 · Lalo is coming back` — the last block, how long the chain
+/// `#964 238 · 4:12 · back in 2 blocks` — the last block, how long the chain
 /// has been quiet, and the one thing worth waiting for. Pressed, it says the rest.
 struct BlockPulse: View {
     @ObservedObject var clock: ChainClock
@@ -102,10 +102,10 @@ struct BlockPulse: View {
             Divider().frame(height: 14)
             Circle().fill(palette.info).frame(width: 7, height: 7)
             Text("\(street.district): \(street.inBlocks)").lineLimit(1)
-        } else if app.desk.ahead.courier != nil {
+        } else if let courier = app.desk.ahead.courier {
             Divider().frame(height: 14)
             Portrait(who: "lalo", name: "Lalo", size: 18)
-            Text(app.chrome("laloBack")).lineLimit(1)
+            Text(app.chrome("laloIn", ["n": courier.inBlocks])).lineLimit(1)
         }
     }
 

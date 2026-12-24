@@ -53,6 +53,7 @@ import {
   Journal,
   maskAddress,
   maskMnemonic,
+  passphraseEntry,
   TOOLS,
 } from '../../../docs/js/journal.js';
 import { btc, classify, ExplorerClient } from '../../../docs/js/mempool.js';
@@ -73,6 +74,7 @@ import {
   untilRetarget,
 } from '../../../docs/js/pow.js';
 import {
+  accuse,
   actaFiled,
   addNote,
   ask,
@@ -85,29 +87,45 @@ import {
   currentAct,
   debt,
   debtCall,
+  debtLetter,
+  decide,
   draft,
+  ending,
   errandOut,
   errandStatus,
+  errandsFor,
   fileActa,
   filedLine,
+  fileRetiro,
   filingLine,
+  finaleStage,
   floodLeft,
   hurryErrand,
   isUnread,
   moreActaHints,
   notes,
+  openNinth,
   paperById,
   paperLines,
   papers,
+  passphraseWanted,
+  predecessorLog,
+  RETIRO_MOVEMENTS,
+  RETIRO_ROWS,
   repay,
+  retiroDraft,
+  retiroPeople,
   STORY,
   say,
   sendErrand,
   setChainTip,
+  setRetiroRow,
   setRow,
   sheetAct,
   shownActaHints,
+  suspects,
   useActaHint,
+  VERDICTS,
   witnessIds,
 } from '../../../docs/js/story.js';
 import { HURRY_BLOCKS } from './arcade.js';
@@ -274,6 +292,7 @@ function walletView(wallet) {
     words: wallet.mnemonic.split(' '),
     sigil: sigils.forMnemonic(wallet.mnemonic),
     seed: wallet.seed,
+    fingerprint: wallet.fingerprint,
     masterXprv: wallet.masterXprv,
     primary: wallet.primary.address,
     wif: wallet.primary.wif,
@@ -329,7 +348,7 @@ function closeAndReport(caseFile, wallet, lang, { blind = false } = {}) {
       'ok',
       tf('caseClosed', lang, { id: caseFile.id }),
       ...(closed.filing ? [filingLine(closed.filing, lang)] : []),
-      ...(closed.incoming ? [filedLine(closed.incoming, lang)] : []),
+      ...(closed.incoming ? [filedLine(progress, closed.incoming, lang)] : []),
       ...(employer
         ? [tf('filedWith', lang, { client: pick(employer.name, lang) })]
         : []),
@@ -605,6 +624,7 @@ function decrypt(phrase, lang) {
       ],
       entropy: toHex(mnemonicToEntropy(wallet.mnemonic)),
       wallet: walletView(wallet),
+      passphrase: passphraseWanted(progress),
     };
   } catch (error) {
     log('decrypt', errorText(error), { status: 'danger' });
@@ -612,8 +632,31 @@ function decrypt(phrase, lang) {
       notices: [note('danger', 'DECRYPTION FAILED', errorText(error))],
       entropy: null,
       wallet: null,
+      passphrase: false,
     };
   }
+}
+
+/** One more word on top of a phrase that is open. No word is refused. */
+function passphrase(phrase, word, lang) {
+  sync();
+  const typed = String(word).trim();
+  const wallet = deriveWallet(phrase, { passphrase: typed });
+  app.wallet = wallet;
+  const opened = openNinth(progress, wallet);
+  log(...passphraseEntry(wallet, typed, Boolean(opened)));
+  if (opened) emit('changed', { progress: true });
+  return {
+    notices: [
+      note(
+        opened ? 'ok' : 'info',
+        say(opened ? 'passSeal' : 'passOther', lang),
+        `${say('passPrint', lang)}: ${wallet.fingerprint}`,
+      ),
+      ...handover(opened || {}, lang),
+    ],
+    wallet: walletView(wallet),
+  };
 }
 
 function fromEntropy(hex) {
@@ -722,6 +765,8 @@ async function ledgerRead(address, lang) {
       }
       paths.push({
         path: entry.path,
+        // The papers say Nested and Native, never m/49.
+        label: entry.label,
         address: entry.address,
         sigil: sigils.forAddress(entry.address),
         ...line,
@@ -1429,6 +1474,13 @@ function journalView(filter, lang) {
   const counts = journal.counts();
   return {
     total: journal.all().length,
+    // Whoever had this number before: read only, and never counted.
+    before:
+      predecessorLog(progress, lang)?.map(({ height, text }, id) => ({
+        id,
+        height: height === null ? null : String(height),
+        text,
+      })) ?? null,
     filters: Object.keys(TOOLS)
       .filter((key) => counts[key])
       .map((key) => ({
@@ -1521,7 +1573,7 @@ function errandsView(lang, notice = null) {
   return {
     open: true,
     out: Boolean(out),
-    items: STORY.errands.map((errand) => {
+    items: errandsFor(progress).map((errand) => {
       const status = errandStatus(progress, errand, { height });
       const left = floodLeft(progress, errand, { height });
       const label = {
@@ -1561,7 +1613,9 @@ function reportReturn(outcome, lang) {
 }
 
 function actaHintsView(lang) {
-  const called = debtCall(progress, { lang });
+  // The page is read again whenever anything changes, so the letter is not a one-off.
+  debtCall(progress, { lang });
+  const called = debtLetter(progress, lang);
   return {
     called: called ? note('warn', '', ...called) : null,
     lines: shownActaHints(progress).flatMap((hint) => pick(hint.text, lang)),
@@ -1573,7 +1627,7 @@ function actaHintsView(lang) {
 function acta(lang) {
   sync();
   const act = sheetAct(progress);
-  const saved = draft(progress);
+  const saved = play.sheet(draft(progress));
   const filed = actaFiled(progress);
   return {
     folder: papers(progress).map((paper) => ({
@@ -1606,7 +1660,7 @@ function acta(lang) {
     witnesses: filed
       ? {
           open: true,
-          people: witnessIds().map((id) => ({
+          people: witnessIds(progress).map((id) => ({
             id,
             name: pick(STORY.witnesses[id].name, lang),
           })),
@@ -1618,7 +1672,150 @@ function acta(lang) {
       : { open: false, people: [], papers: [] },
     errands: errandsView(lang),
     notes: notes(progress),
+    finale: finaleView(lang),
   };
+}
+
+/** The end of the case: a name to write, then a decision, then what it did. */
+function finaleView(lang) {
+  const stage = finaleStage(progress);
+  const end = stage === 'done' ? ending(progress, lang) : null;
+  const known = { accuse: suspects, retiro: retiroPeople }[stage];
+  const saved = play.sheet(retiroDraft(progress));
+  return {
+    stage,
+    names: known ? known(progress).map(({ id, name }) => ({ id, name })) : [],
+    rows:
+      stage === 'retiro'
+        ? RETIRO_ROWS.map(({ id, label }) => ({
+            id,
+            label: pick(label, lang),
+            saved: {
+              who: saved[id]?.who || '',
+              paper: saved[id]?.paper || '',
+              movement: saved[id] ? String(saved[id].movement) : '',
+            },
+          }))
+        : [],
+    movements: RETIRO_MOVEMENTS,
+    unread:
+      Boolean(known) &&
+      papers(progress).some((paper) => isUnread(progress, paper)),
+    verdicts:
+      stage === 'decide'
+        ? VERDICTS.map((verdict) => ({
+            id: verdict.id,
+            label: pick(verdict.label, lang),
+            detail: pick(verdict.detail, lang),
+          }))
+        : [],
+    ending: end
+      ? note(
+          'ok',
+          say('decideDone', lang, { label: end.label }),
+          // An empty line is a pause in the scene, so it keeps its height.
+          ...end.lines.map((line) => line || '\u00a0'),
+        )
+      : null,
+  };
+}
+
+function actaAccuse(who, paper, line, lang) {
+  sync();
+  const outcome = accuse(progress, { who, paper, line }, { lang });
+  const field = { who: 'accuseWho', paper: 'accusePaper', line: 'accuseLine' };
+  const views = {
+    invalid: () =>
+      note(
+        'warn',
+        say('accuseInvalid', lang, { field: say(field[outcome.field], lang) }),
+      ),
+    rejected: () =>
+      note(
+        'danger',
+        say('accuseRejected', lang, { who: outcome.who.toUpperCase() }),
+      ),
+    accepted: () => note('ok', say('accuseAccepted', lang), ...outcome.lines),
+    already: () => note('info', say('accuseAlready', lang)),
+    closed: () => note('warn', say('accuseClosed', lang)),
+  };
+  if (outcome.status === 'accepted' || outcome.status === 'rejected') {
+    log('acta', outcome.status === 'accepted' ? 'proved' : 'accused', {
+      status: outcome.status === 'accepted' ? 'ok' : 'danger',
+    });
+    emit('changed', { progress: true });
+  }
+  return {
+    status: outcome.status,
+    notices: [views[outcome.status](), ...handover(outcome, lang)],
+  };
+}
+
+/** What the window says to a sheet that is not right, or too early. */
+const refusal = (outcome, lang) => ({
+  rejected: () => [
+    note('danger', say('actaRejected', lang, { left: outcome.left })),
+    ...(outcome.reactions.length
+      ? [note('info', say('reactionsHead', lang))]
+      : []),
+    ...outcome.reactions.map((item) =>
+      note(
+        'info',
+        pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
+        ...item.lines,
+      ),
+    ),
+    ...(outcome.unnamed ? [note('info', say('retiroUnnamed', lang))] : []),
+    ...(outcome.noiseHigh ? [note('warn', '', ...outcome.noiseHigh)] : []),
+  ],
+  wait: () => [note('warn', say('actaWait', lang))],
+});
+
+/** The last sheet: about people, and judged in one go like the others. */
+function actaRetiro(rows, payFavour, lang) {
+  sync();
+  // What is on the screen is what gets judged, not a row saved before it.
+  const written = RETIRO_ROWS.map(({ id }) =>
+    setRetiroRow(progress, id, rows?.[id] || {}),
+  );
+  const outcome = written.every(({ status }) => status === 'saved')
+    ? fileRetiro(progress, {
+        height: chainTip(),
+        payFavour: Boolean(payFavour),
+        lang,
+      })
+    : { status: 'incomplete' };
+  for (const item of outcome.reactions || []) play.letter(item.employer);
+  if (outcome.status === 'accepted' || outcome.status === 'rejected') {
+    log('acta', outcome.status, {
+      status: outcome.status === 'accepted' ? 'ok' : 'danger',
+    });
+  }
+  const views = {
+    accepted: () => [
+      note('ok', say('actaAccepted', lang), ...outcome.lines),
+      ...handover(outcome, lang),
+    ],
+    already: () => [note('ok', say('actaAlready', lang))],
+    incomplete: () => [note('warn', say('retiroIncomplete', lang))],
+    ...refusal(outcome, lang),
+  };
+  emit('changed', { progress: true });
+  return {
+    status: outcome.status,
+    notices: (views[outcome.status] || (() => []))(),
+    canPay: outcome.status === 'wait',
+  };
+}
+
+function actaDecide(id, lang) {
+  sync();
+  const outcome = decide(progress, id, { lang });
+  if (outcome.status === 'decided') {
+    log('acta', 'decided', { status: 'ok' });
+    emit('changed', { progress: true });
+  }
+  return finaleView(lang);
 }
 
 function actaBook(query, lang) {
@@ -1672,7 +1869,7 @@ function actaFile(rows, payFavour, lang) {
       note(
         'ok',
         say('actaAccepted', lang),
-        filedLine(act.id * 500, lang),
+        filedLine(progress, act.id * 500, lang),
         ...pick(act.accepted, lang),
       ),
       ...(act.id === 1
@@ -1681,23 +1878,9 @@ function actaFile(rows, payFavour, lang) {
       ...handover(outcome, lang),
       ...(outcome.actaReady ? [note('info', say('actaReady', lang))] : []),
       ...(outcome.knewIt ? [note('info', say('knewIt', lang))] : []),
-      ...(outcome.last ? [note('info', say('actEnd', lang))] : []),
+      ...(outcome.last ? [note('info', say('accuseOpen', lang))] : []),
     ],
     already: () => [note('ok', say('actaAlready', lang))],
-    rejected: () => [
-      note('danger', say('actaRejected', lang, { left: outcome.left })),
-      ...(outcome.reactions.length
-        ? [note('info', say('reactionsHead', lang))]
-        : []),
-      ...outcome.reactions.map((item) =>
-        note(
-          'info',
-          pick(CLIENTS.find((c) => c.slug === item.employer).name, lang),
-          ...item.lines,
-        ),
-      ),
-      ...(outcome.noiseHigh ? [note('warn', '', ...outcome.noiseHigh)] : []),
-    ],
     incomplete: () => [note('warn', say('actaIncomplete', lang))],
     'needs-statute': () => [
       note(
@@ -1705,7 +1888,7 @@ function actaFile(rows, payFavour, lang) {
         say(outcome.dead ? 'actaNeedsStatuteDead' : 'actaNeedsStatute', lang),
       ),
     ],
-    wait: () => [note('warn', say('actaWait', lang))],
+    ...refusal(outcome, lang),
   };
   emit('changed', { progress: true });
   return {
@@ -1713,6 +1896,11 @@ function actaFile(rows, payFavour, lang) {
     notices: (views[outcome.status] || (() => []))(),
     canPay: outcome.status === 'wait',
   };
+}
+
+/** What is written on a sheet so far, right or not, kept until it is filed. */
+function actaKeep(rows, retiro) {
+  play.keepSheet({ ...rows, ...retiro });
 }
 
 function actaHint(lang) {
@@ -1813,7 +2001,7 @@ function actaAsk(who, word, lang, said = null) {
 }
 
 function actaCite(who, paper, lang) {
-  const outcome = cite(progress, who, paper, { lang });
+  const outcome = cite(progress, who, paper, { lang, height: chainTip() });
   play.exchange(who, { paper }, outcome, lang);
   emit('changed', { progress: true });
   return witnessAnswer(outcome, lang);
@@ -1921,6 +2109,8 @@ const engine = new Engine(sink, {
   lang: 'en',
   langs: MAC_LANGS,
   explorer: clockExplorer,
+  heard: (who, asked, outcome, lang) =>
+    play.overheard(who, asked, outcome, lang),
 });
 let booted = false;
 
@@ -1934,7 +2124,12 @@ async function termBoot(lang) {
 
 async function termRun(line, lang) {
   engine.lang = lang;
+  const rows = () => ({ ...draft(progress), ...retiroDraft(progress) });
+  sync();
+  const before = rows();
   await engine.run(String(line || ''));
+  sync();
+  play.dropRows(before, rows());
   emit('changed', { progress: true, journal: true, lang: engine.lang });
   return { lang: engine.lang };
 }
@@ -2095,7 +2290,14 @@ function trailKnock(id, stop, place, lang) {
   } else if (last) {
     answer = 'early';
   }
-  return { answer, word, place, result, trail: trail(id, lang) };
+  return {
+    answer,
+    word,
+    place,
+    result,
+    ending: answer === 'lit' ? trails.ending(id, lang) : [],
+    trail: trail(id, lang),
+  };
 }
 
 function trailPut(id, stop, place, lang) {
@@ -2183,6 +2385,11 @@ const API = {
   useHint,
   submitCase,
   decrypt,
+  passphrase,
+  passphraseWanted: () => {
+    sync();
+    return passphraseWanted(progress);
+  },
   fromEntropy,
   random,
   currentWallet,
@@ -2210,6 +2417,10 @@ const API = {
   actaBook,
   actaFile,
   actaHint,
+  actaKeep,
+  actaAccuse,
+  actaDecide,
+  actaRetiro,
   hear,
   lineAside,
   chatHear: topicOf,

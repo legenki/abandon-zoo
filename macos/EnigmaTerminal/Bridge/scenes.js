@@ -52,7 +52,7 @@ const COMMON = new Set(
   ).split(' '),
 );
 export const NAMES = new Set(
-  'levene agustin ines rocamora abel lalo funes olmos ramiro zulema hector delia aurelio'.split(
+  'levene agustin ines rocamora abel lalo funes olmos ramiro zulema hector delia aurelio tobias arrieta nora yamila damian ferro'.split(
     ' ',
   ),
 );
@@ -113,13 +113,13 @@ export function understand(text, { who, found, own }) {
       );
     if (hit) add(hit);
   }
-  // Names call somebody; the question is about the other thing.
-  const things = hits.filter((hit) => !NAMES.has(plain(hit.word)));
-  const about = things.length
-    ? things
-    : hits.filter((hit) => !sameWord(plain(hit.word), who));
+  // Their own name only calls them. Another's may do the same, so a thing they
+  // can answer comes first, then a person, then whatever was named first.
+  const about = hits.filter((hit) => !sameWord(plain(hit.word), who));
+  const known = about.filter((hit) => hit.topic !== null);
+  const thing = known.find((hit) => !NAMES.has(plain(hit.word)));
   // Spelling alone is a guess: "the man with the hammer" is not about hammers.
-  return about[0]?.word ?? null;
+  return (thing ?? known[0] ?? about[0])?.word ?? null;
 }
 
 /**
@@ -160,6 +160,10 @@ export const GLOSS = {
     correct: 'whether something is correct or true',
     retained: 'who keeps the old folders and files',
     neighbours: 'the neighbours, the building next door, the water level there',
+    valve: 'the valve in the basement, who opened it, the night of the storm',
+    witness: 'why she hired the player, what she hoped they would find',
+    arrieta: 'Tobías Arrieta, the clerk at the incoming desk',
+    ferro: 'the operator who had the same number before the player',
   },
   abel: {
     abel: 'Abel himself, his job as night watchman, his line in the book',
@@ -176,6 +180,10 @@ export const GLOSS = {
     abandon: 'Aurelio Cané, the first line of the book, giving up a share',
     lamp: 'the lamp, a light somebody left on, who was there',
     signature: 'signatures, handwriting, proof of being alive',
+    floor: 'the floor of the bank, what it has seen',
+    engineer: 'the ship engineer, the boy on the stairs, the son',
+    arrieta: 'Tobías Arrieta, the visitor with his own pen',
+    name: 'the name of the wounded boy, the brother, his drawing of a boat',
   },
   lalo: {
     lalo: 'Lalo himself, his work, his bicycle, his studies',
@@ -191,6 +199,36 @@ export const GLOSS = {
     block: 'blocks: of the chain or of the city',
     salar: 'the energy company, the tower, the lift',
     tontine: 'the statutes, the scheme where survivors inherit, sums',
+    cassandra: 'the ship that sank, the greased valve, water getting in',
+    arrieta: 'Tobías Arrieta, the clerk with the pen at the window',
+    yamila: 'Yamila, the woman on the stairs, the rival who tips exactly',
+  },
+  olmos: {
+    truco: 'Abel Funes, the card game truco, the card he sent',
+    engineer: 'the wounded engineer on his table, that night in October',
+    retiro: 'the platform at Retiro, the two men, the other body',
+    certificate: 'his own death certificate, the window that refused him',
+    ferro: 'the other man at the platform, Ferro, his name',
+  },
+  nora: {
+    letter: 'the letter, her brother the engineer, whose words they are',
+    log: "the page of the ship's log, its hours, the seventh opinion",
+    treasurer: 'her father Héctor Bentancur the treasurer, the books',
+    arrieta: 'Tobías Arrieta, the clerk at the window, the crate, the ink',
+    money: 'the payments to the old members, who pays them',
+    oracle: 'the curator, the name Oracle, her signature and handwriting',
+    ferro: 'the operator who had the same number before, whom she hired',
+    yamila: 'the sister of the man who died, the letter written to her',
+    passphrase: 'one more word on top of a phrase, the seal, the fingerprint',
+  },
+  yamila: {
+    damián: 'her brother Damián, what he was like, when he rang',
+    night: 'that evening at Retiro, the platform, how she heard',
+    coffee: 'his office, his chair, the coffee machine that pours soup',
+    board: 'the contracts she took from the board, the exact tips',
+    nullsec: 'the number NULLSEC that signed the opinions, who that was',
+    arrieta: 'the clerk at the window, her four visits there',
+    nora: 'Nora, the letter Nora wrote to her',
   },
 };
 
@@ -253,6 +291,48 @@ export const ASIDES = {
         "'Dammi una parola di un foglio e ti do quello che ho.'",
       ],
     ),
+    olmos: M(
+      [
+        "'I do not diagnose by telephone.'",
+        "'Give me one word off a sheet. I will tell you where it hurts.'",
+      ],
+      [
+        "'Por teléfono no diagnostico.'",
+        "'Deme una palabra de una hoja. Le digo dónde duele.'",
+      ],
+      [
+        "'Per telefono non faccio diagnosi.'",
+        "'Mi dia una parola da un foglio. Le dico dove fa male.'",
+      ],
+    ),
+    nora: M(
+      [
+        'i could tell you. then it would be my word, and nobody has sworn me in.',
+        'ask me about a thing on a sheet.',
+      ],
+      [
+        'te lo podría decir. sería mi palabra, y a mí nadie me tomó juramento.',
+        'preguntame por una cosa que esté en una hoja.',
+      ],
+      [
+        'potrei dirtelo. ma sarebbe la mia parola, e io non ho giurato.',
+        'chiedimi di una cosa che sta su un foglio.',
+      ],
+    ),
+    yamila: M(
+      [
+        "'If I had that, I wouldn't be sitting on your stairs.'",
+        "'Ask me about something on a sheet.'",
+      ],
+      [
+        "'Si tuviera eso, no estaría sentada en tu escalera.'",
+        "'Preguntame por algo que esté en una hoja.'",
+      ],
+      [
+        "'Se lo avessi, non starei seduta sulle tue scale.'",
+        "'Chiedimi di una cosa che sta su un foglio.'",
+      ],
+    ),
   },
   seed: M(
     [
@@ -313,15 +393,21 @@ export const FORMS = {
   'energy-contract': 'an agreement to supply power or electricity',
   'custody-release': 'a key that was being kept for somebody is handed back',
   'insurance-claim': 'asking an insurance company to pay for damage',
+  'loss-certificate': 'a certificate that a ship and its cargo were lost',
+  letter: 'a letter, somebody writing to somebody',
+  'salvage-claim': 'a claim to goods brought up from a wreck',
+  will: 'a last will, who inherits what',
+  'power-of-attorney': 'letting somebody act or sign in your place',
 };
 
 /** Words that by themselves say what kind of paper it was. */
 export const DRAWN_UP = {
   renunciation:
     'renounce,renounced,renounces,renunciation,waive,waived,waives,waiver,renuncia,renuncio,renunciar,rinuncia,rinunciato,rinunciare',
-  attestation: 'attest,attested,attestation,vouched,attestazione,attestato',
+  attestation:
+    'attest,attested,attestation,vouched,certificacion,attestazione,attestato',
   death:
-    'dead,died,death,deceased,muerto,muerta,murio,muerte,defuncion,fallecido,fallecida,morto,morta,morte,deceduto,deceduta',
+    'certificate,certificado,certificato,dead,died,death,deceased,muerto,muerta,murio,muerte,defuncion,fallecido,fallecida,morto,morta,morte,deceduto,deceduta',
   lot: 'auction,auctioned,bidder,remate,subasta,postor,asta,offerente,lote,lotto',
   acceptance: 'acceptance,aceptacion,accettazione,title,titulo,titolo',
   'energy-contract':
@@ -329,6 +415,12 @@ export const DRAWN_UP = {
   'custody-release': 'custody,custodia',
   'insurance-claim':
     'insurance,insurer,insurers,aseguradora,assicurazione,assicurazioni',
+  'loss-certificate':
+    'certificate,certificado,certificato,shipwreck,naufragio,hundimiento,affondamento',
+  letter: 'letter,carta,lettera',
+  'salvage-claim': 'salvage,salvamento,recupero',
+  will: 'testament,testamento',
+  'power-of-attorney': 'attorney,apoderado,procura',
 };
 
 const WALLET =
@@ -948,6 +1040,21 @@ const PAST = {
     'The registry sent your Acta back.',
     'El registro te devolvió el Acta.',
     "Il registro ti ha respinto l'Acta.",
+  ),
+  accused: M(
+    'You wrote a name in the accusation. It did not hold.',
+    'Escribiste un nombre en la acusación. No se sostuvo.',
+    "Hai scritto un nome nell'accusa. Non ha retto.",
+  ),
+  proved: M(
+    'You named somebody, and proved it.',
+    'Nombraste a alguien, y lo probaste.',
+    "Hai fatto un nome, e l'hai provato.",
+  ),
+  decided: M(
+    'You decided how it ends.',
+    'Decidiste cómo termina.',
+    'Hai deciso come finisce.',
   ),
   ask: M(
     'You asked {name} about “{word}”.',

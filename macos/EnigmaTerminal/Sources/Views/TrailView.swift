@@ -24,6 +24,8 @@ final class CityModel: ObservableObject {
     @Published private(set) var waiting: [Int] = []
     /// What the case said when it closed; the trail stays up until it is read.
     @Published private(set) var verdict: SubmitResult?
+    /// And what the way led to.
+    @Published private(set) var ending: [String] = []
     private var knocking = false
     /// Lit before this case.
     private var lit: Set<Int> = []
@@ -92,6 +94,7 @@ final class CityModel: ObservableObject {
         walked.stops[stop].place = place
         trail = walked
         waiting = result.lit
+        ending = knock.ending
         verdict = result
         look = CityLook(district: place >> 8)
         if app.soundOn { Chime.shared.play() }
@@ -173,7 +176,11 @@ struct TrailCard: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var still
+    /// The opening, asked for again.
+    @State private var opening = false
 
+    /// Nobody starts a story in the middle: it is told until a stop is set.
+    private var begins: Bool { trail.stops.allSatisfy { $0.place == nil } }
     private var stop: Trail.Stop { trail.stops[model.stop] }
     private var district: CityMap.District { map.districts[model.look.district] }
     /// The street on screen, by its place among the 128.
@@ -194,12 +201,23 @@ struct TrailCard: View {
                 Text(trail.codename).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 6)
                 if model.verdict == nil {
+                    if !begins {
+                        Button { opening.toggle() } label: { Image(systemName: "doc.text").font(.caption.weight(.semibold)) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(opening ? palette.accent : palette.soft)
+                            .help(app.chrome("trailSheet"))
+                            .accessibilityLabel(app.chrome("trailSheet"))
+                    }
                     Button { model.put() } label: { Image(systemName: "xmark").font(.caption.weight(.semibold)) }
                         .buttonStyle(.plain)
                         .foregroundStyle(.secondary)
                         .help(app.chrome("trailLeave"))
                         .accessibilityLabel(app.chrome("trailLeave"))
                 }
+            }
+            if model.verdict == nil && (begins || opening) {
+                VStack(alignment: .leading, spacing: 5) { StoryLines(lines: trail.brief, size: 13) }
+                    .foregroundStyle(palette.soft)
             }
             sheet
             if let verdict = model.verdict { closed(verdict) } else { clue }
@@ -276,6 +294,7 @@ struct TrailCard: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .onHover { model.look.point(at: index, $0) }
                     .help(district.streets[index].name)
                 }
             }
@@ -371,8 +390,16 @@ struct TrailCard: View {
         Text(app.chrome("litNow", ["n": "\(verdict.lit.count - model.waiting.count)"]))
             .font(.title3.weight(.semibold).monospacedDigit())
             .foregroundStyle(palette.warn)
+        // The last word would otherwise go by with the street it was on.
+        if let reply = model.reply {
+            Text(verbatim: "\(trail.stops.count) · \(reply.word)")
+                .font(.title3.monospaced().weight(.semibold))
+                .textSelection(.enabled)
+        }
+        VStack(alignment: .leading, spacing: 5) { StoryLines(lines: model.ending) }
         if model.waiting.isEmpty {
             NoticeStack(notices: verdict.notices)
+            CommandLinks(notices: verdict.notices, address: verdict.wallet?.primary)
             Flow(spacing: 8) {
                 Button(app.chrome("trailDone")) { model.put() }.buttonStyle(PillStyle(prominent: true))
                 Button(app.chrome("trailFile")) {
@@ -434,7 +461,11 @@ struct LightsPanel: View {
                     .foregroundStyle(palette.warn)
                 Spacer()
                 Button(app.chrome("cityOpen")) {
-                    if let last = places.last { app.city.look = CityLook(district: last >> 8) }
+                    // Where the new light is, even on the first visit.
+                    if let last = places.last {
+                        app.city.look = CityLook(district: last >> 8)
+                        app.city.opened = true
+                    }
                     app.open(.city)
                 }
                 .buttonStyle(PillStyle())

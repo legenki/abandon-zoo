@@ -52,12 +52,12 @@ struct CityView: View {
             if map == nil { map = await CityMap.shared.value }
             guard let next = try? await Engine.city(app.lang) else { return }
             if !model.opened {
-                // Open where something is happening, or where the most is lit;
-                // in a dark city, on somebody who has a walk to offer.
+                // Open where something is happening, on somebody who has a walk
+                // to offer, or where the most is lit.
                 model.opened = true
                 let offer = next.districts.firstIndex { district in next.offers.contains { $0.client == district.slug } }
                 model.look.district = next.districts.firstIndex { $0.sinking?.near == true || $0.courier != nil }
-                    ?? (next.windows.isEmpty ? offer : nil)
+                    ?? offer
                     ?? next.districts.indices.max { next.districts[$0].lit < next.districts[$1].lit } ?? 0
             }
             city = next
@@ -91,6 +91,8 @@ struct CityLook: Equatable {
     var street: Int?
     /// The window under the pointer, by its place on the list.
     var window: Int?
+    /// The street under the pointer in the card's list, to be found on the map.
+    var pointed: Int?
 
     /// What the map is drawn around: nothing for the city, -1 for a district.
     var frame: Int? { close ? street ?? -1 : nil }
@@ -99,11 +101,18 @@ struct CityLook: Equatable {
         if next != district { street = nil }
         district = next
         window = nil
+        pointed = nil
+    }
+
+    /// The pointer came to a street in the list, or left it.
+    mutating func point(at street: Int, _ on: Bool) {
+        if on { pointed = street } else if pointed == street { pointed = nil }
     }
 
     /// One step out: from a street to its district, from there to the city.
     mutating func back() {
         window = nil
+        pointed = nil
         if street != nil { street = nil } else { close = false }
     }
 }
@@ -172,7 +181,8 @@ struct CityBoard: View {
         guard look.close else { return CityMap.core }
         let district = map.districts[look.district]
         guard let street = look.street else { return district.bounds.insetBy(dx: -14, dy: -14) }
-        let bounds = district.streets[street].bounds
+        // The houses stand a little past the ends of the line.
+        let bounds = district.streets[street].windows.reduce(district.streets[street].bounds) { $0.union($1.outline.boundingRect) }
         return bounds.insetBy(dx: min(-10, (bounds.width - 90) / 2), dy: min(-10, (bounds.height - 90) / 2))
     }
 
@@ -210,6 +220,9 @@ struct CityBoard: View {
         return Button { look.choose(index) } label: {
             HStack(spacing: 5) {
                 if state.courier != nil { Portrait(who: "lalo", name: "Lalo", size: 16) }
+                if city.offers.contains(where: { $0.client == state.slug }) {
+                    Image(systemName: "figure.walk").foregroundStyle(palette.accent)
+                }
                 if state.sinking != nil { Circle().fill(palette.info).frame(width: 7, height: 7) }
                 Text(map.districts[index].name)
                 Text(verbatim: "\(lit)").foregroundStyle(palette.warn).monospacedDigit()
@@ -224,7 +237,8 @@ struct CityBoard: View {
         .fixedSize()
         .offset(x: max(6, at.x), y: max(6, at.y))
         .accessibilityLabel(map.districts[index].name)
-        .accessibilityValue(app.chrome("cityWindows", ["a": "\(lit)", "b": "256"]))
+        .accessibilityValue(([app.chrome("cityWindows", ["a": "\(lit)", "b": "256"])]
+                + city.offers.filter { $0.client == state.slug }.map(\.codename)).joined(separator: ", "))
         .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 
@@ -346,8 +360,10 @@ private struct CityCanvas: View, Animatable {
             if !plain { draw(map.districts[look.district].outline, palette.accent, 1.5) }
 
             let street = look.close ? look.street.map { map.districts[look.district].streets[$0] } : nil
-            if let street {
-                context.stroke(street.line, with: .color(palette.accent.opacity(0.18)),
+            // The one being walked, or the one a finger is on in the list.
+            let marked = street ?? (look.close ? look.pointed.map { map.districts[look.district].streets[$0] } : nil)
+            if let marked {
+                context.stroke(marked.line, with: .color(palette.accent.opacity(street == nil ? 0.45 : 0.18)),
                                style: StrokeStyle(lineWidth: min(9, 26 / camera.scale), lineCap: .round, lineJoin: .round))
             }
 
@@ -466,6 +482,7 @@ private struct CityCard: View {
         ForEach(city.offers.filter { $0.client == state.slug }) { offer in
             VStack(alignment: .leading, spacing: 8) {
                 Text(offer.codename).font(.callout.weight(.semibold))
+                Text(offer.brief).font(.system(size: 14, design: .serif)).fixedSize(horizontal: false, vertical: true)
                 Text(app.chrome("trailTitle")).font(.callout).foregroundStyle(.secondary)
                 Button(app.chrome("trailOpen")) { app.walk(offer.id) }.buttonStyle(PillStyle(prominent: true))
             }
@@ -473,12 +490,37 @@ private struct CityCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(palette.waterSoft, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
         }
+        elsewhere
         Flow(spacing: 8) {
             Button(app.chrome("cityCloser")) { look.close = true }
                 .buttonStyle(PillStyle(prominent: !city.offers.contains { $0.client == state.slug }))
             Button(Panel.board.label(app.lang)) { app.show(.board, [.client(state.slug)]) }
             if state.onLine {
                 Button(app.chrome("call")) { app.openLine(state.who) }
+            }
+        }
+    }
+
+    /// A walk that begins in another district.
+    private var elsewhere: some View {
+        ForEach(city.offers.filter { $0.client != state.slug }) { offer in
+            if let index = city.districts.firstIndex(where: { $0.slug == offer.client }) {
+                Button { look.choose(index) } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "figure.walk").foregroundStyle(palette.accent)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(offer.codename).font(.callout.weight(.semibold))
+                            Text("\(app.chrome("trailTitle")) · \(map.districts[index].name)")
+                                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    }
+                    .padding(10)
+                    .background(palette.waterSoft, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -507,6 +549,7 @@ private struct CityCard: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .onHover { look.point(at: index, $0) }
                     .help(district.streets[index].name)
                 }
             }

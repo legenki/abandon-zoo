@@ -113,6 +113,28 @@ for (const [lang, [who, said, word]] of Object.entries(named)) {
   );
 }
 
+// Somebody she has nothing to say about is not taken for something she has.
+for (const [lang, said] of [
+  ['en', 'Who is Zulema Roth, member 2048?'],
+  ['es', '¿Quién es Zulema Roth, la socia 2048?'],
+  ['it', 'Chi è Zulema Roth, la socia 2048?'],
+]) {
+  const heard = play.hear('ines', said, lang);
+  check(
+    heard.kind === 'choose' && heard.word === 'zulema' && !heard.choices.length,
+    `${lang}: a name she does not answer to is not guessed at (${heard.word})`,
+  );
+  check(
+    play.hear('abel', said, lang).word === 'zulema',
+    `${lang}: and he does answer to it`,
+  );
+}
+
+check(
+  play.hear('levene', 'Hello there, Mr Levene', 'en').word === null,
+  'calling somebody by name is not asking about them',
+);
+
 for (const [lang, asked] of [
   ['en', 'Just tell me the solution'],
   ['en', 'who did it?'],
@@ -276,7 +298,7 @@ for (const [lang, said, expected] of [
   );
 }
 for (const lang of LANGS) {
-  for (const id of [1, 2]) {
+  for (const { id } of story.STORY.acts) {
     for (const client of CLIENTS) {
       for (const form of act(id).forms) {
         const said = `${pick(client.name, lang)}, ${pick(form.label, lang)}`;
@@ -287,6 +309,123 @@ for (const lang of LANGS) {
     }
   }
   check(true, `${lang}: every client and form is read by its own name`);
+  // A sheet's heading is the word a player copies: "certificate", on its own.
+  for (const paper of story.STORY.papers.filter((entry) => entry.form)) {
+    const { id } = story.STORY.acts.find((entry) =>
+      entry.forms.some((form) => form.id === paper.form),
+    );
+    const heading = pick(paper.title, lang).split(': ').at(-1);
+    const [got] = play.finding(`SALAR, ${heading}`, lang, sheet(id, lang));
+    check(got.form === paper.form, `${lang}: “${heading}” → ${got.form}`);
+  }
+}
+
+// ---- the third act ------------------------------------------------------------
+
+{
+  const { PEOPLE } = await import('../macos/EnigmaTerminal/Bridge/voices.js');
+  for (const [who, witness] of Object.entries(story.STORY.witnesses)) {
+    check(PEOPLE[who], `${who} has a name on the line`);
+    check(scenes.ASIDES.solution[who], `${who} has their own way to refuse`);
+    const bare = witness.topics
+      .map((topic) => topic.keys[0])
+      .filter((key) => !scenes.GLOSS[who]?.[key]);
+    check(!bare.length, `${who}: every topic is described ${bare}`);
+  }
+  for (const { forms } of story.STORY.acts)
+    for (const { id } of forms)
+      check(scenes.FORMS[id] && scenes.DRAWN_UP[id], `${id} can be written of`);
+
+  // Each desk starts from nothing, and the player above keeps their save.
+  const kept = [...storage];
+  const at = (acts, granted) => {
+    storage.clear();
+    const later = new ProgressStore();
+    later.story.filedActs = acts;
+    later.story.granted = granted;
+    later.story.read = [...granted];
+    for (const { id } of CAMPAIGN_CASES) later.markSolved(id);
+    story.papers(later);
+    return new Play(later);
+  };
+  const askable = (desk) =>
+    desk.people('en').flatMap((p) => (p.askable ? [p.id] : []));
+  const sheets = story.STORY.papers.map((paper) => paper.id);
+  const four = ['levene', 'ines', 'abel', 'lalo'];
+  check(
+    askable(at([1, 2], ['memo']))
+      .sort()
+      .join() === four.sort().join(),
+    'nobody new is on the line before they are found',
+  );
+  check(
+    askable(at([1, 2], ['memo', 'olmos-note'])).at(-1) === 'olmos',
+    'somebody who writes back can be rung',
+  );
+  check(
+    !JSON.stringify(at([1, 2], sheets).people('en')).includes('Nora'),
+    'a name that has not been signed is not on the line',
+  );
+  const late = at([1, 2, 3], sheets);
+  check(askable(late).at(-1) === 'nora', 'and then it is');
+  late.progress.story.proved = 3;
+  late.progress.story.alibi = true;
+  story.papers(late.progress);
+  for (const sheet of story.papers(late.progress))
+    story.markRead(late.progress, sheet);
+  check(askable(late).at(-1) === 'yamila', 'and one more, once it is proved');
+
+  // An old topic and a new one can share a word: the new one is what is meant.
+  for (const lang of LANGS) {
+    for (const who of Object.keys(story.STORY.witnesses)) {
+      if (who === 'levene') continue;
+      const { choices } = late.hear(who, 'so, anything else to say?', lang);
+      const names = Object.keys(scenes.GLOSS[who]);
+      const topics = story.STORY.witnesses[who].topics;
+      for (const { word, about } of choices) {
+        const key = names.find((name) => scenes.GLOSS[who][name] === about);
+        const topic = topics.find((entry) => entry.keys[0] === key);
+        const said = story.ask(late.progress, who, word, { lang });
+        const lines = [topic.text, topic.after_found].map((entry) =>
+          entry ? pick(entry, lang).join() : null,
+        );
+        if (!lines.includes(said.lines.join()))
+          check(false, `${lang}: ${who} on “${word}” speaks of ${key}`);
+      }
+      check(choices.length, `${lang}: ${who} says what was chosen`);
+    }
+  }
+
+  check(
+    !at([1], ['memo'])
+      .moves('en')
+      .some((move) => move.id === 'window'),
+    'an errand nobody has yet is not suggested',
+  );
+  const hero = (proved, verdict = null, acts = [1, 2, 3]) => {
+    const desk = at(acts, sheets);
+    desk.progress.story.proved = proved;
+    desk.progress.story.verdict = verdict;
+    return LANGS.map((lang) => desk.hero(lang));
+  };
+  const all = [1, 2, 3, 4];
+  const heroes = [
+    hero(0),
+    hero(3),
+    hero(3, null, all),
+    hero(3, { id: 'sign', acts: 4, after: 8 }, all),
+  ];
+  check(
+    heroes.slice(0, 3).every(([en]) => en.kind === 'acta'),
+    'the desk leads to the accusation, the last sheet, then the decision',
+  );
+  check(heroes[3][0].kind !== 'acta', 'and leaves the player alone after it');
+  check(
+    new Set(heroes.map(([en]) => en.title)).size === 4,
+    'each with a heading of its own',
+  );
+  storage.clear();
+  for (const [key, value] of kept) storage.set(key, value);
 }
 
 // ---- the trainee -------------------------------------------------------------
