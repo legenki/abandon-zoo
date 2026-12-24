@@ -22,6 +22,12 @@ struct MenuCommands: Commands {
             }
         }
 
+        // There is no help book; this is what help there is.
+        CommandGroup(replacing: .help) {
+            Button(app.say(guide: "film")) { app.guide = .film }
+            Button(app.say(guide: "training")) { app.guide = .training }
+        }
+
         CommandGroup(after: .sidebar) {
             Picker(app.chrome("daylight"), selection: $app.daylight) {
                 ForEach(DaylightMode.allCases) { mode in

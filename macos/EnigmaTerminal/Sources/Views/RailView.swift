@@ -136,6 +136,7 @@ private struct RailContent: View {
             }
             if let result = model.completion {
                 NoticeStack(notices: result.notices)
+                    .marked("complete", refused: result.notices.contains { $0.kind == "danger" })
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 6)], spacing: 6) {
                     ForEach(result.candidates) { candidate in
                         WordChip(index: candidate.index, word: candidate.word, hit: candidate.caseId != nil) {

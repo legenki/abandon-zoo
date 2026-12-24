@@ -3,6 +3,7 @@ import SwiftUI
 /// What the game is, in the player's language — the web's About text.
 struct AboutView: View {
     @EnvironmentObject private var app: AppState
+    @State private var marksOn = false
 
     var body: some View {
         PanelPage {
@@ -22,6 +23,20 @@ struct AboutView: View {
                 fact(.decrypt, "realCrypto")
                 fact(.explorer, "liveChain")
                 fact(.cases, "nothingToSteal")
+            }
+            Card {
+                SectionTitle(text: app.say(guide: "howTo"))
+                HelpText(text: app.say(guide: "howToHelp"))
+                Flow(spacing: 8) {
+                    Button(app.say(guide: "film")) { app.guide = .film }
+                    Button(app.say(guide: "training")) { app.guide = .training }
+                    Button(app.say(guide: "marks")) {
+                        app.markAgain()
+                        marksOn = true
+                    }
+                    .disabled(marksOn)
+                }
+                if marksOn { HelpText(text: app.say(guide: "marksOn")) }
             }
             Card { NotifyToggle() }
             Card { StoryLines(lines: app.lexicon.about) }

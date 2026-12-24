@@ -47,6 +47,7 @@ struct ContentView: View {
         }
         .sheet(item: $app.sheet) { ReadingView(sheet: $0) }
         .sheet(item: $app.digest) { DigestView(digest: $0) }
+        .sheet(isPresented: Binding(get: { app.guide != nil }, set: { if !$0 { app.leaveGuide() } })) { GuideView() }
         .task {
             await app.start()
             #if SNAPSHOTS

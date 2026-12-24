@@ -52,7 +52,7 @@ struct LedgerView: View {
 
     var body: some View {
         PanelPage {
-            PanelHeader(panel: .ledger, subtitle: model.providers.first(where: \.active)?.name)
+            PanelHeader(panel: .ledger, subtitle: model.providers.first(where: \.active)?.name).marked("ledger")
         } content: {
             VStack(alignment: .leading, spacing: Metrics.row) {
                 HStack {

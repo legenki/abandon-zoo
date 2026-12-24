@@ -602,12 +602,18 @@ a { color: var(--info); }
   color: var(--soft);
 }
 
+/* The rail's word list, inside the case, for a page too narrow for a rail. */
+.inline-words { display: none; }
+.inline-words > summary { padding: 4px 0; color: var(--soft); cursor: pointer; }
+.inline-words .section__head { display: none; }
+
 /* ---------- responsive --------------------------------------------------- */
 
 @media (max-width: 1080px) {
   #gui-root,
   #gui-root.rail-closed { grid-template-columns: 210px minmax(0, 1fr); }
   .rail, .rail-tab { display: none !important; }
+  .inline-words { display: block; }
 }
 
 @media (max-width: 760px) {
@@ -1052,3 +1058,242 @@ a { color: var(--info); }
 .paper > .prose { margin-top: 8px; }
 .acta-row__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
 .acta-row__fields .field { width: 100%; }
+
+/* ---------- the way in ---------------------------------------------------- */
+
+/* The film and the training folder share one dialog. It sits above the strip
+   as well, which is why it carries a language switch of its own. */
+.guide {
+  width: min(800px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(20, 20, 19, 0.35);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.guide::backdrop { background: rgba(20, 20, 19, 0.55); }
+.guide__body { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; }
+.guide__top { display: flex; align-items: center; gap: 14px; }
+.guide__steps { display: flex; flex: 1; gap: 5px; }
+
+.guide__step {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 99px;
+}
+
+.guide__step.is-past { background: var(--accent); }
+
+.guide__lang {
+  height: 44px;
+  padding: 0 6px;
+  font: 500 13px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.guide__lang option { color: var(--ink); background: var(--surface); }
+
+/* The film is a spread: what is said on the left, what it is about on the
+   right. The room for the words is fixed, so no button moves under a hand. */
+.guide.is-film { overflow: hidden; }
+.is-film .guide__body { padding: 0; }
+
+.film {
+  display: flex;
+  height: min(560px, calc(100vh - 26px));
+  height: min(560px, calc(100dvh - 26px));
+  padding: 12px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.film__text {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 332px;
+  padding: 24px 32px 14px 24px;
+  overflow: hidden auto;
+}
+
+.film__count { display: flex; align-items: center; gap: 12px; height: 20px; font-size: 13px; font-weight: 500; color: var(--soft); }
+.film__steps { display: flex; gap: 6px; }
+.film__steps span { width: 18px; height: 4px; background: var(--line); border-radius: 2px; }
+.film__steps .is-past { background: var(--accent); }
+
+.film__say { flex: 1 0 auto; padding: min(96px, 14vh) 0 20px; }
+.guide .film__say:focus { outline: none; }
+
+.film__title {
+  margin: 0;
+  font: 400 36px/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.film__caption { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+
+.guide .btn.film__next {
+  flex: none;
+  height: 46px;
+  padding: 0 12px;
+  font-size: 14.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  border-radius: 23px;
+}
+
+.film__row { display: flex; flex: none; justify-content: space-between; height: 44px; margin-top: 4px; }
+
+.film__quiet {
+  padding: 0 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.film__quiet:hover { color: var(--ink); }
+.film__quiet:last-child { margin-left: auto; }
+.film__panel { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.film__stage { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+.film__langs { position: absolute; top: 6px; right: 10px; }
+
+.guide__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guide .btn { font-size: 12.5px; padding: 8px 14px; }
+
+.train { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.train h4 { margin: 0 0 8px; font-size: 11.5px; }
+.train__desk, .train__hand { display: flex; flex-direction: column; gap: 12px; }
+.train__wallet { padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.train__wallet .evidence { margin-top: 10px; font-size: 13px; color: var(--ink); }
+
+.train__words {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.train__words li {
+  padding: 4px 6px;
+  overflow: hidden;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  background: var(--sunken);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.train__words .is-missing { color: var(--accent); border: 1px dashed var(--accent); }
+.train__words .is-hit { font-weight: 700; border-color: var(--accent); }
+
+.train__paper {
+  padding: 12px 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.train__paper p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; }
+.is-penned { text-decoration: underline wavy var(--accent) 1.5px; text-underline-offset: 5px; }
+.train__form { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.train__form .train__choice { margin-bottom: 6px; }
+.train__reply { margin: 0; padding-left: 12px; font-size: 13px; line-height: 1.55; border-left: 3px solid currentColor; }
+.train__reply.is-ok { color: var(--ok); }
+.train__reply.is-warn { color: var(--warn); }
+.train__reply.is-danger { color: var(--danger); }
+.train .field { width: 100%; font-size: 14px; }
+.train__choice { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.train__choice > .hint-text { flex-basis: 100%; }
+.train__choice .btn[aria-pressed="true"] { color: var(--ink); background: var(--tint); border-color: var(--accent); }
+
+/* The pencil in the margin: one voice, nobody's name. */
+.pencil {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 10px 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.pencil { flex-wrap: wrap; }
+.pencil p { flex: 1 1 260px; margin: 0; }
+.pencil--said { margin: 0; }
+.guide .pencil--said:focus { outline: none; }
+
+.pencil__done {
+  flex: none;
+  padding: 3px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.pencil__done:hover { border-color: var(--soft); }
+.pencil__done:focus-visible, .guide :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pencil:not(.is-same) { animation: pencil-in 320ms ease-out; }
+}
+
+@keyframes pencil-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* What does not lead to a first case waits until one is closed. */
+.nav__item.is-quiet:not(:hover):not(:focus-visible):not([aria-current="true"]) { opacity: 0.55; }
+
+@media (max-width: 640px) {
+  .guide__body { padding: 14px; }
+  .guide__top { flex-wrap: wrap; }
+  .guide__steps { flex-basis: 100%; order: 1; }
+  .train { grid-template-columns: minmax(0, 1fr); }
+  .train__words { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* On a phone the picture stands over the words and the page is all film. */
+  .guide.is-film { width: 100vw; max-width: none; max-height: none; border: 0; border-radius: 0; }
+  .film { flex-direction: column-reverse; height: 100vh; height: 100dvh; }
+  .film__text { width: auto; height: 368px; padding: 20px 14px 4px; }
+  .film__say { padding: 14px 0 12px; }
+  .film__title { font-size: 30px; }
+}
+
+/* A phone on its side. */
+@media (max-height: 480px) {
+  .film__text { padding: 10px 24px 0 16px; }
+  .film__say { padding: 12px 0; }
+  .film__title { font-size: 26px; }
+  .film__caption { margin-top: 8px; font-size: 14.5px; }
+}

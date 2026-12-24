@@ -79,12 +79,7 @@ terminal.onCommand = (line) => {
 const gui = new GuiApp(guiRoot, {
   lang,
   terminalHost: screenFrame,
-  onLangChange: (code) => {
-    store(LANG_KEY, code);
-    engine.lang = code;
-    langSelect.setValue(code);
-    paintLightLabels(code);
-  },
+  onLangChange: (code) => applyLang(code),
   // Called every time the Terminal panel comes on screen. The canvas had no
   // box while it was hidden, so it has nothing to measure until now.
   onTerminalShown: () => {
@@ -392,3 +387,5 @@ paintLightLabels(lang);
 paintStatus();
 setLight(daylight.mode);
 requestAnimationFrame(frame);
+// Only once, and only where nobody has played yet.
+if (gui.onboarding.wantsFilm()) gui.guide.openFilm({ arriving: true });

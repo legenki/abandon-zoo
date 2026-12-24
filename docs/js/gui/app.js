@@ -55,6 +55,7 @@ import {
   validate as nfValidate,
   workerCount as nfWorkerCount,
 } from '../nameforge.js';
+import { words as guideWords, Onboarding } from '../onboarding.js';
 import {
   blockReward,
   formatHashrate,
@@ -132,6 +133,7 @@ import {
   table,
   win,
 } from './dom.js';
+import { Guide, pencilMark } from './guide.js';
 import { ABOUT, t, tf } from './text.js';
 
 //: `key` still works as a shortcut — it moved off the row and into the row's
@@ -306,6 +308,18 @@ export class GuiApp {
     this.onTerminalShown = onTerminalShown;
     this.progress = new ProgressStore();
     this.journal = new Journal();
+    this.onboarding = new Onboarding({
+      progress: this.progress,
+      journal: this.journal,
+    });
+    this.guide = new Guide({
+      onboarding: this.onboarding,
+      lang,
+      firstOpen: () => !this.progress.isSolved(1),
+      onLeave: (toCase) =>
+        toCase ? this.go('cases', 1) : this.openSection('cases'),
+      onLang: (code) => this.onLangChange?.(code),
+    });
     this.chain = new ChainClient();
     //: Its own client, because its rate limit is its own: three calls every
     //: five seconds, shared across every lookup the panel makes.
@@ -332,6 +346,8 @@ export class GuiApp {
     this.wallet = null;
     this.railOpen = true;
     this.panels = new Map(); // key -> { node, api }
+    //: Weakly, or every rebuilt panel would leave its margins behind.
+    this.markBoxes = new WeakMap();
     this.mounted = false;
   }
 
@@ -344,6 +360,7 @@ export class GuiApp {
     this.paintChrome();
     if (this.mounted) this.render();
     if (this.railOpen) this.paintRail();
+    this.guide.setLang(lang);
   }
 
   /**
@@ -583,6 +600,7 @@ export class GuiApp {
     );
     const { node, api } = this.ensurePanel(this.panelKey());
     replace(this.content, node);
+    this.paintMarks();
     api?.shown?.();
     // The canvas had no box while it was off screen, so it can only measure
     // itself once it has been put back into the flow.
@@ -590,6 +608,59 @@ export class GuiApp {
       this.onTerminalShown();
     else if (this.terminalHost) this.terminalHost.classList.add('is-hidden');
     if (this.railOpen) this.paintRail();
+  }
+
+  // ---- the pencil -------------------------------------------------------
+
+  /**
+   * Where a pencil mark may stand. Which one stands there, if any, is asked
+   * again every time the page comes up or `paintMarks` is called.
+   */
+  markBox(place, { only = null, page = () => ({}) } = {}) {
+    const node = el('div', { class: 'mark-box' });
+    const paint = () => {
+      const mark = this.onboarding.mark(place, page(), this.lang);
+      replace(
+        node,
+        mark && (!only || only === mark.id)
+          ? pencilMark(mark, this.lang, {
+              onDone: () => {
+                this.onboarding.seen(mark.id);
+                this.paintMarks();
+              },
+              onGo: () => this.goMarked(mark.go),
+            })
+          : null,
+      );
+    };
+    this.markBoxes.set(node, paint);
+    paint();
+    return node;
+  }
+
+  /** Take the player where a mark points. */
+  goMarked(where) {
+    if (where !== 'words') {
+      this.openSection(where);
+      return;
+    }
+    // On a narrow page there is no rail; the case carries the list itself.
+    const inline = this.content.querySelector('.inline-words');
+    if (inline?.offsetParent) {
+      inline.open = true;
+      inline.querySelector('.field').focus();
+      return;
+    }
+    if (!this.railOpen) this.toggleRail();
+    const tool = this.railTools.find(({ id }) => id === 'words');
+    this.foldRailTool(tool, false);
+    tool.body.querySelector('.field').focus();
+  }
+
+  paintMarks() {
+    for (const node of this.root.querySelectorAll('.mark-box')) {
+      this.markBoxes.get(node)();
+    }
   }
 
   // ---- sidebar ----------------------------------------------------------
@@ -614,7 +685,7 @@ export class GuiApp {
             el(
               'button',
               {
-                class: 'nav__item',
+                class: `nav__item ${this.onboarding.quiet(panel.id) ? 'is-quiet' : ''}`,
                 type: 'button',
                 title: `${pick(panel.label, this.lang)} · ${panel.key}`,
                 'aria-current': this.panel === panel.id ? 'true' : 'false',
@@ -1010,7 +1081,10 @@ export class GuiApp {
           t('campaign', lang),
           `${campaignSolved}/${CAMPAIGN_CASES.length}`,
         ),
-        ...CAMPAIGN_CASES.map((caseFile) => this.caseRow(caseFile)),
+        ...CAMPAIGN_CASES.flatMap((caseFile, i) => [
+          this.caseRow(caseFile),
+          i ? null : this.markBox('desk'),
+        ]),
         el('div', { style: 'height:16px' }),
         section(
           t('taken', lang),
@@ -1334,6 +1408,15 @@ export class GuiApp {
       spellcheck: 'false',
       placeholder: t('seedPlaceholder', lang),
     });
+    const mark = (only) =>
+      this.markBox('case', {
+        only,
+        page: () => ({
+          caseId: caseFile.id,
+          filled: input.value.split(/\s+/).filter(Boolean).length,
+        }),
+      });
+    input.addEventListener('input', () => this.paintMarks());
     const result = el('div', {});
     const submit = el('button', {
       class: 'btn btn--primary',
@@ -1378,6 +1461,7 @@ export class GuiApp {
           );
         } finally {
           submit.disabled = false;
+          this.paintMarks();
         }
       },
     });
@@ -1395,6 +1479,7 @@ export class GuiApp {
         class: 'evidence',
         text: pick(caseFile.evidence, lang).join('\n'),
       }),
+      mark('clue'),
       section(t('clues', lang)),
       el('div', {
         class: 'clues',
@@ -1406,8 +1491,17 @@ export class GuiApp {
       el(
         'div',
         { class: 'stack' },
+        mark('list'),
         input,
+        el(
+          'details',
+          { class: 'inline-words' },
+          el('summary', { text: t('tabWords', lang) }),
+          this.searchWordsPane().node,
+        ),
+        mark('derive'),
         el('div', { class: 'row' }, submit),
+        mark('paper'),
         result,
       ),
     );
@@ -2282,6 +2376,7 @@ export class GuiApp {
 
     replace(
       node,
+      this.markBox('acta'),
       section(say('papersTitle', lang)),
       folderBox,
       section(say('bookLookupLabel', lang)),
@@ -2939,6 +3034,7 @@ export class GuiApp {
       el(
         'div',
         { class: 'stack' },
+        this.markBox('ledger'),
         address,
         el(
           'div',
@@ -3861,6 +3957,7 @@ export class GuiApp {
         'river stone lamp window garden ? ticket pencil bridge cousin orange tunnel',
     });
     const output = el('div', {});
+    let refused = false;
 
     const run = async (value = null) => {
       if (value !== null) input.value = value;
@@ -3870,6 +3967,7 @@ export class GuiApp {
         el('p', { class: 'spinner-line', text: t('searching', lang) }),
       );
       await sleep(16);
+      refused = false;
       try {
         const pattern = input.value.trim();
         const { position, candidates } = completeMnemonic(pattern);
@@ -3924,7 +4022,9 @@ export class GuiApp {
       } catch (error) {
         this.log('complete', error.message, { status: 'danger' });
         replace(output, notice('danger', 'SEARCH REFUSED', error.message));
+        refused = true;
       }
+      this.paintMarks();
     };
 
     const node = el(
@@ -3947,6 +4047,7 @@ export class GuiApp {
           }),
         ),
         output,
+        this.markBox('complete', { page: () => ({ refused }) }),
       ),
     );
     return { node, run };
@@ -4414,6 +4515,8 @@ export class GuiApp {
   buildAbout() {
     const lang = this.lang;
     const lines = ABOUT[lang] || ABOUT.en;
+    const how = guideWords(lang);
+    const marksOn = el('div', { class: 'stack' });
     const node = el(
       'div',
       {},
@@ -4434,6 +4537,35 @@ export class GuiApp {
           text: 'Source on GitHub ↗',
         }),
       ),
+      section(how.howTo),
+      el('p', { class: 'hint-text', text: how.howToHelp }),
+      el(
+        'div',
+        { class: 'row' },
+        el('button', {
+          class: 'btn',
+          type: 'button',
+          text: how.film,
+          onClick: () => this.guide.openFilm(),
+        }),
+        el('button', {
+          class: 'btn',
+          type: 'button',
+          text: how.training,
+          onClick: () => this.guide.openTraining(),
+        }),
+        el('button', {
+          class: 'btn',
+          type: 'button',
+          text: how.marks,
+          onClick: () => {
+            this.onboarding.again();
+            this.paintNav();
+            replace(marksOn, notice('info', how.marksOn));
+          },
+        }),
+      ),
+      marksOn,
     );
     return { node, api: {} };
   }

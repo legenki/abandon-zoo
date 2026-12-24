@@ -23,8 +23,10 @@ struct Lexicon: Codable {
     let story: [String: String]
     let tools: [String: ToolLabel]
     let about: [String]
+    /// The words on the film's and the training folder's buttons.
+    let guide: [String: String]
 
-    static let empty = Lexicon(lang: "en", gui: [:], story: [:], tools: [:], about: [])
+    static let empty = Lexicon(lang: "en", gui: [:], story: [:], tools: [:], about: [], guide: [:])
 }
 
 struct ToolLabel: Codable, Hashable {
@@ -58,10 +60,115 @@ struct Desk: Codable, Equatable {
     let water: Water
     let score: Score
     let ahead: Ahead
+    /// The pages to go by until a first case is closed; none once it is.
+    let leading: [String]
+
+    /// Whether a page is dimmed for now. It opens all the same.
+    func quiet(_ panel: Panel) -> Bool { !leading.isEmpty && !leading.contains(panel.rawValue) }
 
     static let empty = Desk(closed: 0, total: 8, percent: 0, campaignClosed: 0, campaignTotal: 8,
                             log: 0, node: "—", operator: "—", contractsLoaded: false, tip: nil,
-                            unread: 0, papers: 0, water: Water(cm: 0, share: 0), score: .empty, ahead: Ahead(courier: nil, sinking: nil))
+                            unread: 0, papers: 0, water: Water(cm: 0, share: 0), score: .empty, ahead: Ahead(courier: nil, sinking: nil), leading: [])
+}
+
+// MARK: - The way in
+
+/// Six pages, each with one thing on a small stage, the same the web build has.
+struct Film: Codable {
+    let width: Double
+    let height: Double
+    let frames: [Frame]
+
+    struct Frame: Codable, Identifiable {
+        let id: String
+        let seconds: Double
+        let title: String
+        let caption: String
+        let shapes: [Shape]
+    }
+
+    /// What docs/js/onboarding.js says a shape may be; most have half of it.
+    struct Shape: Codable {
+        let k: String
+        let fx: String?
+        let x: Double?
+        let y: Double?
+        let w: Double?
+        let h: Double?
+        let r: Double?
+        let at: Double?
+        let dur: Double?
+        let out: Double?
+        let pen: Double?
+        let size: Double?
+        let text: String?
+        let font: String?
+        let align: String?
+        let color: String?
+        let fill: String?
+        let line: String?
+        let bold: Bool?
+        let lift: Bool?
+        let alpha: Double?
+        let curve: [[Double]]?
+    }
+}
+
+/// The training folder at one step: what is on the table and what was replied.
+struct Lesson: Codable {
+    struct Word: Codable, Hashable {
+        let word: String
+        let hit: Bool
+    }
+    struct Folder: Codable, Identifiable {
+        let id: String
+        let name: String
+        let words: [Word]
+    }
+    struct Line: Codable, Identifiable {
+        let id: String
+        let text: String
+        let pen: Bool
+    }
+    struct Sheet: Codable {
+        let title: String
+        let lines: [Line]
+    }
+    struct Form: Codable, Identifiable {
+        let id: String
+        let label: String
+    }
+    struct Payment: Codable, Identifiable {
+        let year: String
+        let day: String
+        let amount: String
+        var id: String { year }
+    }
+    struct Reply: Codable, Equatable {
+        let kind: String
+        let text: String
+    }
+
+    let step: String
+    let index: Int
+    let total: Int
+    let pencil: String
+    let reply: Reply?
+    let shape: String
+    let clue: String
+    let wallets: [Folder]
+    let paper: Sheet?
+    let forms: [Form]
+    let form: String
+    let payments: [Payment]
+    let year: String
+}
+
+/// A pencil note in the margin; `go` names the place it speaks of.
+struct Mark: Codable, Identifiable, Equatable {
+    let id: String
+    let go: String
+    let text: String
 }
 
 /// The windows a closed case has lit: one for each word of the BIP-39 list.

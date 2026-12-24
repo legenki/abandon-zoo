@@ -15,6 +15,12 @@ enum Snapshots {
         let only = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_ONLY"]
         let scenario = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] != nil
         Task {
+            if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "guide" {
+                await runGuide(app, dir)
+                exit(0)
+            }
+            // The film would stand in front of every other page.
+            app.guide = nil
             try? await Task.sleep(for: .seconds(5))
             if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "games" {
                 await runGames(app, dir)
@@ -52,6 +58,98 @@ enum Snapshots {
             // An open sheet would hold a polite quit back.
             exit(0)
         }
+    }
+
+    /// The way in, on an empty save: the film page by page, the training folder
+    /// with a wrong answer at every step, and the marks on their pages.
+    private static func runGuide(_ app: AppState, _ dir: String) async {
+        let night = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_MODE"] == "dark"
+        app.daylight = night ? .dark : .light
+        app.lang = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_LANG"] ?? "en"
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.toolbar != nil }) else { return }
+        if let width = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_WIDTH"].flatMap(Double.init) {
+            window.setContentSize(NSSize(width: width, height: 820))
+        }
+        func wait(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+        func sheet(_ name: String) {
+            guard let sheet = window.attachedSheet else { return print("no sheet for", name) }
+            capture("\(dir)/\(name).png", window: sheet)
+        }
+        func key(_ code: UInt16, _ text: String) {
+            guard let sheet = window.attachedSheet else { return print("no sheet to press", text.debugDescription) }
+            for type in [NSEvent.EventType.keyDown, .keyUp] {
+                if let event = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                                windowNumber: sheet.windowNumber, context: nil, characters: text, charactersIgnoringModifiers: text,
+                                                isARepeat: false, keyCode: code) { NSApp.sendEvent(event) }
+            }
+        }
+        let still = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_STILL"] != nil
+        await wait(1)
+        print("film offered", app.guide == .film)
+        for page in 0..<6 {
+            if !still {
+                await wait(1.2)
+                sheet("film-\(page)-moving")
+                await wait(2.6)
+            }
+            sheet("film-\(page)")
+            if page < 5 { key(page == 2 ? 124 : 36, page == 2 ? "\u{F703}" : "\r") }
+            await wait(0.4)
+        }
+        // Return takes the button that is offered: the training folder.
+        key(36, "\r")
+        await wait(1)
+        print("training by the keyboard", app.guide == .training, "film owed", await Engine.filmWanted())
+        for letter in "river" { key(0, String(letter)) }
+        await wait(0.4)
+        sheet("train-typed")
+        key(36, "\r")
+        await wait(0.8)
+        sheet("train-entered")
+        NotificationCenter.default.post(name: .init("snapshot.train"), object: "again|")
+        await wait(0.5)
+        for (index, move) in ["", "word|bread", "word|qwerty", "word|river", "book|1:1", "book|69:2", "owner|first", "owner|second",
+                              "file|", "form|order", "year|2021", "file|", "file|", "form|receipt", "file|", "year|2019", "file|"].enumerated() {
+            if !move.isEmpty { NotificationCenter.default.post(name: .init("snapshot.train"), object: move) }
+            await wait(0.7)
+            sheet(String(format: "train-%02d", index))
+        }
+        key(53, "\u{1B}")
+        await wait(1)
+        print("closed by Esc", app.guide == nil, "film owed", await Engine.filmWanted())
+        // The folder teaches what the marks would say; ask for them again.
+        app.markAgain()
+        func shot(_ name: String, after seconds: Double = 1.2) async {
+            await wait(seconds)
+            app.digest = nil
+            app.banner = nil
+            app.sheet = nil
+            capture("\(dir)/\(name).png")
+        }
+        app.open(.desk)
+        await shot("mark-1-desk", after: 2)
+        await capturePanes(app, "\(dir)/mark-1-panes.png")
+        app.openCase(1)
+        await shot("mark-2-clue", after: 2)
+        app.putAway(Mark(id: "clue", go: "", text: ""))
+        await shot("mark-3-list", after: 1)
+        _ = await Engine.caseDraft(1, vector.split(separator: " ").map(String.init))
+        app.open(.cases)
+        await wait(0.5)
+        app.openCase(1)
+        await shot("mark-4-derive", after: 2)
+        _ = try? await Engine.submitCase(1, vector, app.lang)
+        app.open(.cases)
+        await wait(0.5)
+        app.openCase(1)
+        await shot("mark-5-paper", after: 2)
+        for (index, panel) in [Panel.acta, .ledger, .city, .line, .about].enumerated() {
+            app.open(panel)
+            await shot("mark-\(index + 6)-\(panel.rawValue)", after: 2.5)
+        }
+        app.rail.recall(tab: .complete, value: "river stone lamp", lang: app.lang)
+        await wait(1)
+        await capturePanes(app, "\(dir)/mark-panes.png", pattern: "river stone lamp")
     }
 
     /// The toolbar: quiet, with something to wait for, in a case, and pressed.
@@ -589,9 +687,12 @@ enum Snapshots {
 
     /// Glass panes are composited by the window server and come out blank,
     /// so the sidebar and the rail are drawn once more in a plain window.
-    private static func capturePanes(_ app: AppState, _ path: String) async {
+    private static func capturePanes(
+        _ app: AppState, _ path: String,
+        pattern: String = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ?"
+    ) async {
         app.rail.recall(tab: .words, value: "sun", lang: app.lang)
-        app.rail.recall(tab: .complete, value: "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ?", lang: app.lang)
+        app.rail.recall(tab: .complete, value: pattern, lang: app.lang)
         try? await Task.sleep(for: .seconds(2))
         let root = HStack(spacing: 0) {
             SidebarView().frame(width: 232)
