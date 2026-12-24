@@ -15,6 +15,46 @@ refuses a tag that does not match the declared version, takes the published
 notes from the entry and attaches the Mac app built from the tag, so the tag, the
 code, the app and these notes cannot drift apart.
 
+## 3.4.0
+
+The game now shows a newcomer the way in. Until this version a first visit opened
+on a terminal and eight locked wallets, with nothing to say what to do with them.
+Saves from 3.3 still load, and a player with progress is shown none of this unless
+they ask for it.
+
+### The way in
+
+- **A film of six short pages**: the wallets, a scrap, the word list, the twelve
+  words, a wet paper and the Acta. The player turns the pages; nothing goes on by
+  itself.
+- **A training folder** to try it all on: a missing word, a paper, the book and a
+  row to file. It takes about two minutes, belongs to no case and leaves the save
+  alone.
+- **Pencil marks** beside each thing the first time it is of use, one at a time.
+  They say where to look and never what the answer is.
+- Until a first case is closed, the pages that do not lead to one are dimmed. They
+  still open.
+- About has all three again, for anybody who wants them.
+- With reduced motion the drawings are shown finished.
+
+All of it is on the site and in the Mac app, in every language each of them speaks.
+
+### The Mac app
+
+The download is `Abandon-Zoo-3.4.0-macOS.zip`, for Macs with Apple silicon and
+macOS 26 or later. It replaces 3.3.0 and keeps its progress.
+
+**Opening it the first time.** The app is not notarized by Apple, so macOS will not
+open it straight away:
+
+1. Unpack the archive and move Abandon Zoo to Applications.
+2. Open it. macOS says it could not check the app; close that window.
+3. Go to System Settings → Privacy & Security, find Abandon Zoo near the bottom
+   and press Open Anyway. A new version may need this again.
+
+New since 3.3.0, besides the way in: the Help menu opens the film and the training
+folder.
+
 ## 3.3.0
 
 The story now has an end. Two more acts follow the second, and the last of them
