@@ -619,7 +619,10 @@ def test_what_abel_tells_you_to_ask_about_gets_an_answer():
 
 def test_the_flood_is_not_mistaken_for_the_floor():
     topics = STORY["witnesses"]["abel"]["topics"]
-    about = lambda word: next((i for i, t in enumerate(topics) if word in t["keys"]), None)
+
+    def about(word):
+        return next((i for i, t in enumerate(topics) if word in t["keys"]), None)
+
     assert about("flood") is not None and about("flood") == about("water") != about("floor")
 
 
