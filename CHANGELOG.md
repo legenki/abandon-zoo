@@ -15,6 +15,58 @@ refuses a tag that does not match the declared version, takes the published
 notes from the entry and attaches the Mac app built from the tag, so the tag, the
 code, the app and these notes cannot drift apart.
 
+## 3.3.0
+
+The story now has an end. Two more acts follow the second, and the last of them
+closes on a decision with four endings, none marked as the right one. Saves from
+3.2 still load, and a case that stopped after the second act goes on from there.
+
+### The third and fourth acts
+
+- Wallets 7 and 8 belong to a third act. It ends in an accusation: who, proved by
+  which sheet, for which line of the book.
+- The fourth act brings one more witness, one more sheet to file and a use for the
+  seal the terminal has shown since the first day.
+- Once the case is decided, the witnesses know how it ended.
+- New in the terminal: `ACCUSE`, `DECIDE`, `PASSPHRASE` and `JOURNAL --ALL`. The
+  site and the Mac app have the same steps on their own pages, in every language
+  each of them speaks.
+- `RESET` asks before it erases anything, and so does the last decision.
+
+### The Mac app
+
+The download is `Abandon-Zoo-3.3.0-macOS.zip`, for Macs with Apple silicon and
+macOS 26 or later. It replaces 3.2.0 and keeps its progress.
+
+**Opening it the first time.** The app is not notarized by Apple, so macOS will not
+open it straight away:
+
+1. Unpack the archive and move Abandon Zoo to Applications.
+2. Open it. macOS says it could not check the app; close that window.
+3. Go to System Settings → Privacy & Security, find Abandon Zoo near the bottom
+   and press Open Anyway. A new version may need this again.
+
+New since 3.2.0:
+
+- **A contract told by the city.** The clues of RUSTED KEEL are addresses on the
+  map: knock on a window, take its word and decide which one is the stop. Typing
+  the words on the case page still works.
+- The windows a closed case lights come on one by one.
+- Five more people have a portrait.
+- A sheet left half written is found as it was.
+- The letter about the third favour stays until clean copies come.
+- A witness asked about somebody they have nothing to say about says so, instead
+  of answering another question.
+- A text that names a terminal command has a button to the page that does it.
+- A hint in the word search goes from a first letter to a whole word, and a closed
+  case sells no more hints.
+
+### In the browser and on the Mac
+
+- Names are taken without accents and in full. Where two people share a surname,
+  the terminal asks which one is meant.
+- The example in the recovery tool is no longer the start of a case's phrase.
+
 ## 3.2.0
 
 The game has a new name and an app for the Mac. ENIGMA TERMINAL is now ABANDON
