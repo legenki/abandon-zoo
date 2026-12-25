@@ -320,6 +320,7 @@ enum Chrome {
         ],
         "exportSaved": ["en": "Copied and saved", "ru": "Скопировано и сохранено", "es": "Copiado y guardado", "pt": "Copiado e salvo", "it": "Copiato e salvato"],
         "source": ["en": "Source on GitHub", "ru": "Исходники на GitHub", "es": "Código en GitHub", "pt": "Código no GitHub", "it": "Codice su GitHub"],
+        "privacy": ["en": "Privacy", "ru": "Конфиденциальность", "es": "Privacidad", "pt": "Privacidade", "it": "Privacy"],
         "web": ["en": "Web edition", "ru": "Веб-версия", "es": "Versión web", "pt": "Versão web", "it": "Versione web"],
         "native": [
             "en": "Native macOS edition — the same game core as the web build, run in JavaScriptCore.",

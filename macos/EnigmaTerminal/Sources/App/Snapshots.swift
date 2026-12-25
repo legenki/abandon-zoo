@@ -36,6 +36,8 @@ enum Snapshots {
                 await runTrail(app, dir)
             } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "scenes" {
                 await runScenes(app, dir)
+            } else if ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_SCENARIO"] == "store" {
+                await runStore(app, dir)
             } else if scenario {
                 await runScenario(app, dir)
             } else {
@@ -150,6 +152,105 @@ enum Snapshots {
         app.rail.recall(tab: .complete, value: "river stone lamp", lang: app.lang)
         await wait(1)
         await capturePanes(app, "\(dir)/mark-panes.png", pattern: "river stone lamp")
+    }
+
+    /// The screens of the App Store page, at twice the size, in one language.
+    private static func runStore(_ app: AppState, _ dir: String) async {
+        app.lang = ProcessInfo.processInfo.environment["ENIGMA_SNAPSHOT_LANG"] ?? "en"
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.toolbar != nil }) else { return }
+        window.setContentSize(NSSize(width: 1280, height: 800))
+        await Engine.loadContracts()
+        _ = try? await Engine.gameStart("free:crossword", count: 24, again: true, lang: app.lang)
+        if let board = try? await Engine.gameStart("free:crossword", lang: app.lang)?.crossword {
+            for entry in board.entries.prefix(4) {
+                for cell in entry.cells { _ = try? await Engine.gamePlay("free:crossword", "hint", ["cell": cell], app.lang) }
+            }
+        }
+        let shots: [(name: String, mode: DaylightMode, open: () -> Void)] = [
+            ("desk", .light, { app.open(.desk) }),
+            ("clients", .light, { app.open(.board) }),
+            ("clue", .light, { app.openCase(41) }),
+            ("city", .dark, {
+                app.city.look = CityLook(district: 1)
+                app.open(.city)
+            }),
+            ("puzzle", .dark, {
+                app.open(.games)
+                app.openGame("free:crossword")
+            }),
+        ]
+        for shot in shots {
+            app.daylight = shot.mode
+            shot.open()
+            try? await Task.sleep(for: .seconds(2.5))
+            app.digest = nil
+            app.banner = nil
+            app.sheet = nil
+            try? await Task.sleep(for: .seconds(0.6))
+            await captureWhole(app, "\(dir)/\(shot.name).png", window)
+        }
+    }
+
+    /// The window at twice the size, with its glass sidebar drawn back in.
+    private static func captureWhole(_ app: AppState, _ path: String, _ window: NSWindow) async {
+        guard let frame = window.contentView?.superview, let page = render(frame),
+              let column = leading(in: frame).filter({ $0 > 50 }).min() else { return }
+        let height = frame.bounds.height
+        print("sidebar", column, "of", window.frame.width)
+        let inset = 8.0
+        let pane = NSSize(width: column - inset, height: height - inset * 2)
+        let host = NSHostingView(rootView: SidebarView()
+            .scrollContentBackground(.hidden)
+            .safeAreaPadding(.top, 44)
+            .frame(width: pane.width, height: pane.height)
+            .background(app.palette.sidebar)
+            .environmentObject(app)
+            .environment(\.palette, app.palette)
+            .tint(app.palette.accent)
+            .preferredColorScheme(app.palette.isDark ? .dark : .light))
+        host.frame = NSRect(origin: .zero, size: pane)
+        let plain = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        plain.appearance = NSAppearance(named: app.palette.isDark ? .darkAqua : .aqua)
+        plain.contentView = host
+        plain.orderFront(nil)
+        try? await Task.sleep(for: .seconds(1.2))
+        let drawn = render(host)
+        plain.orderOut(nil)
+        guard let drawn, let context = NSGraphicsContext(bitmapImageRep: page) else { return }
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = context
+        NSColor(app.palette.bg).setFill()
+        NSRect(x: 0, y: 0, width: column + 1, height: height).fill()
+        let glass = NSBezierPath(roundedRect: NSRect(x: inset, y: inset, width: pane.width, height: pane.height), xRadius: 18, yRadius: 18)
+        NSGraphicsContext.saveGraphicsState()
+        glass.addClip()
+        drawn.draw(in: NSRect(x: inset, y: inset, width: pane.width, height: pane.height))
+        NSGraphicsContext.restoreGraphicsState()
+        NSColor(app.palette.ink).withAlphaComponent(0.12).setStroke()
+        glass.stroke()
+        for (index, light) in [NSColor.systemRed, .systemYellow, .systemGreen].enumerated() {
+            light.setFill()
+            NSBezierPath(ovalIn: NSRect(x: 21 + Double(index) * 23, y: height - 35, width: 14, height: 14)).fill()
+        }
+        NSGraphicsContext.restoreGraphicsState()
+        try? page.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+    }
+
+    /// How wide the first pane of every split view is; the sidebar's is the least.
+    private static func leading(in view: NSView) -> [Double] {
+        let own = (view as? NSSplitView)?.arrangedSubviews.first.map { [Double($0.frame.width)] } ?? []
+        return own + view.subviews.flatMap(leading)
+    }
+
+    /// A view drawn at two pixels to the point, whatever screen it is on.
+    private static func render(_ view: NSView) -> NSBitmapImageRep? {
+        let size = view.bounds.size
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return nil }
+        rep.size = size
+        view.cacheDisplay(in: view.bounds, to: rep)
+        return rep
     }
 
     /// The toolbar: quiet, with something to wait for, in a case, and pressed.
@@ -343,7 +444,7 @@ enum Snapshots {
         }
         func card(_ view: some View, _ name: String) {
             let host = NSHostingView(rootView: view
-                .background(app.palette.surface)
+                .background(app.palette.sidebar)
                 .environmentObject(app)
                 .environment(\.palette, app.palette)
                 .tint(app.palette.accent)

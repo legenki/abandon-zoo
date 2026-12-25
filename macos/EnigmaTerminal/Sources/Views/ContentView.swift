@@ -7,8 +7,9 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView {
             SidebarView()
-                .navigationSplitViewColumnWidth(min: 210, ideal: 232, max: 300)
                 .toolbar(removing: .sidebarToggle)
+                // Last, or the column takes its width from the system: 144.
+                .navigationSplitViewColumnWidth(min: 210, ideal: 232, max: 300)
         } detail: {
             // The page, or the last thing pushed onto it — drawn from state,
             // the way the web build swaps a panel for its drill-down. A

@@ -1,0 +1,29 @@
+Buenos Aires is ankle-deep. The rain has not let up in eighteen days, the pumps in the cellars never stop, and the archivist has gone, leaving eight locked wallets and a pile of wet papers.
+
+You are the operator who has to open them.
+
+Every wallet is a phrase of twelve words. The words come from a real list of 2048, the one that begins with "abandon" and ends with "zoo", and in this game every word on it is a person with an address and a window in the city. Work out the phrase from what was left behind, and the windows light up. Then read the papers that came with it, find out who signed for whom, and write down what you think happened.
+
+WHAT YOU DO
+• Solve cases: torn notes, half-heard messages, page numbers and dates.
+• Read the papers and the ledger. Somebody signed for somebody else.
+• Question witnesses. Some of them lie.
+• Walk a case through the streets on a map of the real city, house by house.
+• File your finding. The registry checks all the rows together and never says which one is wrong.
+• Choose one of four endings. None is marked as the right one.
+
+BETWEEN CASES
+• Contracts from eight employers, from an auctioneer to a harbour diver.
+• Five kinds of puzzle: crossword, word search, anagram, cipher and a boat to steer through the flooded streets.
+• A line where clients write to you, about once every ten minutes.
+• Two tools for the curious. Randomizer shows where twelve words come from, and Nameforge looks for an address that begins with your name. Both are for looking at: do not keep money on what they make.
+
+ON A REAL CLOCK
+Time in the game is counted in blocks of the real Bitcoin network, one about every ten minutes. The dates of the story are read from public addresses. Real transactions on those addresses were made by strangers; the story only uses them as a clock. The game holds no money, sends none and asks for none. It has nothing to sell inside it.
+
+MADE FOR THE MAC
+A native app with a day look and a night look, a keyboard shortcut for every page. Where Apple's on-device model is available, you can question a witness in your own words. Nothing you type is sent to us: there is no account, no advertising and no analytics.
+
+The game needs a network connection for the live chain. It speaks English, Argentine Spanish and Italian.
+
+Never type the phrase of a real wallet into any game. Not even this one.

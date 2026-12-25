@@ -29,7 +29,6 @@ if [ ! -f "${MACOS_DIR}/Resources/AppIcon.icns" ]; then
     iconutil -c icns /tmp/AppIcon.iconset -o "${MACOS_DIR}/Resources/AppIcon.icns"
     rm -rf /tmp/AppIcon.iconset
 fi
-cp "${MACOS_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 
 # 3. Copy Info.plist
 cp "${MACOS_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
@@ -38,29 +37,7 @@ cp "${MACOS_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
 #    same modules GitHub Pages serves; only the interface is native.
 echo "==> Bundling the game core (docs/js) for JavaScriptCore..."
 node "${ROOT_DIR}/tools/build_engine_bundle.mjs"
-cp "${MACOS_DIR}/Resources/enigma_engine.js" "${APP_DIR}/Contents/Resources/enigma_engine.js"
-cp "${MACOS_DIR}/Resources/enigma_forge_worker.js" "${APP_DIR}/Contents/Resources/enigma_forge_worker.js"
-
-# 4b. The one file the core fetches at runtime: the contracts board, at the
-#     path the web build asks for it by.
-echo "==> Bundling the contracts board..."
-mkdir -p "${APP_DIR}/Contents/Resources/web/docs/data"
-cp "${ROOT_DIR}/docs/data/contracts.json" "${APP_DIR}/Contents/Resources/web/docs/data/contracts.json"
-
-# 4c. The city's map, with the note its licence asks for.
-cp -R "${MACOS_DIR}/Resources/city" "${APP_DIR}/Contents/Resources/city"
-
-# 4d. Portraits and hero renders, when the checkout has them. Without them the
-#     app draws initials and glyphs instead.
-if [ -d "${MACOS_DIR}/Resources/portraits" ]; then
-    cp -R "${MACOS_DIR}/Resources/portraits" "${APP_DIR}/Contents/Resources/portraits"
-fi
-
-# 4e. The licences that ask to travel with every copy: the game's own, and that
-#     of minidenticons, whose port draws the sigils.
-mkdir -p "${APP_DIR}/Contents/Resources/licences"
-cp "${ROOT_DIR}/LICENSE" "${APP_DIR}/Contents/Resources/licences/abandon-zoo.txt"
-cp "${ROOT_DIR}/docs/js/vendor/LICENSE" "${APP_DIR}/Contents/Resources/licences/minidenticons.txt"
+"${ROOT_DIR}/tools/copy_app_resources.sh" "${APP_DIR}/Contents/Resources"
 
 # 5. Compile Native SwiftUI sources
 echo "==> Compiling Native SwiftUI sources targeting ${TARGET_TRIPLE}..."

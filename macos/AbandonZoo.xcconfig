@@ -1,0 +1,3 @@
+// Whose account signs the store build is nobody else's business, so it is said
+// in a file git ignores: one line, DEVELOPMENT_TEAM = <ten characters>.
+#include? "Signing.local.xcconfig"
