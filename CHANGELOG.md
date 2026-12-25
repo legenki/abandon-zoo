@@ -52,8 +52,12 @@ open it straight away:
 3. Go to System Settings → Privacy & Security, find Abandon Zoo near the bottom
    and press Open Anyway. A new version may need this again.
 
-New since 3.3.0, besides the way in: the Help menu opens the film and the training
-folder.
+New since 3.3.0, besides the way in:
+
+- The Help menu opens the film and the training folder.
+- The sidebar opens wide enough for the names of its pages. On a first start it used
+  to cut most of them short.
+- About leads to the privacy policy.
 
 ## 3.3.0
 

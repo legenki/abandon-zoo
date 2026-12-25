@@ -95,6 +95,11 @@ jobs:
           pip install -e ".[dev]"
           pytest tests/test_macos_app.py tests/test_macos_bridge.py -v
 
+      # The build for the Mac App Store, unsigned: the sandbox is the part of it
+      # that could break without anything else noticing.
+      - name: Try the App Store build in its sandbox
+        run: tools/package_app_store.sh --check
+
       - uses: actions/upload-artifact@v4
         with:
           name: mac-app

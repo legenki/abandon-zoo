@@ -1,0 +1,29 @@
+Buenos Aires tiene el agua por los tobillos. Hace dieciocho días que no para de llover, las bombas de los sótanos no paran y el archivista se fue: dejó ocho billeteras cerradas y una pila de papeles mojados.
+
+Sos el operador que tiene que abrirlas.
+
+Cada billetera es una frase de doce palabras. Salen de una lista real de 2048, la que empieza con "abandon" y termina con "zoo", y en este juego cada palabra es una persona con una dirección y una ventana en la ciudad. Deducí la frase con lo que quedó y las ventanas se encienden. Después leé los papeles que venían con ella, averiguá quién firmó por quién y escribí qué creés que pasó.
+
+QUÉ HACÉS
+• Resolvés casos: notas rotas, mensajes a medias, números de página y fechas.
+• Leés los papeles y el libro. Alguien firmó por otra persona.
+• Interrogás testigos. Algunos mienten.
+• Recorrés un caso por las calles, en un mapa de la ciudad real, casa por casa.
+• Presentás el acta. El registro revisa todas las filas juntas y nunca dice cuál está mal.
+• Elegís uno de cuatro finales. Ninguno está marcado como el correcto.
+
+ENTRE CASO Y CASO
+• Contratos de ocho clientes, desde un martillero hasta un buzo del puerto.
+• Cinco clases de acertijos: crucigrama, sopa de letras, anagrama, cifrado y un bote para llevar por las calles inundadas.
+• Una línea donde los clientes te escriben, más o menos cada diez minutos.
+• Dos herramientas para curiosos. Aleatorio muestra de dónde salen doce palabras y Nameforge busca una dirección que empiece con tu nombre. Son para mirar: no guardes dinero en lo que generan.
+
+CON UN RELOJ REAL
+El tiempo del juego se cuenta en bloques de la red real de Bitcoin, uno cada diez minutos más o menos. Las fechas de la historia se leen en direcciones públicas. Las transacciones reales de esas direcciones las hicieron desconocidos; la historia solo las usa como reloj. El juego no guarda dinero, no lo envía y no lo pide. No hay nada para comprar adentro.
+
+HECHO PARA LA MAC
+Una app nativa con aspecto de día y de noche, un atajo de teclado para cada página. Donde está disponible el modelo de Apple integrado en la Mac, podés interrogar a un testigo con tus propias palabras. Nada de lo que escribís nos llega: no hay cuenta, publicidad ni analítica.
+
+El juego necesita conexión para seguir la cadena en vivo. Está en español rioplatense, inglés e italiano.
+
+Nunca escribas la frase de una billetera real en ningún juego. Ni siquiera en este.

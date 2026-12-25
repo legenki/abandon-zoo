@@ -1,0 +1,222 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		AB0000000000000000000001 /* Abandon Zoo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Abandon Zoo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000002 /* AbandonZoo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AbandonZoo.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AB0000000000000000000003 /* Sources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = Sources;
+			path = EnigmaTerminal/Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AB0000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AB0000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000002 /* AbandonZoo.xcconfig */,
+				AB0000000000000000000003 /* Sources */,
+				AB0000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000001 /* Abandon Zoo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AB0000000000000000000007 /* Abandon Zoo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000008 /* Build configuration list for PBXNativeTarget "Abandon Zoo" */;
+			buildPhases = (
+				AB0000000000000000000009 /* Sources */,
+				AB0000000000000000000004 /* Frameworks */,
+				AB000000000000000000000A /* Put the game's files in */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AB0000000000000000000003 /* Sources */,
+			);
+			name = "Abandon Zoo";
+			productName = "Abandon Zoo";
+			productReference = AB0000000000000000000001 /* Abandon Zoo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB000000000000000000000B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = AB000000000000000000000C /* Build configuration list for PBXProject "AbandonZoo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				it,
+				Base,
+			);
+			mainGroup = AB0000000000000000000005;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AB0000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AB0000000000000000000007 /* Abandon Zoo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB000000000000000000000A /* Put the game's files in */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Put the game's files in";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../tools/copy_app_resources.sh\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB0000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AB000000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000002 /* AbandonZoo.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB000000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000002 /* AbandonZoo.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AB000000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = EnigmaTerminal/Resources/AppStore.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				EXECUTABLE_NAME = EnigmaTerminal;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EnigmaTerminal/Resources/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enigmaterminal.app;
+				PRODUCT_MODULE_NAME = EnigmaTerminal;
+				PRODUCT_NAME = "Abandon Zoo";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG APPSTORE";
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = EnigmaTerminal/Resources/AppStore.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				EXECUTABLE_NAME = EnigmaTerminal;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EnigmaTerminal/Resources/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enigmaterminal.app;
+				PRODUCT_MODULE_NAME = EnigmaTerminal;
+				PRODUCT_NAME = "Abandon Zoo";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB0000000000000000000008 /* Build configuration list for PBXNativeTarget "Abandon Zoo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB000000000000000000000F /* Debug */,
+				AB0000000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB000000000000000000000C /* Build configuration list for PBXProject "AbandonZoo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB000000000000000000000D /* Debug */,
+				AB000000000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AB000000000000000000000B /* Project object */;
+}

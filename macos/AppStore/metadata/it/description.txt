@@ -1,0 +1,29 @@
+A Buenos Aires l'acqua arriva alle caviglie. Piove da diciotto giorni, le pompe nelle cantine non si fermano mai e l'archivista se n'è andato, lasciando otto wallet chiusi e una pila di carte bagnate.
+
+Tu sei l'operatore che deve aprirli.
+
+Ogni wallet è una frase di dodici parole. Vengono da un elenco vero di 2048, quello che comincia con "abandon" e finisce con "zoo", e in questo gioco ogni parola è una persona con un indirizzo e una finestra in città. Ricava la frase da ciò che è rimasto e le finestre si accendono. Poi leggi le carte arrivate con lei, scopri chi ha firmato per chi e scrivi che cosa pensi sia successo.
+
+CHE COSA FAI
+• Risolvi casi: appunti strappati, messaggi a metà, numeri di pagina e date.
+• Leggi le carte e il registro. Qualcuno ha firmato per qualcun altro.
+• Interroghi testimoni. Alcuni mentono.
+• Segui un caso per le strade, su una mappa della città vera, casa per casa.
+• Presenti il verbale. L'ufficio controlla tutte le righe insieme e non dice mai quale è sbagliata.
+• Scegli uno di quattro finali. Nessuno è indicato come quello giusto.
+
+TRA UN CASO E L'ALTRO
+• Contratti di otto clienti, da un banditore d'aste a un sommozzatore del porto.
+• Cinque tipi di enigmi: cruciverba, parole nascoste, anagramma, cifrario e una barca da guidare per le strade allagate.
+• Una linea su cui i clienti ti scrivono, circa ogni dieci minuti.
+• Due strumenti per curiosi. Casuale mostra da dove vengono dodici parole e Nameforge cerca un indirizzo che cominci con il tuo nome. Sono da guardare: non tenere denaro su ciò che generano.
+
+CON UN OROLOGIO VERO
+Il tempo del gioco si conta in blocchi della vera rete Bitcoin, uno ogni dieci minuti circa. Le date della storia si leggono su indirizzi pubblici. Le transazioni reali su quegli indirizzi sono di sconosciuti: la storia le usa solo come orologio. Il gioco non custodisce denaro, non ne invia e non ne chiede. Al suo interno non c'è nulla da comprare.
+
+FATTO PER IL MAC
+Un'app nativa con un aspetto di giorno e uno di notte, una scorciatoia da tastiera per ogni pagina. Dove è disponibile il modello di Apple integrato nel Mac, puoi interrogare un testimone con parole tue. Niente di ciò che scrivi arriva a noi: non ci sono account, pubblicità né statistiche.
+
+Il gioco ha bisogno di una connessione per seguire la catena dal vivo. Parla italiano, inglese e spagnolo rioplatense.
+
+Non scrivere mai la frase di un wallet vero in un gioco. Nemmeno in questo.

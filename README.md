@@ -111,6 +111,11 @@ Or build it yourself (macOS 26+, Xcode 27):
 open "dist/Abandon Zoo.app"
 ```
 
+The Mac App Store edition is the same app in Apple's sandbox, built by
+`macos/AbandonZoo.xcodeproj`; [macos/AppStore](macos/AppStore/README.md) says how, and holds
+the texts of its page. What either edition sends and where is in the
+[privacy policy](https://legenki.github.io/abandon-zoo/privacy.html): nothing to us.
+
 The macOS app is the same game, not a port of it. Its interface is SwiftUI — a sidebar of
 sixteen pages, each with its own icon, the block clock in the toolbar with what the next
 blocks are known to bring, the wordlist and missing-word recovery in the inspector. The
@@ -486,12 +491,14 @@ tools/smoke_web.mjs        opens the page in a browser and presses the buttons
 tools/build_macos_app.sh   compiles the native macOS app into dist/
 tools/package_macos_app.sh  builds it and packs the archive a release carries
 tools/check_macos_launch.sh  unpacks that archive and checks that the app starts
+tools/copy_app_resources.sh  puts the app's files in place, for the script and for Xcode
+tools/package_app_store.sh  builds the Mac App Store edition, and tries it with --check
 tools/build_engine_bundle.mjs  links docs/js into the macOS app's JavaScriptCore bundle
 tools/build_city_map.py    makes the Mac app's map from OpenStreetMap data
 tools/check_onboarding.mjs  plays the training folder and looks for answers it gives away
 tools/check_engine_bundle.mjs  plays the bundle under Node, the way the app drives it
 macos/                     the native SwiftUI app for macOS 26+, over the same game core
-tests/                     621 tests, including the Python ↔ JavaScript diff
+tests/                     633 tests, including the Python ↔ JavaScript diff
 ```
 
 ## Development
@@ -501,7 +508,7 @@ generator and the reference implementation; it is not a runtime.
 
 ```bash
 pip install -e ".[dev]"            # pytest, ruff, mypy and the reference libraries
-python -m pytest tests -v          # 621 tests
+python -m pytest tests -v          # 633 tests
 ```
 
 The suite is static: it reads the web build rather than running it, which is

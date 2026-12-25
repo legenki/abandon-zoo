@@ -303,9 +303,7 @@ final class EngineHost: @unchecked Sendable {
     /// A resource from the app bundle, or from the repository when the app is
     /// run straight out of a build tree.
     static func resource(_ name: String, _ ext: String) -> URL? {
-        if let url = Bundle.main.url(forResource: name, withExtension: ext) { return url }
-        let local = repositoryRoot.appendingPathComponent("macos/EnigmaTerminal/Resources/\(name).\(ext)")
-        return FileManager.default.fileExists(atPath: local.path) ? local : nil
+        Bundle.main.url(forResource: name, withExtension: ext) ?? checkout("macos/EnigmaTerminal/Resources/\(name).\(ext)")
     }
 
     /// A file the web build fetches by path, e.g. `docs/data/contracts.json`.
@@ -315,17 +313,24 @@ final class EngineHost: @unchecked Sendable {
             let bundled = base.appendingPathComponent("web").appendingPathComponent(path)
             if FileManager.default.fileExists(atPath: bundled.path) { return bundled }
         }
-        let local = repositoryRoot.appendingPathComponent(path)
-        return FileManager.default.fileExists(atPath: local.path) ? local : nil
+        return checkout(path)
     }
 
-    private static var repositoryRoot: URL {
-        URL(fileURLWithPath: #filePath)
+    /// A file of the repository, for an app run out of its build tree. The store
+    /// build has everything with it, and may not look outside.
+    private static func checkout(_ path: String) -> URL? {
+        #if APPSTORE
+        return nil
+        #else
+        let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent() // Core
             .deletingLastPathComponent() // Sources
             .deletingLastPathComponent() // EnigmaTerminal
             .deletingLastPathComponent() // macos
             .deletingLastPathComponent() // repository
+        let local = root.appendingPathComponent(path)
+        return FileManager.default.fileExists(atPath: local.path) ? local : nil
+        #endif
     }
 }
 
